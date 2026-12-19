@@ -243,14 +243,17 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 #skCustom{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px}#skCustom[hidden]{display:none!important}#skCustom p{margin:0!important;font-size:14px}
 #skWheel{width:180px;height:180px;border-radius:50%;touch-action:none;cursor:crosshair}
 .skbr{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);width:min(100%,260px)}.skbr input{flex:1;accent-color:#ff2d95}
+.skh{margin:4px 0 0;font-size:20px;text-align:left}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
 <div class="ov" id="skinov"><div class="card">
-  <h2>Skins</h2><p>Tap a skin to wear it.</p>
+  <h2>Skins &amp; bullets</h2><p>Tap one to use it.</p>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
     <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
   <div class="skgrid" id="skgrid"></div>
+  <h3 class="skh">Bullets</h3>
+  <div class="skgrid" id="bugrid"></div>
   <label for="skIn" style="font-size:14px;color:var(--muted)">Have a skin code?</label>
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
@@ -266,7 +269,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   <button class="cta" id="ovA">Resume</button>
   <div class="sel"><button id="mm" aria-label="Earlier mission">−</button><span>Mission <b id="msv">1</b></span><button id="mp" aria-label="Later mission">+</button></div>
   <button class="cta alt" id="ovB">Play mission 1</button>
-  <button class="cta alt" id="ovSkins">Skins</button>
+  <button class="cta alt" id="ovSkins">Skins &amp; bullets</button>
   <button class="cta alt" id="ovTut">Replay tutorial</button>
   <p class="note" id="lockNote"></p>
   <div class="medal" id="medalBox" hidden>
@@ -386,6 +389,36 @@ let ownedSkins=['tankie'],skinSel='tankie';
 try{ownedSkins=JSON.parse(localStorage.getItem('treads.skins')||'["tankie"]');if(!ownedSkins.includes('tankie'))ownedSkins.unshift('tankie');skinSel=localStorage.getItem('treads.skin')||'tankie';if(!ownedSkins.includes(skinSel)&&skinSel!=='custom')skinSel='tankie'}catch(e){}
 ownedSkins=ownedSkins.filter(id=>id!=='custom');ownedSkins.splice(1,0,'custom');
 const mySkin=()=>SKINS.find(k=>k.id===skinSel)||SKINS[0];
+// ---------- bullet styles (looks only: same size, speed and bounces as a normal shell) ----------
+const BULLETS=[
+ {id:'std',name:'Standard',free:1},
+ {id:'laser',name:'Laser',trail:'#ff6bf0'},
+ {id:'dagger',name:'Dagger',trail:'#cfd8dc'},
+ {id:'apple',name:'Apple',trail:'#ff8a80'},
+ {id:'fireball',name:'Fireball',trail:'#ff8a1f',pop:'#ffb347'},
+ {id:'bubble',name:'Bubble',trail:'#bfefff',pop:'#d6f6ff'},
+ {id:'duckies',name:'Mini Duckies',trail:'#ffe27a',pop:'#ffd23f',pkg:'duck'}
+];
+// A code for a package unlocks everything in it.
+const PACKAGES={duck:['duck','duckies']};
+function drawShot(c,st,age,col){c.save();
+  if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
+  else if(st==='dagger'){c.fillStyle='#e8eef1';c.strokeStyle='#6b7a82';c.lineWidth=.8;c.beginPath();c.moveTo(-1,-2.4);c.lineTo(10,0);c.lineTo(-1,2.4);c.closePath();c.fill();c.stroke();c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(0,-.6);c.lineTo(8,0);c.stroke();
+    c.fillStyle='#d4a017';c.fillRect(-2.6,-4.6,1.8,9.2);c.fillStyle='#5a3418';c.fillRect(-8,-1.5,5.6,3);c.fillStyle='#d4a017';c.beginPath();c.arc(-8.6,0,1.6,0,7);c.fill()}
+  else if(st==='apple'){c.rotate(age*7);c.fillStyle='#e23b3b';c.beginPath();c.arc(-1.4,0,4.2,0,7);c.arc(1.4,0,4.2,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(-2.2,-1.8,1.4,.8,-.6,0,7);c.fill();
+    c.strokeStyle='#5a3418';c.lineWidth=1.1;c.beginPath();c.moveTo(0,-3.4);c.lineTo(.6,-6);c.stroke();c.fillStyle='#3fbf4f';c.beginPath();c.ellipse(2.4,-5.6,2.2,1,-.5,0,7);c.fill()}
+  else if(st==='fireball'){const f=1+Math.sin(age*40)*.12;c.fillStyle='rgba(255,90,20,.55)';c.beginPath();c.moveTo(3,-4.5*f);c.quadraticCurveTo(-8,-4,-15*f,0);c.quadraticCurveTo(-8,4,3,4.5*f);c.fill();
+    const g=c.createRadialGradient(1,0,0,0,0,5.2*f);g.addColorStop(0,'#fff6c2');g.addColorStop(.45,'#ffc233');g.addColorStop(1,'#ff4d1a');c.fillStyle=g;c.shadowColor='#ff6a00';c.shadowBlur=8;c.beginPath();c.arc(0,0,5.2*f,0,7);c.fill()}
+  else if(st==='bubble'){const w=Math.sin(age*14)*.12;c.scale(1+w,1-w);c.fillStyle='rgba(170,230,255,.28)';c.strokeStyle='rgba(200,245,255,.95)';c.lineWidth=1.2;c.beginPath();c.arc(0,0,5.4,0,7);c.fill();c.stroke();
+    c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(-1.8,-2.2,1.6,.9,-.7,0,7);c.fill();c.strokeStyle='rgba(255,140,220,.6)';c.lineWidth=.8;c.beginPath();c.arc(0,0,4.2,.3,1.4);c.stroke()}
+  else if(st==='duckies'){c.rotate(Math.sin(age*12)*.5);c.fillStyle='#ffd23f';c.strokeStyle='#b07a00';c.lineWidth=.7;c.beginPath();c.ellipse(-1.5,0,5,3.6,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-6,-1.4);c.lineTo(-8.4,-2.6);c.lineTo(-6.4,.4);c.fill();
+    c.beginPath();c.arc(3,0,2.8,0,7);c.fill();c.stroke();c.fillStyle='#ff8a1f';c.beginPath();c.moveTo(5.2,-1.1);c.lineTo(8,0);c.lineTo(5.2,1.1);c.fill();c.fillStyle='#111';c.beginPath();c.arc(3.6,-1.3,.7,0,7);c.arc(3.6,1.3,.7,0,7);c.fill()}
+  else{c.fillStyle='#ffffff';c.beginPath();c.roundRect?c.roundRect(-6,-3,12,6,3):c.rect(-6,-3,12,6);c.fill();c.fillStyle=col||'#ff2d95';c.fillRect(-6,-3,4,6)}
+  c.restore()}
+let ownedBul=['std'],bulSel='std';
+try{ownedBul=JSON.parse(localStorage.getItem('treads.bullets')||'["std"]');if(!ownedBul.includes('std'))ownedBul.unshift('std');bulSel=localStorage.getItem('treads.bullet')||'std';if(!ownedBul.includes(bulSel))bulSel='std'}catch(e){}
+// Only your own shells wear your bullet style (missiles keep their own look).
+const shotStyle=b=>!b.missile&&b.owner===P&&bulSel!=='std'?BULLETS.find(x=>x.id===bulSel):null;
 const hasBow=k=>k.id==='tankie'||k.id==='custom';
 // A twinkling four-point sparkle for the metal skins.
 function sparkle(c,x,y,s,ph,col){const T=performance.now()/1000,k=.25+.75*Math.pow(Math.max(0,Math.sin(T*2.4+ph)),2),r=s*k;if(r<.2)return;c.save();c.globalAlpha*=.6+.4*k;c.fillStyle=col;c.shadowColor=col;c.shadowBlur=4;c.beginPath();c.moveTo(x,y-r*1.6);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r*1.6);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r*1.6);c.fill();c.restore()}
@@ -863,13 +896,13 @@ function updateEnemy(e,dt){
 function missileFx(x,y){for(let k=0;k<18;k++){const a=Math.random()*6.28,s=50+Math.random()*140;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.6,max:.6,r:3+Math.random()*5,c:k%2?'#ff5fa8':'#ffd38a',g:-2})}}
 function updateBullets(dt){
   for(const b of bullets){
-    b.age+=dt;b.trail-=dt;if(b.trail<=0){b.trail=b.missile?.02:.03;parts.push({x:b.x,y:b.y,vx:0,vy:0,life:b.missile?.5:.35,max:b.missile?.5:.35,r:b.missile?4:b.fast?3.5:2.5,c:b.missile?'#ff8cc6':b.fast?'#ffb35c':'#9fb2b6',g:3})}
+    b.age+=dt;b.trail-=dt;if(b.trail<=0){b.trail=b.missile?.02:.03;parts.push({x:b.x,y:b.y,vx:0,vy:0,life:b.missile?.5:.35,max:b.missile?.5:.35,r:b.missile?4:b.fast?3.5:shotStyle(b)?.id==='fireball'?3.6:2.5,c:b.missile?'#ff8cc6':shotStyle(b)?.trail||(b.fast?'#ffb35c':'#9fb2b6'),g:3})}
     if(b.missile){if(b.age>6){b.dead=1;puff(b.x,b.y,10,'#ff8cc6');continue}let tg=null,bd=1e9;for(const e of tanks){if(e.isP||!e.alive||(e.s.invis&&e.reveal<=0))continue;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;tg=e}}
       if(tg){const sp0=Math.hypot(b.vx,b.vy),cur=Math.atan2(b.vy,b.vx),want=Math.atan2(tg.y-b.y,tg.x-b.x),na=turn(cur,want,3.2,dt);b.vx=Math.cos(na)*sp0;b.vy=Math.sin(na)*sp0}}
     const sp=Math.hypot(b.vx,b.vy),steps=Math.max(1,Math.ceil(sp*dt/4));
     for(let s=0;s<steps&&!b.dead;s++){
       const nx=b.x+b.vx*dt/steps,ny=b.y+b.vy*dt/steps;let bx=solid(nx,b.y),by=solid(b.x,ny);if(!bx&&!by&&solid(nx,ny))bx=by=true;
-      if(bx||by){if(b.b<=0){b.dead=1;puff(b.x,b.y);play('wallhit');break}b.b--;if(bx)b.vx*=-1;if(by)b.vy*=-1;play('bounce');puff(b.x,b.y,4,'#ffffff')}
+      if(bx||by){if(b.b<=0){b.dead=1;const st=shotStyle(b);puff(b.x,b.y,st&&st.pop?12:8,st&&st.pop||undefined);play('wallhit');break}b.b--;if(bx)b.vx*=-1;if(by)b.vy*=-1;play('bounce');puff(b.x,b.y,4,'#ffffff')}
       else{b.x=nx;b.y=ny}
       if(decoy&&decoy.t>0&&!b.owner.isP&&Math.hypot(decoy.x-b.x,decoy.y-b.y)<17){b.dead=1;puff(decoy.x,decoy.y,16,'#ffc4de');play('wallhit',.7);decoy=null;break}
       for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;
@@ -978,7 +1011,7 @@ function draw(){
       if(pon('shield',t)){const k=t.pw.t.shield,bl=k<.8?(Math.sin(clock*30)>0?1:.3):1;ctx.save();ctx.globalAlpha=bl;const g=ctx.createRadialGradient(t.x,t.y,10,t.x,t.y,28);g.addColorStop(0,'rgba(143,233,255,0)');g.addColorStop(1,'rgba(143,233,255,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(t.x,t.y,28,0,7);ctx.fill();ctx.strokeStyle='rgba(200,245,255,.9)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
       if(t.inv>0&&!pon('shield',t)){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,26,0,7);ctx.stroke();ctx.restore()}}}
   for(const rp of players())if(pon('radar',rp)){ctx.save();const k=(clock*1.2)%1;ctx.strokeStyle=`rgba(143,233,242,${.6*(1-k)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(rp.x,rp.y,30+k*420,0,7);ctx.stroke();ctx.restore()}
-  for(const b of bullets){const a=Math.atan2(b.vy,b.vx);if(b.missile){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='#ffd38a';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-15-Math.random()*5,-3);ctx.lineTo(-15-Math.random()*5,3);ctx.fill();ctx.fillStyle='#ff2d95';rr(-9,-3.5,16,7,3.5);ctx.fill();ctx.strokeStyle='#6b1240';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(4,0,1.6,0,7);ctx.fill();ctx.restore();continue}ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle=b.fast?'#ffcf7a':'#ffffff';rr(-6,-3,12,6,3);ctx.fill();ctx.fillStyle=b.owner.s.color;ctx.fillRect(-6,-3,4,6);ctx.restore()}
+  for(const b of bullets){const a=Math.atan2(b.vy,b.vx);if(b.missile){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='#ffd38a';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-15-Math.random()*5,-3);ctx.lineTo(-15-Math.random()*5,3);ctx.fill();ctx.fillStyle='#ff2d95';rr(-9,-3.5,16,7,3.5);ctx.fill();ctx.strokeStyle='#6b1240';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(4,0,1.6,0,7);ctx.fill();ctx.restore();continue}const st=shotStyle(b);if(st){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);drawShot(ctx,st.id,b.age||clock,mySkin().body);ctx.restore();continue}ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle=b.fast?'#ffcf7a':'#ffffff';rr(-6,-3,12,6,3);ctx.fill();ctx.fillStyle=b.owner.s.color;ctx.fillRect(-6,-3,4,6);ctx.restore()}
   for(const p of parts){const k=p.life/p.max;ctx.globalAlpha=Math.max(0,p.smoke?k*.5:k);
     if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=3*k+1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1-k*.7),0,7);ctx.stroke()}
     else{ctx.fillStyle=p.c;if(p.sq)ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r);else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.5,p.r*(p.smoke?1:(.4+k*.6))),0,7);ctx.fill()}}}
@@ -1216,7 +1249,7 @@ function guestStep(dt){
   for(const t of tanks){const ox=t.x,oy=t.y;t.x+=(t.tx-t.x)*k;t.y+=(t.ty-t.y)*k;t.body=turn(t.body,t.tb,12,dt);t.tur=turn(t.tur,t.tt,14,dt);
     const d=Math.hypot(t.x-ox,t.y-oy);t.trd+=d;t.mv=t.isP?Math.min(1,d/dt/100):(d>.3?1:0);if(Math.hypot(t.x-t.sx,t.y-t.sy)>7&&t.alive){stampTrack(t);t.sx=t.x;t.sy=t.y}
     if(t.isP&&pon('smoke',t)&&t.alive&&Math.random()<dt*22)parts.push({x:t.x+(Math.random()-.5)*36,y:t.y+(Math.random()-.5)*36,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20,life:1.1,max:1.1,r:12+Math.random()*8,c:'#ffb3d6',g:0,smoke:1})}
-  for(const b of bullets){b.trail-=dt;if(b.trail<=0){b.trail=b.missile?.02:.03;parts.push({x:b.x,y:b.y,vx:0,vy:0,life:b.missile?.5:.35,max:b.missile?.5:.35,r:b.missile?4:b.fast?3.5:2.5,c:b.missile?'#ff8cc6':b.fast?'#ffb35c':'#9fb2b6',g:3})}
+  for(const b of bullets){b.trail-=dt;if(b.trail<=0){b.trail=b.missile?.02:.03;parts.push({x:b.x,y:b.y,vx:0,vy:0,life:b.missile?.5:.35,max:b.missile?.5:.35,r:b.missile?4:b.fast?3.5:shotStyle(b)?.id==='fireball'?3.6:2.5,c:b.missile?'#ff8cc6':shotStyle(b)?.trail||(b.fast?'#ffb35c':'#9fb2b6'),g:3})}
     const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt;let bx=solid(nx,b.y),by=solid(b.x,ny);if(bx)b.vx*=-1;if(by)b.vy*=-1;if(!bx&&!by){b.x=nx;b.y=ny}}
   updateParts(dt);
 }
@@ -1241,7 +1274,10 @@ function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.cl
 $('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
 $('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
 $('skBr').addEventListener('input',e=>{customHSL.l=+e.target.value;setCustom()});
-function renderSkins(){const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}for(const id of ownedSkins){const k=SKINS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===skinSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Wear '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);b.addEventListener('click',()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+function renderSkins(){renderBullets();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}for(const id of ownedSkins){const k=SKINS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===skinSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Wear '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);b.addEventListener('click',()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+function bulPreview(cnv,id){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*3,0,0,d*3,84*d/2,64*d/2);drawShot(c,id,.35,mySkin().body)}
+function renderBullets(){const g=$('bugrid');g.innerHTML='';for(const id of ownedBul){const k=BULLETS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===bulSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Use '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);
+  b.addEventListener('click',()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
 async function redeemCode(){
@@ -1254,10 +1290,12 @@ async function redeemCode(){
     const sb=window.__sbc||(window.__sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}}));
     const {data,error}=await sb.rpc('redeem_skin_code',{p_code:code,p_device:deviceId()});
     if(error)throw error;
-    const got=String(data||'').split(',').map(id=>SKINS.find(x=>x.id===id.trim())).filter(Boolean);
+    const ids=[];for(const raw of String(data||'').split(',')){const id=raw.trim();if(!id)continue;for(const x of PACKAGES[id]||[id])if(!ids.includes(x))ids.push(x)}
+    const got=ids.map(id=>SKINS.find(x=>x.id===id)||BULLETS.find(x=>x.id===id)).filter(Boolean);
     if(data==='used'){m.textContent='That code has already been used on another phone.';m.classList.add('bad')}
     else if(!got.length){m.textContent="That code didn't work. Check it and try again.";m.classList.add('bad')}
-    else{for(const k of got)if(!ownedSkins.includes(k.id))ownedSkins.push(k.id);skinSel=got[0].id;try{localStorage.setItem('treads.skins',JSON.stringify(ownedSkins));localStorage.setItem('treads.skin',skinSel)}catch(e){}
+    else{const gs=got.filter(k=>SKINS.includes(k)),gb=got.filter(k=>BULLETS.includes(k));for(const k of gs)if(!ownedSkins.includes(k.id))ownedSkins.push(k.id);for(const k of gb)if(!ownedBul.includes(k.id))ownedBul.push(k.id);if(gs.length)skinSel=gs[0].id;if(gb.length)bulSel=gb[0].id;
+      try{localStorage.setItem('treads.skins',JSON.stringify(ownedSkins));localStorage.setItem('treads.skin',skinSel);localStorage.setItem('treads.bullets',JSON.stringify(ownedBul));localStorage.setItem('treads.bullet',bulSel)}catch(e){}
       m.textContent=`Unlocked ${got.map(k=>k.name).join(' + ')}! Saved on this phone.`;m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
   }catch(e){m.textContent="Couldn't check the code right now. Make sure you're online and playing from the GitHub Pages link.";m.classList.add('bad')}
   skBusy=false}

@@ -16,3 +16,6 @@ Built by O.I.M.
 ## Skins
 - **Color Wheel** is free for everyone: pick any colour and brightness in Pause > Skins.
 - Code-unlock skins: Galaxy, Camo, Gold, Silver, Copper, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe, Rubber Ducky. Paid skins have no bow; only Tankie and Color Wheel wear it.
+
+## Bullets
+Looks only (same size, speed and bounces). Laser, Dagger, Apple, Fireball and Bubble unlock with codes. Mini Duckies come in the Rubber Ducky package (skin + bullets, one code).

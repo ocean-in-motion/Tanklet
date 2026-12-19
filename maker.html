@@ -20,6 +20,7 @@ h2{font-size:18px;margin:0 0 10px}
 label{display:block;font-size:14px;color:var(--muted);margin:10px 0 6px}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:600 16px Outfit,system-ui,sans-serif;padding:0 12px}
 input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gh{margin:14px 0 8px;font-size:15px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .sk{border:2px solid var(--line);background:#0b1519;border-radius:16px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 14px Outfit,system-ui,sans-serif;color:var(--ink);position:relative}
 .sk canvas{width:84px;height:64px}
@@ -43,7 +44,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 </head>
 <body><main>
 <h1>Tank<span>ie</span> code maker</h1>
-<p class="sub">Private. Pick skins, make a code, send it to whoever paid you.</p>
+<p class="sub">Private. Pick skins or bullets, make a code, send it to whoever paid you.</p>
 
 <section id="keyBox">
   <h2>Your owner key</h2>
@@ -55,8 +56,11 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 
 <div id="tools" hidden>
 <section>
-  <h2>1. Pick the skins</h2>
+  <h2>1. Pick what they bought</h2>
+  <h3 class="gh">Skins</h3>
   <div class="grid" id="grid"></div>
+  <h3 class="gh">Bullets</h3>
+  <div class="grid" id="bgrid"></div>
   <label for="who">Who is it for? (just for your records)</label>
   <input id="who" maxlength="60" placeholder="e.g. Jess, paid $5 Cash App">
   <label for="uses">How many phones can use it?</label>
@@ -161,6 +165,34 @@ function drawBow(c,x,y,rot,sc,pal='pink',arr){if(!bowP&&window.Path2D)bowP={l:ne
   c.fillStyle=q[1];c.fill(bowP.t);c.stroke(bowP.t);c.fillStyle=q[2];c.fill(bowP.l);c.stroke(bowP.l);c.fillStyle=q[3];c.fill(bowP.k);c.stroke(bowP.k);c.restore()}
 function bowSVG(tr){return `<g transform="${tr}" stroke="#9e0f55" stroke-width="2" stroke-linejoin="round"><path d="${BOW.tails}" fill="#ffb3d6"/><path d="${BOW.loops}" fill="#ffc4de"/><path d="${BOW.knot}" fill="#ff5fa8"/></g>`}
 
+
+// ---------- bullet styles (looks only: same size, speed and bounces as a normal shell) ----------
+const BULLETS=[
+ {id:'std',name:'Standard',free:1},
+ {id:'laser',name:'Laser',trail:'#ff6bf0'},
+ {id:'dagger',name:'Dagger',trail:'#cfd8dc'},
+ {id:'apple',name:'Apple',trail:'#ff8a80'},
+ {id:'fireball',name:'Fireball',trail:'#ff8a1f',pop:'#ffb347'},
+ {id:'bubble',name:'Bubble',trail:'#bfefff',pop:'#d6f6ff'},
+ {id:'duckies',name:'Mini Duckies',trail:'#ffe27a',pop:'#ffd23f',pkg:'duck'}
+];
+// A code for a package unlocks everything in it.
+const PACKAGES={duck:['duck','duckies']};
+function drawShot(c,st,age,col){c.save();
+  if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
+  else if(st==='dagger'){c.fillStyle='#e8eef1';c.strokeStyle='#6b7a82';c.lineWidth=.8;c.beginPath();c.moveTo(-1,-2.4);c.lineTo(10,0);c.lineTo(-1,2.4);c.closePath();c.fill();c.stroke();c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(0,-.6);c.lineTo(8,0);c.stroke();
+    c.fillStyle='#d4a017';c.fillRect(-2.6,-4.6,1.8,9.2);c.fillStyle='#5a3418';c.fillRect(-8,-1.5,5.6,3);c.fillStyle='#d4a017';c.beginPath();c.arc(-8.6,0,1.6,0,7);c.fill()}
+  else if(st==='apple'){c.rotate(age*7);c.fillStyle='#e23b3b';c.beginPath();c.arc(-1.4,0,4.2,0,7);c.arc(1.4,0,4.2,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(-2.2,-1.8,1.4,.8,-.6,0,7);c.fill();
+    c.strokeStyle='#5a3418';c.lineWidth=1.1;c.beginPath();c.moveTo(0,-3.4);c.lineTo(.6,-6);c.stroke();c.fillStyle='#3fbf4f';c.beginPath();c.ellipse(2.4,-5.6,2.2,1,-.5,0,7);c.fill()}
+  else if(st==='fireball'){const f=1+Math.sin(age*40)*.12;c.fillStyle='rgba(255,90,20,.55)';c.beginPath();c.moveTo(3,-4.5*f);c.quadraticCurveTo(-8,-4,-15*f,0);c.quadraticCurveTo(-8,4,3,4.5*f);c.fill();
+    const g=c.createRadialGradient(1,0,0,0,0,5.2*f);g.addColorStop(0,'#fff6c2');g.addColorStop(.45,'#ffc233');g.addColorStop(1,'#ff4d1a');c.fillStyle=g;c.shadowColor='#ff6a00';c.shadowBlur=8;c.beginPath();c.arc(0,0,5.2*f,0,7);c.fill()}
+  else if(st==='bubble'){const w=Math.sin(age*14)*.12;c.scale(1+w,1-w);c.fillStyle='rgba(170,230,255,.28)';c.strokeStyle='rgba(200,245,255,.95)';c.lineWidth=1.2;c.beginPath();c.arc(0,0,5.4,0,7);c.fill();c.stroke();
+    c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(-1.8,-2.2,1.6,.9,-.7,0,7);c.fill();c.strokeStyle='rgba(255,140,220,.6)';c.lineWidth=.8;c.beginPath();c.arc(0,0,4.2,.3,1.4);c.stroke()}
+  else if(st==='duckies'){c.rotate(Math.sin(age*12)*.5);c.fillStyle='#ffd23f';c.strokeStyle='#b07a00';c.lineWidth=.7;c.beginPath();c.ellipse(-1.5,0,5,3.6,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-6,-1.4);c.lineTo(-8.4,-2.6);c.lineTo(-6.4,.4);c.fill();
+    c.beginPath();c.arc(3,0,2.8,0,7);c.fill();c.stroke();c.fillStyle='#ff8a1f';c.beginPath();c.moveTo(5.2,-1.1);c.lineTo(8,0);c.lineTo(5.2,1.1);c.fill();c.fillStyle='#111';c.beginPath();c.arc(3.6,-1.3,.7,0,7);c.arc(3.6,1.3,.7,0,7);c.fill()}
+  else{c.fillStyle='#ffffff';c.beginPath();c.roundRect?c.roundRect(-6,-3,12,6,3):c.rect(-6,-3,12,6);c.fill();c.fillStyle=col||'#ff2d95';c.fillRect(-6,-3,4,6)}
+  c.restore()}
+
 const SB_URL='https://ecdtrsffsqnlykwesond.supabase.co',SB_KEY='sb_publishable_DrOARyTj_6sxfwrKohUE_w_CWe7C_s0';
 const GAME='https://ocean-in-motion.github.io/Tankie/';
 const $=id=>document.getElementById(id);
@@ -169,19 +201,21 @@ function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rec
 function preview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
   c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);if(hasBow(k))drawBow(c,-12,0,Math.PI/2,.45,null,k.bow)}
-function names(ids){return ids.map(id=>(SKINS.find(k=>k.id===id)||{name:id}).name).join(' + ')}
+function names(ids){return ids.map(id=>PACKAGES[id]?(SKINS.find(k=>k.id===id).name+' package (skin + '+PACKAGES[id].filter(x=>x!==id).map(x=>BULLETS.find(q=>q.id===x).name.toLowerCase()).join(', ')+')'):(SKINS.find(k=>k.id===id)||BULLETS.find(k=>k.id===id)||{name:id}).name+(BULLETS.some(k=>k.id===id)?' bullets':'')).join(' + ')}
 function setMsg(id,t,cls){const e=$(id);e.textContent=t;e.className='msg'+(cls?' '+cls:'')}
 async function client(){if(sb)return sb;if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});return sb}
 async function rpc(fn,args){const c=await client();const {data,error}=await c.rpc(fn,args);if(error)throw error;return data}
-function buildGrid(){const g=$('grid');g.innerHTML='';for(const k of SKINS){if(k.id==='tankie')continue;const b=document.createElement('button');b.className='sk';b.type='button';b.setAttribute('aria-pressed',picked.has(k.id));const cv=document.createElement('canvas');b.appendChild(cv);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);
-  b.addEventListener('click',()=>{picked.has(k.id)?picked.delete(k.id):picked.add(k.id);b.setAttribute('aria-pressed',picked.has(k.id))});g.appendChild(b);preview(cv,k)}}
+function buildGrid(){const g=$('grid');g.innerHTML='';for(const k of SKINS){if(k.id==='tankie')continue;const b=document.createElement('button');b.className='sk';b.type='button';b.setAttribute('aria-pressed',picked.has(k.id));const cv=document.createElement('canvas');b.appendChild(cv);const n=document.createElement('span');n.textContent=PACKAGES[k.id]?k.name+' package':k.name;b.appendChild(n);if(PACKAGES[k.id]){const sm=document.createElement('small');sm.textContent='skin + '+PACKAGES[k.id].filter(x=>x!==k.id).map(x=>BULLETS.find(q=>q.id===x).name.toLowerCase()).join(', ');sm.style.cssText='font-size:11px;color:var(--muted);font-weight:500';b.appendChild(sm)}
+  b.addEventListener('click',()=>{picked.has(k.id)?picked.delete(k.id):picked.add(k.id);b.setAttribute('aria-pressed',picked.has(k.id))});g.appendChild(b);preview(cv,k)}
+  const bg=$('bgrid');bg.innerHTML='';for(const k of BULLETS){if(k.free||k.pkg)continue;const b=document.createElement('button');b.className='sk';b.type='button';b.setAttribute('aria-pressed',picked.has(k.id));const cv=document.createElement('canvas');b.appendChild(cv);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);
+  b.addEventListener('click',()=>{picked.has(k.id)?picked.delete(k.id):picked.add(k.id);b.setAttribute('aria-pressed',picked.has(k.id))});bg.appendChild(b);const c=cv.getContext('2d'),d=2;cv.width=84*d;cv.height=64*d;c.setTransform(d*3,0,0,d*3,84*d/2,64*d/2);drawShot(c,k.id,.35,'#ff2d95')}}
 async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Paste your owner key first.','bad');return}setMsg('keyMsg','Checking…');
   try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();loadHist()}
   catch(e){setMsg('keyMsg',/not allowed/.test(e.message||'')?"That key isn't right.":"Couldn't reach the code bank. Check your connection, and that the setup SQL was run in Supabase.",'bad')}}
-async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one skin.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
+async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one skin or bullet.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
   try{const ids=[...picked];const who=$('who').value.trim()||null;const uses=Math.max(1,Math.min(20,parseInt($('uses').value)||1));
     const code=await rpc('create_skin_code',{p_secret:KEY,p_skins:ids,p_note:who,p_max_uses:uses});
-    lastMsg=`Your Tankie skin code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins and enter the code.`;
+    lastMsg=`Your Tankie unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins & bullets and enter the code.`;
     $('codeOut').textContent=code;$('forOut').textContent=names(ids)+(who?' · for '+who:'');$('sms').href='sms:?&body='+encodeURIComponent(lastMsg);
     $('result').hidden=false;setMsg('makeMsg','Code created.','good');setMsg('sendMsg','');$('result').scrollIntoView({behavior:'smooth',block:'start'});loadHist()}
   catch(e){setMsg('makeMsg',"Couldn't create the code: "+(e.message||'unknown error'),'bad')}
