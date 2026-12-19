@@ -247,9 +247,23 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 .sk{position:relative}.sk.locked{opacity:.8}.sk.locked canvas{filter:saturate(.6) brightness(.72)}.sk.locked span{color:var(--muted)}
 .sk .lk{position:absolute;top:7px;right:8px;width:22px;height:22px;border-radius:50%;background:#0b1519;border:1px solid var(--line);display:grid;place-items:center}
 .sk .lk svg{width:12px;height:12px}
+#acctov input{display:block;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:600 17px Outfit,system-ui,sans-serif;padding:0 14px;margin-top:10px;box-sizing:border-box}
+#acMsg{min-height:20px;margin:10px 0 0!important;font-size:14px}#acMsg.good{color:#8fe9b0!important}#acMsg.bad{color:#ffb38a!important}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
+<div class="ov" id="acctov"><div class="card">
+  <h2 id="acH">Save your progress</h2><p id="acP">Sign in so your level, medals, skins and bullets follow you to any phone or browser.</p>
+  <form id="acForm" autocomplete="on" onsubmit="return false">
+    <input id="acEmail" type="email" autocomplete="username" inputmode="email" placeholder="Email" maxlength="120">
+    <input id="acPw" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" maxlength="72">
+    <button class="cta" id="acIn" type="button">Sign in</button>
+    <button class="cta alt" id="acUp" type="button">Create account</button>
+  </form>
+  <div id="acSigned" hidden><button class="cta alt" id="acSync" type="button">Sync now</button><button class="cta alt" id="acOut" type="button">Sign out</button></div>
+  <p class="note" id="acMsg"></p>
+  <button class="cta alt" id="acDone" type="button">Done</button>
+</div></div>
 <div class="ov" id="skinov"><div class="card">
   <h2>Skins &amp; bullets</h2><p>Tap one to use it. Locked ones open with a code.</p>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
@@ -272,6 +286,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   <button class="cta" id="ovA">Resume</button>
   <div class="sel"><button id="mm" aria-label="Earlier mission">−</button><span>Mission <b id="msv">1</b></span><button id="mp" aria-label="Later mission">+</button></div>
   <button class="cta alt" id="ovB">Play mission 1</button>
+  <button class="cta alt" id="ovAcct">Sign in to save</button>
   <button class="cta alt" id="ovSkins">Skins &amp; bullets</button>
   <button class="cta alt" id="ovTut">Replay tutorial</button>
   <p class="note" id="lockNote"></p>
@@ -1058,7 +1073,7 @@ function draw(){
 let lastHud='';
 function hud(force){const n=enemies().length,s=mission+'|'+n+'|'+lives+'|'+lives2+'|'+coop;if(!force&&s===lastHud)return;lastHud=s;$('hm').textContent=mission+1;$('he').textContent=n;$('hl').innerHTML=lives>5?`<i></i><b>×${lives}</b>`:'<i></i>'.repeat(Math.max(0,lives));const h2=$('hl2');h2.hidden=!coop;if(coop)h2.innerHTML=lives2>5?`<i></i><b>×${lives2}</b>`:lives2>0?'<i></i>'.repeat(lives2):'<b>out</b>'}
 function sndIcon(){$('snd').innerHTML=sound?'<svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#86a0a8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
-function save(){try{if(medalCoop)localStorage.setItem('treads.medalCoop',medalCoop);localStorage.setItem('treads.kills',JSON.stringify(kills));localStorage.setItem('treads.run',runOk?'1':'0');if(medalDate)localStorage.setItem('treads.medal',medalDate);localStorage.setItem('treads.mission',mission);localStorage.setItem('treads.lives',lives);localStorage.setItem('treads.best',best);localStorage.setItem('treads.unlocked',unlocked?'1':'0');localStorage.setItem('treads.sound',sound?'1':'0')}catch(e){}}
+function save(){try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}cloudPush();try{if(medalCoop)localStorage.setItem('treads.medalCoop',medalCoop);localStorage.setItem('treads.kills',JSON.stringify(kills));localStorage.setItem('treads.run',runOk?'1':'0');if(medalDate)localStorage.setItem('treads.medal',medalDate);localStorage.setItem('treads.mission',mission);localStorage.setItem('treads.lives',lives);localStorage.setItem('treads.best',best);localStorage.setItem('treads.unlocked',unlocked?'1':'0');localStorage.setItem('treads.sound',sound?'1':'0')}catch(e){}}
 let ovMode='pause';
 const maxSel=()=>unlocked?100:Math.min(20,best+1);
 function selUpdate(){selM=Math.max(1,Math.min(maxSel(),selM));$('msv').textContent=selM;$('ovB').textContent=`Play mission ${selM}`;$('mm').disabled=selM<=1;$('mp').disabled=selM>=maxSel();$('lockNote').textContent=unlocked?'All 100 missions unlocked':'Clear mission 20 to unlock missions 21–100'}
@@ -1067,7 +1082,7 @@ function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victo
   else if(mode==='over'){$('ovt').textContent='Game over';$('ovp').textContent=`You reached mission ${mission+1}`;$('ovA').textContent='Retry mission'}
   else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=(runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.')+' Keep going: from here every map is brand new.';$('ovA').textContent='Keep going: endless missions';play('win')}
   selUpdate();
-  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
+  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('ovAcct').hidden=!p;acctBtn();$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
   if(mode==='over')$('ovB').textContent='Start over';
   if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
   else if(NET.mode==='host'&&mode==='pause'){$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
@@ -1281,6 +1296,62 @@ $('netGo').addEventListener('click',()=>{A();const c=$('netIn').value.replace(/\
 $('netIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('netGo').click()});
 $('netCancel').addEventListener('click',()=>{A();if(NET.mode&&!NET.peer)leaveNet(true);$('netov').classList.remove('show');paused=false;last=performance.now()});
 
+
+/* ---------- accounts + cloud save (Supabase Auth, email + password) ---------- */
+const SAVE_KEYS=['mission','lives','best','unlocked','run','medal','medalCoop','kills','tut','pow','skins','skin','bullets','bullet','custom','endSeed','endBest'];
+let acct={user:null,busy:false,pushT:0,lastSync:0};
+async function getSB(){if(!window.supabase)await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js');
+  return window.__sba||(window.__sba=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'tankie.auth',autoRefreshToken:true,detectSessionInUrl:false}}))}
+function localSave(){const d={};try{for(const k of SAVE_KEYS){const v=localStorage.getItem('treads.'+k);if(v!==null)d[k]=v}}catch(e){}return d}
+function unionJSON(a,b,base){let x=[],y=[];try{x=JSON.parse(a||base)}catch(e){}try{y=JSON.parse(b||base)}catch(e){}return JSON.stringify([...new Set([...x,...y])])}
+// Merge: keep whichever save got further, but never lose an unlocked skin, bullet or medal.
+function mergeSaves(loc,cl,cloudTop){const top=cloudTop?cl:loc,o={...(cloudTop?loc:cl),...top};
+  o.skins=unionJSON(loc.skins,cl.skins,'["tankie"]');o.bullets=unionJSON(loc.bullets,cl.bullets,'["std"]');
+  for(const k of['medal','medalCoop'])o[k]=loc[k]||cl[k]||'';if(!o.medal)delete o.medal;if(!o.medalCoop)delete o.medalCoop;
+  if(loc.unlocked==='1'||cl.unlocked==='1')o.unlocked='1';if(loc.tut==='1'||cl.tut==='1')o.tut='1';
+  o.best=String(Math.max(+(loc.best||0),+(cl.best||0)));o.endBest=String(Math.max(+(loc.endBest||0),+(cl.endBest||0)));return o}
+function applySave(d){try{for(const k of SAVE_KEYS)if(d[k]!=null)localStorage.setItem('treads.'+k,d[k])}catch(e){}
+  mission=Math.min(99999,Math.max(0,+(d.mission||0)));lives=+(d.lives||3)||3;best=+(d.best||0);unlocked=d.unlocked==='1';runOk=d.run==null?mission===0:d.run==='1';medalDate=d.medal||'';medalCoop=d.medalCoop||'';endSeed=+(d.endSeed||0);endBest=+(d.endBest||0);
+  try{kills=JSON.parse(d.kills||'{}')}catch(e){}try{ownedSkins=JSON.parse(d.skins||'["tankie"]')}catch(e){}ownedSkins=ownedSkins.filter(x=>x!=='custom');if(!ownedSkins.includes('tankie'))ownedSkins.unshift('tankie');ownedSkins.splice(1,0,'custom');
+  try{ownedBul=JSON.parse(d.bullets||'["std"]')}catch(e){}if(!ownedBul.includes('std'))ownedBul.unshift('std');
+  skinSel=ownedSkins.includes(d.skin)?d.skin:'tankie';bulSel=ownedBul.includes(d.bullet)?d.bullet:'std';powSel=d.pow||powSel;
+  try{const c=JSON.parse(d.custom||'null');if(c&&isFinite(c.h)){customHSL=c;customHex=hslHex(c.h,c.s,c.l)}}catch(e){}}
+// Which save wins: the one that got further (best mission, then endless best).
+// If both reached the same place, the most recently played one decides where you are now.
+function cloudWins(cl,loc,clTime){const c=[+(cl.best||0),+(cl.endBest||0)],l=[+(loc.best||0),+(loc.endBest||0)];
+  if(c[0]!==l[0])return c[0]>l[0];if(c[1]!==l[1])return c[1]>l[1];return clTime>(+(loc.savedAt||0)||+localStorage.getItem('treads.savedAt')||0)&&String(cl.mission)!==String(loc.mission)}
+async function cloudPull(){const sb=await getSB();const {data,error}=await sb.from('player_saves').select('data,updated_at').eq('user_id',acct.user.id).maybeSingle();if(error)throw error;
+  if(!data){await cloudPushNow();return 'new'}
+  const loc=localSave(),cl=data.data||{},pos=cloudWins(cl,loc,new Date(data.updated_at).getTime());
+  const m=mergeSaves(loc,cl,pos),gained=m.skins!==(loc.skins||'["tankie"]')||m.bullets!==(loc.bullets||'["std"]');
+  applySave(m);try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}await cloudPushNow();
+  if(pos&&!NET.mode)loadMission();
+  return pos?'loaded':gained?'merged':'same'}
+async function cloudPushNow(){if(!acct.user)return;const sb=await getSB();const {error}=await sb.from('player_saves').upsert({user_id:acct.user.id,data:localSave(),updated_at:new Date().toISOString()});if(error)throw error;acct.lastSync=Date.now()}
+function cloudPush(){if(!acct.user)return;clearTimeout(acct.pushT);acct.pushT=setTimeout(()=>cloudPushNow().catch(()=>{}),1500)}
+function acctBtn(){const b=$('ovAcct');if(b)b.textContent=acct.user?'Account · saving to '+(acct.user.email||'cloud'):'Sign in to save'}
+function acctView(){const u=acct.user;$('acForm').hidden=!!u;$('acSigned').hidden=!u;$('acH').textContent=u?'Signed in':'Save your progress';
+  $('acP').textContent=u?`${u.email}. Your progress saves to your account automatically, on every phone and browser you sign in on.`:'Sign in so your level, medals, skins and bullets follow you to any phone or browser.';acctBtn()}
+function acMsg(t,cls){const m=$('acMsg');m.textContent=t;m.className='note'+(cls?' '+cls:'')}
+const acErr=e=>{const t=(e&&e.message||'')+'';return /Invalid login/i.test(t)?'That email and password don\'t match. Check them, or tap Create account if you\'re new.':/already registered|already exists/i.test(t)?'That email already has an account. Tap Sign in instead.':/at least 6|password should/i.test(t)?'Passwords need at least 6 characters.':/valid email|invalid email|email address/i.test(t)?'That email doesn\'t look right.':/rate|too many/i.test(t)?'Too many tries. Wait a minute and try again.':/fetch|network|Failed/i.test(t)?'Can\'t reach the save server. Check your connection.':t||'Something went wrong. Try again.'};
+async function acctGo(create){if(acct.busy)return;const email=$('acEmail').value.trim(),pw=$('acPw').value;
+  if(!/^\S+@\S+\.\S+$/.test(email)){acMsg('Enter your email.','bad');return}if(pw.length<6){acMsg('Passwords need at least 6 characters.','bad');return}
+  acct.busy=true;acMsg(create?'Creating your account…':'Signing in…');
+  try{const sb=await getSB();const r=create?await sb.auth.signUp({email,password:pw}):await sb.auth.signInWithPassword({email,password:pw});if(r.error)throw r.error;
+    const u=r.data.user||(r.data.session&&r.data.session.user);if(!r.data.session){acMsg('Account made, but this game needs email confirmation switched off in Supabase.','bad');acct.busy=false;return}
+    acct.user=u;$('acPw').value='';const res=await cloudPull();acctView();
+    acMsg(res==='new'?'Account ready. Your progress on this device is now saved to it.':res==='loaded'?`Welcome back! Loaded your save: mission ${mission+1}.`:'Signed in. Your progress is synced.','good');play('life')}
+  catch(e){acMsg(acErr(e),'bad')}acct.busy=false}
+async function acctInit(){try{if(!localStorage.getItem('tankie.auth'))return;const sb=await getSB();const {data}=await sb.auth.getSession();if(!data.session)return;acct.user=data.session.user;acctBtn();await cloudPull()}catch(e){}}
+$('ovAcct').addEventListener('click',()=>{A();$('ov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
+$('acDone').addEventListener('click',()=>{A();$('acctov').classList.remove('show');showOv('pause')});
+$('acIn').addEventListener('click',()=>{A();acctGo(false)});
+$('acUp').addEventListener('click',()=>{A();acctGo(true)});
+$('acPw').addEventListener('keydown',e=>{if(e.key==='Enter')acctGo(false)});
+$('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const r=await cloudPull();acMsg(r==='loaded'?`Loaded your newer save: mission ${mission+1}.`:'All synced.','good')}catch(e){acMsg(acErr(e),'bad')}});
+$('acOut').addEventListener('click',async()=>{A();try{await cloudPushNow()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg('Signed out. Your progress stays saved in your account.','good')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct.user){clearTimeout(acct.pushT);cloudPushNow().catch(()=>{})}else if(!document.hidden&&acct.user&&Date.now()-acct.lastSync>60000)cloudPull().catch(()=>{})});
+setTimeout(acctInit,600);
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
@@ -1289,14 +1360,14 @@ function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rec
 function drawWheel(){const cv=$('skWheel'),c=cv.getContext('2d'),W=cv.width,R=W/2,img=c.createImageData(W,W),d=img.data,L=customHSL.l;
   for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-R+.5,dy=y-R+.5,r=Math.hypot(dx,dy);if(r>R)continue;const hx=hslHex((Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(100,r/R*100),L),n=parseInt(hx.slice(1),16),i=(y*W+x)*4;d[i]=n>>16;d[i+1]=n>>8&255;d[i+2]=n&255;d[i+3]=r>R-1.5?Math.round((R-r)/1.5*255):255}
   c.putImageData(img,0,0);const a=customHSL.h*Math.PI/180,rr=customHSL.s/100*R;c.lineWidth=4;c.strokeStyle='#fff';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,11,0,7);c.stroke();c.lineWidth=2;c.strokeStyle='#000';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,14,0,7);c.stroke()}
-let wheelRAF=0;function setCustom(){customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);try{localStorage.setItem('treads.custom',JSON.stringify(customHSL))}catch(e){}
+let wheelRAF=0;function setCustom(){customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);try{localStorage.setItem('treads.custom',JSON.stringify(customHSL))}catch(e){}cloudPush();
   if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();const b=document.querySelector('.sk[data-id="custom"] canvas');if(b)skinPreview(b,SKINS.find(k=>k.id==='custom'))})}
 function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;customHSL.h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360);customHSL.s=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);setCustom()}
 $('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
 $('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
 $('skBr').addEventListener('input',e=>{customHSL.l=+e.target.value;setCustom()});
 function renderSkins(){renderBullets();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}const list=[...ownedSkins.map(id=>SKINS.find(x=>x.id===id)).filter(Boolean),...SKINS.filter(k=>!ownedSkins.includes(k.id))];
-  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}cloudPush();sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#cfe3e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function lockedTap(k,isBul){const m=$('skMsg');m.className='note';const pk=Object.keys(PACKAGES).find(id=>PACKAGES[id].includes(k.id)&&id!==k.id);
   m.textContent=pk?`${k.name} comes with the ${SKINS.find(x=>x.id===pk).name} package. Enter a code below to unlock it.`:PACKAGES[k.id]?`${k.name} is a package: the skin plus ${PACKAGES[k.id].filter(x=>x!==k.id).map(x=>BULLETS.find(q=>q.id===x).name.toLowerCase()).join(', ')}. Enter a code below to unlock it.`:`${k.name}${isBul?' bullets are':' is'} locked. Enter a code below to unlock ${isBul?'them':'it'}.`;
@@ -1306,7 +1377,7 @@ function skCard(k,owned,on,isBul,pick){const b=document.createElement('button');
   b.addEventListener('click',()=>owned?pick():lockedTap(k,isBul));return [b,cv2]}
 function bulPreview(cnv,id){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*3,0,0,d*3,84*d/2,64*d/2);drawShot(c,id,.35,mySkin().body)}
 function renderBullets(){const g=$('bugrid');g.innerHTML='';const list=[...BULLETS].sort((a,b)=>ownedBul.includes(b.id)-ownedBul.includes(a.id));
-  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedBul.includes(id),id===bulSel,true,()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
+  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedBul.includes(id),id===bulSel,true,()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}cloudPush();sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
 async function redeemCode(){
@@ -1325,7 +1396,7 @@ async function redeemCode(){
     else if(!got.length){m.textContent="That code didn't work. Check it and try again.";m.classList.add('bad')}
     else{const gs=got.filter(k=>SKINS.includes(k)),gb=got.filter(k=>BULLETS.includes(k));for(const k of gs)if(!ownedSkins.includes(k.id))ownedSkins.push(k.id);for(const k of gb)if(!ownedBul.includes(k.id))ownedBul.push(k.id);if(gs.length)skinSel=gs[0].id;if(gb.length)bulSel=gb[0].id;
       try{localStorage.setItem('treads.skins',JSON.stringify(ownedSkins));localStorage.setItem('treads.skin',skinSel);localStorage.setItem('treads.bullets',JSON.stringify(ownedBul));localStorage.setItem('treads.bullet',bulSel)}catch(e){}
-      m.textContent=`Unlocked ${got.map(k=>k.name).join(' + ')}! Saved on this phone.`;m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
+      cloudPush();m.textContent=`Unlocked ${got.map(k=>k.name).join(' + ')}! `+(acct.user?'Saved to your account.':'Saved on this phone.');m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
   }catch(e){m.textContent="Couldn't check the code right now. Make sure you're online and playing from the GitHub Pages link.";m.classList.add('bad')}
   skBusy=false}
 $('ovSkins').addEventListener('click',()=>{A();$('ov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});

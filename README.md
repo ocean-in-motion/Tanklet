@@ -25,3 +25,6 @@ After clearing mission 100 you can keep going: every mission from 101 on gets a 
 
 ## Keyboard
 Arrows/WASD drive, Enter fires, Space drops a bomb, Esc pauses, and number keys 1 to 8 fire each power-up in the order you earned it.
+
+## Accounts
+Pause > Sign in to save. Email + password via Supabase Auth (email confirmation off). Each player's save lives in the `player_saves` table (row-level security: players can only read and write their own row). Signing in merges the save on the phone with the account: the further-along save wins, and unlocked skins, bullets and medals are never lost.
