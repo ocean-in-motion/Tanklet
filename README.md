@@ -15,4 +15,4 @@ Built by O.I.M.
 
 ## Skins
 - **Color Wheel** is free for everyone: pick any colour and brightness in Pause > Skins.
-- Code-unlock skins: Galaxy, Camo, Gold, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe.
+- Code-unlock skins: Galaxy, Camo, Gold, Silver, Copper, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe, Rubber Ducky. Paid skins have no bow; only Tankie and Color Wheel wear it.
