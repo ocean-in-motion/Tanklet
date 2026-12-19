@@ -28,3 +28,6 @@ Arrows/WASD drive, Enter fires, Space drops a bomb, Esc pauses, and number keys 
 
 ## Accounts
 Pause > Sign in to save. Email + password via Supabase Auth (email confirmation off). Each player's save lives in the `player_saves` table (row-level security: players can only read and write their own row). Signing in merges the save on the phone with the account: the further-along save wins, and unlocked skins, bullets and medals are never lost.
+
+## The enemy crew
+Pebble (mission 1), Scout (2), Zipper (4), Digger (7), Splitter (9: shells split in two on their first bounce), Blaster (11), Sprayer (13: fires a fan of three), Sniper (14), Viper (16), Blinker (18: teleports around the arena), Bolt (50) and Ghost (90: invisible). Missions 1 to 20 each have their own hand-built map.

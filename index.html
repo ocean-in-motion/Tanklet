@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071114">
 <title>Tankie</title>
-<meta name="claude:search" content="Tankie is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against nine kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
+<meta name="claude:search" content="Tankie is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against twelve kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#071114;--panel:#0f1d22;--line:#1e323a;--accent:#3DBCCA;--ink:#eaf6f8;--muted:#86a0a8;--bomb:#f2a93b}
@@ -351,27 +351,44 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 {
 const T=40,COLS=15,ROWS=13,W=COLS*T,H=ROWS*T;
 const MAPS=[
-["...............","...............",".......#.......",".......#.......",".......#.......","..P....#....b..",".......#.......",".......#.......",".......#.......","...............","...............","...............","..............."],
-["...............",".....c...c.....",".....c...c.....","..b..c...c..g..",".....c...c.....","...............",".P.....#.......","...............",".....c...c.....",".....c...c..g..",".....c...c.....","...............","..............."],
-["...............",".###.......###.","...............","...#.......#...","...#...t...#...","...#.......#...",".P.....c.....b.","...#.......#...","...#...g...#...","...#.......#...","...............",".###.......###.","..............."],
-["...............","...cc.....cc...",".y.cc.....cc.y.","...............",".......#.......","......###......",".P.....#.......","......###......",".......#.......","...............","...cc.....cc...",".g.cc.....cc.t.","..............."],
-["...............",".......r.......","...............","..####...####..","..#.........#..","..#....c....#..",".P.....c.....b.","..#....c....#..","..#.........#..","..####...####..","...............",".......r.......","..............."],
-["...............",".p.....#.....g.",".......#.......","...cc..#..cc...","...............","###..#####..###","...............",".P.............","...cc.......cc.",".......#.......",".......#.....p.","...............","..............."],
-["...............",".k...........k.","...#.......#...","...#..ccc..#...","...#.......#...",".......y.......","##..c.....c..##","...............","...#.......#...","...#..ccc..#...","...#.......#...",".......P.......","..............."],
-["...............",".k.....p.....k.","...............",".###.#####.###.","...............","..c..r...r..c..","..c.........c..","...............",".###.#####.###.","...............",".......P.......","...............","..............."]
+["...............", "...............", "...............", "....c.....c....", "....c.....c....", "...............", ".P.....#.......", "...............", "....c.....c....", "....c.....c....", "...............", "...............", "..............."],
+["...............", "..###..........", "..#............", "..#......###...", "...........#...", "...........#...", ".P.............", "...#...........", "...#...........", "...###......#..", "............#..", "..........###..", "..............."],
+["...............", "...............", ".......c.......", ".......c.......", ".......c.......", "...............", ".P..ccc.ccc....", "...............", ".......c.......", ".......c.......", ".......c.......", "...............", "..............."],
+["...............", ".#####...#####.", "...............", "...............", "....#.....#....", "....#.....#....", ".P..#..c..#....", "....#.....#....", "....#.....#....", "...............", "...............", ".#####...#####.", "..............."],
+["...............", "......cc...cc..", ".....c..c.c..c.", ".....c...c...c.", ".....c.......c.", "......c.....c..", ".P.....c...c...", "........c.c....", "...............", "...............", "...............", "...............", "..............."],
+["...............", "...#.......#...", "....#.......#..", ".....#.......#.", "...............", "...c.......c...", ".P....ccc......", "...c.......c...", "...............", ".#.......#.....", "..#.......#....", "...#.......#...", "..............."],
+["...............", "...............", "...ooo...ooo...", "...............", "......###......", "........#......", ".P......#......", "........#......", "......###......", "...............", "...ooo...ooo...", "...............", "..............."],
+["...............", ".###.#####.###.", "...............", ".#...........#.", ".#..c.....c..#.", "...............", ".P....#.#......", "...............", ".#..c.....c..#.", ".#...........#.", "...............", ".###.#####.###.", "..............."],
+["...............", "...............", ".....cc...cc...", ".....ccc.ccc...", ".....ccc#ccc...", ".....ccc.ccc...", ".P...cc...cc...", ".......c.c.....", "......c...c....", "...............", "...............", "...............", "..............."],
+["...............", "..###########..", "..#.........#..", "..#..c...c..#..", "..#.........#..", "...............", ".P......o......", "...............", "..#.........#..", "..#..c...c..#..", "..#.........#..", "..###########..", "..............."],
+["...............", "....#....#.....", "....#....#.....", "....#....#.....", "....#....#.....", "...............", ".P.............", "...............", "......#....#...", "......#....#...", "......#....#...", "......#....#...", "..............."],
+["...............", "...............", "...c...c...c...", "...............", ".....c...c.....", "...............", ".P.c...c...c...", "...............", ".....c...c.....", "...............", "...c...c...c...", "...............", "..............."],
+["...............", "...............", "......#.#......", "......#.#......", "....ooo.ooo....", "...............", ".P..##...##....", "...............", "....ooo.ooo....", "......#.#......", "......#.#......", "...............", "..............."],
+["...............", "...............", "...#########...", "...............", "...............", "....c.....c....", ".P.............", "....c.....c....", "...............", "...............", "...#########...", "...............", "..............."],
+["...............", ".......#.......", ".......#.......", ".......#.......", "...............", "...............", ".P..#######....", "...............", "...............", ".......#.......", ".......#.......", ".......#.......", "..............."],
+["...............", ".....#######...", ".....#.........", ".....#..###....", ".....#..#......", ".....#..#..#...", ".P.........#...", "........#..#...", "........#..#...", "....####...#...", "...........#...", "...............", "..............."],
+["...............", "...............", "..o...o...o....", "...............", "....o...o...o..", "...............", ".P....c...c....", "...............", "....o...o...o..", "...............", "..o...o...o....", "...............", "..............."],
+["...............", "....#.....#....", "....#.....#....", "....###.###....", "...............", "...............", ".P......c......", "...............", "...............", "....###.###....", "....#.....#....", "....#.....#....", "..............."],
+["...............", ".......c.......", "......c.c......", ".....c...c.....", "....c.....c....", "...c.......c...", ".P.............", "...c.......c...", "....c.....c....", ".....c...c.....", "......c.c......", ".......c.......", "..............."],
+["...............", "..###.....###..", "..#.........#..", "..#..#...#..#..", "......ccc......", "...............", ".P...o.....o...", "...............", "......ccc......", "..#..#...#..#..", "..#.........#..", "..###.....###..", "..............."]
 ];
-// Stats follow the reference guide: active shots, wall bounces, mines, and relative fire rate (cd = seconds between shots).
+// Enemy stats: active shots, wall bounces, mines, and fire rate (cd = seconds between shots).
 const SPECS={
  P:{name:'You',color:'#ff2d95',speed:100,shots:5,bounces:1,bspeed:220,mines:2},
- b:{name:'Brown',color:'#a87650',speed:0,shots:1,bounces:1,bspeed:165,cd:3.2,turn:1.3,noise:.14,mines:0},
- g:{name:'Gray',color:'#8d96a0',speed:40,shots:1,bounces:1,bspeed:170,cd:3.2,turn:1.8,noise:.1,mines:0,dodge:26},
- t:{name:'Teal',color:'#178f80',speed:62,shots:1,bounces:0,bspeed:330,cd:2.2,turn:2.2,noise:.05,mines:0,fast:1,dodge:50},
- y:{name:'Yellow',color:'#f2c84b',speed:78,shots:1,bounces:1,bspeed:175,cd:3.2,turn:2,noise:.1,mines:4,layer:1,dodge:30},
- r:{name:'Red',color:'#7a0f1e',speed:58,shots:5,bounces:1,bspeed:175,cd:0.45,rest:2.6,turn:2.2,noise:.16,mines:0,aggro:1,dodge:30},
- n:{name:'Green',color:'#4fbf5a',speed:0,shots:2,bounces:2,bspeed:330,cd:1.4,turn:2.4,noise:.02,mines:0,fast:1,smart:1},
- p:{name:'Purple',color:'#9b6cf0',speed:88,shots:5,bounces:1,bspeed:200,cd:0.6,turn:3,noise:.05,mines:2,smart:1,aggro:1,dodge:42},
- w:{name:'White',color:'#f4f6f7',speed:62,shots:5,bounces:1,bspeed:190,cd:0.6,turn:2.6,noise:.06,mines:2,invis:1,smart:1,dodge:36},
- k:{name:'Black',color:'#23252d',speed:135,shots:2,bounces:0,bspeed:340,cd:0.6,turn:3.4,noise:.03,mines:2,fast:1,dodge:50,aggro:1}
+ b:{name:'Pebble',color:'#6f7fb8',speed:0,shots:1,bounces:1,bspeed:165,cd:3.2,turn:1.3,noise:.14,mines:0},
+ g:{name:'Scout',color:'#9ccc3c',speed:40,shots:1,bounces:1,bspeed:170,cd:3.2,turn:1.8,noise:.1,mines:0,dodge:26},
+ t:{name:'Zipper',color:'#ff8a1f',speed:62,shots:1,bounces:0,bspeed:330,cd:2.2,turn:2.2,noise:.05,mines:0,fast:1,dodge:50},
+ y:{name:'Digger',color:'#8b5e3c',speed:78,shots:1,bounces:1,bspeed:175,cd:3.2,turn:2,noise:.1,mines:4,layer:1,dodge:30},
+ r:{name:'Blaster',color:'#1f4fd8',speed:58,shots:5,bounces:1,bspeed:175,cd:0.45,rest:2.6,turn:2.2,noise:.16,mines:0,aggro:1,dodge:30},
+ n:{name:'Sniper',color:'#6b7a2f',speed:0,shots:2,bounces:2,bspeed:330,cd:1.4,turn:2.4,noise:.02,mines:0,fast:1,smart:1},
+ p:{name:'Viper',color:'#ff5a5f',speed:88,shots:5,bounces:1,bspeed:200,cd:0.6,turn:3,noise:.05,mines:2,smart:1,aggro:1,dodge:42},
+ w:{name:'Ghost',color:'#cfd8ff',speed:62,shots:5,bounces:1,bspeed:190,cd:0.6,turn:2.6,noise:.06,mines:2,invis:1,smart:1,dodge:36},
+ k:{name:'Bolt',color:'#00b85c',speed:135,shots:2,bounces:0,bspeed:340,cd:0.6,turn:3.4,noise:.03,mines:2,fast:1,dodge:50,aggro:1},
+ // New to Tankie: Splitter shells split in two on their first bounce, Sprayer fires a fan of three,
+ // and Blinker teleports to a new spot every few seconds.
+ x:{name:'Splitter',color:'#7c4dff',speed:50,shots:1,bounces:1,bspeed:175,cd:3,turn:2,noise:.1,mines:0,dodge:28,split:1},
+ f:{name:'Sprayer',color:'#e6c229',speed:45,shots:3,bounces:1,bspeed:170,cd:3.4,turn:1.9,noise:.12,mines:0,spread:1,dodge:24},
+ q:{name:'Blinker',color:'#c58cff',speed:55,shots:2,bounces:1,bspeed:185,cd:2.2,turn:2.4,noise:.08,mines:0,blink:1,dodge:20}
 };
 // Power-ups: one unlocks after clearing every 10th mission (10, 20 ... 90). They depend on the mission number,
 // so a Start over (back to mission 1) means earning them again.
@@ -381,7 +398,7 @@ const POWERS=[
  {id:'triple',m:30,name:'Triple shot',desc:'For 5 seconds, every shot fires three shells in a fan. The two side shells can never hurt you.',use:'Tap the Power button, then fire. Recharges in 12 seconds.',dur:5,cd:12},
  {id:'missile',m:40,name:'Missile',desc:'A homing rocket that hunts the nearest enemy and blows it up. It bounces off walls twice before it fizzles.',use:'Tap the Power button. 3 per mission, 3 seconds apart.',cd:3,count:3},
  {id:'smoke',m:50,name:'Smoke screen',desc:'A cloud of pink smoke hides you. Enemies cannot aim at you for 3 seconds.',use:'Tap the Power button. Recharges in 12 seconds.',dur:3,cd:12},
- {id:'radar',m:60,name:'Radar',desc:'Lights up every tank for 5 seconds, even invisible White tanks, so you can aim at them.',use:'Tap the Power button. Recharges in 12 seconds.',dur:5,cd:12},
+ {id:'radar',m:60,name:'Radar',desc:'Lights up every tank for 5 seconds, even invisible Ghost tanks, so you can aim at them.',use:'Tap the Power button. Recharges in 12 seconds.',dur:5,cd:12},
  {id:'freeze',m:70,name:'Freeze blast',desc:'An icy shockwave freezes every enemy near you for 3 seconds. Frozen tanks cannot move or shoot.',use:'Tap the Power button. Recharges in 14 seconds.',dur:3,cd:14,radius:190},
  {id:'decoy',m:80,name:'Decoy',desc:'Drops a fake Tankie where you stand. For 4 seconds enemies aim at the decoy instead of you.',use:'Tap the Power button. Recharges in 15 seconds.',dur:4,cd:15},
  {id:'rapid',m:90,name:'Rapid fire',desc:'For 4 seconds there is no shell limit and you fire much faster. Hold your finger on the arena to keep shooting.',use:'Tap the Power button. Recharges in 15 seconds.',dur:4,cd:15}
@@ -518,10 +535,10 @@ const radarOn=()=>players().some(p=>pon('radar',p));
 const tcol=t=>t.isP?(t===P||t.decoyDraw?mySkin().body:'#22d3ee'):t.s.color;
 let NOEMIT=0;
 const ENEMY_SPEED=.7; // overall enemy driving speed (1 = original)
-const FIRST={b:1,g:2,t:5,y:8,r:10,n:12,p:15,k:50,w:90};
-const COMPS=['b','g','bgg','bbgg','tt','ggtt','tttt','ttyyy','ggggyy','rr','ggttrr','rrnn','tttyyy','rrrnnn','ppp','nnppp','nnnnnn','ttrnpp','pppppppp','ttrrnn'];
-// White (invisible) tanks are the hardest, so they first appear at mission 90.
-const SPECIAL={30:'nnppp',40:'yynppp',50:'kk',60:'nnkk',70:'nppkkk',80:'yyppkk',90:'ww',100:'bbnwkkkk'};
+// The mission where each enemy type first shows up. Ghost (invisible) tanks are the hardest, so they wait until 90.
+const FIRST={b:1,g:2,t:4,y:7,x:9,r:11,f:13,n:14,p:16,q:18,k:50,w:90};
+const COMPS=['b','bg','gg','bt','ggt','btt','y','gyt','xg','xxt','rg','rtx','fb','nnt','rrf','pg','pxy','qq','qpn','pqrfn'];
+const SPECIAL={30:'pqqf',40:'nxxpp',50:'kkq',60:'nkkf',70:'qqkkx',80:'ffpkk',90:'wwx',100:'xfqpwwkk'};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function compFor(m){
   if(m<=20)return COMPS[m-1];if(SPECIAL[m])return SPECIAL[m];
@@ -756,7 +773,8 @@ function fire(t){
   play(t.isP?'shot':'eshot');if(t===P)buzz(10);
   if(solid(x,y)){puff(x,y);play('fizz');return}
   const sp=t.s.bspeed*(t.isP?1:Math.min(1.4,t.mul));
-  bullets.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,b:t.s.bounces,owner:t,age:0,fast:t.s.fast,trail:0});
+  bullets.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,b:t.s.bounces,owner:t,age:0,fast:t.s.fast,trail:0,split:t.s.split?1:0});
+  if(!t.isP&&t.s.spread)for(const d of[-.3,.3]){const x2=t.x+Math.cos(a+d)*24,y2=t.y+Math.sin(a+d)*24;if(!solid(x2,y2))bullets.push({x:x2,y:y2,vx:Math.cos(a+d)*sp,vy:Math.sin(a+d)*sp,b:t.s.bounces,owner:t,age:0,trail:0,tri:1})}
   if(t.isP&&pon('triple',t))for(const d of[-.24,.24]){const x2=t.x+Math.cos(a+d)*24,y2=t.y+Math.sin(a+d)*24;if(!solid(x2,y2))bullets.push({x:x2,y:y2,vx:Math.cos(a+d)*sp,vy:Math.sin(a+d)*sp,b:t.s.bounces,owner:t,age:0,trail:0,tri:1})}
 }
 function layMine(t){if(minesOf(t)>=(t.s.mines||0))return false;if(t.s.invis)t.reveal=Math.max(t.reveal,.2);mines.push({x:t.x,y:t.y,owner:t,fuse:9,age:0});play('drop');if(t===P)buzz(15);return true}
@@ -842,7 +860,7 @@ const TUT=[
  {t:'Aim and fire',d:'Tap anywhere on the arena to fire there. Tap near an enemy and your aim locks onto it.',on:'fire',hl:'cv'},
  {t:'Bank shots',d:'Shells bounce off a wall once. Keep your finger down and drag on the arena to see the shot path.',on:'aim',hl:'cv'},
  {t:'Drop a bomb',d:'Tap Bomb to plant a mine, then drive away. It blows up crates and any tank close by, yours too.',on:'bomb',hl:'bomb'},
- {t:'Your turn',d:'Destroy the brown tank to clear the mission. It shoots back now!',on:'go',hl:null}
+ {t:'Your turn',d:'Destroy the Pebble tank to clear the mission. It shoots back now!',on:'go',hl:null}
 ];
 let tut=null,tutForce=false,dragN=0;
 function tutDone(){try{return localStorage.getItem('treads.tut')==='1'}catch(e){return false}}
@@ -917,8 +935,11 @@ function dodge(e){
     if(t>0&&t<.8){const cx=b.x+b.vx*t,cy=b.y+b.vy*t,d=Math.hypot(e.x-cx,e.y-cy);if(d<R){let dx=e.x-cx,dy=e.y-cy;if(d<1){dx=-b.vy;dy=b.vx}const n=Math.hypot(dx,dy);return {x:dx/n,y:dy/n}}}}
   return null;
 }
+function blink(e){const free=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(grid[r][c]!=='.')continue;const x=c*T+T/2,y=r*T+T/2;
+    if(players().some(p=>p.alive&&Math.hypot(p.x-x,p.y-y)<150))continue;if(tanks.some(o=>o!==e&&o.alive&&Math.hypot(o.x-x,o.y-y)<T*1.4))continue;if(mines.some(m=>Math.hypot(m.x-x,m.y-y)<T))continue;free.push([x,y])}
+  if(!free.length)return;const [x,y]=free[Math.random()*free.length|0];puff(e.x,e.y,14,e.s.color);e.x=x;e.y=y;puff(x,y,14,e.s.color);play('drop',.6);e.wt=0}
 function updateEnemy(e,dt){
-  const s=e.s;if(s.invis&&phase==='play'&&!radarOn())e.reveal=Math.max(0,e.reveal-dt);if(e.frozen>0){e.mv=0;return}e.cd-=dt;
+  const s=e.s;if(s.blink&&phase==='play'&&!(e.frozen>0)){if(e.blinkT==null)e.blinkT=3+Math.random()*2;e.blinkT-=dt;if(e.blinkT<=0){blink(e);e.blinkT=4.5+Math.random()*2}}if(s.invis&&phase==='play'&&!radarOn())e.reveal=Math.max(0,e.reveal-dt);if(e.frozen>0){e.mv=0;return}e.cd-=dt;
   let tgt=null,ref=null,bdd=1e9;if(decoy&&decoy.t>0)tgt=decoy;
   for(const p of players())if(p.alive){const d=dist(e,p);if(d<bdd){bdd=d;ref=p}}
   if(!tgt){let b2=1e9;for(const p of players())if(p.alive&&!pon('smoke',p)){const d=dist(e,p);if(d<b2){b2=d;tgt=p}}}
@@ -951,7 +972,9 @@ function updateBullets(dt){
     const sp=Math.hypot(b.vx,b.vy),steps=Math.max(1,Math.ceil(sp*dt/4));
     for(let s=0;s<steps&&!b.dead;s++){
       const nx=b.x+b.vx*dt/steps,ny=b.y+b.vy*dt/steps;let bx=solid(nx,b.y),by=solid(b.x,ny);if(!bx&&!by&&solid(nx,ny))bx=by=true;
-      if(bx||by){if(b.b<=0){b.dead=1;const st=shotStyle(b);puff(b.x,b.y,st&&st.pop?12:8,st&&st.pop||undefined);play('wallhit');break}b.b--;if(bx)b.vx*=-1;if(by)b.vy*=-1;play('bounce');puff(b.x,b.y,4,'#ffffff')}
+      if(bx||by){if(b.b<=0){b.dead=1;const st=shotStyle(b);puff(b.x,b.y,st&&st.pop?12:8,st&&st.pop||undefined);play('wallhit');break}b.b--;if(bx)b.vx*=-1;if(by)b.vy*=-1;play('bounce');puff(b.x,b.y,4,'#ffffff');
+        if(b.split){b.split=0;const sp2=Math.hypot(b.vx,b.vy),a0=Math.atan2(b.vy,b.vx);b.vx=Math.cos(a0-.32)*sp2;b.vy=Math.sin(a0-.32)*sp2;
+          bullets.push({x:b.x,y:b.y,vx:Math.cos(a0+.32)*sp2,vy:Math.sin(a0+.32)*sp2,b:b.b,owner:b.owner,age:b.age,trail:0,tri:b.tri});puff(b.x,b.y,7,b.owner.s.color)}}
       else{b.x=nx;b.y=ny}
       if(decoy&&decoy.t>0&&!b.owner.isP&&Math.hypot(decoy.x-b.x,decoy.y-b.y)<17){b.dead=1;puff(decoy.x,decoy.y,16,'#ffc4de');play('wallhit',.7);decoy=null;break}
       for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;
