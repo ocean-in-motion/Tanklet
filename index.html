@@ -240,11 +240,16 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 .skcode{display:flex;gap:8px;margin-top:6px}
 .skcode input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:700 17px Outfit,system-ui,sans-serif;text-transform:uppercase;padding:0 12px;letter-spacing:.06em}
 .skcode button{min-height:48px;padding:0 16px;border-radius:12px;border:none;background:var(--accent);color:#03292e;font-weight:800;font-size:15px;cursor:pointer}
+#skCustom{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px}#skCustom[hidden]{display:none!important}#skCustom p{margin:0!important;font-size:14px}
+#skWheel{width:180px;height:180px;border-radius:50%;touch-action:none;cursor:crosshair}
+.skbr{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);width:min(100%,260px)}.skbr input{flex:1;accent-color:#ff2d95}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
 <div class="ov" id="skinov"><div class="card">
   <h2>Skins</h2><p>Tap a skin to wear it.</p>
+  <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
+    <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
   <div class="skgrid" id="skgrid"></div>
   <label for="skIn" style="font-size:14px;color:var(--muted)">Have a skin code?</label>
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
@@ -363,10 +368,20 @@ const SKINS=[
  {id:'midnight',name:'Midnight',body:'#17161f',tur:'#26242f',bow:['#ff2d95','#2a2733','#3a3645','#ff2d95'],pat:'neon'},
  {id:'ocean',name:'Ocean',body:'#1aa3b3',tur:'#3DBCCA',bow:['#0b4a54','#bff3f8','#e0fbfd','#0d6e7c'],pat:'waves'},
  {id:'flames',name:'Hot Rod',body:'#2b1610',tur:'#3a1f17',bow:['#6b1400','#ffb347','#ffd08a','#ff5a1f'],pat:'flames'},
- {id:'bubble',name:'Bubblegum',body:'#8fd8ff',tur:'#ffb3d9',bow:['#c2185b','#ffd1e8','#ffe6f2','#ff7ab8'],pat:'split'}
+ {id:'bubble',name:'Bubblegum',body:'#8fd8ff',tur:'#ffb3d9',bow:['#c2185b','#ffd1e8','#ffe6f2','#ff7ab8'],pat:'split'},
+ {id:'robot',name:'Robot',body:'#8d9aa6',tur:'#c3ced8',bow:['#2b3640','#9ef0fb','#d6fbff','#22d3ee'],pat:'robot',tp:'robot'},
+ {id:'army',name:'Military',body:'#4b5320',tur:'#5d6630',bow:['#23260f','#a89a6a','#c4b88a','#b5a46e'],pat:'woodland',tp:'star'},
+ {id:'roscoe',name:'Roscoe',body:'#1c1d21',tur:'#f4f2ee',bow:['#0d0d0f','#f4f2ee','#ffffff','#e6e3dc'],pat:'raccoon',tp:'raccoon'}
 ];
+// Free skin: the player picks any colour on a colour wheel.
+function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
+function mixHex(h,k){const n=parseInt(h.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(k<0?c*(1+k):c+(255-c)*k)));return '#'+[n>>16,n>>8&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')}
+let customHSL={h:28,s:95,l:52};try{const v=JSON.parse(localStorage.getItem('treads.custom')||'null');if(v&&isFinite(v.h))customHSL=v}catch(e){}
+let customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);
+SKINS.splice(1,0,{id:'custom',name:'Color Wheel',free:1,get body(){return customHex},get tur(){return mixHex(customHex,.28)},get bow(){return [mixHex(customHex,-.6),mixHex(customHex,.62),mixHex(customHex,.78),mixHex(customHex,.12)]}});
 let ownedSkins=['tankie'],skinSel='tankie';
-try{ownedSkins=JSON.parse(localStorage.getItem('treads.skins')||'["tankie"]');if(!ownedSkins.includes('tankie'))ownedSkins.unshift('tankie');skinSel=localStorage.getItem('treads.skin')||'tankie';if(!ownedSkins.includes(skinSel))skinSel='tankie'}catch(e){}
+try{ownedSkins=JSON.parse(localStorage.getItem('treads.skins')||'["tankie"]');if(!ownedSkins.includes('tankie'))ownedSkins.unshift('tankie');skinSel=localStorage.getItem('treads.skin')||'tankie';if(!ownedSkins.includes(skinSel)&&skinSel!=='custom')skinSel='tankie'}catch(e){}
+ownedSkins=ownedSkins.filter(id=>id!=='custom');ownedSkins.splice(1,0,'custom');
 const mySkin=()=>SKINS.find(k=>k.id===skinSel)||SKINS[0];
 function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
   if(!k.pat)return;c.save();c.beginPath();c.rect(-14,-10,28,20);c.clip();
@@ -378,6 +393,28 @@ function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
   if(k.pat==='waves'){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.4;for(const y of[-5,1,7]){c.beginPath();for(let x=-14;x<=14;x+=1)c.lineTo(x,y+Math.sin(x*.6)*1.6);c.stroke()}}
   if(k.pat==='flames'){c.fillStyle='#ff5a1f';c.beginPath();c.moveTo(-14,-10);c.lineTo(-14,10);for(let i=0;i<5;i++){const y=10-i*5;c.lineTo(-2+(i%2?6:0),y-2.5);c.lineTo(-14+6,y-5)}c.fill();c.fillStyle='#ffd08a';c.beginPath();c.moveTo(-14,-6);c.lineTo(-6,-2);c.lineTo(-14,2);c.lineTo(-5,5);c.lineTo(-14,8);c.fill()}
   if(k.pat==='split'){c.fillStyle='#ffb3d9';c.beginPath();c.moveTo(-14,10);c.lineTo(14,-10);c.lineTo(14,10);c.fill()}
+  if(k.pat==='robot'){c.fillStyle='#ffc21a';c.fillRect(9.5,-10,4.5,20);c.fillStyle='#22262b';for(let y=-13;y<12;y+=4.5){c.beginPath();c.moveTo(9.5,y);c.lineTo(14,y+3.2);c.lineTo(14,y+5.4);c.lineTo(9.5,y+2.2);c.fill()}
+    c.strokeStyle='rgba(30,40,50,.6)';c.lineWidth=.8;c.beginPath();c.moveTo(-10,-10);c.lineTo(-10,10);c.moveTo(-14,0);c.lineTo(-10,0);c.moveTo(-10,-9.4);c.lineTo(9.5,-9.4);c.moveTo(-10,9.4);c.lineTo(9.5,9.4);c.stroke();
+    c.fillStyle='#4d5862';for(const[x,y]of[[-12.4,-8.4],[-12.4,8.4],[-12.4,-3],[-12.4,3],[-4,-9.6],[4,-9.6],[-4,9.6],[4,9.6]]){c.beginPath();c.arc(x,y,.75,0,7);c.fill()}}
+  if(k.pat==='woodland'){for(const[col,pts]of[['#2b2a1c',[[-14,-10],[-8,-10],[-7,-6],[-10,-3],[-14,-4]]],['#6b4f2a',[[-6,-10],[2,-9],[1,-4],[-4,-6]]],['#2b2a1c',[[4,-10],[12,-9],[14,-4],[9,-5],[6,-7]]],['#a89a6a',[[9,1],[14,-1],[14,6],[11,7]]],['#6b4f2a',[[-13,3],[-7,2],[-5,8],[-9,10],[-14,10]]],['#2b2a1c',[[0,5],[7,4],[8,10],[-1,10]]],['#a89a6a',[[-14,-2],[-11,0],[-14,2]]],['#6b4f2a',[[10,7],[14,7],[14,10],[11,10]]]]){c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}}
+  if(k.pat==='raccoon'){c.fillStyle='#f4f2ee';c.beginPath();c.moveTo(14,-10);for(let y=-10;y<=10;y+=2.5)c.lineTo(y%5?10.5:12,y);c.lineTo(14,10);c.closePath();c.fill();c.strokeStyle='#f4f2ee';c.lineWidth=.9;c.beginPath();c.moveTo(-12,-8.6);c.lineTo(9,-8.6);c.moveTo(-12,8.6);c.lineTo(9,8.6);c.stroke()}
+  c.restore()}
+// Turret details, drawn in turret space (x -9..9, barrel toward +x).
+function turPat(c,k){if(!k.tp)return;c.save();
+  if(k.tp==='robot'){c.fillStyle='#1d252c';c.beginPath();c.roundRect?c.roundRect(2.5,-6.5,5,13,1.5):c.rect(2.5,-6.5,5,13);c.fill();c.fillStyle='#22d3ee';c.shadowColor='#22d3ee';c.shadowBlur=5;c.fillRect(4,-5,2,10);c.shadowBlur=0;
+    c.strokeStyle='#4d5862';c.lineWidth=1;c.beginPath();c.moveTo(-4,-4);c.lineTo(-7.5,-7.5);c.stroke();c.fillStyle='#ff3b3b';c.beginPath();c.arc(-7.5,-7.5,1.4,0,7);c.fill();
+    c.fillStyle='#4d5862';for(const[x,y]of[[-6.5,6.5],[-6.5,0],[-1,6.5]]){c.beginPath();c.arc(x,y,.8,0,7);c.fill()}}
+  if(k.tp==='star'){c.fillStyle='#f2efe2';c.beginPath();for(let i=0;i<10;i++){const r=i%2?2:4.6,a=-Math.PI/2+i*Math.PI/5;c.lineTo(-1+Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill()}
+  if(k.tp==='raccoon'){c.lineJoin='round';
+    for(const sy of[-1,1]){c.fillStyle='#111214';c.beginPath();c.moveTo(-8,sy*7);c.lineTo(-4.5,sy*13.5);c.lineTo(-.5,sy*7.5);c.closePath();c.fill();c.strokeStyle='#f4f2ee';c.lineWidth=.8;c.beginPath();c.moveTo(-6.3,sy*8.2);c.lineTo(-4.5,sy*11.4);c.lineTo(-2.4,sy*8.4);c.stroke()}
+    c.fillStyle='#111214';c.beginPath();c.moveTo(-9,-8);c.quadraticCurveTo(-9,-9,-8,-9);c.lineTo(-3,-9);c.quadraticCurveTo(1,-8.5,1.2,0);c.quadraticCurveTo(1,8.5,-3,9);c.lineTo(-8,9);c.quadraticCurveTo(-9,9,-9,8);c.closePath();c.fill();
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.6;for(const sy of[-1,1]){c.beginPath();c.moveTo(-6.5,sy*6.8);c.quadraticCurveTo(-3,sy*7.2,-1.5,sy*4.5);c.stroke()}
+    c.fillStyle='#3a3b41';c.beginPath();c.arc(-5,0,1.3,0,7);c.fill();
+    c.fillStyle='#f4f2ee';for(const y of[-2.6,-.9,.9,2.6]){c.beginPath();c.arc(-.4,y,.45,0,7);c.fill()}
+    c.fillStyle='#111214';for(const sy of[-1,1]){c.beginPath();c.moveTo(2,sy*1);c.quadraticCurveTo(3,sy*8.5,6.5,sy*8);c.quadraticCurveTo(7.6,sy*4,5.2,sy*1.2);c.closePath();c.fill()}
+    c.beginPath();c.moveTo(1.2,-.7);c.lineTo(6,-.5);c.lineTo(6,.5);c.lineTo(1.2,.7);c.fill();
+    c.fillStyle='#fff';for(const sy of[-1,1]){c.beginPath();c.arc(4.4,sy*4.6,1.05,0,7);c.fill()}
+    c.fillStyle='#111214';c.beginPath();c.ellipse(8.2,0,1.6,2.4,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(8.5,0,.45,1,0,0,7);c.fill()}
   c.restore()}
 const pon=(id,t=P)=>!!(t&&t.pw&&(t.pw.t[id]||0)>0);
 let P2=null,lives2=3,coop=false,medalCoop='';try{medalCoop=localStorage.getItem('treads.medalCoop')||''}catch(e){}
@@ -894,6 +931,7 @@ function drawTank(t){
   ctx.fillStyle=shadeC(col,-.25);rr(2-rc,-3.5,22,7,2);ctx.fill();ctx.stroke();
   ctx.fillStyle=(t===P||t.decoyDraw)&&t.isP?mySkin().tur:shadeC(col,.15);rr(-9,-9,18,18,3);ctx.fill();ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(-6,-6,12,4);
+  if(t.isP&&(t===P||t.decoyDraw)&&mySkin().tp)turPat(ctx,mySkin());
   if(t.isP){ctx.rotate(t.body-t.tur);drawBow(ctx,-13*(t.fwd||1),0,(t.fwd||1)>0?Math.PI/2:-Math.PI/2,.5,t===P||t.decoyDraw?'mine':'cyan')}
   ctx.restore();
 }
@@ -1173,9 +1211,18 @@ $('netCancel').addEventListener('click',()=>{A();if(NET.mode&&!NET.peer)leaveNet
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
-  c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);drawBow(c,-12,0,Math.PI/2,.45,k.id==='tankie'?'pink':null,k.bow)}
+  c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);drawBow(c,-12,0,Math.PI/2,.45,k.id==='tankie'?'pink':null,k.bow)}
 function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()}
-function renderSkins(){const g=$('skgrid');g.innerHTML='';for(const id of ownedSkins){const k=SKINS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===skinSel?' on':'');b.setAttribute('aria-label','Wear '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);b.addEventListener('click',()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+function drawWheel(){const cv=$('skWheel'),c=cv.getContext('2d'),W=cv.width,R=W/2,img=c.createImageData(W,W),d=img.data,L=customHSL.l;
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-R+.5,dy=y-R+.5,r=Math.hypot(dx,dy);if(r>R)continue;const hx=hslHex((Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(100,r/R*100),L),n=parseInt(hx.slice(1),16),i=(y*W+x)*4;d[i]=n>>16;d[i+1]=n>>8&255;d[i+2]=n&255;d[i+3]=r>R-1.5?Math.round((R-r)/1.5*255):255}
+  c.putImageData(img,0,0);const a=customHSL.h*Math.PI/180,rr=customHSL.s/100*R;c.lineWidth=4;c.strokeStyle='#fff';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,11,0,7);c.stroke();c.lineWidth=2;c.strokeStyle='#000';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,14,0,7);c.stroke()}
+let wheelRAF=0;function setCustom(){customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);try{localStorage.setItem('treads.custom',JSON.stringify(customHSL))}catch(e){}
+  if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();const b=document.querySelector('.sk[data-id="custom"] canvas');if(b)skinPreview(b,SKINS.find(k=>k.id==='custom'))})}
+function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;customHSL.h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360);customHSL.s=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);setCustom()}
+$('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
+$('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
+$('skBr').addEventListener('input',e=>{customHSL.l=+e.target.value;setCustom()});
+function renderSkins(){const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}for(const id of ownedSkins){const k=SKINS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===skinSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Wear '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);b.addEventListener('click',()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
 async function redeemCode(){

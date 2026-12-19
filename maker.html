@@ -93,7 +93,10 @@ const SKINS=[
  {id:'midnight',name:'Midnight',body:'#17161f',tur:'#26242f',bow:['#ff2d95','#2a2733','#3a3645','#ff2d95'],pat:'neon'},
  {id:'ocean',name:'Ocean',body:'#1aa3b3',tur:'#3DBCCA',bow:['#0b4a54','#bff3f8','#e0fbfd','#0d6e7c'],pat:'waves'},
  {id:'flames',name:'Hot Rod',body:'#2b1610',tur:'#3a1f17',bow:['#6b1400','#ffb347','#ffd08a','#ff5a1f'],pat:'flames'},
- {id:'bubble',name:'Bubblegum',body:'#8fd8ff',tur:'#ffb3d9',bow:['#c2185b','#ffd1e8','#ffe6f2','#ff7ab8'],pat:'split'}
+ {id:'bubble',name:'Bubblegum',body:'#8fd8ff',tur:'#ffb3d9',bow:['#c2185b','#ffd1e8','#ffe6f2','#ff7ab8'],pat:'split'},
+ {id:'robot',name:'Robot',body:'#8d9aa6',tur:'#c3ced8',bow:['#2b3640','#9ef0fb','#d6fbff','#22d3ee'],pat:'robot',tp:'robot'},
+ {id:'army',name:'Military',body:'#4b5320',tur:'#5d6630',bow:['#23260f','#a89a6a','#c4b88a','#b5a46e'],pat:'woodland',tp:'star'},
+ {id:'roscoe',name:'Roscoe',body:'#1c1d21',tur:'#f4f2ee',bow:['#0d0d0f','#f4f2ee','#ffffff','#e6e3dc'],pat:'raccoon',tp:'raccoon'}
 ];
 
 function shadeC(hex,k){const n=parseInt(hex.slice(1),16);const f=c=>Math.round(k<0?c*(1+k):c+(255-c)*k);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
@@ -107,6 +110,28 @@ function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
   if(k.pat==='waves'){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.4;for(const y of[-5,1,7]){c.beginPath();for(let x=-14;x<=14;x+=1)c.lineTo(x,y+Math.sin(x*.6)*1.6);c.stroke()}}
   if(k.pat==='flames'){c.fillStyle='#ff5a1f';c.beginPath();c.moveTo(-14,-10);c.lineTo(-14,10);for(let i=0;i<5;i++){const y=10-i*5;c.lineTo(-2+(i%2?6:0),y-2.5);c.lineTo(-14+6,y-5)}c.fill();c.fillStyle='#ffd08a';c.beginPath();c.moveTo(-14,-6);c.lineTo(-6,-2);c.lineTo(-14,2);c.lineTo(-5,5);c.lineTo(-14,8);c.fill()}
   if(k.pat==='split'){c.fillStyle='#ffb3d9';c.beginPath();c.moveTo(-14,10);c.lineTo(14,-10);c.lineTo(14,10);c.fill()}
+  if(k.pat==='robot'){c.fillStyle='#ffc21a';c.fillRect(9.5,-10,4.5,20);c.fillStyle='#22262b';for(let y=-13;y<12;y+=4.5){c.beginPath();c.moveTo(9.5,y);c.lineTo(14,y+3.2);c.lineTo(14,y+5.4);c.lineTo(9.5,y+2.2);c.fill()}
+    c.strokeStyle='rgba(30,40,50,.6)';c.lineWidth=.8;c.beginPath();c.moveTo(-10,-10);c.lineTo(-10,10);c.moveTo(-14,0);c.lineTo(-10,0);c.moveTo(-10,-9.4);c.lineTo(9.5,-9.4);c.moveTo(-10,9.4);c.lineTo(9.5,9.4);c.stroke();
+    c.fillStyle='#4d5862';for(const[x,y]of[[-12.4,-8.4],[-12.4,8.4],[-12.4,-3],[-12.4,3],[-4,-9.6],[4,-9.6],[-4,9.6],[4,9.6]]){c.beginPath();c.arc(x,y,.75,0,7);c.fill()}}
+  if(k.pat==='woodland'){for(const[col,pts]of[['#2b2a1c',[[-14,-10],[-8,-10],[-7,-6],[-10,-3],[-14,-4]]],['#6b4f2a',[[-6,-10],[2,-9],[1,-4],[-4,-6]]],['#2b2a1c',[[4,-10],[12,-9],[14,-4],[9,-5],[6,-7]]],['#a89a6a',[[9,1],[14,-1],[14,6],[11,7]]],['#6b4f2a',[[-13,3],[-7,2],[-5,8],[-9,10],[-14,10]]],['#2b2a1c',[[0,5],[7,4],[8,10],[-1,10]]],['#a89a6a',[[-14,-2],[-11,0],[-14,2]]],['#6b4f2a',[[10,7],[14,7],[14,10],[11,10]]]]){c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}}
+  if(k.pat==='raccoon'){c.fillStyle='#f4f2ee';c.beginPath();c.moveTo(14,-10);for(let y=-10;y<=10;y+=2.5)c.lineTo(y%5?10.5:12,y);c.lineTo(14,10);c.closePath();c.fill();c.strokeStyle='#f4f2ee';c.lineWidth=.9;c.beginPath();c.moveTo(-12,-8.6);c.lineTo(9,-8.6);c.moveTo(-12,8.6);c.lineTo(9,8.6);c.stroke()}
+  c.restore()}
+// Turret details, drawn in turret space (x -9..9, barrel toward +x).
+function turPat(c,k){if(!k.tp)return;c.save();
+  if(k.tp==='robot'){c.fillStyle='#1d252c';c.beginPath();c.roundRect?c.roundRect(2.5,-6.5,5,13,1.5):c.rect(2.5,-6.5,5,13);c.fill();c.fillStyle='#22d3ee';c.shadowColor='#22d3ee';c.shadowBlur=5;c.fillRect(4,-5,2,10);c.shadowBlur=0;
+    c.strokeStyle='#4d5862';c.lineWidth=1;c.beginPath();c.moveTo(-4,-4);c.lineTo(-7.5,-7.5);c.stroke();c.fillStyle='#ff3b3b';c.beginPath();c.arc(-7.5,-7.5,1.4,0,7);c.fill();
+    c.fillStyle='#4d5862';for(const[x,y]of[[-6.5,6.5],[-6.5,0],[-1,6.5]]){c.beginPath();c.arc(x,y,.8,0,7);c.fill()}}
+  if(k.tp==='star'){c.fillStyle='#f2efe2';c.beginPath();for(let i=0;i<10;i++){const r=i%2?2:4.6,a=-Math.PI/2+i*Math.PI/5;c.lineTo(-1+Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill()}
+  if(k.tp==='raccoon'){c.lineJoin='round';
+    for(const sy of[-1,1]){c.fillStyle='#111214';c.beginPath();c.moveTo(-8,sy*7);c.lineTo(-4.5,sy*13.5);c.lineTo(-.5,sy*7.5);c.closePath();c.fill();c.strokeStyle='#f4f2ee';c.lineWidth=.8;c.beginPath();c.moveTo(-6.3,sy*8.2);c.lineTo(-4.5,sy*11.4);c.lineTo(-2.4,sy*8.4);c.stroke()}
+    c.fillStyle='#111214';c.beginPath();c.moveTo(-9,-8);c.quadraticCurveTo(-9,-9,-8,-9);c.lineTo(-3,-9);c.quadraticCurveTo(1,-8.5,1.2,0);c.quadraticCurveTo(1,8.5,-3,9);c.lineTo(-8,9);c.quadraticCurveTo(-9,9,-9,8);c.closePath();c.fill();
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.6;for(const sy of[-1,1]){c.beginPath();c.moveTo(-6.5,sy*6.8);c.quadraticCurveTo(-3,sy*7.2,-1.5,sy*4.5);c.stroke()}
+    c.fillStyle='#3a3b41';c.beginPath();c.arc(-5,0,1.3,0,7);c.fill();
+    c.fillStyle='#f4f2ee';for(const y of[-2.6,-.9,.9,2.6]){c.beginPath();c.arc(-.4,y,.45,0,7);c.fill()}
+    c.fillStyle='#111214';for(const sy of[-1,1]){c.beginPath();c.moveTo(2,sy*1);c.quadraticCurveTo(3,sy*8.5,6.5,sy*8);c.quadraticCurveTo(7.6,sy*4,5.2,sy*1.2);c.closePath();c.fill()}
+    c.beginPath();c.moveTo(1.2,-.7);c.lineTo(6,-.5);c.lineTo(6,.5);c.lineTo(1.2,.7);c.fill();
+    c.fillStyle='#fff';for(const sy of[-1,1]){c.beginPath();c.arc(4.4,sy*4.6,1.05,0,7);c.fill()}
+    c.fillStyle='#111214';c.beginPath();c.ellipse(8.2,0,1.6,2.4,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(8.5,0,.45,1,0,0,7);c.fill()}
   c.restore()}
 
 // Tankie's bow (two rounded loops, square knot, notched tails), shared by the game and the icons.
@@ -124,7 +149,7 @@ let sb=null,KEY='',picked=new Set(),lastMsg='';
 function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()}
 function preview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
-  c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);drawBow(c,-12,0,Math.PI/2,.45,null,k.bow)}
+  c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);drawBow(c,-12,0,Math.PI/2,.45,null,k.bow)}
 function names(ids){return ids.map(id=>(SKINS.find(k=>k.id===id)||{name:id}).name).join(' + ')}
 function setMsg(id,t,cls){const e=$(id);e.textContent=t;e.className='msg'+(cls?' '+cls:'')}
 async function client(){if(sb)return sb;if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});return sb}

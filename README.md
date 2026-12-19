@@ -12,3 +12,7 @@ A top-down toy tank battle game for phones, built as a single `index.html` file.
 Open `index.html` in a browser, or turn on GitHub Pages for this repo to play it from a link.
 
 Built by O.I.M.
+
+## Skins
+- **Color Wheel** is free for everyone: pick any colour and brightness in Pause > Skins.
+- Code-unlock skins: Galaxy, Camo, Gold, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe.
