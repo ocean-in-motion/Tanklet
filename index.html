@@ -249,6 +249,14 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 .sk .lk svg{width:12px;height:12px}
 #acctov input{display:block;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:600 17px Outfit,system-ui,sans-serif;padding:0 14px;margin-top:10px;box-sizing:border-box}
 #acMsg{min-height:20px;margin:10px 0 0!important;font-size:14px}#acMsg.good{color:#8fe9b0!important}#acMsg.bad{color:#ffb38a!important}
+.pwlist{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;text-align:left}
+.pwi{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:#0b1519;color:var(--ink);font:inherit;text-align:left;width:100%;cursor:pointer}
+.pwi b{display:block;font-size:16px}.pwi small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.pwi .ic{width:46px;height:46px;border-radius:50%;background:#13262e;display:grid;place-items:center}
+.pwi.on{border-color:#ff2d95;box-shadow:0 0 12px rgba(255,45,149,.4)}
+.pwi.locked{cursor:default}.pwi.locked .ic svg{filter:grayscale(1) brightness(.55)}.pwi.locked b{color:var(--muted)}
+.pwi em{font-style:normal;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:#13262e;color:var(--muted);white-space:nowrap}
+.pwi.on em{background:#ff2d95;color:#fff}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
@@ -263,6 +271,11 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   <div id="acSigned" hidden><button class="cta alt" id="acSync" type="button">Sync now</button><button class="cta alt" id="acOut" type="button">Sign out</button></div>
   <p class="note" id="acMsg"></p>
   <button class="cta alt" id="acDone" type="button">Done</button>
+</div></div>
+<div class="ov" id="pwlistov"><div class="card">
+  <h2>Power-ups</h2><p id="pwListSub">Earn a new one every 10 missions.</p>
+  <div class="pwlist" id="pwList"></div>
+  <button class="cta alt" id="pwDone" type="button">Done</button>
 </div></div>
 <div class="ov" id="skinov"><div class="card">
   <h2>Skins &amp; bullets</h2><p>Tap one to use it. Locked ones open with a code.</p>
@@ -287,6 +300,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   <div class="sel"><button id="mm" aria-label="Earlier mission">−</button><span>Mission <b id="msv">1</b></span><button id="mp" aria-label="Later mission">+</button></div>
   <button class="cta alt" id="ovB">Play mission 1</button>
   <button class="cta alt" id="ovAcct">Sign in to save</button>
+  <button class="cta alt" id="ovPow">Power-ups</button>
   <button class="cta alt" id="ovSkins">Skins &amp; bullets</button>
   <button class="cta alt" id="ovTut">Replay tutorial</button>
   <p class="note" id="lockNote"></p>
@@ -1082,7 +1096,7 @@ function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victo
   else if(mode==='over'){$('ovt').textContent='Game over';$('ovp').textContent=`You reached mission ${mission+1}`;$('ovA').textContent='Retry mission'}
   else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=(runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.')+' Keep going: from here every map is brand new.';$('ovA').textContent='Keep going: endless missions';play('win')}
   selUpdate();
-  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('ovAcct').hidden=!p;acctBtn();$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
+  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('ovPow').hidden=!p;$('ovAcct').hidden=!p;acctBtn();$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
   if(mode==='over')$('ovB').textContent='Start over';
   if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
   else if(NET.mode==='host'&&mode==='pause'){$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
@@ -1352,6 +1366,18 @@ $('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const
 $('acOut').addEventListener('click',async()=>{A();try{await cloudPushNow()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg('Signed out. Your progress stays saved in your account.','good')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct.user){clearTimeout(acct.pushT);cloudPushNow().catch(()=>{})}else if(!document.hidden&&acct.user&&Date.now()-acct.lastSync>60000)cloudPull().catch(()=>{})});
 setTimeout(acctInit,600);
+/* ---------- power-up list: every power shows, locked ones say when they unlock ---------- */
+function renderPowers(){const L=$('pwList');L.innerHTML='';const act=activePowers(),cur=curPower(),have=havePowers().length;
+  $('pwListSub').textContent=have?`You have ${have} of ${POWERS.length}. A new one unlocks every 10 missions.`:'Your first one unlocks at mission 10.';
+  for(const p of POWERS){const ok=p.m<=mission,b=document.createElement('button');b.type='button';const on=ok&&!p.passive&&cur&&cur.id===p.id;b.className='pwi'+(ok?'':' locked')+(on?' on':'');
+    const ki=act.indexOf(p);const tag=!ok?'🔒 Mission '+p.m:p.passive?'Always on':on?'Using':KEYBOARD&&ki>=0?'Key '+(ki+1):'Tap to use';
+    b.innerHTML=`<span class="ic">${picon(p.id,30)}</span><span><b></b><small></small></span><em></em>`;b.querySelector('b').textContent=p.name;
+    b.querySelector('small').textContent=ok?p.desc:`Locked. Reach mission ${p.m} to unlock it.`;b.querySelector('em').textContent=tag;
+    b.setAttribute('aria-label',p.name+(ok?'':', locked until mission '+p.m));
+    if(ok&&!p.passive)b.addEventListener('click',()=>{powSel=p.id;try{localStorage.setItem('treads.pow',powSel)}catch(e){}lastPw='';cloudPush();sfx.tick();renderPowers()});
+    L.appendChild(b)}}
+$('ovPow').addEventListener('click',()=>{A();$('ov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
+$('pwDone').addEventListener('click',()=>{A();$('pwlistov').classList.remove('show');showOv('pause')});
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
