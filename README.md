@@ -19,3 +19,9 @@ Built by O.I.M.
 
 ## Bullets
 Looks only (same size, speed and bounces). Laser, Dagger, Apple, Fireball and Bubble unlock with codes. Mini Duckies come in the Rubber Ducky package (skin + bullets, one code).
+
+## Endless mode
+After clearing mission 100 you can keep going: every mission from 101 on gets a freshly generated map and 8 to 10 random enemies, with a new set each time you start endless.
+
+## Keyboard
+Arrows/WASD drive, Enter fires, Space drops a bomb, Esc pauses, and number keys 1 to 8 fire each power-up in the order you earned it.

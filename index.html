@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071114">
 <title>Tankie</title>
-<meta name="claude:search" content="Tankie is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions against nine kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
+<meta name="claude:search" content="Tankie is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against nine kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#071114;--panel:#0f1d22;--line:#1e323a;--accent:#3DBCCA;--ink:#eaf6f8;--muted:#86a0a8;--bomb:#f2a93b}
@@ -483,11 +483,12 @@ const SPECIAL={30:'nnppp',40:'yynppp',50:'kk',60:'nnkk',70:'nppkkk',80:'yyppkk',
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function compFor(m){
   if(m<=20)return COMPS[m-1];if(SPECIAL[m])return SPECIAL[m];
+  if(m>100){const R=rng(m*7919+endSeed*17+5),pool=Object.keys(FIRST),n=Math.min(10,8+((m-101)/20|0));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}
   const n=m<=33?4:m<=59?5:m<=80?6:m<=89?7:8;
   const pool=Object.keys(FIRST).filter(c=>FIRST[c]<=m),R=rng(m*7919+13);let s='';
   for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s;
 }
-function layoutFor(m){if(m===100)return MAPS[0];if(m<=MAPS.length)return MAPS[m-1];return genMap(m)}
+function layoutFor(m){if(m>100)return genMap(m*7+endSeed*131);if(m===100)return MAPS[0];if(m<=MAPS.length)return MAPS[m-1];return genMap(m)}
 const BLOCK=ch=>ch==='#'||ch==='c'||ch==='o';
 function reach(g,r0,c0){const seen=new Set([r0*COLS+c0]),q=[[r0,c0]];while(q.length){const[r,c]=q.shift();for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc,k=rr*COLS+cc;if(rr<0||cc<0||rr>=ROWS||cc>=COLS||seen.has(k)||BLOCK(g[rr][cc]))continue;seen.add(k);q.push([rr,cc])}}return seen}
 function genMap(m){
@@ -530,7 +531,10 @@ const floor=document.createElement('canvas');floor.width=W*2;floor.height=H*2;co
 let grid=[],tanks=[],bullets=[],mines=[],parts=[],P=null;
 let kills={},posthumous=false,mission=0,lives=3,phase='intro',phaseT=0,shake=0,sound=true,paused=false,manual=null,clock=0,best=0,unlocked=false,comp='',selM=1,runOk=true,medalDate='';
 try{mission=+localStorage.getItem('treads.mission')||0;lives=+localStorage.getItem('treads.lives')||3;best=+localStorage.getItem('treads.best')||0;unlocked=localStorage.getItem('treads.unlocked')==='1';sound=localStorage.getItem('treads.sound')!=='0'}catch(e){}
-mission=Math.min(99,Math.max(0,mission));
+mission=Math.min(99999,Math.max(0,mission));
+// Endless mode: after mission 100, every map and enemy line-up is freshly generated.
+let endSeed=0,endBest=0;try{endSeed=+localStorage.getItem('treads.endSeed')||0;endBest=+localStorage.getItem('treads.endBest')||0}catch(e){}
+function newEndless(){endSeed=1+(Math.random()*1e6|0);try{localStorage.setItem('treads.endSeed',endSeed)}catch(e){}}
 try{kills=JSON.parse(localStorage.getItem('treads.kills')||'{}')||{}}catch(e){kills={}}
 try{const r=localStorage.getItem('treads.run');runOk=r===null?mission===0:r==='1';medalDate=localStorage.getItem('treads.medal')||''}catch(e){}
 
@@ -778,13 +782,16 @@ cv.addEventListener('pointerup',arenaEnd);cv.addEventListener('pointercancel',ar
 press($('bomb'),()=>tryBomb());
 press($('pbtn'),()=>usePower());
 $('pswap').addEventListener('click',()=>{A();const a=activePowers();if(a.length<2)return;const c=curPower(),i=a.indexOf(c);powSel=a[(i+1)%a.length].id;try{localStorage.setItem('treads.pow',powSel)}catch(e){}sfx.tick();lastPw=''});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='e'||k==='shift')usePower();if(k==='q')$('pswap').click()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='e'||k==='shift')usePower();if(k==='q')$('pswap').click();
+  // Number keys fire a power-up directly: 1 = first one you earned, 2 = second, and so on.
+  if(/^[1-9]$/.test(e.key)&&!e.repeat&&document.activeElement?.tagName!=='INPUT'){const a=activePowers(),p=a[+e.key-1];if(p){powSel=p.id;try{localStorage.setItem('treads.pow',powSel)}catch(_){}lastPw='';usePower(P,p.id)}}});
+const KEYBOARD=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let lastPw='';
 function powerHud(){const p=curPower(),row=$('prow');if(!p){if(!row.hidden){row.hidden=true;$('plabel').hidden=true}return}
   row.hidden=false;$('plabel').hidden=false;$('pswap').hidden=activePowers().length<2;
   const pw=P&&P.pw,cd=pw?(pw.cd[p.id]||0):0,act=pw?(pw.t[p.id]||0)>0:false,left=p.id==='missile'&&pw?pw.missiles:null;
   const key=p.id+'|'+Math.round(cd/p.cd*50)+'|'+act+'|'+left;if(key===lastPw)return;lastPw=key;
-  if($('pico').dataset.id!==p.id){$('pico').innerHTML=picon(p.id,38);$('pico').dataset.id=p.id;$('plabel').textContent=p.name}
+  if($('pico').dataset.id!==p.id){$('pico').innerHTML=picon(p.id,38);$('pico').dataset.id=p.id;$('plabel').textContent=KEYBOARD?`${p.name} · key ${activePowers().indexOf(p)+1}`:p.name}
   $('pcd').style.setProperty('--p',(act?0:cd/p.cd*100)+'%');$('pbtn').classList.toggle('act',act);
   const c=$('pcount');c.hidden=left===null;if(left!==null)c.textContent=left}
 /* ---------- tutorial (mission 1, skippable) ---------- */
@@ -939,7 +946,8 @@ function step(dt){
     else{phaseT-=dt;if(phaseT<=0){
       if(phase==='won'){
         if(mission===19)unlocked=true;
-        if(mission>=99){best=99;const md=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});if(runOk){if(coop){if(!medalCoop)medalCoop=md}else if(!medalDate)medalDate=md}save();emit({e:'vic',ok:runOk?1:0,d:md});showOv('victory');return}
+        if(mission>=100&&mission+1>endBest){endBest=mission+1;try{localStorage.setItem('treads.endBest',endBest)}catch(e){}}
+        if(mission===99){best=99;const md=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});if(runOk){if(coop){if(!medalCoop)medalCoop=md}else if(!medalDate)medalDate=md}save();emit({e:'vic',ok:runOk?1:0,d:md});showOv('victory');return}
         if((mission+1)%5===0){phase='bonus';const go=()=>{mission++;best=Math.max(best,mission);loadMission()},np=POWERS.find(p=>p.m===mission+1);
           lifeScreen(()=>{if(np){phase='bonus';powerScreen(np,go)}else go()});return}
         mission++;best=Math.max(best,mission);loadMission()}
@@ -1042,11 +1050,11 @@ let ovMode='pause';
 const maxSel=()=>unlocked?100:Math.min(20,best+1);
 function selUpdate(){selM=Math.max(1,Math.min(maxSel(),selM));$('msv').textContent=selM;$('ovB').textContent=`Play mission ${selM}`;$('mm').disabled=selM<=1;$('mp').disabled=selM>=maxSel();$('lockNote').textContent=unlocked?'All 100 missions unlocked':'Clear mission 20 to unlock missions 21–100'}
 function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victory'?1:mission+1;
-  if(mode==='pause'){$('ovt').textContent='Paused';$('ovp').textContent=`Mission ${mission+1} of 100`;$('ovA').textContent='Resume'}
+  if(mode==='pause'){$('ovt').textContent='Paused';$('ovp').textContent=mission>=100?`Endless mission ${mission+1}`+(endBest>mission+1?` · best ${endBest}`:''):`Mission ${mission+1} of 100`;$('ovA').textContent='Resume'}
   else if(mode==='over'){$('ovt').textContent='Game over';$('ovp').textContent=`You reached mission ${mission+1}`;$('ovA').textContent='Retry mission'}
-  else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.';$('ovA').textContent='Play again from mission 1';play('win')}
+  else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=(runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.')+' Keep going: from here every map is brand new.';$('ovA').textContent='Keep going: endless missions';play('win')}
   selUpdate();
-  const p=mode==='pause';$('ovB').hidden=mode==='victory';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
+  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
   if(mode==='over')$('ovB').textContent='Start over';
   if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
   else if(NET.mode==='host'&&mode==='pause'){$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
@@ -1102,9 +1110,9 @@ $('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').c
 $('powov').addEventListener('click',()=>{A();if(powDone&&$('ptap').classList.contains('on'))powDone()});
 function gameOver(){if(NET.mode==='host')netFlush({e:'go',k:kills,m:mission});showReport()}
 $('pause').addEventListener('click',()=>{A();togglePause()});
-$('ovA').addEventListener('click',()=>{A();if(NET.mode==='guest'){hideOv();return}if(ovMode==='over'){lives=3;lives2=3;runOk=false;loadMission(true)}else if(ovMode==='victory'){mission=0;lives=3;lives2=3;kills={};runOk=true;loadMission()}hideOv()});
+$('ovA').addEventListener('click',()=>{A();if(NET.mode==='guest'){hideOv();return}if(ovMode==='over'){lives=3;lives2=3;runOk=false;loadMission(true)}else if(ovMode==='victory'){newEndless();mission=100;best=Math.max(best,99);loadMission()}hideOv()});
 $('ovTut').addEventListener('click',()=>{A();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();hideOv()});
-$('ovB').addEventListener('click',()=>{A();if(NET.mode&&$('ovB').textContent==='Leave co-op'){leaveNet();hideOv();return}mission=ovMode==='over'?0:selM-1;lives=3;lives2=3;kills={};runOk=mission===0;loadMission();hideOv()});
+$('ovB').addEventListener('click',()=>{A();if(NET.mode&&$('ovB').textContent==='Leave co-op'){leaveNet();hideOv();return}mission=ovMode==='over'||ovMode==='victory'?0:selM-1;lives=3;lives2=3;kills={};runOk=mission===0;loadMission();hideOv()});
 $('snd').addEventListener('click',()=>{sound=!sound;if(!sound)dirgeStop(.2);save();sndIcon();if(sound)sfx.bounce()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&phase==='play')showOv('pause')});
 
