@@ -244,17 +244,20 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 #skWheel{width:180px;height:180px;border-radius:50%;touch-action:none;cursor:crosshair}
 .skbr{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);width:min(100%,260px)}.skbr input{flex:1;accent-color:#ff2d95}
 .skh{margin:4px 0 0;font-size:20px;text-align:left}
+.sk{position:relative}.sk.locked{opacity:.8}.sk.locked canvas{filter:saturate(.6) brightness(.72)}.sk.locked span{color:var(--muted)}
+.sk .lk{position:absolute;top:7px;right:8px;width:22px;height:22px;border-radius:50%;background:#0b1519;border:1px solid var(--line);display:grid;place-items:center}
+.sk .lk svg{width:12px;height:12px}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
 <div class="ov" id="skinov"><div class="card">
-  <h2>Skins &amp; bullets</h2><p>Tap one to use it.</p>
+  <h2>Skins &amp; bullets</h2><p>Tap one to use it. Locked ones open with a code.</p>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
     <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
   <div class="skgrid" id="skgrid"></div>
   <h3 class="skh">Bullets</h3>
   <div class="skgrid" id="bugrid"></div>
-  <label for="skIn" style="font-size:14px;color:var(--muted)">Have a skin code?</label>
+  <label for="skIn" style="font-size:14px;color:var(--muted)">Have a code?</label>
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
   <button class="cta alt" id="skDone">Done</button>
@@ -1282,10 +1285,18 @@ function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.cl
 $('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
 $('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
 $('skBr').addEventListener('input',e=>{customHSL.l=+e.target.value;setCustom()});
-function renderSkins(){renderBullets();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}for(const id of ownedSkins){const k=SKINS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===skinSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Wear '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);b.addEventListener('click',()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+function renderSkins(){renderBullets();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}const list=[...ownedSkins.map(id=>SKINS.find(x=>x.id===id)).filter(Boolean),...SKINS.filter(k=>!ownedSkins.includes(k.id))];
+  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#cfe3e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockedTap(k,isBul){const m=$('skMsg');m.className='note';const pk=Object.keys(PACKAGES).find(id=>PACKAGES[id].includes(k.id)&&id!==k.id);
+  m.textContent=pk?`${k.name} comes with the ${SKINS.find(x=>x.id===pk).name} package. Enter a code below to unlock it.`:PACKAGES[k.id]?`${k.name} is a package: the skin plus ${PACKAGES[k.id].filter(x=>x!==k.id).map(x=>BULLETS.find(q=>q.id===x).name.toLowerCase()).join(', ')}. Enter a code below to unlock it.`:`${k.name}${isBul?' bullets are':' is'} locked. Enter a code below to unlock ${isBul?'them':'it'}.`;
+  sfx.tick();$('skIn').focus({preventScroll:true});$('skIn').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function skCard(k,owned,on,isBul,pick){const b=document.createElement('button');b.className='sk'+(on?' on':'')+(owned?'':' locked');b.dataset.id=k.id;b.setAttribute('aria-label',owned?(isBul?'Use ':'Wear ')+k.name:k.name+', locked');
+  const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);if(!owned){const l=document.createElement('i');l.className='lk';l.innerHTML=LOCK_SVG;b.appendChild(l)}
+  b.addEventListener('click',()=>owned?pick():lockedTap(k,isBul));return [b,cv2]}
 function bulPreview(cnv,id){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*3,0,0,d*3,84*d/2,64*d/2);drawShot(c,id,.35,mySkin().body)}
-function renderBullets(){const g=$('bugrid');g.innerHTML='';for(const id of ownedBul){const k=BULLETS.find(x=>x.id===id);if(!k)continue;const b=document.createElement('button');b.className='sk'+(id===bulSel?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Use '+k.name);const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);
-  b.addEventListener('click',()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
+function renderBullets(){const g=$('bugrid');g.innerHTML='';const list=[...BULLETS].sort((a,b)=>ownedBul.includes(b.id)-ownedBul.includes(a.id));
+  for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedBul.includes(id),id===bulSel,true,()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
 async function redeemCode(){
