@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071114">
-<title>Tankie</title>
-<meta name="claude:search" content="Tankie is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against twelve kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
+<title>Tanklet</title>
+<meta name="claude:search" content="Tanklet is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against twelve kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#071114;--panel:#0f1d22;--line:#1e323a;--accent:#3DBCCA;--ink:#eaf6f8;--muted:#86a0a8;--bomb:#f2a93b}
@@ -58,7 +58,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 <div class="app">
 <header>
   <div>
-    <h1>Tank<span>ie</span></h1>
+    <h1>Tank<span>let</span></h1>
     <div class="hud"><span>Mission <b id="hm">1</b></span><span>Enemies <b id="he">0</b></span><span class="lives" id="hl"></span><span class="lives p2" id="hl2" hidden></span></div>
   </div>
   <div class="icons">
@@ -257,6 +257,68 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 .pwi.locked{cursor:default}.pwi.locked .ic svg{filter:grayscale(1) brightness(.55)}.pwi.locked b{color:var(--muted)}
 .pwi em{font-style:normal;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:#13262e;color:var(--muted);white-space:nowrap}
 .pwi.on em{background:#ff2d95;color:#fff}
+
+/* ---------- home + map + settings ---------- */
+.scr{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;color:var(--ink);overflow:hidden}
+.scr.show{display:flex}
+#home{align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 20%,#1d4a56 0%,#0b1d23 55%,#050c0f 100%)}
+#home::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(61,188,202,.07) 0 8deg,transparent 8deg 18deg);pointer-events:none}
+.homeIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));width:min(100%,440px)}
+#homeTank,#mapMe{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
+#homeTank{width:min(70vw,260px);height:min(58vw,216px)}
+.logo{font-size:clamp(52px,15vw,76px);margin:-6px 0 0;letter-spacing:-.02em;line-height:1;text-shadow:0 6px 0 #071114,0 0 30px rgba(255,45,149,.35)}
+.logo span{color:#ff2d95}
+.tag{margin:0;color:var(--muted);font-size:15px;font-weight:600}
+.big{min-width:220px;min-height:64px;border:none;border-radius:22px;font:800 26px Outfit,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#ff5aa9,#e0157a);box-shadow:0 7px 0 #8f0c4c,0 14px 30px rgba(255,45,149,.35);cursor:pointer;letter-spacing:.02em}
+.big:active{transform:translateY(4px);box-shadow:0 3px 0 #8f0c4c}
+.rbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;width:100%}
+.rb{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.rb .ri{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#24505c,#0c1a1f);border:2px solid #2a5260;box-shadow:0 5px 0 #071114}
+.rb .ri svg{width:28px;height:28px}
+.rb:active .ri{transform:translateY(3px);box-shadow:0 2px 0 #071114}
+.rb b{font-size:13px;font-weight:700;color:#cfe3e6;white-space:nowrap}
+.by{margin:8px 0 0;font-size:12px;color:rgba(134,160,168,.7)}
+#mapov{background:#050c0f}
+.mapTop{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(180deg,#0b1d23,rgba(11,29,35,.92));border-bottom:1px solid var(--line);z-index:2}
+.mapTitle{flex:1;display:flex;flex-direction:column;line-height:1.15}.mapTitle b{font-size:19px}.mapTitle small{font-size:13px;color:var(--muted)}
+.mapTop .icon svg{width:22px;height:22px}
+.mapScroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+.mapWorld{position:relative;margin:0 auto;width:min(100%,520px)}
+.zone{position:absolute;left:0;right:0}
+.zone canvas{position:absolute;inset:0;width:100%;height:100%}
+.zname{position:absolute;left:12px;top:10px;font:800 15px Outfit,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 0 rgba(0,0,0,.45);background:rgba(0,0,0,.25);padding:4px 10px;border-radius:999px}
+.mapPath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.node{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:3px solid rgba(0,0,0,.35);font:800 17px Outfit,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;color:#3a2a10;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc94a 60%,#d99a1a);box-shadow:0 5px 0 rgba(0,0,0,.4)}
+.node.lock{background:radial-gradient(circle at 35% 30%,#53616a,#2c363c);color:rgba(255,255,255,.45);cursor:default}
+.node.open{background:radial-gradient(circle at 35% 30%,#e9fbfd,#7fd6e2 60%,#3DBCCA);color:#0b3b42}
+.node.cur{background:radial-gradient(circle at 35% 30%,#ffd1e6,#ff5aa9 60%,#d01570);color:#fff;border-color:#fff;animation:nodePulse 1.6s ease-in-out infinite}
+.node.sel{outline:4px solid #fff;outline-offset:3px}
+.node.boss{width:62px;height:62px;margin:-31px 0 0 -31px;font-size:19px}
+.node.endless{width:74px;height:74px;margin:-37px 0 0 -37px;font-size:12px;line-height:1.05;background:radial-gradient(circle at 35% 30%,#f4e9ff,#b38cff 60%,#6d3ad6);color:#fff}
+.node.endless.lock{background:radial-gradient(circle at 35% 30%,#53616a,#2c363c);color:rgba(255,255,255,.45)}
+@keyframes nodePulse{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 0 0 rgba(255,45,149,.6)}50%{box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 0 12px rgba(255,45,149,0)}}
+.gate{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(5,12,15,.82);border:2px solid #2a5260;font-size:13px;font-weight:700;white-space:nowrap;z-index:1}
+.gate .gi{width:34px;height:34px;border-radius:50%;background:#13262e;display:grid;place-items:center}
+.gate.lock{opacity:.75}.gate.lock .gi svg{filter:grayscale(1) brightness(.6)}
+.gate.got{border-color:#ffd34d}
+#mapMe{position:absolute;width:64px;height:56px;margin:-86px 0 0 -32px;pointer-events:none;z-index:3;transition:left .9s cubic-bezier(.4,1.6,.5,1),top .9s cubic-bezier(.4,1.6,.5,1);filter:drop-shadow(0 6px 4px rgba(0,0,0,.45))}
+.mapBar{display:flex;align-items:center;gap:12px;padding:12px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b1d23,rgba(11,29,35,.94));border-top:1px solid var(--line);z-index:2}
+.mapInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mapInfo b{font-size:18px}
+#mapFoes{display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-height:22px}#mapFoes svg{width:30px;height:22px}#mapFoes em{font-style:normal;font-size:12px;color:var(--muted);margin-left:4px}
+.mapBar .big{min-width:130px;min-height:56px;font-size:22px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0;font-weight:600;font-size:16px;text-align:left}
+.srow input[type=range]{width:52%;accent-color:#ff2d95}
+.srow.tg input{position:absolute;opacity:0;pointer-events:none}
+.srow.tg i{width:52px;height:30px;border-radius:999px;background:#1e323a;position:relative;flex:none;transition:background .2s;cursor:pointer}
+.srow.tg i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#cfe3e6;transition:left .2s}
+.srow.tg input:checked+i{background:#ff2d95}.srow.tg input:checked+i::after{left:25px}
+.srow.tg input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+body.lefty .pad{flex-direction:row-reverse}
+@media (orientation:landscape){body.lefty .stick{grid-column:2}body.lefty .right{grid-column:1}
+  .homeIn{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"tank play" "logo btns" "tag btns" "by by";align-items:center;justify-items:center;column-gap:28px;row-gap:4px;width:min(100%,780px)}
+  #homeTank{grid-area:tank;width:min(40vh,200px);height:min(32vh,160px)}.logo{grid-area:logo;font-size:clamp(40px,11vh,60px)}.tag{grid-area:tag}
+  #hPlay{grid-area:play}.rbtns{grid-area:btns;margin-top:0}.by{grid-area:by;margin:0}
+}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
@@ -268,7 +330,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
     <button class="cta" id="acIn" type="button">Sign in</button>
     <button class="cta alt" id="acUp" type="button">Create account</button>
   </form>
-  <div id="acSigned" hidden><button class="cta alt" id="acSync" type="button">Sync now</button><button class="cta alt" id="acOut" type="button">Sign out</button></div>
+  <div id="acSigned" hidden><button class="cta alt" id="acSync" type="button">Sync now</button><button class="cta alt" id="acOut" type="button">Sign out</button><button class="cta alt" id="acDel" type="button" style="color:#ffb38a">Delete my account</button></div>
   <p class="note" id="acMsg"></p>
   <button class="cta alt" id="acDone" type="button">Done</button>
 </div></div>
@@ -294,11 +356,50 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   <div class="rrows" id="rrows"></div>
   <p class="rtap" id="rtap">Tap to continue</p>
 </div></div>
+<div class="scr" id="home" aria-label="Tanklet home">
+  <div class="homeIn">
+    <canvas id="homeTank" aria-hidden="true"></canvas>
+    <h1 class="logo">Tank<span>let</span></h1>
+    <p class="tag" id="homeTag">Mission 1 · Toy Room</p>
+    <button class="big" id="hPlay">Play</button>
+    <div class="rbtns">
+      <button class="rb" id="hSkins"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3" fill="#ffd34d" stroke="none"/><circle cx="10" cy="7" r="1.3" fill="#3DBCCA" stroke="none"/><circle cx="15" cy="7.5" r="1.3" fill="#ff2d95" stroke="none"/></svg></span><b>Skins</b></button>
+      <button class="rb" id="hFriend"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3.2" stroke="#ff2d95"/><circle cx="16" cy="9" r="3.2" stroke="#22d3ee"/><path d="M2.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke="#ff2d95"/><path d="M10.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke="#22d3ee"/></svg></span><b>Co-op</b></button>
+      <button class="rb" id="hSet"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="#cfe3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><b>Settings</b></button>
+      <button class="rb" id="hAcct"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="#9fe3ec" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b id="hAcctT">Account</b></button>
+    </div>
+    <p class="by">Built by O.I.M.</p>
+  </div>
+</div>
+<div class="scr" id="mapov" aria-label="Mission map">
+  <div class="mapTop">
+    <button class="icon" id="mapHome" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+    <div class="mapTitle"><b id="mapZone">Toy Room</b><small id="mapSub">Mission 1 of 100</small></div>
+    <button class="icon" id="mapPow" aria-label="Power-ups"><svg viewBox="0 0 24 24" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+    <button class="icon" id="mapSkins" aria-label="Skins and bullets"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3" fill="#ffd34d" stroke="none"/><circle cx="10" cy="7" r="1.3" fill="#3DBCCA" stroke="none"/><circle cx="15" cy="7.5" r="1.3" fill="#ff2d95" stroke="none"/></svg></button>
+  </div>
+  <div class="mapScroll" id="mapScroll"><div class="mapWorld" id="mapWorld"></div></div>
+  <div class="mapBar"><div class="mapInfo"><b id="mapPickT">Mission 1</b><span id="mapFoes"></span></div><button class="big" id="mapGo">Play</button></div>
+</div>
+<div class="ov" id="setov"><div class="card">
+  <h2>Settings</h2>
+  <label class="srow"><span>Sound effects</span><input type="range" id="stVol" min="0" max="100" step="5"></label>
+  <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
+  <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
+  <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
+  <button class="cta alt" id="stTut">Play the tutorial again</button>
+  <button class="cta alt" id="stAcct">Account</button>
+  <button class="cta" id="stDone">Done</button>
+  <p class="note">Tanklet · Built by O.I.M.</p>
+</div></div>
 <div class="ov" id="ov"><div class="card">
   <h2 id="ovt">Paused</h2><p id="ovp"></p>
   <button class="cta" id="ovA">Resume</button>
   <div class="sel"><button id="mm" aria-label="Earlier mission">−</button><span>Mission <b id="msv">1</b></span><button id="mp" aria-label="Later mission">+</button></div>
   <button class="cta alt" id="ovB">Play mission 1</button>
+  <button class="cta alt" id="ovRetry">Retry mission</button>
+  <button class="cta alt" id="ovMap">Mission map</button>
+  <button class="cta alt" id="ovHome">Home</button>
   <button class="cta alt" id="ovAcct">Sign in to save</button>
   <button class="cta alt" id="ovPow">Power-ups</button>
   <button class="cta alt" id="ovSkins">Skins &amp; bullets</button>
@@ -341,7 +442,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 <g clip-path="url(#mC)"><rect x="-40" y="60" width="22" height="130" fill="url(#mG)" transform="rotate(20 60 120)"><animateTransform attributeName="transform" type="translate" values="-30 0;190 0;190 0" keyTimes="0;.45;1" dur="2.8s" repeatCount="indefinite" additive="sum"/></rect></g>
 </svg></div>
     <p class="mtxt" id="medalTxt">Win all 100 missions from start to finish to earn the Medal of Honor.</p>
-    <div id="medalGet" hidden><img id="medalImg" alt="Your Tankie Medal of Honor"><button class="cta" id="medalDl">Download medal</button><p class="note">Or press and hold the image to save it.</p></div>
+    <div id="medalGet" hidden><img id="medalImg" alt="Your Tanklet Medal of Honor"><button class="cta" id="medalDl">Download medal</button><p class="note">Or press and hold the image to save it.</p></div>
   </div>
 </div></div>
 
@@ -384,7 +485,7 @@ const SPECS={
  p:{name:'Viper',color:'#ff5a5f',speed:88,shots:5,bounces:1,bspeed:200,cd:0.6,turn:3,noise:.05,mines:2,smart:1,aggro:1,dodge:42},
  w:{name:'Ghost',color:'#cfd8ff',speed:62,shots:5,bounces:1,bspeed:190,cd:0.6,turn:2.6,noise:.06,mines:2,invis:1,smart:1,dodge:36},
  k:{name:'Bolt',color:'#00b85c',speed:135,shots:2,bounces:0,bspeed:340,cd:0.6,turn:3.4,noise:.03,mines:2,fast:1,dodge:50,aggro:1},
- // New to Tankie: Splitter shells split in two on their first bounce, Sprayer fires a fan of three,
+ // New to Tanklet: Splitter shells split in two on their first bounce, Sprayer fires a fan of three,
  // and Blinker teleports to a new spot every few seconds.
  x:{name:'Splitter',color:'#7c4dff',speed:50,shots:1,bounces:1,bspeed:175,cd:3,turn:2,noise:.1,mines:0,dodge:28,split:1},
  f:{name:'Sprayer',color:'#e6c229',speed:45,shots:3,bounces:1,bspeed:170,cd:3.4,turn:1.9,noise:.12,mines:0,spread:1,dodge:24},
@@ -400,7 +501,7 @@ const POWERS=[
  {id:'smoke',m:50,name:'Smoke screen',desc:'A cloud of pink smoke hides you. Enemies cannot aim at you for 3 seconds.',use:'Tap the Power button. Recharges in 12 seconds.',dur:3,cd:12},
  {id:'radar',m:60,name:'Radar',desc:'Lights up every tank for 5 seconds, even invisible Ghost tanks, so you can aim at them.',use:'Tap the Power button. Recharges in 12 seconds.',dur:5,cd:12},
  {id:'freeze',m:70,name:'Freeze blast',desc:'An icy shockwave freezes every enemy near you for 3 seconds. Frozen tanks cannot move or shoot.',use:'Tap the Power button. Recharges in 14 seconds.',dur:3,cd:14,radius:190},
- {id:'decoy',m:80,name:'Decoy',desc:'Drops a fake Tankie where you stand. For 4 seconds enemies aim at the decoy instead of you.',use:'Tap the Power button. Recharges in 15 seconds.',dur:4,cd:15},
+ {id:'decoy',m:80,name:'Decoy',desc:'Drops a fake Tanklet where you stand. For 4 seconds enemies aim at the decoy instead of you.',use:'Tap the Power button. Recharges in 15 seconds.',dur:4,cd:15},
  {id:'rapid',m:90,name:'Rapid fire',desc:'For 4 seconds there is no shell limit and you fire much faster. Hold your finger on the arena to keep shooting.',use:'Tap the Power button. Recharges in 15 seconds.',dur:4,cd:15}
 ];
 const PICON={armor:'<path d="M12 2 L20 5 L20 11 C20 16 16.5 19.5 12 22 C7.5 19.5 4 16 4 11 L4 5 Z" fill="#d9e1e5" stroke="#4b555b" stroke-width="1.6"/><path d="M12 5 L17 7 L17 11 C17 14 15 16.5 12 18" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>',shield:'<circle cx="12" cy="12" r="9" fill="rgba(120,220,255,.25)" stroke="#8fe9ff" stroke-width="2"/><path d="M7 9 A6 6 0 0 1 12 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',triple:'<g stroke="#ffd38a" stroke-width="2.4" stroke-linecap="round"><path d="M4 20 L12 4"/><path d="M12 20 L12 3"/><path d="M20 20 L12 4"/></g><circle cx="12" cy="3.5" r="2" fill="#fff"/>',missile:'<path d="M4 20 L8 16 M14 4 C18 4 20 6 20 10 L11 19 L5 13 Z" fill="#ff5fa8" stroke="#6b1240" stroke-width="1.4" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.8" fill="#fff"/><path d="M5 13 L2 14 L4 16 M11 19 L10 22 L8 20" fill="#ffd38a" stroke="#c46a10" stroke-width="1"/>',smoke:'<g fill="#ffc4de" stroke="#9e0f55" stroke-width="1.2"><circle cx="8" cy="14" r="5"/><circle cx="15" cy="12" r="6"/><circle cx="12" cy="8" r="4.5"/></g>',radar:'<g fill="none" stroke="#8fe9f2" stroke-width="1.8"><circle cx="12" cy="12" r="9" opacity=".5"/><circle cx="12" cy="12" r="5.5" opacity=".75"/></g><path d="M12 12 L19 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="15" r="1.8" fill="#ff5fa8"/>',freeze:'<g stroke="#bff3ff" stroke-width="2" stroke-linecap="round"><path d="M12 2 V22 M3.3 7 L20.7 17 M20.7 7 L3.3 17"/><path d="M9 4 L12 6.5 L15 4 M9 20 L12 17.5 L15 20" fill="none"/></g>',decoy:'<rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="#ff8cc6" stroke-width="2" stroke-dasharray="3 2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="none" stroke="#ff8cc6" stroke-width="1.6"/><text x="12" y="14.2" font-size="6" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">?</text>',rapid:'<path d="M13 2 L5 13 H11 L9 22 L19 9 H13 Z" fill="#ffd38a" stroke="#8a560f" stroke-width="1.3" stroke-linejoin="round"/>'};
@@ -409,10 +510,10 @@ const havePowers=()=>POWERS.filter(p=>p.m<=mission);
 const activePowers=()=>havePowers().filter(p=>!p.passive);
 let decoy=null,powSel='';try{powSel=localStorage.getItem('treads.pow')||''}catch(e){}
 function curPower(){const a=activePowers();if(!a.length)return null;return a.find(p=>p.id===powSel)||a[a.length-1]}
-// Skins: pink Tankie is free. The rest are a secret bank: they never show up until a code unlocks them,
+// Skins: pink Tanklet is free. The rest are a secret bank: they never show up until a code unlocks them,
 // and unlocked skins are saved on the phone. Codes are checked (one use each) by Supabase.
 const SKINS=[
- {id:'tankie',name:'Tankie',body:'#ff2d95',tur:'#ff6db3',bow:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8']},
+ {id:'tankie',name:'Tanklet',body:'#ff2d95',tur:'#ff6db3',bow:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8']},
  {id:'galaxy',name:'Galaxy',body:'#3a1d7a',tur:'#5a35b0',bow:['#2a1250','#b89bff','#d6c6ff','#8f6bff'],pat:'stars'},
  {id:'camo',name:'Camo',body:'#5f6b3a',tur:'#7a8650',bow:['#3d3a22','#c9b98a','#ddd0a4','#a8955c'],pat:'camo'},
  {id:'gold',name:'Gold',body:'#c9961a',tur:'#e8b931',bow:['#7a5a00','#fff6d6','#ffffff','#ffe07a'],pat:'metal',tp:'metal',m:['#7d5700','#e9b730','#fff3b8','#b88410','#fff8dc']},
@@ -531,7 +632,7 @@ const pon=(id,t=P)=>!!(t&&t.pw&&(t.pw.t[id]||0)>0);
 let P2=null,lives2=3,coop=false,medalCoop='';try{medalCoop=localStorage.getItem('treads.medalCoop')||''}catch(e){}
 const players=()=>[P,P2].filter(Boolean);
 const radarOn=()=>players().some(p=>pon('radar',p));
-// Each phone sees itself as pink Tankie and its partner as cyan Tankie.
+// Each phone sees itself as pink Tanklet and its partner as cyan Tanklet.
 const tcol=t=>t.isP?(t===P||t.decoyDraw?mySkin().body:'#22d3ee'):t.s.color;
 let NOEMIT=0;
 const ENEMY_SPEED=.7; // overall enemy driving speed (1 = original)
@@ -674,12 +775,12 @@ function lifeBurst(el,n=34){const r=el.getBoundingClientRect(),cx=r.left+r.width
   for(let k=0;k<n;k++){const d=document.createElement('i');d.className='lspark';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=['#ff2d95','#ffc4de','#ffffff','#ffd38a'][k%4];o.appendChild(d);
     const a=Math.random()*6.28,dist=(n>20?120:50)+Math.random()*(n>20?160:60);
     d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist}px)) scale(.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.15,.8,.3,1)'}).finished.then(()=>d.remove()).catch(()=>d.remove())}}
-function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function buzz(ms){if(typeof settings!=='undefined'&&!settings.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 // Funeral music after your tank is destroyed (death.mp3 sits next to this page).
 const dirge={buf:null,src:null,g:null,loading:false};
 function dirgeLoad(){if(dirge.buf||dirge.loading)return;const a=ensureAc();if(!a)return;dirge.loading=true;
   fetch('death.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{dirge.buf=b}).catch(()=>{dirge.loading=false})}
-function dirgePlay(){const a=A();if(!a||!dirge.buf)return;dirgeStop(0);const s=a.createBufferSource(),g=a.createGain();s.buffer=dirge.buf;g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.85,a.currentTime+.6);s.connect(g).connect(master);s.start(a.currentTime+.5);dirge.src=s;dirge.g=g}
+function dirgePlay(){const a=A();if(!a||!dirge.buf)return;dirgeStop(0);const s=a.createBufferSource(),g=a.createGain();s.buffer=dirge.buf;g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.85*((typeof settings!=='undefined'?settings.mus:85)/85),a.currentTime+.6);s.connect(g).connect(master);s.start(a.currentTime+.5);dirge.src=s;dirge.g=g}
 function dirgeStop(fade=1){if(!dirge.src||!ac)return;const s=dirge.src,g=dirge.g,t=ac.currentTime;dirge.src=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);s.stop(t+fade+.05)}catch(e){}}
 addEventListener('pointerdown',dirgeLoad,{once:true});
 // Light rumble when your tank is destroyed. Android uses vibrate; iPhone Safari has no vibrate,
@@ -1013,9 +1114,9 @@ function step(dt){
         if(mission===19)unlocked=true;
         if(mission>=100&&mission+1>endBest){endBest=mission+1;try{localStorage.setItem('treads.endBest',endBest)}catch(e){}}
         if(mission===99){best=99;const md=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});if(runOk){if(coop){if(!medalCoop)medalCoop=md}else if(!medalDate)medalDate=md}save();emit({e:'vic',ok:runOk?1:0,d:md});showOv('victory');return}
-        if((mission+1)%5===0){phase='bonus';const go=()=>{mission++;best=Math.max(best,mission);loadMission()},np=POWERS.find(p=>p.m===mission+1);
+        if((mission+1)%5===0){phase='bonus';const go=()=>advance(),np=POWERS.find(p=>p.m===mission+1);
           lifeScreen(()=>{if(np){phase='bonus';powerScreen(np,go)}else go()});return}
-        mission++;best=Math.max(best,mission);loadMission()}
+        advance()}
       else if(coop){hud(true);if(lives<=0&&lives2<=0){gameOver();dirgePlay()}else loadMission(true)}
       else{lives--;hud();if(lives<=0){gameOver();dirgePlay()}else loadMission(true)}}}
   }
@@ -1030,7 +1131,7 @@ function drawBlock(c,r,ch){
     for(let k=0;k<6;k++){const hx=((c*7+r*13+k*11)%30)+5,hy=((c*5+r*3+k*17)%22)+4;ctx.fillRect(x+hx,y+hy,2,2)}
     ctx.strokeStyle='rgba(90,50,15,.5)';ctx.strokeRect(x+3.5,y+3.5,T-7,T-15)}
 }
-// Tankie's bow (two rounded loops, square knot, notched tails), shared by the game and the icons.
+// Tanklet's bow (two rounded loops, square knot, notched tails), shared by the game and the icons.
 const BOW={loops:'M-4 -3 C-9 -10 -19 -14 -21 -9 C-23 -4 -22 4 -18 6 C-13 8 -8 4 -4 3 Z M4 -3 C9 -10 19 -14 21 -9 C23 -4 22 4 18 6 C13 8 8 4 4 3 Z',tails:'M-2.5 3 L-16.5 23 L-11 19.5 L-6.5 25.5 L2 4 Z M2.5 3 L16.5 23 L11 19.5 L6.5 25.5 L-2 4 Z',knot:'M-2.5 -4.5 L2.5 -4.5 Q5 -4.5 5 -2 L5 2 Q5 4.5 2.5 4.5 L-2.5 4.5 Q-5 4.5 -5 2 L-5 -2 Q-5 -4.5 -2.5 -4.5 Z'};let bowP=null;
 const BOWPAL={pink:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8'],cyan:['#0b6b7a','#9ef0fb','#c4f7fd','#22d3ee']};BOWPAL.__defineGetter__('mine',()=>mySkin().bow);
 function drawBow(c,x,y,rot,sc,pal='pink',arr){if(!bowP&&window.Path2D)bowP={l:new Path2D(BOW.loops),t:new Path2D(BOW.tails),k:new Path2D(BOW.knot)};if(!bowP)return;const q=arr||BOWPAL[pal];
@@ -1112,6 +1213,7 @@ function hud(force){const n=enemies().length,s=mission+'|'+n+'|'+lives+'|'+lives
 function sndIcon(){$('snd').innerHTML=sound?'<svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#86a0a8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function save(){try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}cloudPush();try{if(medalCoop)localStorage.setItem('treads.medalCoop',medalCoop);localStorage.setItem('treads.kills',JSON.stringify(kills));localStorage.setItem('treads.run',runOk?'1':'0');if(medalDate)localStorage.setItem('treads.medal',medalDate);localStorage.setItem('treads.mission',mission);localStorage.setItem('treads.lives',lives);localStorage.setItem('treads.best',best);localStorage.setItem('treads.unlocked',unlocked?'1':'0');localStorage.setItem('treads.sound',sound?'1':'0')}catch(e){}}
 let ovMode='pause';
+function advance(){mission++;best=Math.max(best,mission);loadMission();save();if(!NET.mode&&mission<100&&!tut&&!/[?&]play=1/.test(location.search))showMap(true)}
 const maxSel=()=>unlocked?100:Math.min(20,best+1);
 function selUpdate(){selM=Math.max(1,Math.min(maxSel(),selM));$('msv').textContent=selM;$('ovB').textContent=`Play mission ${selM}`;$('mm').disabled=selM<=1;$('mp').disabled=selM>=maxSel();$('lockNote').textContent=unlocked?'All 100 missions unlocked':'Clear mission 20 to unlock missions 21–100'}
 function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victory'?1:mission+1;
@@ -1119,10 +1221,11 @@ function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victo
   else if(mode==='over'){$('ovt').textContent='Game over';$('ovp').textContent=`You reached mission ${mission+1}`;$('ovA').textContent='Retry mission'}
   else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=(runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.')+' Keep going: from here every map is brand new.';$('ovA').textContent='Keep going: endless missions';play('win')}
   selUpdate();
-  const p=mode==='pause';$('ovB').hidden=false;if(mode==='victory')$('ovB').textContent='Play again from mission 1';$('ovTut').hidden=!p;$('ovSkins').hidden=!p;$('ovPow').hidden=!p;$('ovAcct').hidden=!p;acctBtn();$('lockNote').hidden=!p;document.querySelector('.sel').hidden=!p;
+  const p=mode==='pause';$('ovB').hidden=p;if(mode==='victory')$('ovB').textContent='Play again from mission 1';['ovTut','ovSkins','ovPow','ovAcct','lockNote'].forEach(id=>$(id).hidden=true);acctBtn();document.querySelector('.sel').hidden=true;
+  ['ovRetry','ovMap','ovHome'].forEach(id=>$(id).hidden=!p||!!NET.mode);
   if(mode==='over')$('ovB').textContent='Start over';
-  if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
-  else if(NET.mode==='host'&&mode==='pause'){$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
+  if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;['ovRetry','ovMap','ovHome'].forEach(id=>$(id).hidden=true);$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
+  else if(NET.mode==='host'&&mode==='pause'){$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
   medalShow(mode!=='pause');o.classList.add('show')}
 let medalUrl=null;
 function medalShow(on){$('medalBox').hidden=!on;if(!on)return;
@@ -1138,19 +1241,19 @@ async function medalImage(){try{await document.fonts.load('80px "Black Ops One"'
     x.strokeStyle='rgba(217,210,180,.35)';x.lineWidth=4;x.strokeRect(40,40,1000,1270);x.lineWidth=1.5;x.strokeRect(56,56,968,1238);
     x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=40;x.shadowOffsetY=18;x.drawImage(img,540-250,150,500,708);x.shadowColor='transparent';URL.revokeObjectURL(url);
     x.textAlign='center';x.fillStyle='#ddd5b3';x.font='96px "Black Ops One",Outfit,sans-serif';x.fillText('MEDAL OF HONOR',540,990);
-    x.fillStyle='#b9b394';x.font='600 38px Outfit,system-ui,sans-serif';x.fillText(coop?'For valor in co-op across all 100 missions':'For valor across all 100 missions of Tankie',540,1065);x.fillText(coop?'of Tankie, side by side, start to finish':'from start to finish',540,1115);
+    x.fillStyle='#b9b394';x.font='600 38px Outfit,system-ui,sans-serif';x.fillText(coop?'For valor in co-op across all 100 missions':'For valor across all 100 missions of Tanklet',540,1065);x.fillText(coop?'of Tanklet, side by side, start to finish':'from start to finish',540,1115);
     x.fillStyle='#e6dfc4';x.font='34px "Black Ops One",Outfit,sans-serif';x.fillText(('Awarded '+((coop?medalCoop:medalDate)||'')).toUpperCase(),540,1200);
     x.fillStyle='rgba(221,213,179,.45)';x.font='600 26px Outfit,system-ui,sans-serif';x.fillText('Built by O.I.M.',540,1268);
     try{res(c.toDataURL('image/png'))}catch(e){res(null)}};
   img.onerror=()=>res(null);img.src=url})}
 let dlNs=null;try{window.claude?.use?.('downloads').then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
 $('medalDl').addEventListener('click',async()=>{if(!medalUrl)return;
-  if(dlNs){try{const bin=atob(medalUrl.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await dlNs.save({filename:'Tankie-Medal-of-Honor.png',data:u});return}catch(e){if(e&&e.code==='declined')return}}
-  const a=document.createElement('a');a.href=medalUrl;a.download='Tankie-Medal-of-Honor.png';document.body.appendChild(a);a.click();a.remove()});
+  if(dlNs){try{const bin=atob(medalUrl.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await dlNs.save({filename:'Tanklet-Medal-of-Honor.png',data:u});return}catch(e){if(e&&e.code==='declined')return}}
+  const a=document.createElement('a');a.href=medalUrl;a.download='Tanklet-Medal-of-Honor.png';document.body.appendChild(a);a.click();a.remove()});
 $('mm').addEventListener('click',()=>{selM--;selUpdate();sfx.tick()});
 $('mp').addEventListener('click',()=>{selM++;selUpdate();sfx.tick()});
 function hideOv(){dirgeStop(1);$('ov').classList.remove('show');paused=false;last=performance.now()}
-function togglePause(){if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
+function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
 function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><rect x="6" y="7" width="30" height="18" rx="4" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="15" y="9" width="14" height="14" rx="3" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".3"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1"/></svg>`}
 let repTimers=[],repReady=false;
 function showReport(){
@@ -1245,12 +1348,12 @@ function leaveNet(quiet){
 function onNet(ev,p){
   NET.last=performance.now();
   if(NET.mode==='host'){
-    if(ev==='hi'){if(!NET.peer){NET.peer=true;$('netov').classList.remove('show');coop=true;mission=0;lives=3;lives2=3;kills={};runOk=true;['ov','rep','lifeov','powov'].forEach(id=>$(id).classList.remove('show'));paused=false;lifeDone=null;powDone=null;dirgeStop(.3);loadMission();toast('Your partner joined! Mission 1, together.')}NET.tr.send('welcome',{v:1})}
+    if(ev==='hi'){if(!NET.peer){NET.peer=true;$('netov').classList.remove('show');coop=true;mission=0;lives=3;lives2=3;kills={};runOk=true;['ov','rep','lifeov','powov','home','mapov','setov'].forEach(id=>$(id).classList.remove('show'));homeAnim=false;paused=false;lifeDone=null;powDone=null;dirgeStop(.3);loadMission();toast('Your partner joined! Mission 1, together.')}NET.tr.send('welcome',{v:1})}
     else if(ev==='i')NET.inp=p;
     else if(ev==='a'&&P2){if(p.a==='f'){if(p.x!==null){const q=aimTarget({x:p.x,y:p.y});if(q){P2.aimA=Math.atan2(q.y-P2.y,q.x-P2.x);P2.tur=P2.aimA}}tryFire(false,P2)}else if(p.a==='b')tryBomb(P2);else if(p.a==='u')usePower(P2,p.id)}
     else if(ev==='bye'){partnerLeft()}
   }else if(NET.mode==='guest'){
-    if(ev==='welcome'||ev==='s'){if(!NET.peer){NET.peer=true;coop=true;$('netov').classList.remove('show');['ov','rep','lifeov','powov'].forEach(id=>$(id).classList.remove('show'));paused=false;toast("You're in! You're pink, your partner is cyan.")}}
+    if(ev==='welcome'||ev==='s'){if(!NET.peer){NET.peer=true;coop=true;$('netov').classList.remove('show');['ov','rep','lifeov','powov','home','mapov','setov'].forEach(id=>$(id).classList.remove('show'));homeAnim=false;paused=false;toast("You're in! You're pink, your partner is cyan.")}}
     if(ev==='s')applySnap(p);
     if(ev==='bye'){hostLeft()}
   }
@@ -1380,13 +1483,19 @@ async function acctGo(create){if(acct.busy)return;const email=$('acEmail').value
     acMsg(res==='new'?'Account ready. Your progress on this device is now saved to it.':res==='loaded'?`Welcome back! Loaded your save: mission ${mission+1}.`:'Signed in. Your progress is synced.','good');play('life')}
   catch(e){acMsg(acErr(e),'bad')}acct.busy=false}
 async function acctInit(){try{if(!localStorage.getItem('tankie.auth'))return;const sb=await getSB();const {data}=await sb.auth.getSession();if(!data.session)return;acct.user=data.session.user;acctBtn();await cloudPull()}catch(e){}}
-$('ovAcct').addEventListener('click',()=>{A();$('ov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
-$('acDone').addEventListener('click',()=>{A();$('acctov').classList.remove('show');showOv('pause')});
+$('ovAcct').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
+$('acDone').addEventListener('click',()=>{A();$('acctov').classList.remove('show');backTo()});
 $('acIn').addEventListener('click',()=>{A();acctGo(false)});
 $('acUp').addEventListener('click',()=>{A();acctGo(true)});
 $('acPw').addEventListener('keydown',e=>{if(e.key==='Enter')acctGo(false)});
 $('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const r=await cloudPull();acMsg(r==='loaded'?`Loaded your newer save: mission ${mission+1}.`:'All synced.','good')}catch(e){acMsg(acErr(e),'bad')}});
 $('acOut').addEventListener('click',async()=>{A();try{await cloudPushNow()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg('Signed out. Your progress stays saved in your account.','good')});
+let delArm=0;
+$('acDel').addEventListener('click',async()=>{A();const b=$('acDel');
+  if(Date.now()-delArm>6000){delArm=Date.now();b.textContent='Tap again to delete for good';acMsg('This deletes your account and its cloud save. Your progress on this device stays.','bad');setTimeout(()=>{if(Date.now()-delArm>=6000)b.textContent='Delete my account'},6100);return}
+  delArm=0;b.textContent='Delete my account';acMsg('Deleting…');
+  try{const sb=await getSB();const {error}=await sb.rpc('delete_my_account');if(error)throw error;try{await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg('Your account was deleted.','good')}
+  catch(e){acMsg(acErr(e),'bad')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct.user){clearTimeout(acct.pushT);cloudPushNow().catch(()=>{})}else if(!document.hidden&&acct.user&&Date.now()-acct.lastSync>60000)cloudPull().catch(()=>{})});
 setTimeout(acctInit,600);
 /* ---------- power-up list: every power shows, locked ones say when they unlock ---------- */
@@ -1399,8 +1508,118 @@ function renderPowers(){const L=$('pwList');L.innerHTML='';const act=activePower
     b.setAttribute('aria-label',p.name+(ok?'':', locked until mission '+p.m));
     if(ok&&!p.passive)b.addEventListener('click',()=>{powSel=p.id;try{localStorage.setItem('treads.pow',powSel)}catch(e){}lastPw='';cloudPush();sfx.tick();renderPowers()});
     L.appendChild(b)}}
-$('ovPow').addEventListener('click',()=>{A();$('ov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
-$('pwDone').addEventListener('click',()=>{A();$('pwlistov').classList.remove('show');showOv('pause')});
+$('ovPow').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
+$('pwDone').addEventListener('click',()=>{A();$('pwlistov').classList.remove('show');backTo()});
+
+/* ---------- home screen, mission map, settings ---------- */
+const ZONES=[
+ {n:'Toy Room',a:'#6b4530',b:'#8a5d3e',d:'blocks'},{n:'Sandbox',a:'#b98f4f',b:'#d9b673',d:'sand'},
+ {n:'Backyard',a:'#2e6b39',b:'#4d9150',d:'grass'},{n:'Puddle Park',a:'#1c5574',b:'#3b87ab',d:'puddles'},
+ {n:'Pillow Fort',a:'#47377a',b:'#6c56aa',d:'pillows'},{n:'Candy Shop',a:'#8c2c5e',b:'#c85390',d:'candy'},
+ {n:'Frozen Pond',a:'#5d98b6',b:'#b8e0f1',d:'ice'},{n:'Garage',a:'#363d44',b:'#5a646e',d:'garage'},
+ {n:'Rooftop',a:'#5f2a48',b:'#d06e3a',d:'roof'},{n:'Starlight',a:'#0a0f2c',b:'#262c62',d:'stars'}];
+const zoneOf=m=>ZONES[Math.min(9,Math.floor((Math.max(1,m)-1)/10))];
+let settings={vol:80,mus:85,vib:true,lefty:false};
+try{const v=JSON.parse(localStorage.getItem('treads.settings')||'null');if(v)settings={...settings,...v}}catch(e){}
+function applySettings(){vol=settings.vol/100;if(master)master.gain.value=vol;document.body.classList.toggle('lefty',!!settings.lefty)}
+function saveSettings(){try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
+applySettings();
+let subFrom='pause';
+function backTo(){if(subFrom==='home')showHome();else if(subFrom==='map')showMap();else showOv('pause')}
+const scrOpen=()=>$('home').classList.contains('show')||$('mapov').classList.contains('show');
+function hideScr(){$('home').classList.remove('show');$('mapov').classList.remove('show');homeAnim=false}
+
+/* home */
+let homeAnim=false;
+function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
+  const c=cv.getContext('2d'),k=mySkin(),sc=Math.min(w,h)/46;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  c.save();c.translate(w/2,h/2+Math.sin(t*2.2)*3);c.scale(sc,sc);c.rotate(-Math.PI/2+Math.sin(t*.7)*.12);
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(2,2,19,16,0,0,7);c.fill();
+  c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle='#3a464c';const off=(t*14)%5;for(let x=-16+off;x<16;x+=5){c.fillRect(x,-15,2,8);c.fillRect(x,7,2,8)}
+  c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.beginPath();c.roundRect?c.roundRect(-14,-10,28,20,4):c.rect(-14,-10,28,20);c.stroke();
+  c.rotate(Math.sin(t*1.3)*.35);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
+  c.rotate(-Math.sin(t*1.3)*.35);if(hasBow(k))drawBow(c,-13,0,Math.PI/2,.5,k.id==='tankie'?'pink':null,k.bow);c.restore()}
+function homeLoop(ts){if(!homeAnim)return;drawHomeTank(ts/1000);requestAnimationFrame(homeLoop)}
+function showHome(){['ov','setov','skinov','acctov','pwlistov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
+  const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
+  $('hAcctT').textContent=acct.user?'Signed in':'Sign in';$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)}}
+
+/* map */
+const GAP=92,TOPPAD=170,BOTPAD=110;
+let mapSel=1,mapBuilt=false,mapNodes=[],mapW=0;
+const nodeY=m=>TOPPAD+(100-m)*GAP+ (m<=100?0:0);
+const nodeX=(m,w)=>w/2+Math.sin(m*.78)*w*.3;
+function seeded(n){let a=n*9301+49297;return()=>{a=(a*9301+49297)%233280;return a/233280}}
+function zoneArt(c,z,w,h,zi){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,z.b);g.addColorStop(1,z.a);c.fillStyle=g;c.fillRect(0,0,w,h);const R=seeded(zi+1);
+  const N=Math.round(w*h/9000);c.save();
+  for(let i=0;i<N;i++){const x=R()*w,y=R()*h,s=8+R()*16;c.globalAlpha=.22+R()*.25;
+    if(z.d==='blocks'){c.fillStyle=['#ff6b6b','#ffd34d','#4dabff','#7ee07e'][i%4];c.fillRect(x,y,s,s);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x+s*.2,y+s*.2,s*.25,s*.25)}
+    else if(z.d==='sand'){c.fillStyle=i%5?'#f3dba0':'#8a6a33';c.beginPath();c.arc(x,y,s*.18,0,7);c.fill();if(i%9===0){c.strokeStyle='#7a5a2a';c.lineWidth=3;c.beginPath();c.arc(x,y,s,3.4,6);c.stroke()}}
+    else if(z.d==='grass'){c.strokeStyle=i%3?'#8fd67a':'#1f4f28';c.lineWidth=2.5;for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+k*4,y-s*.6,x+k*7,y-s)}c.stroke();if(i%11===0){c.fillStyle='#ffe066';c.beginPath();c.arc(x,y-s,4,0,7);c.fill()}}
+    else if(z.d==='puddles'){c.fillStyle='#bfefff';c.beginPath();c.ellipse(x,y,s*1.6,s*.6,0,0,7);c.fill();c.strokeStyle='#e8fbff';c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,s*.8,s*.3,0,0,7);c.stroke()}
+    else if(z.d==='pillows'){c.fillStyle=['#f3e3ff','#ffd1e6','#c9b8ff'][i%3];c.beginPath();c.roundRect?c.roundRect(x,y,s*2.2,s*1.4,s*.6):c.rect(x,y,s*2.2,s*1.4);c.fill()}
+    else if(z.d==='candy'){c.fillStyle='#fff';c.beginPath();c.arc(x,y,s*.7,0,7);c.fill();c.strokeStyle=['#ff4d8d','#4dd2ff','#ffd34d'][i%3];c.lineWidth=3;c.beginPath();c.arc(x,y,s*.45,0,4.5);c.stroke()}
+    else if(z.d==='ice'){c.strokeStyle='#ffffff';c.lineWidth=1.8;for(let k=0;k<3;k++){const a=k*Math.PI/3;c.beginPath();c.moveTo(x-Math.cos(a)*s*.5,y-Math.sin(a)*s*.5);c.lineTo(x+Math.cos(a)*s*.5,y+Math.sin(a)*s*.5);c.stroke()}}
+    else if(z.d==='garage'){c.fillStyle=i%2?'#a9b4bd':'#d9a23a';c.beginPath();c.arc(x,y,s*.5,0,7);c.fill();c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.arc(x,y,s*.2,0,7);c.fill()}
+    else if(z.d==='roof'){c.fillStyle='rgba(30,10,20,.55)';c.fillRect(x,y,s*1.6,s*.5);c.fillRect(x+s*.3,y-s*.8,s*.4,s*.8)}
+    else{c.fillStyle='#fff';c.globalAlpha=.3+R()*.6;const r=1+R()*2.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(i%13===0){c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.moveTo(x,y-6);c.lineTo(x,y+6);c.stroke()}}}
+  c.restore()}
+function meIcon(){const cv=document.createElement('canvas'),d=2;cv.width=64*d;cv.height=56*d;const c=cv.getContext('2d'),k=mySkin();c.setTransform(d*1.45,0,0,d*1.45,32*d,30*d);c.rotate(-Math.PI/2);
+  c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,18,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);turPat(c,k);if(hasBow(k))drawBow(c,-13,0,Math.PI/2,.5,k.id==='tankie'?'pink':null,k.bow);cv.id='mapMe';return cv}
+function buildMap(){const W=$('mapWorld'),w=W.clientWidth||Math.min(innerWidth,520);mapW=w;W.innerHTML='';const H=TOPPAD+99*GAP+BOTPAD;W.style.height=H+'px';
+  for(let zi=0;zi<10;zi++){const z=ZONES[zi],top=nodeY(zi*10+10)-GAP/2,bot=zi===0?H:nodeY(zi*10+1)+GAP/2,el=document.createElement('div');el.className='zone';el.style.top=(zi===9?0:top)+'px';el.style.height=(bot-(zi===9?0:top))+'px';
+    const cv=document.createElement('canvas'),hh=bot-(zi===9?0:top);cv.width=w;cv.height=hh;zoneArt(cv.getContext('2d'),z,w,hh,zi);el.appendChild(cv);const nm=document.createElement('span');nm.className='zname';nm.textContent=`${z.n} · ${zi*10+1}–${zi*10+10}`;nm.style.top=(zi===9?TOPPAD-60:12)+'px';if(zi===9)nm.style.top=(top+12)+'px';el.appendChild(nm);W.appendChild(el)}
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mapPath');svg.setAttribute('viewBox',`0 0 ${w} ${H}`);let d='';
+  for(let m=1;m<=100;m++){const x=nodeX(m,w),y=nodeY(m);d+=(m===1?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)}d+=`L${w/2} ${TOPPAD-70}`;
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f6ecd2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>`;W.appendChild(svg);
+  mapNodes=[];for(let m=1;m<=100;m++){const b=document.createElement('button');b.className='node'+(m%10===0?' boss':'');b.textContent=m;b.style.left=nodeX(m,w)+'px';b.style.top=nodeY(m)+'px';b.dataset.m=m;b.addEventListener('click',()=>mapPick(m));W.appendChild(b);mapNodes[m]=b}
+  const e=document.createElement('button');e.className='node endless';e.innerHTML='ENDLESS<br>∞';e.style.left=w/2+'px';e.style.top=(TOPPAD-70)+'px';e.addEventListener('click',()=>mapPick(101));W.appendChild(e);mapNodes[101]=e;
+  for(const p of POWERS){const g=document.createElement('div');g.className='gate';g.dataset.m=p.m;g.style.top=(nodeY(p.m)-GAP/2)+'px';g.innerHTML=`<span class="gi">${picon(p.id,22)}</span><span></span>`;W.appendChild(g)}
+  W.appendChild(meIcon());mapBuilt=true}
+const playable=m=>m===101?best>=99:m<=maxSel();
+function mapState(){for(let m=1;m<=101;m++){const b=mapNodes[m];if(!b)continue;const cur=m===101?mission>=100:m===mission+1;b.classList.toggle('cur',cur);b.classList.toggle('lock',!playable(m));b.classList.toggle('open',playable(m)&&!cur&&m>best&&m!==101);b.classList.toggle('sel',m===mapSel);b.setAttribute('aria-label',m===101?'Endless mode':`Mission ${m}`+(playable(m)?'':', locked'))}
+  document.querySelectorAll('.gate').forEach(g=>{const m=+g.dataset.m,p=POWERS.find(x=>x.m===m),got=best>=m;g.classList.toggle('got',got);g.classList.toggle('lock',!got);g.lastChild.textContent=got?p.name:`${p.name} · mission ${m}`})}
+function placeMe(m,instant){const me=$('mapMe');if(!me)return;const k=Math.min(101,m),x=k===101?mapW/2:nodeX(k,mapW),y=k===101?TOPPAD-70:nodeY(k);if(instant){me.style.transition='none';me.style.left=x+'px';me.style.top=y+'px';void me.offsetWidth;me.style.transition=''}else{me.style.left=x+'px';me.style.top=y+'px'}}
+function scrollToNode(m,smooth){const k=Math.min(101,m),y=k===101?TOPPAD-70:nodeY(k),sc=$('mapScroll');sc.scrollTo({top:Math.max(0,y-sc.clientHeight*.55),behavior:smooth?'smooth':'auto'})}
+function mapPick(m){if(!playable(m)){toast(m===101?'Beat mission 100 to unlock Endless mode':m>20&&!unlocked?'Clear mission 20 to open the rest of the map':`Clear mission ${m-1} first`);sfx.tick&&sfx.tick();return}
+  mapSel=m;sfx.tick&&sfx.tick();mapInfo();mapState()}
+function mapInfo(){const m=mapSel;if(m===101){$('mapPickT').textContent=mission>=100?`Endless mission ${mission+1}`:'Endless mode';$('mapFoes').innerHTML='<em>A brand-new random map every time</em>';$('mapGo').textContent='Play';$('mapZone').textContent='Endless';$('mapSub').textContent=endBest?`Best: mission ${endBest}`:'Every map is brand new';return}
+  const z=zoneOf(m),comp=compFor(m),cnt={};for(const ch of comp)cnt[ch]=(cnt[ch]||0)+1;
+  $('mapPickT').textContent=`Mission ${m}`;$('mapZone').textContent=z.n;$('mapSub').textContent=`${Math.min(best,100)} of 100 cleared`;
+  $('mapFoes').innerHTML=Object.keys(cnt).map(k=>tankIcon(SPECS[k].color)+(cnt[k]>1?`<em>×${cnt[k]}</em>`:'')).join('')+`<em>${comp.length} ${comp.length===1?'tank':'tanks'}</em>`;
+  $('mapGo').textContent=m===mission+1?(best>=m?'Replay':'Play'):m<=best?'Replay':'Play'}
+function showMap(advance){['ov','setov','skinov','acctov','pwlistov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
+  if(!mapBuilt||Math.abs(($('mapWorld').clientWidth||0)-mapW)>2)buildMap();else{const old=$('mapMe');if(old)old.replaceWith(meIcon())}
+  const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
+  if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)}}
+function startFromMap(){A();const m=mapSel;hideScr();
+  if(m===101){if(mission<100){newEndless();mission=100;best=Math.max(best,99)}}
+  else if(m!==mission+1){mission=m-1;lives=3;lives2=3;kills={};runOk=mission===0}
+  save();loadMission();paused=false;last=performance.now()}
+$('mapGo').addEventListener('click',startFromMap);
+$('mapHome').addEventListener('click',()=>{A();showHome()});
+$('mapPow').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
+$('mapSkins').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+addEventListener('resize',()=>{if($('mapov').classList.contains('show')&&Math.abs(($('mapWorld').clientWidth||0)-mapW)>2){buildMap();showMap()}});
+$('hPlay').addEventListener('click',()=>{A();showMap()});
+$('hSkins').addEventListener('click',()=>{A();subFrom='home';hideScr();renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+$('hFriend').addEventListener('click',()=>{A();hideScr();$('netBtn').click()});
+$('hSet').addEventListener('click',()=>{A();subFrom='home';hideScr();openSettings()});
+$('hAcct').addEventListener('click',()=>{A();subFrom='home';hideScr();acMsg('');acctView();$('acctov').classList.add('show')});
+
+/* settings */
+function openSettings(){$('stVol').value=settings.vol;$('stMus').value=settings.mus;$('stVib').checked=!!settings.vib;$('stLefty').checked=!!settings.lefty;$('ov').classList.remove('show');$('setov').classList.add('show');paused=true}
+$('stVol').addEventListener('input',e=>{settings.vol=+e.target.value;saveSettings()});
+$('stVol').addEventListener('change',()=>{if(!sound){sound=true;sndIcon();save()}play('bounce')});
+$('stMus').addEventListener('input',e=>{settings.mus=+e.target.value;saveSettings()});
+$('stVib').addEventListener('change',e=>{settings.vib=e.target.checked;saveSettings();if(settings.vib)buzz(30)});
+$('stLefty').addEventListener('change',e=>{settings.lefty=e.target.checked;saveSettings();try{fit()}catch(_){}});
+$('stTut').addEventListener('click',()=>{A();$('setov').classList.remove('show');hideScr();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();paused=false;last=performance.now()});
+$('stAcct').addEventListener('click',()=>{A();$('setov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
+$('stDone').addEventListener('click',()=>{A();$('setov').classList.remove('show');backTo()});
+$('ovRetry').addEventListener('click',()=>{A();loadMission();hideOv()});
+$('ovMap').addEventListener('click',()=>{A();$('ov').classList.remove('show');showMap()});
+$('ovHome').addEventListener('click',()=>{A();$('ov').classList.remove('show');showHome()});
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
@@ -1448,13 +1667,13 @@ async function redeemCode(){
       cloudPush();m.textContent=`Unlocked ${got.map(k=>k.name).join(' + ')}! `+(acct.user?'Saved to your account.':'Saved on this phone.');m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
   }catch(e){m.textContent="Couldn't check the code right now. Make sure you're online and playing from the GitHub Pages link.";m.classList.add('bad')}
   skBusy=false}
-$('ovSkins').addEventListener('click',()=>{A();$('ov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
-$('skDone').addEventListener('click',()=>{A();$('skinov').classList.remove('show');showOv('pause')});
+$('ovSkins').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+$('skDone').addEventListener('click',()=>{A();$('skinov').classList.remove('show');backTo()});
 $('skGo').addEventListener('click',()=>{A();redeemCode()});
 $('skIn').addEventListener('keydown',e=>{if(e.key==='Enter')redeemCode()});
 
 window.claude?.hot?.snapshot?.(()=>({mission,lives}));
-const boot=d=>{if(d&&typeof d.mission==='number'){mission=d.mission;lives=d.lives||3}sndIcon();fit();loadMission();requestAnimationFrame(frame)};
+const boot=d=>{if(d&&typeof d.mission==='number'){mission=d.mission;lives=d.lives||3}sndIcon();fit();loadMission();requestAnimationFrame(frame);if(!/[?&]play=1/.test(location.search))showHome()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

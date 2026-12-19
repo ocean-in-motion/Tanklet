@@ -1,4 +1,4 @@
-# Tankie
+# Tanklet
 
 A top-down toy tank battle game for phones, built as a single `index.html` file.
 
@@ -15,7 +15,7 @@ Built by O.I.M.
 
 ## Skins
 - **Color Wheel** is free for everyone: pick any colour and brightness in Pause > Skins.
-- Code-unlock skins: Galaxy, Camo, Gold, Silver, Copper, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe, Rubber Ducky. Paid skins have no bow; only Tankie and Color Wheel wear it.
+- Code-unlock skins: Galaxy, Camo, Gold, Silver, Copper, Peppermint, Midnight, Ocean, Hot Rod, Bubblegum, Robot, Military, Roscoe, Rubber Ducky. Paid skins have no bow; only Tanklet and Color Wheel wear it.
 
 ## Bullets
 Looks only (same size, speed and bounces). Laser, Dagger, Apple, Fireball, Bubble and Energy Can unlock with codes. Mini Duckies come in the Rubber Ducky package (skin + bullets, one code).
@@ -31,3 +31,6 @@ Pause > Sign in to save. Email + password via Supabase Auth (email confirmation 
 
 ## The enemy crew
 Pebble (mission 1), Scout (2), Zipper (4), Digger (7), Splitter (9: shells split in two on their first bounce), Blaster (11), Sprayer (13: fires a fan of three), Sniper (14), Viper (16), Blinker (18: teleports around the arena), Bolt (50) and Ghost (90: invisible). Missions 1 to 20 each have their own hand-built map.
+
+## Home, map and settings
+The game opens on a home screen (Play, Skins, Co-op, Settings, Account). Play opens a mission map: 100 stops across 10 zones (Toy Room, Sandbox, Backyard, Puddle Park, Pillow Fort, Candy Shop, Frozen Pond, Garage, Rooftop, Starlight) with power-up gates between them, then Endless at the top. After each win your tank moves to the next stop. Settings: sound and music volume, vibration, left-handed controls, tutorial, account (including Delete my account, required by Apple).

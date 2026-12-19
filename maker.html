@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Tankie code maker</title>
-<meta name="claude:search" content="A private page for the owner of the Tankie game to create unlock codes for secret tank skins. Pick skins, add who it is for, create a code, then copy, text or share it. Shows recent codes and whether they were used.">
+<title>Tanklet code maker</title>
+<meta name="claude:search" content="A private page for the owner of the Tanklet game to create unlock codes for secret tank skins. Pick skins, add who it is for, create a code, then copy, text or share it. Shows recent codes and whether they were used.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#071114;--panel:#0f1d22;--line:#1e323a;--accent:#3DBCCA;--pink:#ff2d95;--ink:#eaf6f8;--muted:#86a0a8}
@@ -43,7 +43,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 </style>
 </head>
 <body><main>
-<h1>Tank<span>ie</span> code maker</h1>
+<h1>Tank<span>let</span> code maker</h1>
 <p class="sub">Private. Pick skins or bullets, make a code, send it to whoever paid you.</p>
 
 <section id="keyBox">
@@ -89,7 +89,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 <script>
 {
 const SKINS=[
- {id:'tankie',name:'Tankie',body:'#ff2d95',tur:'#ff6db3',bow:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8']},
+ {id:'tankie',name:'Tanklet',body:'#ff2d95',tur:'#ff6db3',bow:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8']},
  {id:'galaxy',name:'Galaxy',body:'#3a1d7a',tur:'#5a35b0',bow:['#2a1250','#b89bff','#d6c6ff','#8f6bff'],pat:'stars'},
  {id:'camo',name:'Camo',body:'#5f6b3a',tur:'#7a8650',bow:['#3d3a22','#c9b98a','#ddd0a4','#a8955c'],pat:'camo'},
  {id:'gold',name:'Gold',body:'#c9961a',tur:'#e8b931',bow:['#7a5a00','#fff6d6','#ffffff','#ffe07a'],pat:'metal',tp:'metal',m:['#7d5700','#e9b730','#fff3b8','#b88410','#fff8dc']},
@@ -157,7 +157,7 @@ function turPat(c,k){if(!k.tp)return;c.save();
     c.fillStyle='#111214';c.beginPath();c.ellipse(8.2,0,1.6,2.4,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(8.5,0,.45,1,0,0,7);c.fill()}
   c.restore()}
 
-// Tankie's bow (two rounded loops, square knot, notched tails), shared by the game and the icons.
+// Tanklet's bow (two rounded loops, square knot, notched tails), shared by the game and the icons.
 const BOW={loops:'M-4 -3 C-9 -10 -19 -14 -21 -9 C-23 -4 -22 4 -18 6 C-13 8 -8 4 -4 3 Z M4 -3 C9 -10 19 -14 21 -9 C23 -4 22 4 18 6 C13 8 8 4 4 3 Z',tails:'M-2.5 3 L-16.5 23 L-11 19.5 L-6.5 25.5 L2 4 Z M2.5 3 L16.5 23 L11 19.5 L6.5 25.5 L-2 4 Z',knot:'M-2.5 -4.5 L2.5 -4.5 Q5 -4.5 5 -2 L5 2 Q5 4.5 2.5 4.5 L-2.5 4.5 Q-5 4.5 -5 2 L-5 -2 Q-5 -4.5 -2.5 -4.5 Z'};let bowP=null;
 const BOWPAL={pink:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8'],cyan:['#0b6b7a','#9ef0fb','#c4f7fd','#22d3ee']};
 function drawBow(c,x,y,rot,sc,pal='pink',arr){if(!bowP&&window.Path2D)bowP={l:new Path2D(BOW.loops),t:new Path2D(BOW.tails),k:new Path2D(BOW.knot)};if(!bowP)return;const q=arr||BOWPAL[pal];
@@ -225,7 +225,7 @@ async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Past
 async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one skin or bullet.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
   try{const ids=[...picked];const who=$('who').value.trim()||null;const uses=Math.max(1,Math.min(20,parseInt($('uses').value)||1));
     const code=await rpc('create_skin_code',{p_secret:KEY,p_skins:ids,p_note:who,p_max_uses:uses});
-    lastMsg=`Your Tankie unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins & bullets and enter the code.`;
+    lastMsg=`Your Tanklet unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins & bullets and enter the code.`;
     $('codeOut').textContent=code;$('forOut').textContent=names(ids)+(who?' · for '+who:'');$('sms').href='sms:?&body='+encodeURIComponent(lastMsg);
     $('result').hidden=false;setMsg('makeMsg','Code created.','good');setMsg('sendMsg','');$('result').scrollIntoView({behavior:'smooth',block:'start'});loadHist()}
   catch(e){setMsg('makeMsg',"Couldn't create the code: "+(e.message||'unknown error'),'bad')}
