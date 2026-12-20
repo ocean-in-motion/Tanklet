@@ -112,6 +112,36 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .zname{letter-spacing:.1em}
 .card{border-radius:18px}
 @media (hover:hover) and (pointer:fine){.stick{visibility:hidden}}
+.hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
+.hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+@keyframes spinFlake{to{transform:rotate(360deg)}}
+@media (orientation:portrait) and (max-height:700px){#homeTank{height:min(27vh,165px)!important;width:min(56vw,210px)!important}.homeIn{gap:6px!important}.logo{font-size:clamp(34px,11vw,50px)!important}.hrow{margin-top:4px}.hfrost{margin-top:2px;padding:6px 10px}.rbtns{margin-top:8px!important}.big{min-height:56px}}
+@media (max-width:360px){.hrow .hchal{padding:8px 7px!important;gap:6px!important}.hrow .hchal b{font-size:11px!important;letter-spacing:.02em!important}.hrow .hchal small{font-size:11px!important}.hrow .hchal svg{width:18px;height:18px}.hfrost b{font-size:13px}.hfrost small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hfrost span:nth-child(2){min-width:0}}
+
+.snowL{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snowL i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.7;animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translate(0,-10px)}50%{transform:translate(14px,50vh)}100%{transform:translate(-6px,105vh)}}
+.shp.pass.flash{animation:passFlash 1.2s ease-out}@keyframes passFlash{0%{box-shadow:0 0 0 0 rgba(159,227,255,.9)}100%{box-shadow:0 0 0 18px rgba(159,227,255,0)}}
+
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,340px);margin-top:12px}.hrow .hchal{width:auto;margin-top:0;padding:9px 10px;gap:8px;position:relative}
+.hrow .hchal b{font-size:13px;white-space:nowrap}.hrow .hchal small{white-space:nowrap}.big:disabled{opacity:.45;filter:saturate(.6);cursor:default}
+.hspin{border-color:#6a1a44!important;background:linear-gradient(90deg,rgba(255,45,149,.18),rgba(255,45,149,.04))!important}.hspin b{color:#ff9ccc!important}
+.hchal .dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff2d95;border:2px solid #0b1519}
+.slot{margin:12px auto 4px;width:min(100%,300px);border-radius:22px;padding:12px 12px 10px;background:linear-gradient(180deg,#ff4fa3,#b80f62);box-shadow:0 6px 0 #6d0a3a,inset 0 2px 0 rgba(255,255,255,.35)}
+.slotTop{font-family:var(--px);font-size:15px;letter-spacing:.12em;color:#fff3c2;text-shadow:0 2px 0 #6d0a3a;margin-bottom:8px}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#2a0718;border-radius:14px;padding:6px}
+.reel{height:84px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#cfd8dc,#fff 30%,#fff 70%,#cfd8dc)}
+.strip{display:flex;flex-direction:column;will-change:transform}.strip div{height:84px;display:grid;place-items:center}.strip svg{width:54px;height:54px}
+.payline{position:absolute;left:2px;right:2px;top:50%;height:2px;background:rgba(255,45,149,.55);pointer-events:none}
+.slotLights{display:flex;justify-content:space-between;padding:8px 6px 0}.slotLights i{width:10px;height:10px;border-radius:50%;background:#ffd34d;box-shadow:0 0 8px #ffd34d;opacity:.45}
+.slot.spinning .slotLights i{animation:sl .5s steps(2) infinite}.slot.spinning .slotLights i:nth-child(2n){animation-delay:.25s}
+.slot.won .slotLights i{animation:sl .18s steps(2) infinite;opacity:1}
+@keyframes sl{0%{opacity:.25}100%{opacity:1}}
+.slLeft{font-size:13px;color:var(--muted);margin:8px 0 0!important}
+.slPrizes{margin-top:14px;padding:12px;border-radius:14px;border:1px dashed #2f5866;text-align:left}.slPrizes b{font-size:14px}.slPrizes small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.slPrizes .schip svg{width:28px;height:28px}
+
 .oim{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;font:500 13px 'Space Grotesk','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:inherit;text-decoration:none;opacity:.75;transition:opacity .2s ease;padding:6px 8px}.oim:hover,.oim:focus-visible{opacity:1}.oim svg{flex-shrink:0}
 /* ---- shop, pass, friends, challenge ---- */
 .rbtns{grid-template-columns:repeat(5,1fr)!important;gap:6px!important}
@@ -348,7 +378,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .scr.show{display:flex}
 #home{align-items:center;justify-content:center;background-color:#0b1519;background-image:radial-gradient(circle,rgba(61,188,202,.4) 1.6px,transparent 2.2px),linear-gradient(rgba(61,188,202,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(61,188,202,.16) 1.5px,transparent 1.5px);background-size:200px 200px,40px 40px,40px 40px;background-position:center -1px}
 #home::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,rgba(61,188,202,.12),transparent 70%),radial-gradient(140% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
-.homeIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));width:min(100%,440px)}
+.homeIn{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));width:min(100%,440px)}
 #homeFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #homeTank{cursor:pointer;touch-action:manipulation;position:relative;z-index:4}
 #homeTank,#mapMe,#homeFx{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
@@ -489,7 +519,11 @@ body.lefty .pad{flex-direction:row-reverse}
     <h1 class="logo">Tank<span>let</span></h1>
     <p class="tag" id="homeTag">Mission 1 · Toy Room</p>
     <button class="big" id="hPlay">Play</button>
-    <button class="hchal" id="hChal"><svg viewBox="0 0 24 24" width="22" height="22" fill="#ffd34d"><path d="M7 3h10v3a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4" fill="none" stroke="#ffd34d" stroke-width="2"/><path d="M10 13h4v3h-4zM8 18h8v3H8z"/></svg><span><b>Weekly Challenge</b><small id="hChalT"></small></span><em>›</em></button>
+    <div class="hrow">
+    <button class="hchal" id="hChal"><svg viewBox="0 0 24 24" width="22" height="22" fill="#ffd34d"><path d="M7 3h10v3a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4" fill="none" stroke="#ffd34d" stroke-width="2"/><path d="M10 13h4v3h-4zM8 18h8v3H8z"/></svg><span><b>Challenge</b><small id="hChalT"></small></span></button>
+    <button class="hchal hspin" id="hSpin"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="16" height="15" rx="3" fill="#ff2d95"/><rect x="5.5" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="9.4" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="13.3" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><path d="M20 7v6" stroke="#cfe3e6" stroke-width="1.6"/><circle cx="20" cy="6" r="1.8" fill="#ffd34d"/></svg><span><b>Lucky Spin</b><small id="hSpinT"></small></span><i class="dot" id="hSpinDot" hidden></i></button>
+    </div>
+    <button class="hfrost" id="hFrost" hidden><span class="flake">❄</span><span><b>Frost Season</b><small id="hFrostT"></small></span><em>›</em></button>
     <button class="hdrop" id="hDrop" hidden>🎁 Daily supply drop: watch an ad for a free crate</button>
     <p class="hsup" id="hSup" hidden>💖 Supporter</p>
     <div class="rbtns">
@@ -540,6 +574,19 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="frlist" id="chList"></div>
   <button class="cta alt" id="chDone">Done</button>
 </div></div>
+<div class="ov" id="slotov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="slDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Lucky Spin</h2><p class="chsub">Match three to win a tank or icon prize</p>
+  <div class="slot"><div class="slotTop">★ TANKLET ★</div>
+    <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline"></div></div>
+    <div class="slotLights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p class="note" id="slMsg"></p>
+  <button class="big chgo" id="slGo">Spin</button>
+  <button class="cta adb" id="slAd" hidden>▶ Watch an ad for another spin</button>
+  <p class="slLeft" id="slLeft"></p>
+  <div class="slPrizes"><b>Prizes you can win</b><div class="sgrid" id="slPrizes"></div><small>About 1 in 14 spins wins. Spins are free and can't be bought.</small></div>
+  <button class="cta alt" id="slDone">Done</button>
+</div></div>
 <div class="ov" id="adov"><div class="card adcard">
   <p class="adtag">AD · TEST</p><h2 id="adLbl">Prize</h2>
   <div class="adbox">Your real video ad will play here in the app.</div>
@@ -552,6 +599,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
+  <label class="srow tg"><span>Season effects (snow)</span><input type="checkbox" id="stSeason"><i></i></label>
   <label class="srow tg"><span>Old screen effect</span><input type="checkbox" id="stCrt"><i></i></label>
   <button class="cta alt" id="stTut">Play the tutorial again</button>
   <button class="cta alt" id="stAcct">Account</button>
@@ -1418,7 +1466,7 @@ function draw(){
     else if(p.sh){ctx.fillStyle=p.c;partShape(ctx,p.sh,p.x,p.y,p.r*(.5+k*.5),p.rot||0)}
     else{ctx.fillStyle=p.c;if(p.sq)ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r);else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.5,p.r*(p.smoke?1:(.4+k*.6))),0,7);ctx.fill()}}}
   ctx.globalAlpha=1;ctx.restore();
-  crt();
+  if(typeof fieldSnow==='function')fieldSnow();crt();
   if(coop&&phase==='play'&&P&&!P.alive){ctx.fillStyle='rgba(6,30,36,.72)';ctx.fillRect(0,H-44,W,44);ctx.textAlign='center';ctx.fillStyle='#c4f7fd';ctx.font='700 20px Outfit,system-ui,sans-serif';ctx.fillText(lives>0?'You\'re out this mission. Cheer on your partner!':'Out of lives. Cheer on your partner!',W/2,H-15)}
   if(netPaused){ctx.fillStyle='rgba(4,14,17,.7)';ctx.fillRect(0,H/2-34,W,68);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 30px "Silkscreen",Outfit,system-ui,sans-serif';ctx.fillText('Paused by host',W/2,H/2+10)}
   if(phase==='dead'){ctx.fillStyle='rgba(60,4,20,.7)';ctx.fillRect(0,0,W,46);ctx.textAlign='center';ctx.fillStyle='#ffd1e6';ctx.font='700 28px "Silkscreen",Outfit,system-ui,sans-serif';ctx.fillText(`Hit! ${Math.max(0,Math.ceil(phaseT))}…`,W/2,32)}
@@ -1485,7 +1533,7 @@ $('medalDl').addEventListener('click',async()=>{if(!medalUrl)return;
 $('mm').addEventListener('click',()=>{selM--;selUpdate();sfx.tick()});
 $('mp').addEventListener('click',()=>{selM++;selUpdate();sfx.tick()});
 function hideOv(){dirgeStop(1);$('ov').classList.remove('show');paused=false;last=performance.now()}
-function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
+function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov','slotov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
 function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><rect x="6" y="7" width="30" height="18" rx="4" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="15" y="9" width="14" height="14" rx="3" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".3"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1"/></svg>`}
 let repTimers=[],repReady=false;
 function showReport(){
@@ -1763,7 +1811,7 @@ const ZONES=[
  {n:'Candy Shop',c:'#ff5aa9'},{n:'Frozen Pond',c:'#bfefff'},{n:'Garage',c:'#a9b4bd'},{n:'Rooftop',c:'#ff6b4a'},{n:'Starlight',c:'#8f9bff'}];
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const zoneOf=m=>ZONES[Math.min(9,Math.floor((Math.max(1,m)-1)/10))];
-let settings={vol:80,mus:85,vib:true,lefty:false,crt:false};
+let settings={vol:80,mus:85,vib:true,lefty:false,crt:false,season:true};
 try{const v=JSON.parse(localStorage.getItem('treads.settings')||'null');if(v)settings={...settings,...v}}catch(e){}
 function applySettings(){vol=settings.vol/100;if(master)master.gain.value=vol;document.body.classList.toggle('lefty',!!settings.lefty)}
 function saveSettings(){try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
@@ -1807,7 +1855,7 @@ function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelR
   c.rotate(HB.aim-body);c.translate(-HB.rec*3,0);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
   c.restore()}
 function homeLoop(ts){if(!homeAnim)return;const dt=Math.min(.05,(ts-(HB.last||ts))/1000);HB.last=ts;stepHome(dt);drawHomeTank(ts/1000);drawHomeFx();requestAnimationFrame(homeLoop)}
-function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
+function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
   const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
   if(typeof homeExtras==='function')homeExtras();$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)}}
 
@@ -1904,7 +1952,7 @@ function mapInfo(){const m=mapSel;if(m===101){$('mapPickT').textContent=mission>
   $('mapPickT').textContent=`Mission ${m}`;$('mapZone').textContent=z.n;$('mapSub').textContent=`${Math.min(best,100)} of 100 cleared`;
   $('mapFoes').innerHTML=Object.keys(cnt).map(k=>tankIcon(SPECS[k].color)+(cnt[k]>1?`<em>×${cnt[k]}</em>`:'')).join('')+`<em>${comp.length} ${comp.length===1?'tank':'tanks'}</em>`;
   $('mapGo').textContent=m===mission+1?(best>=m?'Replay':'Play'):m<=best?'Replay':'Play'}
-function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
+function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
   buildMap();
   const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
   if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)}}
@@ -1924,11 +1972,12 @@ $('hSet').addEventListener('click',()=>{A();subFrom='home';hideScr();openSetting
 // (account now opens from Settings > Account and from Friends)
 
 /* settings */
-function openSettings(){$('stVol').value=settings.vol;$('stMus').value=settings.mus;$('stVib').checked=!!settings.vib;$('stLefty').checked=!!settings.lefty;$('stCrt').checked=!!settings.crt;$('ov').classList.remove('show');$('setov').classList.add('show');paused=true}
+function openSettings(){$('stVol').value=settings.vol;$('stMus').value=settings.mus;$('stVib').checked=!!settings.vib;$('stLefty').checked=!!settings.lefty;$('stCrt').checked=!!settings.crt;$('stSeason').checked=settings.season!==false;$('ov').classList.remove('show');$('setov').classList.add('show');paused=true}
 $('stVol').addEventListener('input',e=>{settings.vol=+e.target.value;saveSettings()});
 $('stVol').addEventListener('change',()=>{if(!sound){sound=true;sndIcon();save()}play('bounce')});
 $('stMus').addEventListener('input',e=>{settings.mus=+e.target.value;saveSettings()});
 $('stVib').addEventListener('change',e=>{settings.vib=e.target.checked;saveSettings();if(settings.vib)buzz(30)});
+$('stSeason').addEventListener('change',e=>{settings.season=e.target.checked;saveSettings();if(typeof snowLayers==='function')snowLayers()});
 $('stCrt').addEventListener('change',e=>{settings.crt=e.target.checked;saveSettings()});
 $('stLefty').addEventListener('change',e=>{settings.lefty=e.target.checked;saveSettings();try{fit()}catch(_){}});
 $('stTut').addEventListener('click',()=>{A();$('setov').classList.remove('show');hideScr();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();paused=false;last=performance.now()});
@@ -2067,8 +2116,8 @@ const bundleIds=bd=>['k:'+bd.skin,'b:'+bd.bullet,'s:'+bd.sound];
 
 /* ---------- trails and explosion styles ---------- */
 const TRAILS=[{id:'classic',name:'Classic',free:1},{id:'sparkle',name:'Sparkles'},{id:'flame',name:'Flames'},{id:'heart',name:'Hearts'},
-  {id:'bubbles',name:'Bubbles',pass:'free'},{id:'snow',name:'Snowfall',pass:'premium'},{id:'champ',name:'Champion',champ:1}];
-const BOOMS=[{id:'classic',name:'Classic',free:1},{id:'confetti',name:'Confetti'},{id:'hearts',name:'Hearts'},{id:'pixel',name:'Pixels',pass:'free'},{id:'frost',name:'Frost',pass:'premium'}];
+  {id:'bubbles',name:'Bubbles',pass:'free'},{id:'snow',name:'Snowfall',pass:'premium'},{id:'champ',name:'Champion',champ:1},{id:'rainbow',name:'Rainbow',slot:1}];
+const BOOMS=[{id:'classic',name:'Classic',free:1},{id:'confetti',name:'Confetti'},{id:'hearts',name:'Hearts'},{id:'pixel',name:'Pixels',pass:'free'},{id:'frost',name:'Frost',pass:'premium'},{id:'fireworks',name:'Fireworks',slot:1}];
 const hasTrail=id=>id==='classic'||owns('trail:'+id),hasBoom=id=>id==='classic'||owns('boom:'+id);
 let trailSel=LS.get('trail','classic'),boomSel=LS.get('boom','classic');
 function trailFx(t){const id=hasTrail(trailSel)?trailSel:'classic';if(id==='classic')return;const bx=t.x-Math.cos(t.body)*14,by=t.y-Math.sin(t.body)*14,j=()=>(Math.random()-.5)*10;
@@ -2078,12 +2127,14 @@ function trailFx(t){const id=hasTrail(trailSel)?trailSel:'classic';if(id==='clas
   else if(id==='heart')P_({sh:'heart',r:3.6,c:'#ff5fa8',life:.9,max:.9});
   else if(id==='bubbles')P_({ring:1,r:5+Math.random()*4,c:'#bfefff',life:.7,max:.7});
   else if(id==='snow')P_({r:2.2+Math.random()*1.5,c:'#ffffff',life:1.1,max:1.1,vy:8});
+  else if(id==='rainbow')P_({r:3.4,c:`hsl(${(clock*240)%360},95%,62%)`,life:.9,max:.9});
   else if(id==='champ')P_({sh:'star',r:4.5,c:Math.random()<.5?'#ffd34d':'#fff3c2',rot:Math.random()*3,life:1,max:1})}
 function boomFx(x,y){const id=hasBoom(boomSel)?boomSel:'classic';if(id==='classic')return;
   const burst=(n,f)=>{for(let k=0;k<n;k++){const a=Math.random()*6.28,s=60+Math.random()*200;parts.push(Object.assign({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.1,max:1.1,r:4,g:0},f(k)))}};
   if(id==='confetti')burst(34,k=>({sq:1,r:4+Math.random()*3,c:['#ff2d95','#ffd34d','#3DBCCA','#7ee07e','#b38cff'][k%5]}));
   else if(id==='hearts')burst(18,k=>({sh:'heart',r:5+Math.random()*4,c:k%2?'#ff5fa8':'#ffc4de'}));
   else if(id==='pixel')burst(26,k=>({sq:1,r:6,c:k%3?'#3DBCCA':'#eaf6f8',life:.8,max:.8}));
+  else if(id==='fireworks'){for(let ring=0;ring<3;ring++){const hue=(Math.random()*360)|0;for(let k=0;k<14;k++){const a=k/14*6.28+ring*.3,sp=90+ring*60;parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1+ring*.15,max:1+ring*.15,sh:'star',r:3.5,c:`hsl(${hue},95%,65%)`,rot:a})}}parts.push({x,y,vx:0,vy:0,life:.5,max:.5,r:70,c:'#ffffff',ring:1})}
   else if(id==='frost'){burst(24,k=>({sh:'star',r:4+Math.random()*3,c:k%2?'#ffffff':'#9fe3ff',rot:Math.random()*3}));parts.push({x,y,vx:0,vy:0,life:.6,max:.6,r:90,c:'#bfefff',ring:1})}}
 
 /* ---------- Tanklet Pass (season 1) ---------- */
@@ -2126,8 +2177,8 @@ const SHOP_ITEMS=()=>{const L=[];const first=+LS.get('first',Date.now()),wk=Date
   L.push({id:'pass:'+PASS.id,pass:1});
   if(!owns('noads'))L.push({id:'noads',name:'No-ads rewards',price:'$2.99',desc:'Get every ad prize instantly, without watching anything. Forever.',give:['noads']});
   const missing=BUNDLES.filter(bd=>bundleIds(bd).some(i=>!have(i)));if(missing.length>1)L.push({id:'allbundles',name:'Every bundle',price:'$14.99',desc:`All ${BUNDLES.length} bundles at once. Saves you $${(BUNDLES.length*2.99-14.99).toFixed(2)}.`,give:BUNDLES.flatMap(bundleIds)});
-  for(const t of TRAILS)if(!t.free&&!t.pass&&!t.champ&&!hasTrail(t.id))L.push({id:'trail:'+t.id,small:1,name:t.name+' trail',price:'$0.99',kind:'trail',give:['trail:'+t.id]});
-  for(const b of BOOMS)if(!b.free&&!b.pass&&!hasBoom(b.id))L.push({id:'boom:'+b.id,small:1,name:b.name+' explosion',price:'$0.99',kind:'boom',give:['boom:'+b.id]});
+  for(const t of TRAILS)if(!t.free&&!t.pass&&!t.champ&&!t.slot&&!hasTrail(t.id))L.push({id:'trail:'+t.id,small:1,name:t.name+' trail',price:'$0.99',kind:'trail',give:['trail:'+t.id]});
+  for(const b of BOOMS)if(!b.free&&!b.pass&&!b.slot&&!hasBoom(b.id))L.push({id:'boom:'+b.id,small:1,name:b.name+' explosion',price:'$0.99',kind:'boom',give:['boom:'+b.id]});
   L.push({id:'tip',name:'Buy the dev a snack',price:'$0.99',desc:owns('tip')?'Thank you! Your supporter heart is on the home screen. 💖':'Say thanks and get a supporter heart on your home screen.',give:['tip'],repeat:1});
   L.push({id:'gift',name:'Gift a bundle',price:'',desc:'Buy a bundle for a friend and get a code to send them. Coming with the app.',info:1});
   return L};
@@ -2153,7 +2204,7 @@ function renderShop(){const L=$('shopList');L.innerHTML='';$('shopNote').textCon
     const b=document.createElement('button');b.className='spb';b.textContent=it.info?'Coming soon':(it.repeat&&owns(it.id)?'Tip again · ':'')+(it.info?'':it.price?'Buy · '+it.price:'Get');b.addEventListener('click',()=>{A();buy(it,b)});d.appendChild(b);L.appendChild(d)}
   if(smalls.length){const d=document.createElement('div');d.className='shp';d.innerHTML='<div class="sph"><b>Trails &amp; explosions</b><small>$0.99 each</small></div><div class="sgrid"></div>';const g=d.lastChild;
     for(const it of smalls){const b=document.createElement('button');b.className='schip';b.innerHTML=`${fxIcon(it.kind,it.id.split(':')[1])}<span></span>`;b.lastChild.textContent=it.name;b.addEventListener('click',()=>{A();if(!TEST){buy(it,b);return}if(shopArm!==it.id){shopArm=it.id;b.lastChild.textContent='Tap to test-buy';return}buy(it,b)});g.appendChild(b)}L.insertBefore(d,L.children[L.children.length-2]||null)}}
-function fxIcon(kind,id){const C={sparkle:'#fff3a0',flame:'#ff8a1f',heart:'#ff5fa8',bubbles:'#bfefff',snow:'#ffffff',champ:'#ffd34d',classic:'#86a0a8',confetti:'#ffd34d',hearts:'#ff5fa8',pixel:'#3DBCCA',frost:'#9fe3ff'}[id]||'#cfe3e6';
+function fxIcon(kind,id){if(id==='rainbow'||id==='fireworks')return `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">${id==='rainbow'?'<path d="M3 17a9 9 0 0 1 18 0" fill="none" stroke="#ff5f6d" stroke-width="2.4"/><path d="M6 17a6 6 0 0 1 12 0" fill="none" stroke="#ffd34d" stroke-width="2.4"/><path d="M9 17a3 3 0 0 1 6 0" fill="none" stroke="#4dd2ff" stroke-width="2.4"/>':'<g stroke-width="2" stroke-linecap="round"><path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="#ff5fa8"/><path d="M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8" stroke="#ffd34d"/></g>'}</svg>`;const C={sparkle:'#fff3a0',flame:'#ff8a1f',heart:'#ff5fa8',bubbles:'#bfefff',snow:'#ffffff',champ:'#ffd34d',classic:'#86a0a8',confetti:'#ffd34d',hearts:'#ff5fa8',pixel:'#3DBCCA',frost:'#9fe3ff'}[id]||'#cfe3e6';
   const shape=id==='heart'||id==='hearts'?'<path d="M12 20 C4 14 4 8 8.5 7 C10.5 6.6 11.6 7.8 12 9 C12.4 7.8 13.5 6.6 15.5 7 C20 8 20 14 12 20Z"/>':id==='pixel'||id==='confetti'?'<rect x="5" y="5" width="5" height="5"/><rect x="14" y="7" width="5" height="5"/><rect x="8" y="14" width="5" height="5"/>':id==='bubbles'?'<circle cx="9" cy="10" r="4" fill="none" stroke="'+C+'" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="none" stroke="'+C+'" stroke-width="2"/>':id==='flame'?'<path d="M12 3 C15 8 18 10 17 15 C16 19 13 21 12 21 C9 21 7 18 7 15 C7 12 9 11 10 8 C11 10 12 10 12 3Z"/>':id==='classic'?'<rect x="5" y="9" width="4" height="6" opacity=".6"/><rect x="15" y="9" width="4" height="6" opacity=".6"/>':'<path d="M12 3 L14.2 9.3 L21 9.5 L15.6 13.5 L17.6 20 L12 16.2 L6.4 20 L8.4 13.5 L3 9.5 L9.8 9.3Z"/>';
   return `<svg viewBox="0 0 24 24" width="30" height="30" fill="${C}" aria-hidden="true">${shape}</svg>`}
 
@@ -2164,7 +2215,7 @@ function renderExtras(){const L=$('bxlist');if(!L)return;
     const d=document.createElement('div');d.className='bx xbx';d.innerHTML=`<div class="bxh"></div><div class="sgrid"></div>`;d.firstChild.textContent=label;const g=d.lastChild;
     for(const it of list){const ok=hasF(it.id),b=document.createElement('button');b.className='schip'+(sel===it.id?' on':'')+(ok?'':' locked');b.innerHTML=fxIcon(kind,it.id)+'<span></span>'+(ok?'':'<i class="lk2">'+LOCK_SVG+'</i>');b.querySelector('span').textContent=it.name;
       b.setAttribute('aria-label',(ok?'Use ':'Locked: ')+it.name+(kind==='trail'?' trail':' explosion'));
-      b.addEventListener('click',()=>{A();const m=$('skMsg');if(!ok){m.className='note';m.textContent=it.champ?'Finish in the top 10 of a Weekly Challenge to earn the Champion trail.':it.pass?`Unlocks in the Tanklet Pass (${it.pass==='free'?'free':'premium'} track). Clear missions to climb tiers.`:`${it.name} is in the Shop.`;sfx.tick();return}
+      b.addEventListener('click',()=>{A();const m=$('skMsg');if(!ok){m.className='note';m.textContent=it.slot?`Win the ${it.name} ${kind==='trail'?'trail':'explosion'} from the Lucky Spin on the home screen.`:it.champ?'Finish in the top 10 of a Weekly Challenge to earn the Champion trail.':it.pass?`Unlocks in the Tanklet Pass (${it.pass==='free'?'free':'premium'} track). Clear missions to climb tiers.`:`${it.name} is in the Shop.`;sfx.tick();return}
         if(kind==='trail'){trailSel=it.id;LS.set('trail',it.id)}else{boomSel=it.id;LS.set('boom',it.id)}cloudPush();sfx.tick();renderSkins()});g.appendChild(b)}
     L.appendChild(d)}}
 
@@ -2181,7 +2232,11 @@ const EMBLEMS={none:'',star:'<path d="M12 3 L14.2 9.3 L21 9.5 L15.6 13.5 L17.6 2
   bolt:'<path d="M13 2 L5 13 H11 L10 22 L19 10 H13Z"/>',crown:'<path d="M3 8 L7 12 L12 5 L17 12 L21 8 L19 19 H5Z"/>',flower:'<circle cx="12" cy="6.5" r="3.4"/><circle cx="17.2" cy="10.3" r="3.4"/><circle cx="15.2" cy="16.5" r="3.4"/><circle cx="8.8" cy="16.5" r="3.4"/><circle cx="6.8" cy="10.3" r="3.4"/><circle cx="12" cy="12" r="2.6" fill="#ffd34d"/>',
   paw:'<ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="6.5" cy="9.5" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="17.5" cy="9.5" r="2.2"/>',
   snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'};
-const embOk=e=>e!=='snow'||owns('emb:snow');
+Object.assign(EMBLEMS,{cherry:'<circle cx="8" cy="16" r="4.5" fill="#ff4d6d"/><circle cx="16" cy="17" r="4.5" fill="#ff4d6d"/><path d="M8 12 C9 7 12 4 17 3 M16 13 C15 9 15 6 17 3" fill="none" stroke="#7ee07e" stroke-width="1.8"/>',
+  seven:'<path d="M5 4h14v3l-7 14H8l7-14H5z"/>',clover:'<circle cx="9" cy="9" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="9" cy="15" r="3.6"/><circle cx="15" cy="15" r="3.6"/><path d="M12 13l3 8" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  diamond:'<path d="M7 4h10l4 5-9 12L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 9v12" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'});
+const EMB_LOCK={snow:'The Snowflake badge is a Tanklet Pass reward.',cherry:'Win the Cherry badge from the Lucky Spin.',seven:'Win the Lucky 7 badge from the Lucky Spin.',clover:'Win the Clover badge from the Lucky Spin.',diamond:'Win the Diamond badge from the Lucky Spin.'};
+const embOk=e=>!EMB_LOCK[e]||owns('emb:'+e);
 let myIcon=LS.get('icon','tankie|teal|star');
 function iconParts(ic){const [k,bg,em]=String(ic||'tankie|teal|star').split('|');return {k:SKINS.some(s=>s.id===k)?k:'tankie',bg:ICON_BG[bg]?bg:'teal',em:EMBLEMS[em]!=null?em:'star'}}
 function avatar(ic,size=44){const p=iconParts(ic),d=document.createElement('span');d.className='av';d.style.width=d.style.height=size+'px';d.style.background=`radial-gradient(circle at 35% 30%,${shadeC(ICON_BG[p.bg],.25)},${ICON_BG[p.bg]} 60%,${shadeC(ICON_BG[p.bg],-.35)})`;
@@ -2239,7 +2294,7 @@ function iconEditor(box){const p=iconParts(myIcon);let sel={...p};
     b.addEventListener('click',()=>{A();if(it.lock){toast(it.lock);return}sel[key]=it.id;mk(row,items,key,render);prev()});R.appendChild(b)}};
   mk('#icK',ownedSkins.filter(k=>k!=='custom').map(id=>({id,label:(SKINS.find(s=>s.id===id)||{}).name})),'k',(b,it)=>{const c=document.createElement('canvas');b.appendChild(c);skinPreview(c,SKINS.find(s=>s.id===it.id))});
   mk('#icB',Object.keys(ICON_BG).map(id=>({id,label:id})),'bg',(b,it)=>{b.classList.add('sw');b.style.background=ICON_BG[it.id]});
-  mk('#icE',Object.keys(EMBLEMS).map(id=>({id,label:id==='none'?'No badge':id,lock:embOk(id)?'':'The Snowflake badge is a Tanklet Pass reward.'})),'em',(b,it)=>{b.innerHTML=it.id==='none'?'<span style="font-size:12px">None</span>':`<svg viewBox="0 0 24 24" width="22" height="22" fill="#eaf6f8">${EMBLEMS[it.id].replace('stroke="#fff"','stroke="#eaf6f8"')}</svg>`});
+  mk('#icE',Object.keys(EMBLEMS).map(id=>({id,label:id==='none'?'No badge':id,lock:embOk(id)?'':EMB_LOCK[id]})),'em',(b,it)=>{b.innerHTML=it.id==='none'?'<span style="font-size:12px">None</span>':`<svg viewBox="0 0 24 24" width="22" height="22" fill="#eaf6f8">${EMBLEMS[it.id].replace('stroke="#fff"','stroke="#eaf6f8"')}</svg>`});
   prev();
   box.querySelector('#frNameGo').addEventListener('click',async()=>{A();const m=$('frMsg');try{const n=await rpcSB('tk_set_name',{p_name:box.querySelector('#frName').value});me.name=n;$('frBody').querySelector('.frname').textContent=n;m.className='note good';m.textContent='Name saved!'}catch(e){m.className='note bad';m.textContent=errText(e)}});
   box.querySelector('#icSave').addEventListener('click',async()=>{A();const ic=`${sel.k}|${sel.bg}|${sel.em}`,m=$('frMsg');try{await rpcSB('tk_set_icon',{p_icon:ic});myIcon=ic;LS.set('icon',ic);m.className='note good';m.textContent='Icon saved! Your friends will see it.';renderFriends()}catch(e){m.className='note bad';m.textContent=errText(e)}})}
@@ -2297,6 +2352,76 @@ const _lt2=lockedTap;lockedTap=function(k,isBul){if(k&&(k.id==='frosty'||k.id===
 setInterval(()=>{if(chal&&!paused&&phase==='play'){const h=$('hm');if(h)h.textContent=fmtT(chal.t*1000)}},100);
 // friends features start once the player is signed in
 setInterval(()=>{if(acct.user&&!me)socialBoot()},4000);
+
+
+/* ---------- Lucky Spin (daily slot machine) ---------- */
+const SLOT_ODDS=1/14,SLOT_ADS=3,CELL=84;
+const SLOT_PRIZES=[{id:'trail:rainbow',kind:'trail',k:'rainbow',name:'Rainbow trail'},{id:'boom:fireworks',kind:'boom',k:'fireworks',name:'Fireworks explosion'},
+  {id:'emb:cherry',kind:'emb',k:'cherry',name:'Cherry badge'},{id:'emb:seven',kind:'emb',k:'seven',name:'Lucky 7 badge'},{id:'emb:clover',kind:'emb',k:'clover',name:'Clover badge'},{id:'emb:diamond',kind:'emb',k:'diamond',name:'Diamond badge'},
+  {id:'trail:sparkle',kind:'trail',k:'sparkle',name:'Sparkles trail'},{id:'trail:flame',kind:'trail',k:'flame',name:'Flames trail'},{id:'trail:heart',kind:'trail',k:'heart',name:'Hearts trail'},
+  {id:'boom:confetti',kind:'boom',k:'confetti',name:'Confetti explosion'},{id:'boom:hearts',kind:'boom',k:'hearts',name:'Hearts explosion'}];
+const SYM={tank:'<rect x="3" y="6" width="18" height="12" rx="3" fill="#ff2d95"/><rect x="2" y="4" width="20" height="3" rx="1.5" fill="#1b2226"/><rect x="2" y="17" width="20" height="3" rx="1.5" fill="#1b2226"/><rect x="8" y="8" width="8" height="8" rx="2" fill="#ff8cc4"/><rect x="14" y="10.5" width="8" height="3" rx="1" fill="#c41a72"/>',
+  cherry:EMBLEMS.cherry,seven:'<path d="M5 4h14v3l-7 14H8l7-14H5z" fill="#e0453a" stroke="#7a1a12" stroke-width="1"/>',star:'<path d="M12 3 L14.2 9.3 L21 9.5 L15.6 13.5 L17.6 20 L12 16.2 L6.4 20 L8.4 13.5 L3 9.5 L9.8 9.3Z" fill="#ffd34d" stroke="#b8860b" stroke-width="1"/>',
+  heart:'<path d="M12 20 C4 14 4 8 8.5 7 C10.5 6.6 11.6 7.8 12 9 C12.4 7.8 13.5 6.6 15.5 7 C20 8 20 14 12 20Z" fill="#ff5fa8" stroke="#9e0f55" stroke-width="1"/>',
+  diamond:'<path d="M7 4h10l4 5-9 12L3 9z" fill="#4dd2ff" stroke="#0b6b7a" stroke-width="1"/><path d="M3 9h18M9 4l3 5 3-5" fill="none" stroke="#0b6b7a" stroke-width=".8"/>'};
+const SYMS=Object.keys(SYM);
+const symSVG=k=>`<svg viewBox="0 0 24 24">${SYM[k]}</svg>`;
+function slotDay(){const v=LS.json('slot',{d:'',free:false,ads:0});return v.d===today()?v:{d:today(),free:false,ads:0}}
+function slotSave(v){LS.put('slot',v)}
+const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay().ads);
+let slotBusy=false,slotCredit=0;
+function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft');
+  go.disabled=slotBusy||!(free||slotCredit>0);go.textContent=free?'Free spin':slotCredit>0?'Spin':'Spin';
+  const canAd=(TEST||owns('noads'))&&!free&&slotCredit<=0&&slotAdsLeft()>0&&!slotBusy;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus spin (${slotAdsLeft()} left today)`:`▶ Watch an ad for another spin (${slotAdsLeft()} left)`;
+  left.textContent=free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(TEST||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
+  homeSpin()}
+function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free spin':(TEST||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
+function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_PRIZES){const b=document.createElement('div');b.className='schip'+(have(p.id)?' on':'');
+  b.innerHTML=(p.kind==='emb'?`<svg viewBox="0 0 24 24" width="28" height="28" fill="#eaf6f8">${EMBLEMS[p.k]}</svg>`:fxIcon(p.kind,p.k))+'<span></span>';b.querySelector('span').textContent=have(p.id)?'Owned':p.name;b.title=p.name;g.appendChild(b)}}
+function slotFill(strip,final,n){const cells=[];for(let i=0;i<n;i++)cells.push(SYMS[Math.random()*SYMS.length|0]);cells.push(final);strip.innerHTML=cells.map(k=>`<div>${symSVG(k)}</div>`).join('');return cells.length}
+function slotIdle(){document.querySelectorAll('#slotov .strip').forEach((st,i)=>{st.style.transition='none';st.style.transform='none';st.innerHTML=`<div>${symSVG(SYMS[(i*2+1)%SYMS.length])}</div>`})}
+function openSlot(){hideScr();subFrom='home';$('slMsg').textContent='';$('slMsg').className='note';$('slotov').classList.add('show');document.querySelector('.slot').classList.remove('won','spinning');if(!slotBusy)slotIdle();slotPrizes();slotUI()}
+function slotSpin(){if(slotBusy)return;const v=slotDay();if(!v.free){v.free=true}else if(slotCredit>0){slotCredit--}else return;slotSave(v);
+  slotBusy=true;const machine=document.querySelector('.slot');machine.classList.remove('won');machine.classList.add('spinning');$('slMsg').textContent='';slotUI();
+  const win=Math.random()<SLOT_ODDS;let res;
+  if(win){const k=SYMS[Math.random()*SYMS.length|0];res=[k,k,k]}
+  else{do{res=[0,1,2].map(()=>SYMS[Math.random()*SYMS.length|0]);if(Math.random()<.35)res[1]=res[0]}while(res[0]===res[1]&&res[1]===res[2])}
+  const strips=[...document.querySelectorAll('#slotov .strip')];let done=0;
+  strips.forEach((st,i)=>{const n=slotFill(st,res[i],18+i*6);st.style.transition='none';st.style.transform='translateY(0)';void st.offsetHeight;
+    const dur=1.3+i*.55;st.style.transition=`transform ${dur}s cubic-bezier(.12,.62,.18,1)`;st.style.transform=`translateY(${-(n-1)*CELL}px)`;
+    let ticks=0;const tk=setInterval(()=>{if(++ticks>dur*9){clearInterval(tk);return}sfx.tick&&sfx.tick()},110);
+    setTimeout(()=>{clearInterval(tk);buzz(12);play('thud',.35);if(++done===3)slotDone(win)},dur*1000+40)})}
+function slotDone(win){slotBusy=false;const machine=document.querySelector('.slot'),m=$('slMsg');machine.classList.remove('spinning');
+  if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
+    if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Customize.'}`}
+    else{addPass(3);m.className='note good';m.textContent='JACKPOT! You already own every prize, so here are 3 Tanklet Pass points.'}slotPrizes()}
+  else{const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);m.className='note';m.textContent=r[0]===r[1]||r[1]===r[2]?'So close! Two out of three.':'No match this time.'}
+  slotUI()}
+$('hSpin').addEventListener('click',()=>{A();openSlot()});
+$('slGo').addEventListener('click',()=>{A();slotSpin()});
+$('slAd').addEventListener('click',()=>{A();const go=()=>{const v=slotDay();v.ads++;slotSave(v);slotCredit++;openSlot();slotSpin()};
+  if(owns('noads')){go();return}adWatch('Bonus spin',()=>{$('slotov').classList.add('show');go()})});
+$('slDone').addEventListener('click',()=>{A();if(slotBusy)return;$('slotov').classList.remove('show');backTo()});
+const _he=homeExtras;homeExtras=function(){_he();homeSpin()};
+SAVE_KEYS.push('slot');
+
+
+/* ---------- Frost Season: banner, snowfall on home + map, light snow on the battlefield ---------- */
+const seasonOn=()=>passOn()&&settings.season!==false;
+function snowLayers(){for(const id of ['home','mapov']){const el=$(id);if(!el)continue;let L=el.querySelector(':scope > .snowL');
+    if(!seasonOn()){if(L)L.remove();continue}if(L)continue;L=document.createElement('div');L.className='snowL';L.setAttribute('aria-hidden','true');
+    for(let i=0;i<34;i++){const f=document.createElement('i'),sz=2+Math.random()*3.5;f.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.35+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;L.appendChild(f)}
+    el.insertBefore(L,el.firstChild)}}
+let flakes=null,flakeT=0;
+function fieldSnow(){if(!seasonOn())return;if(!flakes){flakes=[];for(let i=0;i<28;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.6,v:12+Math.random()*16,w:Math.random()*6.28})}
+  const dt=Math.min(.05,Math.max(0,clock-flakeT));flakeT=clock;ctx.save();ctx.fillStyle='#ffffff';
+  for(const f of flakes){if(!paused){f.y+=f.v*dt;f.x+=Math.sin(clock*.8+f.w)*6*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
+  ctx.restore()}
+function frostBanner(){const b=$('hFrost');if(!b)return;b.hidden=!passOn();if(!passOn())return;const ends=Math.max(0,Math.ceil((new Date(PASS.ends+'T23:59:59')-Date.now())/864e5)),t=passTier();
+  $('hFrostT').textContent=`Tanklet Pass · tier ${t}/${PASS.tiers.length} · ${ends} days left`}
+$('hFrost').addEventListener('click',()=>{A();subFrom='home';hideScr();shopArm='';renderShop();$('shopov').classList.add('show');setTimeout(()=>{const c=document.querySelector('#shopov .shp.pass');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash')}},120)});
+const _he2=homeExtras;homeExtras=function(){_he2();frostBanner();snowLayers()};
+snowLayers();
 
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
