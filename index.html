@@ -2475,14 +2475,14 @@ const SYM={tank:'<rect x="3" y="6" width="18" height="12" rx="3" fill="#ff2d95"/
   diamond:'<path d="M7 4h10l4 5-9 12L3 9z" fill="#4dd2ff" stroke="#0b6b7a" stroke-width="1"/><path d="M3 9h18M9 4l3 5 3-5" fill="none" stroke="#0b6b7a" stroke-width=".8"/>'};
 const SYMS=Object.keys(SYM);
 const symSVG=k=>`<svg viewBox="0 0 24 24">${SYM[k]}</svg>`;
-function slotDay(){const v=LS.json('slot',{d:'',free:false,ads:0});return v.d===today()?v:{d:today(),free:false,ads:0}}
+function slotDay(){if(owns('test:spins'))return {d:today(),free:false,ads:0};const v=LS.json('slot',{d:'',free:false,ads:0});return v.d===today()?v:{d:today(),free:false,ads:0}}
 function slotSave(v){LS.put('slot',v)}
 const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay().ads);
 let slotBusy=false,slotCredit=0;
 function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft');
   go.disabled=slotBusy||!(free||slotCredit>0);go.textContent=slotBusy?'Spinning…':free?'Free spin':slotCredit>0?'Bonus spin':'No spins left';
   const canAd=(TEST||owns('noads'))&&!free&&slotCredit<=0&&slotAdsLeft()>0&&!slotBusy;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus spin (${slotAdsLeft()} left today)`:`▶ Watch an ad for another spin (${slotAdsLeft()} left)`;
-  left.textContent=free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(TEST||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
+  left.textContent=owns('test:spins')?'Tester: unlimited spins are on.':free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(TEST||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
   homeSpin()}
 function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free spin':(TEST||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
 function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_PRIZES){const b=document.createElement('div');b.className='schip'+(have(p.id)?' on':'');
@@ -2834,8 +2834,8 @@ const _as4=applySave;applySave=function(d){_as4(d);STARS=LS.json('stars',{});STA
 
 
 /* ---------- codes can unlock any prize ---------- */
-function isPrizeId(id){return /^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||['starter','noads','tip'].includes(id)}
-function prizeName(id){if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
+function isPrizeId(id){return id==='test:spins'||/^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||['starter','noads','tip'].includes(id)}
+function prizeName(id){if(id==='test:spins')return 'unlimited Lucky Spins (tester)';if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
 
 /* ================= Decor sets (Lucky Spin only) ================= */
 const DSETS=[['arcade','Arcade'],['cabin','Cozy Cabin'],['space','Space'],['candy','Candy'],['sea','Under the Sea'],['jungle','Jungle']];
