@@ -64,3 +64,8 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - Needs: Gas (gas pump mini-game, 1 T Buck), Rest (sleep on the bed, keeps going while the app is closed) and Condition (workbench repair puzzle: wires, then gears, random every time).
 - Needs never hurt you in battle. A happy tank (all needs over 60%) earns 3 T Bucks a day.
 - Shop: furniture, furniture skins, floors and walls. All Garage decor and Lucky Spin sets work as furniture.
+
+## Map Maker (Dec 2026)
+- Mini Games › Map Maker: paint walls, crates and holes, place your start and up to 10 enemies (bosses you've beaten too).
+- Beat your own map once to unlock sharing. Send it to a friend (shows in their 🔔 inbox and "From friends"), or share a link.
+- Custom maps are one-life runs and don't give stars or pass points. Upgrades now live on the mission map (cyan star button).

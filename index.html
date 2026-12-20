@@ -116,6 +116,19 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+.hsupb .shx{display:grid;place-items:center}#hSupIc{display:grid;place-items:center;line-height:0}#hSupIc svg{display:block}
+.mupg{position:relative}.mupg svg{width:22px;height:22px}.mupgn{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#22d3ee;color:#062a30;font:800 11px/18px Outfit,sans-serif}
+.mmtabs{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+.mmcard{display:flex;gap:10px;align-items:center;padding:10px;margin:8px 0;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(61,188,202,.18);text-align:left}
+.mmth{flex:none;border-radius:8px;width:120px;height:auto}.mmi{flex:1;min-width:0}.mmi b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mmi small{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.mmb{display:flex;flex-wrap:wrap;gap:5px}.mmb button{padding:6px 10px;border-radius:9px;border:1.5px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 12.5px Outfit,sans-serif;cursor:pointer}.mmb button.hot{background:#ff2d95;border-color:#ff2d95;color:#fff}
+.mmpick{display:flex;flex-direction:column;gap:6px;margin-top:8px}.mmfr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:2px solid #24414c;background:#0f1f26;color:#eaf6f8;font:700 15px Outfit,sans-serif;cursor:pointer;text-align:left}
+#mmed{background:#081114}#mmName{flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:2px solid #2a5260;background:#0b1519;color:#eaf6f8;font:700 16px Outfit,sans-serif}.mmcount{flex:none;color:var(--muted);font-size:12px}
+#mmcv{flex:1;min-height:0;width:100%;touch-action:none;display:block}
+.mmtools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px 10px}.mmtool{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 13px Outfit,sans-serif;cursor:pointer}.mmtool i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.3)}.mmtool.on{border-color:#ff2d95;background:rgba(255,45,149,.18);color:#fff}
+.mmens{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;scrollbar-width:none}.mmen{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border-radius:10px;border:2px solid #24414c;background:#0f1f26;color:#cfe3e6;font:600 10.5px Outfit,sans-serif;cursor:pointer;width:74px}.mmen svg{width:34px;height:24px}.mmen.on{border-color:#ffd34d}
+.mmact{display:flex;gap:8px;padding:4px 12px calc(env(safe-area-inset-bottom) + 10px)}.mmact .cta{margin:0!important;flex:1}
+
 @media (orientation:landscape) and (max-height:520px){
  #gar2 .g2top{padding-top:6px}#gar2 .g2tools{position:absolute;top:6px;left:220px;right:110px;padding:0}
  #gar2 .g2bot{position:absolute;left:0;right:0;bottom:0;pointer-events:none;justify-content:space-between;padding:0 14px 10px}#gar2 .g2bot>*{pointer-events:auto}#gar2 .g2hint{display:none}
@@ -644,6 +657,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="mapTop">
     <button class="icon" id="mapHome" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
     <div class="mapTitle"><b id="mapZone">Toy Room</b><small id="mapSub">Mission 1 of 100</small></div>
+    <button class="icon mupg" id="mapUpg" aria-label="Upgrades"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" fill="#22d3ee"><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="3" height="2"/><rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="2"/><rect x="1" y="7" width="3" height="1"/><rect x="5" y="7" width="3" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="6" y="8" width="2" height="1"/></svg><b class="mupgn" id="mapUpgN" hidden></b></button>
     <button class="icon" id="mapPow" aria-label="Power-ups"><svg viewBox="0 0 24 24" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
     <button class="icon" id="mapSkins" aria-label="Skins and bullets"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3" fill="#ffd34d" stroke="none"/><circle cx="10" cy="7" r="1.3" fill="#3DBCCA" stroke="none"/><circle cx="15" cy="7.5" r="1.3" fill="#ff2d95" stroke="none"/></svg></button>
   </div>
@@ -751,6 +765,25 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="cta alt" id="fixNew">New puzzle</button>
   <button class="cta alt" id="fixDone">Close</button>
 </div></div>
+<div class="ov" id="mmov"><div class="card wide">
+  <button class="xbtn" type="button" aria-label="Close" data-close="mmDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Map Maker</h2>
+  <div class="mmtabs"><button class="mmtab chtab on" data-t="mine">My maps</button><button class="mmtab chtab" data-t="friends">From friends</button></div>
+  <p class="note" id="mmMsg" hidden></p>
+  <div id="mmList"></div>
+  <button class="cta alt" id="mmDone">Done</button>
+</div></div>
+<div class="ov" id="mmpk"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" id="mmPkX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="mmPickT">Send to…</h2><div class="mmpick" id="mmPick"></div>
+</div></div>
+<div class="scr" id="mmed">
+  <div class="g2top"><button class="g2b" id="mmBack" aria-label="Back to my maps">‹</button><input id="mmName" maxlength="24" aria-label="Map name" placeholder="Map name"><span class="mmcount" id="mmCount"></span></div>
+  <canvas id="mmcv" aria-label="Map editor. Pick a tool, then tap or drag on the grid."></canvas>
+  <div class="mmtools" id="mmTools"></div>
+  <div class="mmens" id="mmEnemies" hidden></div>
+  <div class="mmact"><button class="cta alt" id="mmClear">Clear</button><button class="cta" id="mmTest">▶ Play it</button></div>
+</div>
 <div class="ov" id="notov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="ntDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Notifications</h2>
@@ -1661,7 +1694,7 @@ function draw(){
     const intro=phase==='intro';
     const wst=!intro&&typeof winStars!=='undefined'&&winStars;ctx.fillStyle='rgba(4,14,17,.62)';ctx.fillRect(0,H/2-70,W,intro||wst?176:124);
     ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='700 '+Math.min(40,W/13)+'px "Silkscreen",Outfit,system-ui,sans-serif';
-    const t=intro?(chal?'Weekly Challenge':(typeof isBossM==='function'&&isBossM()?`Boss · Mission ${mission+1}`:`Mission ${mission+1}`)):chal?(posthumous?'So close!':'Cleared in '+fmtT(chal.t*1000)):posthumous?'Posthumous win!':'Mission cleared!';
+    const t=intro?(chal?(chal.custom?chal.name:'Weekly Challenge'):(typeof isBossM==='function'&&isBossM()?`Boss · Mission ${mission+1}`:`Mission ${mission+1}`)):chal?(posthumous?'So close!':'Cleared in '+fmtT(chal.t*1000)):posthumous?'Posthumous win!':'Mission cleared!';
     ctx.fillStyle='#071114';ctx.fillText(t,W/2,H/2-2);ctx.fillStyle='#ffffff';ctx.fillText(t,W/2,H/2-6);ctx.font='600 20px Outfit,system-ui,sans-serif';ctx.fillStyle='#8fe9f2';
     const n=enemies().length,bonus=(mission+1)%5===0;
     ctx.fillText(intro?`${n} enemy tank${n===1?'':'s'}`:phase==='won'?(bonus&&lives<LIVES_MAX?'Bonus life! Next mission coming up':bonus?'Lives full! Next mission coming up':'Next mission coming up'):`${Math.max(0,lives-1)} ${lives-1===1?'life':'lives'} left`,W/2,H/2+26);
@@ -1721,7 +1754,7 @@ $('medalDl').addEventListener('click',async()=>{if(!medalUrl)return;
 $('mm').addEventListener('click',()=>{selM--;selUpdate();sfx.tick()});
 $('mp').addEventListener('click',()=>{selM++;selUpdate();sfx.tick()});
 function hideOv(){dirgeStop(1);$('ov').classList.remove('show');paused=false;last=performance.now()}
-function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
+function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
 function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><rect x="6" y="7" width="30" height="18" rx="4" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="15" y="9" width="14" height="14" rx="3" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".3"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1"/></svg>`}
 let repTimers=[],repReady=false;
 function showReport(){
@@ -2046,7 +2079,7 @@ function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelR
   c.rotate(HB.aim-body);c.translate(-HB.rec*3,0);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
   c.restore()}
 function homeLoop(ts){if(!homeAnim)return;const dt=Math.min(.05,(ts-(HB.last||ts))/1000);HB.last=ts;stepHome(dt);drawHomeTank(ts/1000);drawHomeFx();requestAnimationFrame(homeLoop)}
-function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
+function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
   const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
   if(typeof homeExtras==='function')homeExtras();$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)}}
 
@@ -2143,7 +2176,7 @@ function mapInfo(){const m=mapSel;if(m===101){$('mapPickT').textContent=mission>
   $('mapPickT').textContent=`Mission ${m}`;$('mapZone').textContent=z.n;$('mapSub').textContent=`${Math.min(best,100)} of 100 cleared`;
   $('mapFoes').innerHTML=Object.keys(cnt).map(k=>tankIcon(SPECS[k].color)+(cnt[k]>1?`<em>×${cnt[k]}</em>`:'')).join('')+`<em>${comp.length} ${comp.length===1?'tank':'tanks'}</em>`;
   $('mapGo').textContent=m===mission+1?(best>=m?'Replay':'Play'):m<=best?'Replay':'Play'}
-function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
+function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
   buildMap();
   const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
   if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)}}
@@ -2672,7 +2705,7 @@ function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes(
   if(!list.length)L.innerHTML='<p class="spd">You are all caught up!</p>';
   for(const n of list){const r=document.createElement('div');r.className='frrow ntrow'+(n.read?'':' unread');r.innerHTML='<span class="nti"></span><div><b></b><small></small></div>';
     r.querySelector('.nti').textContent=NICON[n.kind]||'🔔';r.querySelector('b').textContent=n.title.replace(/^\S+\s/,'');r.querySelector('b').style.whiteSpace='normal';r.querySelector('small').textContent=ago(n.at);
-    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage()});L.appendChild(r)}
+    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends')});L.appendChild(r)}
   $('ntHint').textContent=acct.user?'':'Sign in to get messages from friends here too.';$('notov').classList.add('show');
   LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...localNotes().map(n=>n.id),...serverNotes.map(n=>'s:'+n.id)])].slice(-120));
   if(acct.user&&serverNotes.some(n=>!n.read)){rpcSB('tk_read_notes').catch(()=>{});serverNotes.forEach(n=>n.read=true)}bellUI()}
@@ -3416,7 +3449,7 @@ $('petDone')&&$('petDone').addEventListener('click',()=>{A();$('petov').classLis
 // Upgrades sheet + trophies come back to the Garage
 const _backTo2=backTo;backTo=function(){if(subFrom==='garage'){openGarage2();return}_backTo2()};
 const _garDoneUp=()=>{};$('garDone').addEventListener('click',()=>{$('garov').classList.remove('upg')},true);
-const _showHome7=showHome;showHome=function(){$('gar2')&&$('gar2').classList.remove('show');['gasov','fixov','petov'].forEach(i=>$(i)&&$(i).classList.remove('show'));_showHome7()};
+const _showHome7=showHome;showHome=function(){$('gar2')&&$('gar2').classList.remove('show');['gasov','fixov','petov','mmov','mmpk'].forEach(i=>$(i)&&$(i).classList.remove('show'));_showHome7()};
 const _showMap7=showMap;showMap=function(){$('gar2')&&$('gar2').classList.remove('show');_showMap7()};
 const _colDone7=()=>{};
 // home tile: show the tank's mood
@@ -3443,6 +3476,114 @@ const _isPrize7=isPrizeId;isPrizeId=function(id){return _isPrize7(id)||/^(fur|fl
 const _prizeName7=prizeName;prizeName=function(id){const [k,v]=id.split(':');if(k==='fur'&&FUR[v])return 'the '+FUR[v].name;if(k==='flr'){const f=FLOORS.find(x=>x.id===v);if(f)return 'the '+f.name+' floor'}if(k==='wal'){const f=WALLS.find(x=>x.id===v);if(f)return 'the '+f.name+' walls'}return _prizeName7(id)};
 
 NICON.pet='🔧';try{$('garov').querySelector('h2').textContent='Upgrades'}catch(e){}
+
+/* =====================================================================
+   MAP MAKER — build a map, beat it, send it to friends (Mini Games)
+   ===================================================================== */
+const MM={tool:'#',etype:'g',edit:null,tab:'mine',friendMaps:[],raf:0};
+var MYMAPS=LS.json('mymaps',[]),GOTMAPS=LS.json('gotmaps',[]);
+function saveMy(){LS.put('mymaps',MYMAPS);if(typeof cloudPush==='function')cloudPush()}
+function saveGot(){LS.put('gotmaps',GOTMAPS)}
+SAVE_KEYS.push('mymaps');
+const _ms8=mergeSaves;mergeSaves=function(loc,cl,top){const o=_ms8(loc,cl,top);let a=[],b=[];try{a=JSON.parse(loc.mymaps||'[]')}catch(e){}try{b=JSON.parse(cl.mymaps||'[]')}catch(e){}
+  const m=new Map();for(const x of[...a,...b]){const y=m.get(x.id);if(!y||(x.v||0)>(y.v||0))m.set(x.id,x)}o.mymaps=JSON.stringify([...m.values()].sort((p,q)=>(q.v||0)-(p.v||0)).slice(0,20));return o};
+const _as8=applySave;applySave=function(d){_as8(d);MYMAPS=LS.json('mymaps',[])};
+const MM_TYPES=()=>{const L=Object.keys(SPECS).filter(k=>k!=='P'&&!SPECS[k].boss);const B=Object.keys(SPECS).filter(k=>SPECS[k].boss&&((STATS.bm||0)>>(+k)&1));return [...L,...B]};
+function blankMap(){const g=[];for(let r=0;r<ROWS;r++)g.push('.'.repeat(COLS));g[6]='.P'+'.'.repeat(COLS-2);return {id:'m'+Date.now().toString(36),name:'My map',g,e:[[6,12,'g']],beat:0,best:0,v:Date.now()}}
+// share codes: grid + enemies + name, packed into a link-safe string
+function mmEncode(mp){const raw=mp.g.join('')+'|'+mp.e.map(([r,c,t])=>r.toString(36)+c.toString(36)+t).join('')+'|'+mp.name;return btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function mmDecode(code){try{const raw=decodeURIComponent(escape(atob(code.replace(/-/g,'+').replace(/_/g,'/'))));const [gs,es,...nm]=raw.split('|');if(gs.length!==ROWS*COLS||!/^[.#coP]+$/.test(gs))return null;
+  const g=[];for(let r=0;r<ROWS;r++)g.push(gs.slice(r*COLS,(r+1)*COLS));const e=[];for(let i=0;i+2<es.length;i+=3){const r=parseInt(es[i],36),c=parseInt(es[i+1],36),t=es[i+2];if(SPECS[t]&&t!=='P'&&r<ROWS&&c<COLS)e.push([r,c,t])}
+  if(!e.length||!gs.includes('P'))return null;return {name:(nm.join('|')||'Map').slice(0,24),g,e}}catch(e){return null}}
+const mmLink=mp=>location.origin+location.pathname+'?play='+mmEncode(mp);
+function mmThumb(mp,w=150){const h=Math.round(w*ROWS/COLS),cv=document.createElement('canvas'),d=2;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d);const s=w/COLS;
+  c.fillStyle='#16303a';c.fillRect(0,0,w,h);for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){const ch=mp.g[r][k];if(ch==='#'){c.fillStyle='#8fb9c2';c.fillRect(k*s,r*s,s,s)}else if(ch==='c'){c.fillStyle='#c8964f';c.fillRect(k*s+.5,r*s+.5,s-1,s-1)}else if(ch==='o'){c.fillStyle='#020607';c.beginPath();c.arc(k*s+s/2,r*s+s/2,s*.45,0,7);c.fill()}else if(ch==='P'){c.fillStyle='#ff2d95';c.fillRect(k*s+1,r*s+1,s-2,s-2)}}
+  for(const[r,k,t]of mp.e){c.fillStyle=SPECS[t].color;c.beginPath();c.arc(k*s+s/2,r*s+s/2,s*(SPECS[t].boss?.62:.42),0,7);c.fill()}return `<img src="${cv.toDataURL()}" width="${w}" height="${h}" alt="" class="mmth">`}
+/* ---------- list screen ---------- */
+function openMaker(tab){if(tab)MM.tab=tab;hideScr();['mgov','mmed'].forEach(i=>$(i)&&$(i).classList.remove('show'));$('mmov').classList.add('show');renderMaker();if(MM.tab==='friends')loadFriendMaps()}
+async function loadFriendMaps(){if(!acct.user){MM.friendMaps=[];renderMaker();return}try{MM.friendMaps=await rpcSB('tk_my_maps')||[]}catch(e){MM.friendMaps=[]}renderMaker()}
+function renderMaker(){const L=$('mmList');L.innerHTML='';document.querySelectorAll('.mmtab').forEach(t=>t.classList.toggle('on',t.dataset.t===MM.tab));
+  if(MM.tab==='mine'){const nb=document.createElement('button');nb.className='cta';nb.textContent='+ New map';nb.addEventListener('click',()=>{A();if(MYMAPS.length>=20){toast('You can keep 20 maps. Delete one to make room.');return}const mp=blankMap();MYMAPS.unshift(mp);saveMy();openEditor(mp)});L.appendChild(nb);
+    if(!MYMAPS.length)L.insertAdjacentHTML('beforeend','<p class="spd">Build a map, beat it yourself, then send it to your friends!</p>');
+    for(const mp of MYMAPS){const d=document.createElement('div');d.className='mmcard';d.innerHTML=mmThumb(mp)+`<div class="mmi"><b></b><small>${mp.beat?'✓ Beaten'+(mp.best?' in '+fmtS(mp.best/1000):''):'Beat it to unlock sharing'}</small><div class="mmb"></div></div>`;d.querySelector('b').textContent=mp.name;
+      const B=d.querySelector('.mmb');const add=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.addEventListener('click',()=>{A();f()});B.appendChild(b)};
+      add('Edit',()=>openEditor(mp));add('Play',()=>custStart(mp,'mine'));if(mp.beat){add('Send',()=>mmSend(mp),'hot');add('Link',()=>mmShare(mp))}add('🗑',()=>{if(d.dataset.arm){MYMAPS=MYMAPS.filter(x=>x!==mp);saveMy();renderMaker()}else{d.dataset.arm=1;toast('Tap 🗑 again to delete this map.')}});L.appendChild(d)}}
+  else{const all=[...MM.friendMaps.map(m=>({src:'srv',id:m.id,from:m.from_name||'A friend',name:m.name,data:m.data,at:m.created_at})),...GOTMAPS.map(m=>({src:'link',id:m.id,from:m.from||'A link',name:m.name,data:m.data,at:m.at,best:m.best}))];
+    if(!acct.user)L.insertAdjacentHTML('beforeend','<p class="spd">Sign in (Settings › Account) to get maps from your friends. Maps from links show here too.</p>');
+    if(!all.length)L.insertAdjacentHTML('beforeend','<p class="spd">No maps yet. When a friend sends you one, it shows up here.</p>');
+    for(const m of all){const mp=mmDecode(m.data);if(!mp)continue;const d=document.createElement('div');d.className='mmcard';const best=(LS.json('mapbest',{})[m.data.slice(0,40)])||0;
+      d.innerHTML=mmThumb(mp)+`<div class="mmi"><b></b><small></small><div class="mmb"></div></div>`;d.querySelector('b').textContent=mp.name;d.querySelector('small').textContent='From '+m.from+(best?' · your best '+fmtS(best/1000):'');
+      const B=d.querySelector('.mmb');const add=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.addEventListener('click',()=>{A();f()});B.appendChild(b)};
+      add('Play',()=>custStart(Object.assign(mp,{code:m.data,from:m.from}),'friend'),'hot');add('Save a copy',()=>{if(MYMAPS.length>=20){toast('You can keep 20 maps.');return}MYMAPS.unshift({id:'m'+Date.now().toString(36),name:mp.name.slice(0,18)+' copy',g:mp.g.slice(),e:mp.e.map(x=>x.slice()),beat:0,best:0,v:Date.now()});saveMy();toast('Saved to My maps. Beat it to share it!')});
+      add('🗑',async()=>{if(m.src==='srv'){try{await rpcSB('tk_del_map',{p_id:m.id})}catch(e){}MM.friendMaps=MM.friendMaps.filter(x=>x.id!==m.id)}else{GOTMAPS=GOTMAPS.filter(x=>x.id!==m.id);saveGot()}renderMaker()});L.appendChild(d)}}}
+async function mmShare(mp){const url=mmLink(mp),text=`Can you beat my Tanklet map "${mp.name}"?`;try{if(navigator.share){await navigator.share({title:'Tanklet map',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied! Paste it to a friend.')}catch(e){prompt('Copy this link:',url)}}
+async function mmSend(mp){if(!acct.user){toast('Sign in first to send maps to friends. You can still share a link!');return}let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){}
+  if(!fr.length){toast('Add a friend first (Friends on the home screen), or share a link instead.');return}
+  const P=$('mmPick');P.innerHTML='';$('mmPickT').textContent=`Send "${mp.name}" to…`;for(const f of fr){const b=document.createElement('button');b.className='mmfr';b.innerHTML='<span></span>';b.lastChild.textContent=f.name;try{b.prepend(avatar(f.icon,32))}catch(e){}
+    b.addEventListener('click',async()=>{A();b.disabled=true;try{const n=await rpcSB('tk_send_map',{p_code:f.friend_code,p_name:mp.name,p_data:mmEncode(mp)});toast(`Sent to ${n}! 🗺️`);$('mmpk').classList.remove('show')}catch(e){toast(errText(e));b.disabled=false}});P.appendChild(b)}
+  $('mmpk').classList.add('show')}
+/* ---------- editor ---------- */
+function openEditor(mp){MM.edit=mp;$('mmov').classList.remove('show');$('mmed').classList.add('show');$('mmName').value=mp.name;mmTools();if(!MM.raf)MM.raf=requestAnimationFrame(mmDraw)}
+function mmTools(){const T=$('mmTools');T.innerHTML='';const tools=[['#','Wall','#8fb9c2'],['c','Crate','#c8964f'],['o','Hole','#020607'],['P','Start','#ff2d95'],['e','Enemy','#ffd34d'],['.','Erase','#3a464c']];
+  for(const[k,n,col]of tools){const b=document.createElement('button');b.className='mmtool'+(MM.tool===k?' on':'');b.innerHTML=`<i style="background:${col}"></i>${n}`;b.addEventListener('click',()=>{A();MM.tool=k;mmTools()});T.appendChild(b)}
+  const E=$('mmEnemies');E.hidden=MM.tool!=='e';E.innerHTML='';for(const t of MM_TYPES()){const b=document.createElement('button');b.className='mmen'+(MM.etype===t?' on':'');b.innerHTML=tankIcon(SPECS[t].color)+'<span></span>';b.lastChild.textContent=SPECS[t].name;b.addEventListener('click',()=>{A();MM.etype=t;mmTools()});E.appendChild(b)}
+  $('mmCount').textContent=`${MM.edit.e.length}/10 enemies`}
+function mmGeo(){const cv=$('mmcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const s=Math.floor(Math.min((w-4)/COLS,(h-4)/ROWS));return {w,h,d,s,x0:Math.round((w-s*COLS)/2),y0:Math.round((h-s*ROWS)/2)}}
+function mmDraw(){const cv=$('mmcv');if(!$('mmed').classList.contains('show')){MM.raf=0;return}const g=mmGeo(),c=cv.getContext('2d'),s=g.s,mp=MM.edit;c.setTransform(g.d,0,0,g.d,0,0);c.clearRect(0,0,g.w,g.h);
+  c.fillStyle='#16303a';c.fillRect(g.x0,g.y0,s*COLS,s*ROWS);c.strokeStyle='rgba(143,233,242,.12)';c.lineWidth=1;for(let k=0;k<=COLS;k++){c.beginPath();c.moveTo(g.x0+k*s,g.y0);c.lineTo(g.x0+k*s,g.y0+s*ROWS);c.stroke()}for(let r=0;r<=ROWS;r++){c.beginPath();c.moveTo(g.x0,g.y0+r*s);c.lineTo(g.x0+s*COLS,g.y0+r*s);c.stroke()}
+  for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){const ch=mp.g[r][k],x=g.x0+k*s,y=g.y0+r*s;
+    if(ch==='#'){c.fillStyle='#8fb9c2';c.fillRect(x,y,s,s);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(x,y,s,s*.18)}
+    else if(ch==='c'){c.fillStyle='#c8964f';c.fillRect(x+1,y+1,s-2,s-2);c.strokeStyle='#8a5a2b';c.lineWidth=2;c.strokeRect(x+3,y+3,s-6,s-6);c.beginPath();c.moveTo(x+3,y+3);c.lineTo(x+s-3,y+s-3);c.stroke()}
+    else if(ch==='o'){const gr=c.createRadialGradient(x+s/2,y+s/2,2,x+s/2,y+s/2,s/2);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0b2027');c.fillStyle=gr;c.beginPath();c.arc(x+s/2,y+s/2,s*.46,0,7);c.fill()}
+    else if(ch==='P'){c.fillStyle='#ff2d95';RR(c,x+s*.12,y+s*.2,s*.76,s*.6,4);c.fill();c.fillStyle='#ffb0d6';c.fillRect(x+s*.5,y+s*.42,s*.42,s*.16)}}
+  for(const[r,k,t]of mp.e){const x=g.x0+k*s,y=g.y0+r*s,col=SPECS[t].color,big=SPECS[t].boss;c.fillStyle='#1b2226';RR(c,x+s*.08,y+s*.12,s*.84,s*.2,3);c.fill();RR(c,x+s*.08,y+s*.68,s*.84,s*.2,3);c.fill();c.fillStyle=col;RR(c,x+s*.15,y+s*.25,s*.7,s*.5,4);c.fill();c.fillStyle=shadeC(col,-.25);c.fillRect(x+s*.05,y+s*.44,s*.45,s*.12);if(big){c.fillStyle='#ffd34d';c.fillRect(x+s*.35,y,s*.3,s*.14)}}
+  MM.raf=requestAnimationFrame(mmDraw)}
+function mmPaint(r,k,first){const mp=MM.edit,t=MM.tool;if(r<0||k<0||r>=ROWS||k>=COLS)return;const set=(ch)=>{mp.g[r]=mp.g[r].slice(0,k)+ch+mp.g[r].slice(k+1)};const ei=mp.e.findIndex(e=>e[0]===r&&e[1]===k);
+  if(t==='e'){if(!first)return;if(ei>=0){mp.e.splice(ei,1)}else{if(mp.g[r][k]!=='.'){toast('Put enemies on an empty floor tile.');return}if(mp.e.length>=10){toast('10 enemies max.');return}if(SPECS[MM.etype].boss&&mp.e.filter(e=>SPECS[e[2]].boss).length>=2){toast('2 bosses max.');return}mp.e.push([r,k,MM.etype])}}
+  else if(t==='P'){if(!first)return;for(let q=0;q<ROWS;q++)if(mp.g[q].includes('P'))mp.g[q]=mp.g[q].replace('P','.');if(ei>=0)mp.e.splice(ei,1);set('P')}
+  else{if(mp.g[r][k]==='P')return;if(t!=='.'&&ei>=0)mp.e.splice(ei,1);if(t==='.'&&ei>=0&&first){mp.e.splice(ei,1);return}set(t)}
+  mp.beat=0;mp.v=Date.now();sfx.tick&&sfx.tick();$('mmCount').textContent=`${mp.e.length}/10 enemies`}
+(function(){const cv=$('mmcv');if(!cv||!cv.addEventListener)return;let down=false,last='';const at=e=>{const g=mmGeo(),r=cv.getBoundingClientRect();return [Math.floor((e.clientY-r.top-g.y0)/g.s),Math.floor((e.clientX-r.left-g.x0)/g.s)]};
+  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const [r,k]=at(e);last=r+','+k;mmPaint(r,k,true)});
+  cv.addEventListener('pointermove',e=>{if(!down)return;const [r,k]=at(e);if(r+','+k===last)return;last=r+','+k;mmPaint(r,k,false)});
+  const up=()=>{down=false;saveMy()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)})();
+function mmCheck(mp){if(!mp.g.some(r=>r.includes('P')))return 'Place your start (the pink tank).';if(!mp.e.length)return 'Add at least one enemy.';
+  let pr=0,pc=0;mp.g.forEach((row,r)=>{const k=row.indexOf('P');if(k>=0){pr=r;pc=k}});const ok=reach(mp.g,pr,pc);if(!mp.e.some(([r,k])=>ok.has(r*COLS+k))&&mp.e.every(([r,k,t])=>SPECS[t].speed>0))return null;return null}
+/* ---------- playing a custom map ---------- */
+function custStart(mp,src){const err=mmCheck(mp);if(err){toast(err);return}if(NET.mode){toast('Leave co-op to play custom maps');return}
+  ['mmov','mmed','mgov','mmpk'].forEach(i=>$(i)&&$(i).classList.remove('show'));
+  if(!chal)chalSaved={kills:{...kills},lives};chal={custom:true,map:mp.g.slice(),comp:mp.e.map(e=>e[2]).join(''),pos:mp.e.map(e=>[e[0],e[1]]),t:0,week:0,name:mp.name,mp,src};lives=1;hideScr();paused=false;loadMission();hud(true);last=performance.now()}
+const _placeE=placeEnemies;placeEnemies=function(comp,pr,pc,m){if(chal&&chal.custom&&chal.pos)return chal.pos.map(p=>p.slice());return _placeE(comp,pr,pc,m)};
+const _chalEnd8=chalEnd;chalEnd=function(win){if(chal&&chal.custom){const ms=Math.round(chal.t*1000),mp=chal.mp,src=chal.src;chalRestore();paused=true;custEnd(mp,src,win,ms);return}return _chalEnd8(win)};
+function custEnd(mp,src,win,ms){openMaker(src==='mine'?'mine':'friends');const m=$('mmMsg');m.hidden=false;
+  if(!win){m.className='note bad';m.textContent=`Knocked out on "${mp.name}"! One life only. Try again?`;return}
+  if(src==='mine'){mp.beat=1;if(!mp.best||ms<mp.best)mp.best=ms;mp.v=Date.now();saveMy();renderMaker();m.className='note good';m.textContent=`You beat "${mp.name}" in ${fmtS(ms/1000)}! Now you can send it to friends.`}
+  else{const B=LS.json('mapbest',{}),k=(mp.code||'').slice(0,40);if(!B[k]||ms<B[k])B[k]=ms;LS.put('mapbest',B);renderMaker();m.className='note good';m.textContent=`You beat ${mp.from||'your friend'}'s map "${mp.name}" in ${fmtS(ms/1000)}!`}
+  play('win')}
+/* ---------- wiring ---------- */
+(function(){try{
+  $('mmDone').addEventListener('click',()=>{A();$('mmov').classList.remove('show');$('mmMsg').hidden=true;openMini()});
+  document.querySelectorAll('.mmtab').forEach(t=>t.addEventListener('click',()=>{A();MM.tab=t.dataset.t;$('mmMsg').hidden=true;renderMaker();if(MM.tab==='friends')loadFriendMaps()}));
+  $('mmBack').addEventListener('click',()=>{A();MM.edit.name=($('mmName').value||'My map').slice(0,24);saveMy();$('mmed').classList.remove('show');openMaker('mine')});
+  $('mmName').addEventListener('input',()=>{MM.edit.name=($('mmName').value||'My map').slice(0,24);MM.edit.v=Date.now();saveMy()});
+  $('mmTest').addEventListener('click',()=>{A();MM.edit.name=($('mmName').value||'My map').slice(0,24);saveMy();custStart(MM.edit,'mine')});
+  $('mmClear').addEventListener('click',()=>{A();const b=$('mmClear');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.arm;b.textContent='Clear'},2500);return}const keep=MM.edit;Object.assign(keep,blankMap(),{id:keep.id,name:keep.name});saveMy();mmTools();delete b.dataset.arm;b.textContent='Clear'});
+  $('mmPkX').addEventListener('click',()=>{A();$('mmpk').classList.remove('show')});
+  // Mini Games tile
+  const t=document.createElement('button');t.className='hchal hmm';t.id='hMaker';t.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ee07e" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h6v6H3M15 3v8h6M9 21v-6h6v6" stroke="#ffd34d"/></svg><span><b>Map Maker</b><small>Build a map · send it to friends</small></span>';
+  t.addEventListener('click',()=>{A();$('mgov').classList.remove('show');openMaker('mine')});$('mgList').insertBefore(t,$('mgSoon'));
+  // opened from a shared link
+  const q=new URLSearchParams(location.search).get('play');if(q){const mp=mmDecode(q);if(mp){if(!GOTMAPS.some(x=>x.data===q)){GOTMAPS.unshift({id:'l'+Date.now().toString(36),from:'a link',name:mp.name,data:q,at:new Date().toISOString()});GOTMAPS=GOTMAPS.slice(0,30);saveGot()}
+    try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{openMaker('friends');const m=$('mmMsg');m.hidden=false;m.className='note good';m.textContent=`Someone sent you the map "${mp.name}"! Tap Play to try it.`},900)}}
+}catch(e){}})();
+NICON.map='🗺️';
+
+/* ---------- Upgrades live on the mission map now ---------- */
+try{const g=$('g2upg');if(g&&g.remove)g.remove();const mb=$('mapUpg');if(mb)mb.addEventListener('click',()=>{A();subFrom='map';openUpgrades()})}catch(e){}
+const _showHome9=showHome;showHome=function(){['mmed'].forEach(i=>$(i)&&$(i).classList.remove('show'));_showHome9()};
+const _showMap9=showMap;showMap=function(){_showMap9();try{const b=$('mapUpgN');if(b){const n=starsLeft();b.hidden=!n;b.textContent=n>99?'99+':n}}catch(e){}};
+const _homeEx9=homeExtras;homeExtras=function(){_homeEx9();const b=$('mapUpgN');if(b){const n=starsLeft();b.hidden=!n;b.textContent=n>99?'99+':n}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
