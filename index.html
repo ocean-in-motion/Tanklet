@@ -116,6 +116,9 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+.invdots{display:flex;gap:8px;margin-top:10px}.invdots i{width:22px;height:22px;border-radius:50%;border:2px solid #ffd34d;background:rgba(255,211,77,.1)}.invdots i.on{background:#ffd34d;box-shadow:0 0 10px rgba(255,211,77,.6)}
+.invpick .schip{border:2px solid rgba(255,255,255,.25)}.invpick .schip.on{border-color:#fff}.invpick canvas{width:64px!important;height:auto!important;background:none!important;border:none!important;box-shadow:none!important}
+
 @media (orientation:portrait) and (max-height:700px){#homeTank{height:min(27vh,165px)!important;width:min(56vw,210px)!important}.homeIn{gap:6px!important}.logo{font-size:clamp(34px,11vw,50px)!important}.hrow{margin-top:4px}.hfrost{margin-top:2px;padding:6px 10px}.rbtns{margin-top:8px!important}.big{min-height:56px}}
 @media (max-width:360px){.hrow .hchal{padding:8px 7px!important;gap:6px!important}.hrow .hchal b{font-size:11px!important;letter-spacing:.02em!important}.hrow .hchal small{font-size:11px!important}.hrow .hchal svg{width:18px;height:18px}.hfrost b{font-size:13px}.hfrost small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hfrost span:nth-child(2){min-width:0}}
 
@@ -2267,7 +2270,7 @@ async function renderFriends(){const B=$('frBody');B.innerHTML='';const msg=$('f
   info.querySelector('#frCopy').addEventListener('click',async()=>{A();const t=`Add me on Tanklet! My friend code is ${me.friend_code}. Play at https://ocean-in-motion.github.io/Tanklet/`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Friend code copied!')}catch(e){toast('Your code: '+me.friend_code)}});
   info.querySelector('#frEdit').addEventListener('click',()=>{A();ed.hidden=!ed.hidden});
   const ed=document.createElement('div');ed.className='fred';ed.hidden=true;B.appendChild(ed);iconEditor(ed);
-  const add=document.createElement('div');add.className='skcode';add.innerHTML='<input id="frIn" placeholder="Friend code, like TNK-4K9P" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="frAdd">Add</button>';B.appendChild(add);
+  const add=document.createElement('div');add.className='skcode';add.innerHTML='<input id="frIn" placeholder="TNK-4K9P" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="frAdd">Add</button>';B.appendChild(add);
   add.querySelector('#frAdd').addEventListener('click',async()=>{A();const c=$('frIn').value.trim();if(!c)return;msg.className='note';msg.textContent='Adding…';try{const n=await rpcSB('tk_add_friend',{p_code:c});$('frIn').value='';msg.className='note good';msg.textContent=`${n} is now your friend!`;loadFriendList(list)}catch(e){msg.className='note bad';msg.textContent=errText(e)}});
   const inbox=document.createElement('div');B.appendChild(inbox);loadInbox(inbox);
   const h=document.createElement('h3');h.className='frh';h.textContent='Friends';B.appendChild(h);
@@ -2422,6 +2425,34 @@ function frostBanner(){const b=$('hFrost');if(!b)return;b.hidden=!passOn();if(!p
 $('hFrost').addEventListener('click',()=>{A();subFrom='home';hideScr();shopArm='';renderShop();$('shopov').classList.add('show');setTimeout(()=>{const c=document.querySelector('#shopov .shp.pass');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash')}},120)});
 const _he2=homeExtras;homeExtras=function(){_he2();frostBanner();snowLayers()};
 snowLayers();
+
+
+/* ---------- Invite 3 friends = a free bundle (up to 2) ---------- */
+const INV_MAX=2,INV_PER=3;
+(()=>{try{const m=location.search.match(/[?&]invite=([A-Za-z0-9-]{4,12})/);if(m&&!LS.get('invite','')){LS.set('invite',m[1].toUpperCase());
+  getSB().then(sb=>sb.rpc('tk_invite_name',{p_code:m[1].toUpperCase()})).then(r=>{if(r&&r.data)setTimeout(()=>toast(`${r.data} invited you to Tanklet! Make an account and clear mission 3 to help them earn a free bundle.`),1800)}).catch(()=>{})}}catch(e){}})();
+async function inviteCheck(){const code=LS.get('invite','');if(!code||LS.get('invite_done','')||!acct.user||best<3)return;
+  try{const n=await rpcSB('tk_claim_invite',{p_code:code});LS.set('invite_done','1');if(n)toast(`You helped ${n} earn a free bundle! You're now friends.`)}catch(e){}}
+const inviteLink=()=>me?`https://ocean-in-motion.github.io/Tanklet/?invite=${me.friend_code}`:'https://ocean-in-motion.github.io/Tanklet/';
+async function inviteCard(box){const d=document.createElement('div');d.className='shp feat invc';box.appendChild(d);
+  let st={invited:0,claimed:0};try{const r=await rpcSB('tk_invite_status');if(r&&r[0])st=r[0]}catch(e){}
+  const done=st.claimed>=INV_MAX,goal=(st.claimed+1)*INV_PER,can=!done&&st.invited>=goal,inRound=Math.max(0,Math.min(INV_PER,st.invited-st.claimed*INV_PER));
+  d.innerHTML=`<div class="sph"><b>Invite 3 friends, get a free bundle</b><small>${st.claimed} of ${INV_MAX} claimed</small></div>
+    <p class="spd">${done?'You earned both invite bundles. Thank you for spreading Tanklet! 💖':'Friends count once they make an account from your link and clear mission 3. Up to 2 free bundles.'}</p>
+    <div class="invdots">${done?'':[0,1,2].map(i=>`<i class="${i<inRound?'on':''}"></i>`).join('')}</div>`;
+  if(!done){const b=document.createElement('button');b.className='spb';b.textContent=can?'🎁 Pick your free bundle':'Share my invite link';d.appendChild(b);
+    b.addEventListener('click',async()=>{A();if(!can){const t=`Play Tanklet with me! It's a free tank battle game: ${inviteLink()}`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Invite link copied!')}catch(e){toast(inviteLink())}return}
+      b.remove();const g=document.createElement('div');g.className='sgrid invpick';d.appendChild(g);
+      const left=BUNDLES.filter(bd=>bundleIds(bd).some(i=>!have(i)));if(!left.length){g.textContent='You already own every bundle!';return}
+      for(const bd of left){const c=document.createElement('button');c.className='schip';const v=VIBES[bd.id]||VIBES.more;c.style.background=`linear-gradient(135deg,${v[0]},${v[1]||v[0]})`;c.style.color=v[2]||'#fff';
+        const cv=document.createElement('canvas');c.appendChild(cv);try{skinPreview(cv,SKINS.find(k=>k.id===bd.skin))}catch(e){}const s=document.createElement('span');s.textContent=bd.name;c.appendChild(s);
+        c.addEventListener('click',async()=>{A();if(c.dataset.sure!=='1'){g.querySelectorAll('.schip').forEach(x=>{x.dataset.sure='';x.classList.remove('on')});c.dataset.sure='1';c.classList.add('on');s.textContent='Tap again: '+bd.name;return}
+          try{await rpcSB('tk_claim_invite_reward',{p_bundle:bd.id});grant(bundleIds(bd));play('win');try{lifeBurst(c,36)}catch(e){}toast(`The ${bd.name} bundle is yours! Find it in Customize.`);setTimeout(renderFriends,1200)}catch(e){toast(errText(e))}});g.appendChild(c)}})}}
+// hook into the Friends screen, sign-in and clearing missions
+const _rf=renderFriends;renderFriends=async function(){await _rf();const B=$('frBody');if(!acct.user){const p=document.createElement('p');p.className='spd';p.innerHTML='<b>Bonus:</b> invite 3 friends and get a free bundle, up to 2.';B.insertBefore(p,B.lastChild);return}
+  const anchor=B.querySelector('.fred');const holder=document.createElement('div');anchor?B.insertBefore(holder,anchor.nextSibling):B.appendChild(holder);inviteCard(holder)};
+const _sb=socialBoot;socialBoot=async function(){await _sb();inviteCheck()};
+const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)};
 
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
