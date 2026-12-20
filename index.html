@@ -1260,6 +1260,16 @@ try{const r=localStorage.getItem('treads.run');runOk=r===null?mission===0:r==='1
 /* ---------- audio ---------- */
 let ac=null,noise=null,master=null,preset='toy',vol=.8;
 function ensureAc(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate;noise=ac.createBuffer(1,n,n);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;master=ac.createGain();master.gain.value=vol;master.connect(ac.destination)}}catch(e){ac=null}return ac}
+
+// ---- Ocean's sound pack: short clips in sfx/, decoded once and played through the master volume ----
+var SND={buf:{},loading:{}},slotTick=null;
+const SND_FILES=['jingle','star','teleport','trophy','armor','beep','coin','freeze','upgrade','gas','jackpot','missile','missile_hit','radar','reel_stop','reel_tick','shield','smoke','package'];
+function sndLoad(k){if(SND.buf[k]||SND.loading[k])return;const a=ensureAc();if(!a)return;SND.loading[k]=1;
+  fetch('sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{SND.buf[k]=b;if(k==='jingle')defBuf.start={buf:b,gain:1};if(k==='beep')defBuf.beep={buf:b,gain:.9}}).catch(()=>{SND.loading[k]=0})}
+function sndAll(){SND_FILES.forEach(sndLoad)}
+function sp(k,vm=1,rate=1,loop=false){if(!sound)return null;const b=SND.buf[k];if(!b){sndLoad(k);return null}const a=A();if(!a)return null;
+  const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=rate;s.loop=loop;g.gain.value=vm;s.connect(g).connect(master);s.start();
+  return {s,g,stop(f=.15){try{const t=a.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+f);s.stop(t+f+.03)}catch(e){}}}}
 function A(){if(!sound)return null;const a=ensureAc();try{if(a&&a.state!=='running')a.resume()}catch(e){}return a}
 // iPhone: let game sound play even with the silent switch on, and wake audio back up after calls / app switches.
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -1448,7 +1458,7 @@ function fire(t){
 function layMine(t){if(minesOf(t)>=(t.s.mines||0))return false;if(t.s.invis)t.reveal=Math.max(t.reveal,.2);mines.push({x:t.x,y:t.y,owner:t,fuse:9,age:0});play('drop');if(t===P)buzz(15);return true}
 function muzzleFx(x,y,a){for(let k=0;k<6;k++)parts.push({x,y,vx:Math.cos(a+(Math.random()-.5))*60*Math.random(),vy:Math.sin(a+(Math.random()-.5))*60*Math.random(),life:.3,max:.3,r:3+Math.random()*3,c:'#ffd38a',g:6})}
 function puff(x,y,n=8,c='#cfdde0'){emit({e:'pf',x:r1(x),y:r1(y),n,c});for(let k=0;k<n;k++){const a=Math.random()*6.28,s=20+Math.random()*60;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45,max:.45,r:2+Math.random()*3,c,g:4})}}
-function armorFx(x,y,me){NOEMIT++;play('wallhit',1);NOEMIT--;osc(1800,400,.18,'square',.08);shake=Math.max(shake,me?9:4);if(me)buzz(30);
+function armorFx(x,y,me){NOEMIT++;if(!sp('armor',1)){play('wallhit',1);osc(1800,400,.18,'square',.08)}NOEMIT--;shake=Math.max(shake,me?9:4);if(me)buzz(30);
   for(let k=0;k<18;k++){const a=Math.random()*6.28,s=60+Math.random()*160;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.7,max:.7,r:3+Math.random()*3,c:k%2?'#d9e1e5':'#8f9aa1',g:0,sq:1})}}
 // who: 0 enemy, 1 = this phone's own tank, 2 = partner tank
 function killFx(x,y,col,who){NOEMIT++;
@@ -1550,9 +1560,9 @@ $('ctGo').addEventListener('click',()=>{A();tutEnd()});
 function tryFire(quiet,t=P){if(NET.mode==='guest'){if(!quiet)netAct({a:'f',x:aimPt?r1(aimPt.x):null,y:aimPt?r1(aimPt.y):null});return}
   if((phase!=='play'&&phase!=='won')||paused||!t||!t.alive)return;const rf=pon('rapid',t);if(shotsOf(t)>=(rf?14:t.s.shots)||t.cd>0){if(!quiet&&t===P)play('empty');return}fire(t);t.cd=rf?.07:.16;if(t===P)tutEvent('fire')}
 function powFx(id,x,y,me){NOEMIT++;
-  if(me)buzz(20);osc(420,1300,.18,'square',.06);osc(840,2200,.22,'sine',.05,.05);
-  if(id==='missile'){hiss(.35,1800,.3,'bandpass');osc(200,90,.3,'sawtooth',.08)}
-  if(id==='freeze'){const R=POWERS.find(p=>p.id==='freeze').radius;parts.push({x,y,vx:0,vy:0,life:.6,max:.6,r:R,c:'#bff3ff',ring:1});hiss(.6,5000,.25,'highpass');
+  if(me)buzz(20);{const pk={shield:'shield',smoke:'smoke',radar:'radar',freeze:'freeze',missile:'missile',decoy:'teleport'}[id];if(pk&&!sp(pk,me?.95:.6)){osc(420,1300,.18,'square',.06);osc(840,2200,.22,'sine',.05,.05)}}
+  if(id==='missile'&&!SND.buf.missile){hiss(.35,1800,.3,'bandpass');osc(200,90,.3,'sawtooth',.08)}
+  if(id==='freeze'){const R=POWERS.find(p=>p.id==='freeze').radius;parts.push({x,y,vx:0,vy:0,life:.6,max:.6,r:R,c:'#bff3ff',ring:1});if(!SND.buf.freeze)hiss(.6,5000,.25,'highpass');
     for(let k=0;k<30;k++){const a=Math.random()*6.28,s=120+Math.random()*200;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.7,max:.7,r:2+Math.random()*3,c:'#e6fbff',g:0,sq:1})}}
   if(id==='decoy')for(let k=0;k<14;k++){const a=Math.random()*6.28,s=20+Math.random()*60;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45,max:.45,r:2+Math.random()*3,c:'#ffc4de',g:4})}
   if(id==='radar')parts.push({x,y,vx:0,vy:0,life:.9,max:.9,r:420,c:'#8fe9f2',ring:1});
@@ -1608,7 +1618,7 @@ function dodge(e){
 }
 function blink(e){const free=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(grid[r][c]!=='.')continue;const x=c*T+T/2,y=r*T+T/2;
     if(players().some(p=>p.alive&&Math.hypot(p.x-x,p.y-y)<150))continue;if(tanks.some(o=>o!==e&&o.alive&&Math.hypot(o.x-x,o.y-y)<T*1.4))continue;if(mines.some(m=>Math.hypot(m.x-x,m.y-y)<T))continue;free.push([x,y])}
-  if(!free.length)return;const [x,y]=free[Math.random()*free.length|0];puff(e.x,e.y,14,e.s.color);e.x=x;e.y=y;puff(x,y,14,e.s.color);play('drop',.6);e.wt=0}
+  if(!free.length)return;const [x,y]=free[Math.random()*free.length|0];puff(e.x,e.y,14,e.s.color);e.x=x;e.y=y;puff(x,y,14,e.s.color);sp('teleport',.55)||play('drop',.6);e.wt=0}
 function updateEnemy(e,dt){
   const s=e.s;if(s.blink&&phase==='play'&&!(e.frozen>0)){if(e.blinkT==null)e.blinkT=3+Math.random()*2;e.blinkT-=dt;if(e.blinkT<=0){blink(e);e.blinkT=4.5+Math.random()*2}}if(s.invis&&phase==='play'&&!radarOn())e.reveal=Math.max(0,e.reveal-dt);if(e.frozen>0){e.mv=0;return}e.cd-=dt;
   let tgt=null,ref=null,bdd=1e9;if(decoy&&decoy.t>0)tgt=decoy;
@@ -2575,7 +2585,7 @@ async function renderFriends(){const B=$('frBody');B.innerHTML='';const msg=$('f
 async function loadInbox(box){box.innerHTML='';let ib=[];try{ib=await rpcSB('tk_inbox')||[]}catch(e){}inboxN=ib.length;homeExtras();if(!ib.length)return;
   const h=document.createElement('h3');h.className='frh';h.textContent='Gifts for you';box.appendChild(h);
   for(const g of ib){const r=document.createElement('div');r.className='frrow gift';r.appendChild(avatar(g.from_icon,40));const t=document.createElement('div');t.innerHTML='<b></b><small>Sent you a supply crate: armour plating for your next mission, plus a Pass point.</small>';t.firstChild.textContent=g.from_name;r.appendChild(t);
-    const b=document.createElement('button');b.className='mini go';b.textContent='Open';b.addEventListener('click',async()=>{A();b.disabled=true;try{if(await rpcSB('tk_open_gift',{p_id:g.id})){addCrate();addPass(1);play('win');toast(`Opened ${g.from_name}'s gift!`)}r.remove();inboxN=Math.max(0,inboxN-1);homeExtras()}catch(e){b.disabled=false;toast(errText(e))}});r.appendChild(b);box.appendChild(r)}}
+    const b=document.createElement('button');b.className='mini go';b.textContent='Open';b.addEventListener('click',async()=>{A();b.disabled=true;try{if(await rpcSB('tk_open_gift',{p_id:g.id})){addCrate();addPass(1);sp('package',.95)||play('win');toast(`Opened ${g.from_name}'s gift!`)}r.remove();inboxN=Math.max(0,inboxN-1);homeExtras()}catch(e){b.disabled=false;toast(errText(e))}});r.appendChild(b);box.appendChild(r)}}
 async function loadFriendList(list){list.innerHTML='<p class="spd">Loading friends…</p>';let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){list.innerHTML='<p class="spd">Could not load friends.</p>';return}
   list.innerHTML='';if(!fr.length){list.innerHTML='<p class="spd">No friends yet. Share your code and add theirs above!</p>';return}
   for(const f of fr){const r=document.createElement('div');r.className='frrow';r.appendChild(avatar(f.icon,44));const t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=f.name;
@@ -2632,7 +2642,7 @@ $('chGo').addEventListener('click',()=>{A();chalStart()});
 $('chDone').addEventListener('click',()=>{A();$('chov').classList.remove('show');backTo()});
 $('chSignIn').addEventListener('click',()=>{A();$('chov').classList.remove('show');subFrom='home';acctView();$('acctov').classList.add('show')});
 document.querySelectorAll('.chtab').forEach(t=>t.addEventListener('click',()=>{A();chalBoard=t.dataset.s;loadBoard()}));
-$('hDrop').addEventListener('click',()=>{A();adWatch('Daily supply drop',()=>{LS.set('drop',today());addCrate();play('win');toast('Supply crate ready: armour plating on your next mission!');homeExtras()})});
+$('hDrop').addEventListener('click',()=>{A();adWatch('Daily supply drop',()=>{LS.set('drop',today());addCrate();sp('package',.95)||play('win');toast('Supply crate ready: armour plating on your next mission!');homeExtras()})});
 $('ovAd').addEventListener('click',()=>{A();adWatch('Extra life',()=>{adLifeM=mission;lives=1;hud(true);$('ov').classList.remove('show');paused=false;loadMission(true);last=performance.now();toast('Extra life! Your medal run is still going.')})});
 let adLifeM=-1;
 // show the extra-life ad button on Game over (test mode only)
@@ -2683,7 +2693,7 @@ function slotIdle(){document.querySelectorAll('#slotov .strip').forEach((st,i)=>
 function openSlot(){hideScr();subFrom='home';$('slMsg').textContent='';$('slMsg').className='note';$('slotov').classList.add('show');document.querySelector('.slot').classList.remove('won','spinning');if(!slotBusy)slotIdle();slotPrizes();slotUI()}
 function slotSpin(){if(slotBusy)return;try{slotSpin2()}catch(e){console.error(e);slotBusy=false;try{slotUI()}catch(_){}}}
 function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredit>0){slotCredit--}else return;slotSave(v);
-  slotBusy=true;const machine=document.querySelector('.slot');machine.classList.remove('won');machine.classList.add('spinning');$('slMsg').textContent='';slotUI();
+  slotBusy=true;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.75,1,true);const machine=document.querySelector('.slot');machine.classList.remove('won');machine.classList.add('spinning');$('slMsg').textContent='';slotUI();
   const win=Math.random()<SLOT_ODDS;let res;
   if(win){const k=SYMS[Math.random()*SYMS.length|0];res=[k,k,k]}
   else{do{res=[0,1,2].map(()=>SYMS[Math.random()*SYMS.length|0]);if(Math.random()<.35)res[1]=res[0]}while(res[0]===res[1]&&res[1]===res[2])}
@@ -2693,14 +2703,14 @@ function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredi
   const R=strips.map((st,i)=>{const n=slotFill(st,res[i],12+i*4);st.style.transition='none';st.style.transform='translate3d(0,0,0)';
     const cell=(st.firstElementChild&&st.firstElementChild.getBoundingClientRect().height)||CELL;
     return {st,dist:(n-1)*cell,dur:(1.3+i*.55)*1000,cell,last:-1,end:false}});
-  const finish=r=>{if(r.end)return;r.end=true;r.st.style.transform=`translate3d(0,${-r.dist}px,0)`;buzz(12);play('thud',.35);if(++done===3)slotDone(win)};
+  const finish=r=>{if(r.end)return;r.end=true;r.st.style.transform=`translate3d(0,${-r.dist}px,0)`;buzz(12);sp('reel_stop',.9)||play('thud',.35);if(++done===3){if(slotTick){slotTick.stop(.08);slotTick=null}slotDone(win)}};
   const step=now=>{let live=false;for(const r of R){if(r.end)continue;const t=Math.min(1,(now-t0)/r.dur),y=r.dist*ease(t);r.st.style.transform=`translate3d(0,${-y}px,0)`;
       const c=Math.floor(y/r.cell);if(c!==r.last&&t<.97){r.last=c;if(r===R[R.length-1]||Math.random()<.5)sfx.tick&&sfx.tick()}if(t>=1)finish(r);else live=true}
     if(live)requestAnimationFrame(step)};
   requestAnimationFrame(step);
   R.forEach(r=>setTimeout(()=>finish(r),r.dur+400))}
 function slotDone(win){slotBusy=false;const machine=document.querySelector('.slot'),m=$('slMsg');machine.classList.remove('spinning');
-  if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
+  if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');sp('jackpot',.8)||play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
     if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Customize.'}`}
     else{addPass(3);m.className='note good';m.textContent='JACKPOT! You already own every prize, so here are 3 Tanklet Pass points.'}slotPrizes()}
   else{const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);m.className='note';m.textContent=r[0]===r[1]||r[1]===r[2]?'So close! Two out of three.':'No match this time.'}
@@ -2870,7 +2880,7 @@ function onWin(post){if(chal||mission>=100||NET.mode==='guest'){winStars=null;re
 function starPath(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.46:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}
 function drawWinStars(){const w=winStars,el=3.8-phaseT,labels=['Cleared','No hits','Under '+fmtS(w.par)];
   for(let i=0;i<3;i++){const x=W/2+(i-1)*104,y=H/2+66,st=.25+i*.32;if(el<st)continue;const got=(w.m>>i)&1,k=Math.min(1,(el-st)/.2),sc=k<1?.3+k*.9:Math.max(1,1.2-(el-st-.2)*2);
-    if(got&&!((w.sh>>i)&1)){w.sh|=1<<i;osc(660+i*220,990+i*260,.16,'square',.07);buzz(15)}
+    if(got&&!((w.sh>>i)&1)){w.sh|=1<<i;sp('star',.9,1+i*.06)||osc(660+i*220,990+i*260,.16,'square',.07);buzz(15)}
     ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);pxDraw(ctx,STAR_PX,-18,-18,4,got,true);
     if(got&&(w.nw>>i)&1){ctx.font='700 9px "Silkscreen",Outfit,sans-serif';ctx.fillStyle='#ff2d95';ctx.textAlign='center';ctx.fillText('NEW',0,-21)}ctx.restore();
     ctx.font='600 13px Outfit,system-ui,sans-serif';ctx.fillStyle=got?'#a8f3fa':'#7d8f95';ctx.textAlign='center';ctx.fillText(labels[i],x,y+34)}}
@@ -2905,7 +2915,7 @@ const achName=id=>(ACH.find(a=>a.id===id)||{}).name||'';
 function achVal(st){if(st==='stars')return starTotal();if(st==='flawless')return Object.values(STARS).filter(v=>v&2).length;if(st==='bosses')return popc(STATS.bm||0);if(st==='best')return Math.min(100,best);return STATS[st]||0}
 function rwName(id){const [k,v]=id.split(':');if(k==='trail')return (TRAILS.find(t=>t.id===v)||{}).name+' trail';if(k==='boom')return (BOOMS.find(t=>t.id===v)||{}).name+' explosion';if(k==='emb')return v[0].toUpperCase()+v.slice(1)+' badge';if(k==='dec')return (DECOR_ITEMS.find(d=>d.id===v)||{}).name+' (Garage)';return id}
 function checkAch(){for(const a of ACH){if(owns('ach:'+a.id))continue;if(achVal(a.st)>=a.goal){grant(['ach:'+a.id,a.rw]);
-  if(phase==='play'||phase==='won'||phase==='dead')pop(W/2,64,'🏆 '+a.name,'#ffd34d',22,2.2);toast(`🏆 Trophy: ${a.name}! You got the ${rwName(a.rw)}.`);osc(784,1568,.3,'square',.06)}}}
+  if(phase==='play'||phase==='won'||phase==='dead')pop(W/2,64,'🏆 '+a.name,'#ffd34d',22,2.2);toast(`🏆 Trophy: ${a.name}! You got the ${rwName(a.rw)}.`);sp('trophy',.95)||osc(784,1568,.3,'square',.06)}}}
 Object.assign(EMB_LOCK,{target:'Earn the Tank Buster trophy for this badge.',bomb:'Earn the Mine Sweeper trophy for this badge.',trophy:'Earn the Superstar trophy for this badge.'});
 const _trailFx=trailFx;trailFx=function(t){if(trailSel==='comet'&&hasTrail('comet')){const bx=t.x-Math.cos(t.body)*14,by=t.y-Math.sin(t.body)*14;
   parts.push({x:bx,y:by,vx:-Math.cos(t.body)*30,vy:-Math.sin(t.body)*30,life:.6,max:.6,r:5,c:'#8fe9f2',g:0});parts.push({x:bx+(Math.random()-.5)*8,y:by+(Math.random()-.5)*8,vx:0,vy:0,life:.9,max:.9,sh:'star',r:2.6,c:'#ffffff',rot:Math.random()*3});return}_trailFx(t)};
@@ -2982,7 +2992,7 @@ function renderGarage(){const tabs=$('garTabs');tabs.innerHTML='';for(const[k,la
   $('garBal').innerHTML=`<b>★ ${starsLeft()}</b> to spend · ${starTotal()} of 300 earned`;
   const U=$('garUp');U.innerHTML='';for(const u of UPG){const lv=GAR.lv[u.id]||0,max=u.cost.length,cost=u.cost[lv],r=document.createElement('div');r.className='uprow';
     r.innerHTML=`<div><b></b><small></small><span class="pips">${u.cost.map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</span></div><button class="spb"></button>`;r.querySelector('b').textContent=u.name;r.querySelector('small').textContent=u.d;
-    const b=r.querySelector('button');if(lv>=max){b.textContent='Maxed';b.disabled=true}else{b.textContent='★ '+cost;b.disabled=starsLeft()<cost;b.addEventListener('click',()=>{A();if(starsLeft()<cost)return;GAR.lv[u.id]=lv+1;saveGar();play('life');renderGarage()})}U.appendChild(r)}}
+    const b=r.querySelector('button');if(lv>=max){b.textContent='Maxed';b.disabled=true}else{b.textContent='★ '+cost;b.disabled=starsLeft()<cost;b.addEventListener('click',()=>{A();if(starsLeft()<cost)return;GAR.lv[u.id]=lv+1;saveGar();sp('upgrade',.95)||play('life');renderGarage()})}U.appendChild(r)}}
 function openGarage(){hideScr();subFrom='home';garSlot='wall';$('garMsg').textContent='';renderGarage();$('garov').classList.add('show');if(!garRAF)garRAF=requestAnimationFrame(drawGarage)}
 $('garDone').addEventListener('click',()=>{A();$('garov').classList.remove('show');backTo()});
 $('garTro').addEventListener('click',()=>{A();$('garov').classList.remove('show');openTrophies('garage')});
@@ -3803,7 +3813,7 @@ function tbCoinC(c,x,y,r,sx=1){c.save();c.translate(x,y);c.scale(sx,1);const g=c
   c.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fillStyle=g;c.fill();c.strokeStyle='#56636a';c.lineWidth=Math.max(1,r*.08);c.stroke();
   c.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;c.lineTo(Math.cos(a)*r*.6,Math.sin(a)*r*.6)}c.closePath();c.fillStyle='#8f9ba2';c.fill();c.strokeStyle='#5f6b72';c.lineWidth=Math.max(1,r*.06);c.stroke();
   c.fillStyle='#f3f6f7';c.fillRect(-r*.3,-r*.28,r*.6,r*.16);c.fillRect(-r*.08,-r*.28,r*.16,r*.6);c.restore()}
-function coinDropSnd(){playSfx&&SFX_CLIPS.coin?playSfx('coin'):(osc(2400,2600,.05,'square',.04),setTimeout(()=>osc(3100,3000,.09,'sine',.07),70),setTimeout(()=>osc(1500,1450,.08,'sine',.05),190),setTimeout(()=>play('thud',.25),300))}
+function coinDropSnd(){sp('coin',1)?0:(osc(2400,2600,.05,'square',.04),setTimeout(()=>osc(3100,3000,.09,'sine',.07),70),setTimeout(()=>osc(1500,1450,.08,'sine',.05),190),setTimeout(()=>play('thud',.25),300))}
 function gas2Layout(){const cv=$('gascv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
   const u=Math.min(w/7.2,h/6.2),px=u*.25,py=h*.06;GS2.L={w,h,d,u,pump:{x:px,y:py,w:u*3.1,h:h*.88},screen:{x:px+u*.3,y:py+u*.5,w:u*2.5,h:u*1.7},disp:{x:px+u*.3,y:py+u*2.4},btn:{x:px+u*.3,y:py+u*3.35,w:u*1.15,h:u*.55},slot:{x:px+u*1.55,y:py+u*4.35},holster:{x:px+u*3.35,y:py+u*3.1},cap:{x:w-u*1.55,y:h*.54}}}
 function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('show')){GS2.raf=0;return}gas2Layout();const c=cv.getContext('2d'),L=GS2.L,u=L.u;c.setTransform(L.d,0,0,L.d,0,0);c.clearRect(0,0,L.w,L.h);
@@ -3880,7 +3890,7 @@ function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('sh
       else{gasCoinReset();$('gasMsg').textContent='Almost! Drop the T Buck right on the coin slot.'}}
     mode=null})})();
 
-try{$('edBuyGo').addEventListener('click',()=>{A();if(!edPrev)return;const o=edPrev.o;if(!tbSpend(o.price)){needTB(o.price-tbBal());return}grant([edPrev.pre+':'+o.id]);edPrev=null;saveRoom();play('life');toast(`${o.name} is yours!`);g2Tray()});
+try{$('edBuyGo').addEventListener('click',()=>{A();if(!edPrev)return;const o=edPrev.o;if(!tbSpend(o.price)){needTB(o.price-tbBal());return}grant([edPrev.pre+':'+o.id]);edPrev=null;saveRoom();sp('upgrade',.95)||play('life');toast(`${o.name} is yours!`);g2Tray()});
 $('edBuyX').addEventListener('click',()=>{A();endPreview(true);g2Tray()});
 $('g2light').addEventListener('click',()=>{A();const it=g2.sel;if(!it)return;it.on=it.on===false;saveRoom();sfx.tick&&sfx.tick();g2EditBar()})}catch(e){}
 
@@ -4419,6 +4429,43 @@ const _petTickN=petTick;petTick=function(){_petTickN();if(!PET.sleep)return;if(!
   if(k>=1){PET.rest=100;PET.sleep=0;PET.sleepAt=0;savePet();try{if($('gar2').classList.contains('show')){g2Say('Good morning! ☀️',1800);play('life',.5)}}catch(e){}}};
 const _wakeN=wake;wake=function(){PET.sleepAt=0;return _wakeN()};
 setInterval(()=>{if(PET.sleep)petTick()},400);
+
+// ---- Sound pack hooks: missile hits, gas pumping loop, preload ----
+const _updBulS=updateBullets;updateBullets=function(dt){const ms=bullets.filter(b=>b.missile&&!b.dead);_updBulS(dt);for(const b of ms)if(b.dead||!bullets.includes(b)){sp('missile_hit',.9);break}};
+const _gasDrawS=gas2Draw;gas2Draw=function(now){const on=$('gasov').classList.contains('show')&&GS2.step===3&&performance.now()>=GS2.t0;
+  if(on&&!GS2.snd)GS2.snd=sp('gas',.85,1,true);else if(!on&&GS2.snd){GS2.snd.stop(.35);GS2.snd=null}return _gasDrawS(now)};
+setTimeout(sndAll,1200);addEventListener('pointerdown',sndAll,{once:true});
+// ---- Music: menu music on menus, battle (or boss) music in missions starting right after the jingle ----
+const MUS={el:null,g:null,cur:null,cue:0,cueDone:0,t:0,ready:false};
+const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx/music_boss.mp3'},MUS_LVL={menu:.34,battle:.42,boss:.44};
+function musInit(){if(MUS.el)return;const a=ensureAc();const el=new Audio();el.loop=true;el.preload='auto';el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');MUS.el=el;
+  try{if(a){const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;src.connect(g).connect(master);MUS.g=g}}catch(e){MUS.g=null}}
+function musVol(v,fade=.5){const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
+function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);const c=MUS.cur;setTimeout(()=>{if(MUS.cur===null||MUS.cur!==c)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
+  if(MUS.cur!==k||fresh){if(el.getAttribute('src')!==MUS_SRC[k]){el.src=MUS_SRC[k];try{el.load()}catch(e){}}else if(fresh){try{el.currentTime=0}catch(e){}}MUS.cur=k}
+  if(play){const p=el.play();if(p&&p.catch)p.catch(()=>{})}}
+function musLevel(){const base=MUS_LVL[MUS.cur]||0;const ducked=document.querySelector('#ov.show,#setov.show,#gasov.show,#slotov.show,#fixov.show,#pwlistov.show');return base*((settings.mus??85)/85)*(ducked?.45:1)}
+// first touch: unlock the one music element so later starts work on iPhone
+addEventListener('pointerup',()=>{if(MUS.ready)return;MUS.ready=true;musInit();const el=MUS.el;if(!el.getAttribute('src'))el.src=MUS_SRC.menu;const p=el.play();if(p&&p.then)p.then(()=>{if(!MUS.cur)el.pause()}).catch(()=>{})},{capture:true});
+const _playM=play;play=function(k,...r){if(k==='start')MUS.cue=performance.now();return _playM(k,...r)};
+function musTick(){if(!MUS.ready)return;const scr=document.querySelector('.scr.show'),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
+  const was=MUS.lastPh;MUS.lastPh=inMission?phase:'menu';
+  if(!sound||(typeof dirge!=='undefined'&&dirge.src)){if(MUS.cur)musSet(null);clearTimeout(MUS.t);MUS.pending=false;return}
+  if(inMission){const trk=isBossM()?'boss':'battle';
+    if(phase==='intro'){clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur){musSet(null);MUS.fadeAt=now;return}
+      if(now-(MUS.fadeAt||0)>700&&MUS.prep!==trk){MUS.prep=trk;musInit();if(MUS.el.getAttribute('src')!==MUS_SRC[trk]){MUS.el.src=MUS_SRC[trk];try{MUS.el.load()}catch(e){}}}return}
+    if(phase==='play'){
+      if(was==='intro'){// the mission just began: start right as the jingle ends
+        const wait=Math.max(0,(now-MUS.cue<1000?MUS.cue:now)+370-now);clearTimeout(MUS.t);MUS.pending=true;MUS.prep=null;
+        MUS.t=setTimeout(()=>{MUS.pending=false;if(phase!=='play')return;musSet(trk,{fresh:true});musVol(musLevel(),.05)},wait);return}
+      if(MUS.pending)return;
+      if(MUS.cur!==trk){musSet(trk);musVol(musLevel(),.4)}else musVol(musLevel(),.3);return}
+    clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur){musSet(null);MUS.fadeAt=now}return}
+  MUS.prep=null;clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur!=='menu'){if(MUS.cur&&now-(MUS.fadeAt||0)<700)return;musSet('menu',{fresh:MUS.cur!=='menu'&&MUS.el&&MUS.el.getAttribute('src')!==MUS_SRC.menu});musVol(musLevel(),.8)}else musVol(musLevel(),.3)}
+setInterval(musTick,250);
+document.addEventListener('visibilitychange',()=>{if(!MUS.el)return;if(document.hidden){try{MUS.el.pause()}catch(e){}}else if(MUS.cur){const p=MUS.el.play();if(p&&p.catch)p.catch(()=>{})}});
+// warm the cache so battle music can start the instant the jingle ends
+setTimeout(()=>{['music_battle','music_boss','music_menu'].forEach(f=>fetch('sfx/'+f+'.mp3').catch(()=>{}))},4000);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
