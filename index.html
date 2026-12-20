@@ -115,7 +115,21 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-@keyframes spinFlake{to{transform:rotate(360deg)}}
+@keyframes spinFlake{to{transform:rotate(360deg)}}#chatL,#chatS{background:#081114}.chtl{flex:1;overflow:auto;padding:6px 14px 20px;display:flex;flex-direction:column;gap:8px}
+.chrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;border:2px solid #1f3a44;background:#0f1f26;color:#eaf6f8;text-align:left;cursor:pointer}.chrow div{flex:1;min-width:0;display:flex;flex-direction:column}.chrow small{color:#8fb0b7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.chmeta small{color:#6f8f96;font-size:11px}.chmeta i,.chn{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff2d95;color:#fff;font:800 12px/20px Outfit,sans-serif;text-align:center}
+#chAv{display:flex}.chnm{font-family:Outfit,sans-serif!important;letter-spacing:0!important;font-size:20px!important;text-transform:none!important}
+.chmsgs{flex:1;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:6px}.chday{align-self:center;color:#6f8f96;font-size:12px;margin:8px 0 2px}
+.chb{max-width:78%;padding:9px 12px 16px;border-radius:16px;position:relative;font:500 15px/1.35 Outfit,sans-serif;word-wrap:break-word;color:#eaf6f8}.chb time{position:absolute;right:10px;bottom:3px;font-size:10px;opacity:.6}
+.chb.me{align-self:flex-end;background:#1d6f7a;border-bottom-right-radius:5px}.chb.them{align-self:flex-start;background:#18303a;border-bottom-left-radius:5px}.chb.hid{font-style:italic;opacity:.7}
+.chb.card{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:180px;text-align:center;border:2px solid rgba(255,211,77,.45);background:linear-gradient(160deg,#2a2440,#14262d)}.chb.card .chic{font-size:30px}.chb.card small{color:#ffe9a6;font-weight:700}.chb.card .mini{margin-top:6px}
+.chbar{padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:2px solid #16303a;background:#0b171b}.chquick{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.chquick::-webkit-scrollbar{display:none}
+.chquick button{flex:none;padding:7px 12px;border-radius:999px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 13px Outfit,sans-serif;cursor:pointer}
+.chrow2{display:flex;gap:8px;align-items:center}.chrow2 input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:2px solid #2a5260;background:#0f1f26;color:#eaf6f8;font:500 16px Outfit,sans-serif}.chrow2 .cta{width:auto;margin:0;padding:11px 16px}.chrow2 .note{flex:1;margin:0;font-size:13px}
+.chsh{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #ffd34d;background:#2a2410;color:#ffd34d;font:800 22px/1 Outfit,sans-serif;display:grid;place-items:center;cursor:pointer}
+.shlist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}.shopt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:2px solid #24414c;background:#0f1f26;color:#eaf6f8;text-align:left;cursor:pointer}.shopt>span{font-size:26px}.shopt div{display:flex;flex-direction:column}.shopt small{color:#ffe9a6}
+#shov,#pinov{z-index:32}#pinIn{width:140px;margin:6px auto;display:block;text-align:center;font:800 28px Outfit,sans-serif;letter-spacing:10px;padding:8px;border-radius:12px;border:2px solid #2a5260;background:#0f1f26;color:#eaf6f8}
+#frChat{position:relative}#frChat .chn{position:absolute;top:-6px;right:-6px}#mmpk{z-index:30}#cfov{z-index:40}#cfov p{color:#b9cfd4;margin:0 0 6px}#cfYes.danger{background:#ff4d6d;border-color:#ff4d6d;color:#fff}.cta.hot2{background:#ff2d95;color:#fff}
 .edtabs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none}.edtabs::-webkit-scrollbar{display:none}
 .edtab{flex:none;padding:6px 11px;border-radius:999px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 13px Outfit,sans-serif;cursor:pointer}.edtab.on{background:#22d3ee;border-color:#22d3ee;color:#062a30}
 .g2ti{position:relative}.g2ti.lockd img{opacity:.75}.g2ti em.pr{width:auto!important;height:auto!important;min-width:0!important;inset:auto!important;top:3px!important;right:3px!important;line-height:1.2!important;position:absolute;top:3px;right:3px;display:flex;align-items:center;gap:2px;padding:1px 5px;border-radius:8px;background:#0b1519;border:1px solid #4b5a61;color:#eef2f4;font:800 10.5px Outfit,sans-serif;font-style:normal}
@@ -145,7 +159,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 #gar2{background:#081114;align-items:stretch}
 .g2top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 4px}
 .g2top h2{flex:1;margin:0;font:700 22px "Silkscreen",Outfit,sans-serif;letter-spacing:.08em;color:#eaf6f8}
-.g2b{width:42px;height:42px;border-radius:50%;border:2px solid #2a5260;background:#0f2228;color:#eaf6f8;font:800 26px Outfit,sans-serif;line-height:1;cursor:pointer}
+.g2b{display:grid;place-items:center;padding:0;flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #2a5260;background:#0f2228;color:#eaf6f8;font:800 26px Outfit,sans-serif;line-height:1;cursor:pointer}
 .g2tb{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:16px;border:2px solid #4b5a61;background:#121c20;color:#eef2f4;font:800 15px Outfit,sans-serif}
 .g2tools{display:flex;gap:6px;padding:4px 14px 6px;overflow-x:auto}.g2tools button,.g2sel button{flex:none;padding:8px 12px;border-radius:12px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer}
 #gar2.editing #g2edit{background:#ff2d95;border-color:#ff2d95;color:#fff}
@@ -686,7 +700,7 @@ body.lefty .pad{flex-direction:row-reverse}
 <div class="ov" id="chov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="chDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Weekly Challenge</h2><p class="chsub"><span id="chEnds"></span> · New map every Monday</p>
-  <p class="note" id="chMsg"></p>
+  <p class="note" id="chMsg"></p><button class="cta hot2" id="chBrag" hidden>💬 Send my time to a friend</button>
   <div class="chfoes" id="chFoes"></div>
   <p class="spd">One life. Clear the map as fast as you can. The top 10 each week win the <b>Champion trail</b>.</p>
   <p class="chbest" id="chBest"></p>
@@ -747,7 +761,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="cta alt" id="supDone">Done</button>
 </div></div>
 <div class="scr" id="gar2">
-  <div class="g2top"><button class="g2b" id="g2back" aria-label="Back to home">‹</button><h2>Garage</h2><div class="g2tb" id="g2TB"></div></div>
+  <div class="g2top"><button class="g2b" id="g2back" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Garage</h2><div class="g2tb" id="g2TB"></div></div>
   <div class="g2tools"><button id="g2edit">Edit room</button><button id="g2upg">★ Upgrades</button><button id="g2tro">🏆 Trophies</button></div>
   <canvas id="g2cv" aria-label="Your garage. Tap the floor to drive, tap furniture to use it, tap your tank to check on it."></canvas>
   <div class="g2bot"><div class="g2joy" id="g2joy" aria-label="Drive"><i></i></div><p class="g2hint">Tap the floor to drive, tap furniture to use it, tap your tank to check on it.</p><button class="g2pet" id="g2pet">My tank</button></div>
@@ -782,10 +796,19 @@ body.lefty .pad{flex-direction:row-reverse}
 </div></div>
 <div class="ov" id="mmpk"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" id="mmPkX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2 id="mmPickT">Send to…</h2><div class="mmpick" id="mmPick"></div>
+  <h2 id="mmPickT">Send to…</h2><div class="mmpick" id="mmPick"></div><button class="cta alt" id="mmPkLink">🔗 Share a link instead</button>
 </div></div>
+<div class="ov" id="cfov"><div class="card"><h2 id="cfT">Are you sure?</h2><p id="cfM"></p><button class="cta" id="cfYes">Yes</button><button class="cta alt" id="cfNo">Cancel</button></div></div>
+<div class="scr" id="chatL"><div class="g2top"><button class="g2b" id="chLBack" aria-label="Back to friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Messages</h2></div>
+  <div class="chtl" id="chtList"></div></div>
+<div class="scr" id="chatS"><div class="g2top"><button class="g2b" id="chBack" aria-label="Back to messages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span id="chAv"></span><h2 id="chName" class="chnm"></h2></div>
+  <div class="chmsgs" id="chMsgs"></div>
+  <div class="chbar"><div class="chquick" id="chQuick"></div>
+    <div class="chrow2"><button class="chsh" id="chShare" aria-label="Share something">＋</button><input id="chIn" maxlength="200" placeholder="Message" autocomplete="off" enterkeyhint="send"><p class="note" id="chOffNote" hidden>Free chat is off. Quick messages and ＋ cards still work.</p><button class="cta" id="chSend">Send</button></div></div></div>
+<div class="ov" id="shov"><div class="card"><button class="xbtn" type="button" aria-label="Close" id="shX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Share</h2><div class="shlist" id="shList"></div></div></div>
+<div class="ov" id="pinov"><div class="card"><h2 id="pinT">Parent PIN</h2><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-number PIN"><p class="note bad" id="pinMsg"></p><button class="cta" id="pinOk">OK</button><button class="cta alt" id="pinX">Cancel</button></div></div>
 <div class="scr" id="mmed">
-  <div class="g2top"><button class="g2b" id="mmBack" aria-label="Back to my maps">‹</button><input id="mmName" maxlength="24" aria-label="Map name" placeholder="Map name"><span class="mmcount" id="mmCount"></span></div>
+  <div class="g2top"><button class="g2b" id="mmBack" aria-label="Back to my maps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><input id="mmName" maxlength="24" aria-label="Map name" placeholder="Map name"><span class="mmcount" id="mmCount"></span></div>
   <canvas id="mmcv" aria-label="Map editor. Pick a tool, then tap or drag on the grid."></canvas>
   <div class="mmtools" id="mmTools"></div>
   <div class="mmens" id="mmEnemies" hidden></div>
@@ -818,6 +841,10 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow tg"><span>New bundles &amp; seasons</span><input type="checkbox" id="stN_news"><i></i></label>
   <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
   <p class="note sethint">These show in the 🔔 inbox now, and as phone alerts once Tanklet is in the app stores. Never more than one a day, and never between 9pm and 9am.</p>
+  <p class="sethead">Chat &amp; parental controls</p>
+  <label class="srow tg"><span>Free chat (typing messages)</span><input type="checkbox" id="stChat"><i></i></label>
+  <button class="cta alt" id="stPin">Set a parent PIN</button>
+  <p class="note sethint">With free chat off, friends can only send quick messages and cards like maps and challenge times. Links, emails and phone numbers are always hidden.</p>
   <p class="sethead">Look</p>
   <label class="srow tg"><span>Screen shake</span><input type="checkbox" id="stShake"><i></i></label>
   <label class="srow tg"><span>Particles</span><input type="checkbox" id="stSeason"><i></i></label>
@@ -834,6 +861,8 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="sel"><button id="mm" aria-label="Earlier mission">−</button><span>Mission <b id="msv">1</b></span><button id="mp" aria-label="Later mission">+</button></div>
   <button class="cta alt" id="ovB">Play mission 1</button>
   <button class="cta alt" id="ovRetry">Retry mission</button>
+  <button class="cta alt" id="ovEdit" hidden>✏️ Edit this map</button>
+  <button class="cta hot2" id="ovSend" hidden>Send to a friend</button>
   <button class="cta alt" id="ovMap">Mission map</button>
   <button class="cta alt" id="ovHome">Home</button>
   <button class="cta alt" id="ovAcct">Sign in to save</button>
@@ -1058,7 +1087,7 @@ const hasBow=k=>k.id==='tankie'||k.id==='custom';
 // A twinkling four-point sparkle for the metal skins.
 function sparkle(c,x,y,s,ph,col){const T=performance.now()/1000,k=.25+.75*Math.pow(Math.max(0,Math.sin(T*2.4+ph)),2),r=s*k;if(r<.2)return;c.save();c.globalAlpha*=.6+.4*k;c.fillStyle=col;c.shadowColor=col;c.shadowBlur=4;c.beginPath();c.moveTo(x,y-r*1.6);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r*1.6);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r*1.6);c.fill();c.restore()}
 function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
-  if(!k.pat)return;c.save();c.beginPath();c.rect(-14,-10,28,20);c.clip();
+  if(!k.pat)return;c.save();c.beginPath();if(c.roundRect)c.roundRect(-14,-10,28,20,4);else c.rect(-14,-10,28,20);c.clip();
   if(k.pat==='frost'){c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.9;c.lineCap='round';for(const[x,y,r]of[[-8,-4,3],[5,4,3.4],[9,-6,2.2],[-3,6,2],[0,-3,1.6]]){for(let i=0;i<3;i++){const a=i*Math.PI/3;c.beginPath();c.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}}}
   if(k.pat==='stars'){c.fillStyle='#fff';for(const[x,y,r]of[[-9,-5,1.1],[-3,4,.8],[5,-6,1],[10,3,1.2],[0,-2,.6],[-11,5,.7],[7,7,.7]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.fillStyle='rgba(255,120,220,.35)';c.beginPath();c.ellipse(2,1,8,3,.4,0,7);c.fill()}
   if(k.pat==='camo'){for(const[x,y,rx,ry,col]of[[-8,-4,6,4,'#3e4626'],[6,3,7,4,'#8a8f5a'],[0,-6,4,3,'#2e3420'],[-6,6,5,3,'#8a8f5a'],[10,-6,4,3,'#3e4626']]){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,.5,0,7);c.fill()}}
@@ -1090,7 +1119,7 @@ function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
   if(k.pat==='raccoon'){c.fillStyle='#f4f2ee';c.beginPath();c.moveTo(14,-10);for(let y=-10;y<=10;y+=2.5)c.lineTo(y%5?10.5:12,y);c.lineTo(14,10);c.closePath();c.fill();c.strokeStyle='#f4f2ee';c.lineWidth=.9;c.beginPath();c.moveTo(-12,-8.6);c.lineTo(9,-8.6);c.moveTo(-12,8.6);c.lineTo(9,8.6);c.stroke()}
   c.restore()}
 // Turret details, drawn in turret space (x -9..9, barrel toward +x).
-function turPat(c,k){if(!k.tp)return;c.save();
+function turPat(c,k){if(!k.tp)return;c.save();c.beginPath();if(c.roundRect)c.roundRect(-9,-9,18,18,3);else c.rect(-9,-9,18,18);c.clip();
   if(k.tp==='metal'){const m=k.m,g=c.createLinearGradient(-9,-9,9,9);g.addColorStop(0,m[1]);g.addColorStop(.42,m[2]);g.addColorStop(.58,m[1]);g.addColorStop(1,m[3]);c.fillStyle=g;c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.fill();
     c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.moveTo(-9,-3);c.lineTo(-3,-9);c.lineTo(0,-9);c.lineTo(-9,0);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.strokeRect(-9,-9,18,18);
     for(const[x,y,sz,ph]of[[4,-4.5,3,1],[-4.5,5,2.2,3.3],[6,5.5,1.7,5.8]])sparkle(c,x,y,sz,ph,m[4])}
@@ -2712,7 +2741,7 @@ function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes(
   if(!list.length)L.innerHTML='<p class="spd">You are all caught up!</p>';
   for(const n of list){const r=document.createElement('div');r.className='frrow ntrow'+(n.read?'':' unread');r.innerHTML='<span class="nti"></span><div><b></b><small></small></div>';
     r.querySelector('.nti').textContent=NICON[n.kind]||'🔔';r.querySelector('b').textContent=n.title.replace(/^\S+\s/,'');r.querySelector('b').style.whiteSpace='normal';r.querySelector('small').textContent=ago(n.at);
-    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends')});L.appendChild(r)}
+    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats()});L.appendChild(r)}
   $('ntHint').textContent=acct.user?'':'Sign in to get messages from friends here too.';$('notov').classList.add('show');
   LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...localNotes().map(n=>n.id),...serverNotes.map(n=>'s:'+n.id)])].slice(-120));
   if(acct.user&&serverNotes.some(n=>!n.read)){rpcSB('tk_read_notes').catch(()=>{});serverNotes.forEach(n=>n.read=true)}bellUI()}
@@ -3541,7 +3570,7 @@ function mmGeo(){const cv=$('mmcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.mi
 function mmDraw(){const cv=$('mmcv');if(!$('mmed').classList.contains('show')){MM.raf=0;return}const g=mmGeo(),c=cv.getContext('2d'),s=g.s,mp=MM.edit;c.setTransform(g.d,0,0,g.d,0,0);c.clearRect(0,0,g.w,g.h);
   c.fillStyle='#16303a';c.fillRect(g.x0,g.y0,s*COLS,s*ROWS);c.strokeStyle='rgba(143,233,242,.12)';c.lineWidth=1;for(let k=0;k<=COLS;k++){c.beginPath();c.moveTo(g.x0+k*s,g.y0);c.lineTo(g.x0+k*s,g.y0+s*ROWS);c.stroke()}for(let r=0;r<=ROWS;r++){c.beginPath();c.moveTo(g.x0,g.y0+r*s);c.lineTo(g.x0+s*COLS,g.y0+r*s);c.stroke()}
   for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){const ch=mp.g[r][k],x=g.x0+k*s,y=g.y0+r*s;
-    if(ch==='#'){c.fillStyle='#8fb9c2';c.fillRect(x,y,s,s);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(x,y,s,s*.18)}
+    if(ch==='#'){const W_=(rr,kk)=>rr>=0&&rr<ROWS&&kk>=0&&kk<COLS&&mp.g[rr][kk]==='#';c.fillStyle='#8fb9c2';c.fillRect(x,y,s+.5,s+.5);const e=Math.max(2,s*.13);if(!W_(r-1,k)){c.fillStyle='#c4e2e8';c.fillRect(x,y,s,e)}if(!W_(r+1,k)){c.fillStyle='#5e8a94';c.fillRect(x,y+s-e,s,e)}c.fillStyle='rgba(30,60,70,.35)';if(!W_(r,k-1))c.fillRect(x,y,1.5,s);if(!W_(r,k+1))c.fillRect(x+s-1.5,y,1.5,s)}
     else if(ch==='c'){c.fillStyle='#c8964f';c.fillRect(x+1,y+1,s-2,s-2);c.strokeStyle='#8a5a2b';c.lineWidth=2;c.strokeRect(x+3,y+3,s-6,s-6);c.beginPath();c.moveTo(x+3,y+3);c.lineTo(x+s-3,y+s-3);c.stroke()}
     else if(ch==='o'){const gr=c.createRadialGradient(x+s/2,y+s/2,2,x+s/2,y+s/2,s/2);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0b2027');c.fillStyle=gr;c.beginPath();c.arc(x+s/2,y+s/2,s*.46,0,7);c.fill()}
     else if(ch==='P'){c.fillStyle='#ff2d95';RR(c,x+s*.12,y+s*.2,s*.76,s*.6,4);c.fill();c.fillStyle='#ffb0d6';c.fillRect(x+s*.5,y+s*.42,s*.42,s*.16)}}
@@ -3777,6 +3806,141 @@ function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('sh
 try{$('edBuyGo').addEventListener('click',()=>{A();if(!edPrev)return;const o=edPrev.o;if(!tbSpend(o.price)){toast(`You need ${o.price-tbBal()} more T Bucks.`);return}grant([edPrev.pre+':'+o.id]);edPrev=null;saveRoom();play('life');toast(`${o.name} is yours!`);g2Tray()});
 $('edBuyX').addEventListener('click',()=>{A();endPreview(true);g2Tray()});
 $('g2light').addEventListener('click',()=>{A();const it=g2.sel;if(!it)return;it.on=it.on===false;saveRoom();sfx.tick&&sfx.tick();g2EditBar()})}catch(e){}
+
+/* =====================================================================
+   MAP MAKER 2: confirm box, map pause menu, share from list
+   ===================================================================== */
+function confirmBox(title,msg,yes,danger){return new Promise(res=>{const o=$('cfov');$('cfT').textContent=title;$('cfM').textContent=msg;const y=$('cfYes');y.textContent=yes||'Yes';y.classList.toggle('danger',!!danger);
+  const done=v=>{o.classList.remove('show');y.onclick=null;$('cfNo').onclick=null;res(v)};y.onclick=()=>{A();done(true)};$('cfNo').onclick=()=>{A();done(false)};o.classList.add('show')})}
+let pkMap=null;const _mmSend=mmSend;mmSend=async function(mp){pkMap=mp;
+  if(!mp.beat&&MYMAPS.includes(mp)&&!(await confirmBox('Send it unbeaten?',`You haven't beaten "${mp.name}" yet, so it might be impossible. Send it anyway?`,'Send anyway')))return;
+  if(!acct.user){openLinkPick(mp);return}let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){}if(!fr.length){openLinkPick(mp);return}return _mmSend(mp)};
+function openLinkPick(mp){$('mmPick').innerHTML=`<p class="spd">${acct.user?'Add a friend first (Friends on the home screen) to send maps in the game.':'Sign in to send maps to friends in the game.'} You can still share a link:</p>`;$('mmPickT').textContent=`Share "${mp.name}"`;$('mmpk').classList.add('show')}
+try{$('mmPkLink').addEventListener('click',()=>{A();if(pkMap)mmShare(pkMap)})}catch(e){}
+const _renderMaker=renderMaker;renderMaker=function(){_renderMaker();if(MM.tab!=='mine')return;
+  document.querySelectorAll('#mmList .mmcard').forEach((d,i)=>{const mp=MYMAPS[i];if(!mp)return;const B=d.querySelector('.mmb');if(!B)return;
+    const del=[...B.children].find(b=>b.textContent==='🗑');if(del){const nd=del.cloneNode(true);nd.setAttribute('aria-label','Delete map');del.replaceWith(nd);nd.addEventListener('click',async()=>{A();
+      if(await confirmBox('Delete this map?',`"${mp.name}" will be gone for good. This can't be undone.`,'Delete',true)){MYMAPS=MYMAPS.filter(x=>x!==mp);saveMy();renderMaker();toast('Map deleted')}})}
+    if(!mp.beat){const mk=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.addEventListener('click',()=>{A();f()});return b};const del2=B.lastChild;B.insertBefore(mk('Send',()=>mmSend(mp),'hot'),del2);B.insertBefore(mk('Link',()=>mmShare(mp)),del2)}
+    const sm=d.querySelector('small');if(sm&&!mp.beat)sm.textContent='Not beaten yet'})};
+const _showOvM=showOv;showOv=function(mode){_showOvM(mode);const cu=chal&&chal.custom&&mode==='pause';
+  $('ovEdit').hidden=!(cu&&chal.src==='mine');$('ovSend').hidden=!(cu&&chal.src==='mine');
+  if(cu){$('ovp').textContent=chal.src==='mine'?`Your map · ${chal.name}`:`${chal.mp.from||'A friend'}'s map · ${chal.name}`;$('ovRetry').textContent='Restart map';$('ovMap').textContent='Back to my maps'}
+  else{$('ovRetry').textContent='Retry mission';$('ovMap').textContent='Mission map'}};
+(function(){const cap=(id,f)=>{const b=$(id);if(b&&b.addEventListener)b.addEventListener('click',e=>{if(chal&&chal.custom&&ovMode==='pause'){if(f(e)!==false){e.stopImmediatePropagation()}}},true)};
+  const leave=()=>{const mp=chal.mp,src=chal.src;chalRestore();$('ov').classList.remove('show');return {mp,src}};
+  cap('ovRetry',()=>{A();const {mp,src}=leave();custStart(mp,src)});
+  cap('ovMap',()=>{A();const {src}=leave();openMaker(src==='mine'?'mine':'friends')});
+  cap('ovHome',()=>{chalRestore();return false});
+  cap('ovEdit',()=>{A();const {mp}=leave();openEditor(mp)});
+  cap('ovSend',()=>{A();mmSend(chal.mp)})})();
+
+/* =====================================================================
+   FRIEND CHAT: typed messages, quick messages, share cards. Nothing is sent by itself.
+   ===================================================================== */
+const QUICK=['Hi! 👋','GG!','Nice one! 🔥','Wanna play?','Play my map! 🗺️','Beat my time! ⏱️','Good luck! 🍀','Haha 😂','Thanks! 💙','See you later! 👋'];
+const CH={f:null,poll:0,msgs:[],threads:[],unread:0};
+const chatOff=()=>LS.get('chatoff','0')==='1';
+const BADW=['fuck','shit','bitch','cunt','dick','pussy','asshole','bastard','slut','whore','nigger','nigga','faggot','retard','cock','damn','crap'];
+function cleanText(t){t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);
+  t=t.replace(/https?:\/\/\S+|www\.\S+/gi,'***').replace(/\S+@\S+\.\S+/g,'***').replace(/(\+?\d[\d\s().-]{6,}\d)/g,'***');
+  for(const w of BADW)t=t.replace(new RegExp(w.split('').join('[^a-z]?'),'gi'),m=>'*'.repeat(m.length));return t}
+function chTime(d){const t=new Date(d),n=new Date();return t.toDateString()===n.toDateString()?t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):t.toLocaleDateString([],{month:'short',day:'numeric'})}
+/* ---------- "I did this today" snapshot ---------- */
+function daySnap(){const d=new Date().toDateString();let S=LS.json('daysnap',null);if(!S||S.d!==d){S={d,kills:STATS.kills||0,stars:starTotal(),best,ach:ACH.filter(a=>owns('ach:'+a.id)).map(a=>a.id)};LS.put('daysnap',S)}return S}
+try{daySnap()}catch(e){}
+function bragList(){const S=daySnap(),L=[],k=(STATS.kills||0)-S.kills,st=starTotal()-S.stars,cl=best-S.best;
+  if(cl>0)L.push({t:'I did this today!',s:`Cleared ${cl} new mission${cl>1?'s':''}`,ic:'🚀'});
+  if(st>0)L.push({t:'I did this today!',s:`Earned ${st} star${st>1?'s':''}`,ic:'⭐'});
+  if(k>0)L.push({t:'I did this today!',s:`Destroyed ${k} tank${k>1?'s':''}`,ic:'💥'});
+  for(const a of ACH)if(owns('ach:'+a.id)&&!S.ach.includes(a.id))L.push({t:'I did this today!',s:`Unlocked the ${a.name} trophy`,ic:'🏆'});
+  L.push({t:'Look how far I got!',s:best>=100?'I beat all 100 missions!':`I'm on mission ${Math.min(100,best+1)}`,ic:'🗺️'});
+  L.push({t:'My collection',s:`★ ${starTotal()} stars · ${ACH.filter(a=>owns('ach:'+a.id)).length} trophies`,ic:'✨'});
+  return L.map(x=>({k:'brag',...x}))}
+function chalCard(){const w=tkWeek(),ms=+LS.get('chal_'+w,'0');return ms?{k:'chal',t:'I beat the weekly challenge with this time!',s:fmtT(ms),ic:'🏆',w,ms}:null}
+function mapCard(mp){return {k:'map',t:'Play my new map!',s:mp.name,ic:'🗺️',d:mmEncode(mp)}}
+/* ---------- screens ---------- */
+async function openChats(){if(!acct.user){openFriends();return}hideScr();['frov','notov'].forEach(i=>$(i).classList.remove('show'));$('chatL').classList.add('show');renderThreads()}
+async function renderThreads(){const L=$('chtList');L.innerHTML='<p class="spd">Loading…</p>';let th=[],fr=[];
+  try{[th,fr]=await Promise.all([rpcSB('tk_chat_threads'),rpcSB('tk_friends_list')]);th=th||[];fr=fr||[]}catch(e){L.innerHTML='<p class="spd">Could not reach Tanklet. Check your connection.</p>';return}
+  CH.threads=th;CH.unread=th.reduce((a,t)=>a+(t.unread||0),0);chatBadge();L.innerHTML='';
+  if(!fr.length){L.innerHTML='<p class="spd">Add a friend first, then you can chat here. Your friend code is on the Friends screen.</p>';return}
+  const seen=new Set(th.map(t=>t.friend_code));const rows=[...th,...fr.filter(f=>!seen.has(f.friend_code)).map(f=>({friend_code:f.friend_code,name:f.name,icon:f.icon,last_kind:null,last_body:'',unread:0}))];
+  for(const t of rows){const r=document.createElement('button');r.className='chrow';r.appendChild(avatar(t.icon,44));const d=document.createElement('div');d.innerHTML='<b></b><small></small>';d.firstChild.textContent=t.name;
+    d.lastChild.textContent=t.last_kind?((t.last_kind==='text'&&chatOff()?'Message':t.last_body)||'Sent something'):'Say hi! 👋';r.appendChild(d);
+    const m=document.createElement('span');m.className='chmeta';m.innerHTML=(t.last_at?`<small>${chTime(t.last_at)}</small>`:'')+(t.unread?`<i>${t.unread}</i>`:'');r.appendChild(m);
+    r.addEventListener('click',()=>{A();openChat(t)});L.appendChild(r)}}
+function openChat(f){CH.f=f;$('chatL').classList.remove('show');$('chatS').classList.add('show');$('chName').textContent=f.name;const av=$('chAv');av.innerHTML='';av.appendChild(avatar(f.icon,36));
+  chatInputUI();renderQuick();$('chMsgs').innerHTML='<p class="spd">Loading…</p>';loadChat(true);clearInterval(CH.poll);CH.poll=setInterval(()=>{if($('chatS').classList.contains('show'))loadChat(false);else clearInterval(CH.poll)},5000)}
+function chatInputUI(){const off=chatOff();$('chIn').hidden=off;$('chSend').hidden=off;$('chOffNote').hidden=!off}
+function renderQuick(){const Q=$('chQuick');Q.innerHTML='';for(const q of QUICK){const b=document.createElement('button');b.textContent=q;b.addEventListener('click',()=>{A();sendChat('quick',q)});Q.appendChild(b)}}
+async function loadChat(scroll){if(!CH.f)return;let m=[];try{m=await rpcSB('tk_chat_with',{p_code:CH.f.friend_code})||[]}catch(e){if(scroll)$('chMsgs').innerHTML='<p class="spd">Could not load messages.</p>';return}
+  const key=m.map(x=>x.id).join(',');if(!scroll&&key===CH.key)return;CH.key=key;CH.msgs=m;const B=$('chMsgs'),atEnd=B.scrollHeight-B.scrollTop-B.clientHeight<60;B.innerHTML='';
+  if(!m.length)B.innerHTML=`<p class="spd">No messages yet. Send ${CH.f.name} a quick hello or share something!</p>`;
+  let lastDay='';for(const x of m){const day=new Date(x.created_at).toDateString();if(day!==lastDay){lastDay=day;const h=document.createElement('p');h.className='chday';h.textContent=chTime(x.created_at).includes(':')?'Today':new Date(x.created_at).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});B.appendChild(h)}
+    B.appendChild(bubble(x))}
+  if(scroll||atEnd)B.scrollTop=B.scrollHeight;
+  if(CH.threads.length){const t=CH.threads.find(t=>t.friend_code===CH.f.friend_code);if(t&&t.unread){CH.unread=Math.max(0,CH.unread-t.unread);t.unread=0;chatBadge()}}}
+function bubble(x){const w=document.createElement('div');w.className='chb '+(x.mine?'me':'them')+(x.kind==='card'?' card':'');
+  if(x.kind==='card'&&x.card){const c=x.card;w.innerHTML=`<span class="chic"></span><b></b><small></small>`;w.querySelector('.chic').textContent=c.ic||'✨';w.querySelector('b').textContent=c.t||'';w.querySelector('small').textContent=c.s||'';
+    if(!x.mine&&c.k==='map'&&c.d){const b=document.createElement('button');b.className='mini go';b.textContent='▶ Play it';b.addEventListener('click',()=>{A();const mp=mmDecode(c.d);if(!mp){toast('That map looks broken.');return}mp.from=CH.f.name;mp.code=c.d;$('chatS').classList.remove('show');clearInterval(CH.poll);custStart(mp,'chat')});w.appendChild(b)}
+    if(!x.mine&&c.k==='chal'){const b=document.createElement('button');b.className='mini go';b.textContent=c.w===tkWeek()?'Try to beat it':'Open challenge';b.addEventListener('click',()=>{A();$('chatS').classList.remove('show');clearInterval(CH.poll);openChallenge()});w.appendChild(b)}}
+  else if(x.body==null){w.classList.add('hid');w.textContent='Message hidden. Free chat is off.'}
+  else w.textContent=x.body;
+  const t=document.createElement('time');t.textContent=chTime(x.created_at).includes(':')?chTime(x.created_at):'';w.appendChild(t);return w}
+async function sendChat(kind,body,card,to){const f=to||CH.f;if(!f)return false;if(kind==='text'){if(chatOff()){toast('Free chat is off in Settings.');return false}body=cleanText(body);if(!body.replace(/\*/g,'').trim())return false}
+  try{await rpcSB('tk_chat_send',{p_code:f.friend_code,p_kind:kind,p_body:body||null,p_card:card||null});play('bounce',.3);if(!to||(CH.f&&to.friend_code===CH.f.friend_code&&$('chatS').classList.contains('show')))loadChat(true);return true}
+  catch(e){toast(errText(e));return false}}
+/* share sheet inside a chat */
+function openShareSheet(){const L=$('shList');L.innerHTML='';const add=(c,label)=>{const b=document.createElement('button');b.className='shopt';b.innerHTML='<span></span><div><b></b><small></small></div>';b.firstChild.textContent=c.ic;b.querySelector('b').textContent=label||c.t;b.querySelector('small').textContent=c.s;
+    b.addEventListener('click',async()=>{A();b.disabled=true;if(await sendChat('card',null,c)){$('shov').classList.remove('show')}else b.disabled=false});L.appendChild(b)};
+  const cc=chalCard();if(cc)add(cc);
+  const mine=MYMAPS.slice(0,8);if(mine.length){const h=document.createElement('p');h.className='sethead';h.textContent='Your maps';L.appendChild(h);for(const mp of mine)add(mapCard(mp),'Play my map!')}
+  const h=document.createElement('p');h.className='sethead';h.textContent='Show off';L.appendChild(h);for(const c of bragList())add(c);
+  $('shov').classList.add('show')}
+/* send a card from anywhere: player picks who gets it */
+async function shareToFriends(card,title){if(!acct.user){toast('Sign in to send things to friends.');return}let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){}
+  if(!fr.length){toast('Add a friend first (Friends on the home screen).');return}
+  const P=$('mmPick');P.innerHTML='';$('mmPickT').textContent=title||'Send to…';$('mmPkLink').hidden=true;
+  for(const f of fr){const b=document.createElement('button');b.className='mmfr';b.innerHTML='<span></span>';b.lastChild.textContent=f.name;try{b.prepend(avatar(f.icon,32))}catch(e){}
+    b.addEventListener('click',async()=>{A();b.disabled=true;if(await sendChat('card',null,card,f)){b.lastChild.textContent=f.name+' ✓';toast(`Sent to ${f.name}!`)}else b.disabled=false});P.appendChild(b)}
+  $('mmpk').classList.add('show')}
+const _mmSendC=mmSend;mmSend=function(mp){$('mmPkLink').hidden=false;return _mmSendC(mp)};
+/* unread badge on the Friends button */
+function chatBadge(){const d=$('hGiftDot');if(d)d.hidden=!(inboxN>0||CH.unread>0);const c=$('frChatN');if(c){c.textContent=CH.unread||'';c.hidden=!CH.unread}}
+async function refreshUnread(){if(!acct.user)return;try{const th=await rpcSB('tk_chat_threads')||[];CH.threads=th;CH.unread=th.reduce((a,t)=>a+(t.unread||0),0);chatBadge()}catch(e){}}
+const _homeExtrasC=homeExtras;homeExtras=function(){_homeExtrasC.apply(this,arguments);try{chatBadge()}catch(e){}};
+setTimeout(refreshUnread,2500);setInterval(()=>{if(!document.hidden&&$('home').classList.contains('show'))refreshUnread()},60000);
+/* Friends screen gets a Messages button and a chat button per friend */
+const _renderFriendsC=renderFriends;renderFriends=async function(){await _renderFriendsC();if(!acct.user)return;const B=$('frBody');if(!B||$('frChat'))return;
+  const b=document.createElement('button');b.className='cta';b.id='frChat';b.innerHTML='💬 Messages <i class="chn" id="frChatN" hidden></i>';b.addEventListener('click',()=>{A();openChats()});B.insertBefore(b,B.children[1]||null);chatBadge()};
+const _loadFLC=loadFriendList;loadFriendList=async function(list){await _loadFLC(list);let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){return}
+  list.querySelectorAll('.frrow').forEach((r,i)=>{const f=fr[i];if(!f)return;const c=document.createElement('button');c.className='mini';c.textContent='💬';c.setAttribute('aria-label','Chat with '+f.name);c.addEventListener('click',()=>{A();$('frov').classList.remove('show');hideScr();openChat(f)});r.insertBefore(c,r.querySelector('.mini.go'))})};
+/* weekly challenge: brag button after a clear */
+const _openChalC=openChallenge;openChallenge=function(){const r=_openChalC.apply(this,arguments);try{const b=$('chBrag');const cc=chalCard();b.hidden=!cc||!acct.user}catch(e){}return r};
+/* ---------- parental control: free chat on/off with an optional parent PIN ---------- */
+const pinHash=p=>{let h=7;for(const c of String(p))h=(h*31+c.charCodeAt(0))>>>0;return 'p'+h};
+function chatSetUI(){const t=$('stChat');if(t)t.checked=!chatOff();const p=$('stPin');if(p)p.textContent=LS.get('ppin','')?'Change or remove parent PIN':'Set a parent PIN'}
+async function askPin(title){return new Promise(res=>{const o=$('pinov');$('pinT').textContent=title;$('pinIn').value='';$('pinMsg').textContent='';o.classList.add('show');setTimeout(()=>$('pinIn').focus(),50);
+  const done=v=>{o.classList.remove('show');$('pinOk').onclick=null;$('pinX').onclick=null;res(v)};$('pinOk').onclick=()=>{A();const v=$('pinIn').value.trim();if(!/^\d{4}$/.test(v)){$('pinMsg').textContent='Use 4 numbers.';return}done(v)};$('pinX').onclick=()=>{A();done(null)}})}
+async function setChatOff(off){LS.set('chatoff',off?'1':'0');chatSetUI();chatInputUI();if(acct.user)rpcSB('tk_set_chat_off',{p_off:off}).catch(()=>{})}
+try{$('stChat').addEventListener('change',async e=>{const on=e.target.checked;
+  if(on&&LS.get('ppin','')){e.target.checked=false;const p=await askPin('Parent PIN to turn chat on');if(p==null)return;if(pinHash(p)!==LS.get('ppin','')){toast('That PIN is not right.');return}}
+  await setChatOff(!on);toast(on?'Free chat is on.':'Free chat is off. Quick messages and cards still work.')});
+  $('stPin').addEventListener('click',async()=>{A();const cur=LS.get('ppin','');if(cur){const p=await askPin('Enter the current parent PIN');if(p==null)return;if(pinHash(p)!==cur){toast('That PIN is not right.');return}
+      if(await confirmBox('Parent PIN','Remove the PIN, or set a new one?','Set a new PIN')){const n=await askPin('New 4-number parent PIN');if(n){LS.set('ppin',pinHash(n));toast('Parent PIN changed.')}}else{LS.set('ppin','');toast('Parent PIN removed.')}chatSetUI();return}
+    const n=await askPin('Pick a 4-number parent PIN');if(!n)return;const n2=await askPin('Type it again to check');if(n2!==n){toast('Those did not match. Try again.');return}LS.set('ppin',pinHash(n));chatSetUI();toast('Parent PIN set. Turning chat back on now needs the PIN.')});
+  const _so=$('hSet');if(_so)_so.addEventListener('click',()=>setTimeout(chatSetUI,0));chatSetUI()}catch(e){}
+/* ---------- wiring ---------- */
+try{
+  $('chLBack').addEventListener('click',()=>{A();$('chatL').classList.remove('show');openFriends()});
+  $('chBack').addEventListener('click',()=>{A();clearInterval(CH.poll);$('chatS').classList.remove('show');$('chatL').classList.add('show');renderThreads()});
+  const go=()=>{const v=$('chIn').value;if(!v.trim())return;$('chIn').value='';sendChat('text',v)};
+  $('chSend').addEventListener('click',()=>{A();go()});$('chIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  $('chShare').addEventListener('click',()=>{A();openShareSheet()});$('shX').addEventListener('click',()=>{A();$('shov').classList.remove('show')});
+  $('chBrag').addEventListener('click',()=>{A();const c=chalCard();if(c)shareToFriends(c,'Send my time to…')});
+}catch(e){}
+NICON.chat='💬';
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
