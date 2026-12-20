@@ -37,3 +37,7 @@ The game opens on a home screen (Play, Skins, Co-op, Settings, Account). Play op
 
 ## Bundles
 Each of the 11 launch bundles is a tank skin + a matching bullet + a shot sound; one code unlocks all three and players mix and match. Rubber Ducky, Roscoe, Bubblegum, Peppermint, Gold, Galaxy, Robot, Knight, Dragon, Bush, Bubble Bath. Single skins (code unlock): Camo, Silver, Copper, Midnight, Ocean, Hot Rod, Military. Free: Tanklet (with its own bullet and sound) and Color Wheel.
+
+## Credits
+
+Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 1.1.
