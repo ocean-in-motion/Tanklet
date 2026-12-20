@@ -2496,11 +2496,18 @@ function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredi
   const win=Math.random()<SLOT_ODDS;let res;
   if(win){const k=SYMS[Math.random()*SYMS.length|0];res=[k,k,k]}
   else{do{res=[0,1,2].map(()=>SYMS[Math.random()*SYMS.length|0]);if(Math.random()<.35)res[1]=res[0]}while(res[0]===res[1]&&res[1]===res[2])}
-  const strips=[...document.querySelectorAll('#slotov .strip')];let done=0;
-  strips.forEach((st,i)=>{const n=slotFill(st,res[i],12+i*4);st.style.transition='none';st.style.transform='translateY(0)';void st.offsetHeight;
-    const dur=1.3+i*.55;st.style.transition=`transform ${dur}s cubic-bezier(.12,.62,.18,1)`;st.style.transform=`translateY(${-(n-1)*CELL}px)`;
-    let ticks=0;const tk=setInterval(()=>{if(++ticks>dur*9){clearInterval(tk);return}sfx.tick&&sfx.tick()},110);
-    setTimeout(()=>{clearInterval(tk);buzz(12);play('thud',.35);if(++done===3)slotDone(win)},dur*1000+40)})}
+  // Reels are moved frame by frame by the game itself (no CSS transitions), so they spin the same on iPhone, Android and PC.
+  const strips=[...document.querySelectorAll('#slotov .strip')];let done=0;const t0=performance.now();
+  const ease=t=>1-Math.pow(1-t,3)*(1-t*.15);
+  const R=strips.map((st,i)=>{const n=slotFill(st,res[i],12+i*4);st.style.transition='none';st.style.transform='translate3d(0,0,0)';
+    const cell=(st.firstElementChild&&st.firstElementChild.getBoundingClientRect().height)||CELL;
+    return {st,dist:(n-1)*cell,dur:(1.3+i*.55)*1000,cell,last:-1,end:false}});
+  const finish=r=>{if(r.end)return;r.end=true;r.st.style.transform=`translate3d(0,${-r.dist}px,0)`;buzz(12);play('thud',.35);if(++done===3)slotDone(win)};
+  const step=now=>{let live=false;for(const r of R){if(r.end)continue;const t=Math.min(1,(now-t0)/r.dur),y=r.dist*ease(t);r.st.style.transform=`translate3d(0,${-y}px,0)`;
+      const c=Math.floor(y/r.cell);if(c!==r.last&&t<.97){r.last=c;if(r===R[R.length-1]||Math.random()<.5)sfx.tick&&sfx.tick()}if(t>=1)finish(r);else live=true}
+    if(live)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+  R.forEach(r=>setTimeout(()=>finish(r),r.dur+400))}
 function slotDone(win){slotBusy=false;const machine=document.querySelector('.slot'),m=$('slMsg');machine.classList.remove('spinning');
   if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
     if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Customize.'}`}
@@ -2822,6 +2829,7 @@ const _homeEx4=homeExtras;homeExtras=function(){_homeEx4();const left=starsLeft(
 
 /* ================= Settings: screen shake ================= */
 $('stShake').addEventListener('change',e=>{settings.shake=e.target.checked;saveSettings()});
+try{if(settings.shake===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches)settings.shake=false}catch(e){}
 const _os2=openSettings;openSettings=function(){_os2();$('stShake').checked=settings.shake!==false};
 
 /* ================= Saves: stars, stats and Garage sync with the account ================= */
