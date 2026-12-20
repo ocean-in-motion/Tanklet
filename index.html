@@ -263,6 +263,12 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .sk canvas{width:84px;height:64px}
 .sk.on{border-color:#ff2d95;box-shadow:0 0 14px rgba(255,45,149,.45)}
 .skcode{display:flex;gap:8px;margin-top:6px}
+.idea{margin-top:16px;padding:14px;border-radius:14px;border:1px dashed #2f5866;background:rgba(61,188,202,.05);text-align:left}
+.idea label{display:block;font-weight:800;font-size:15px;color:var(--ink);margin-bottom:8px}
+.idea textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:72px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:500 15px/1.4 Outfit,system-ui,sans-serif;padding:10px 12px}
+.idea button{margin-top:8px;min-height:44px;padding:0 18px;border-radius:12px;border:none;background:var(--accent);color:#03292e;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.idea button:disabled{opacity:.5}
+#idMsg{min-height:18px;margin:8px 0 0!important;font-size:14px}#idMsg.good{color:#8fe9b0!important}#idMsg.bad{color:#ffb38a!important}
 .skcode input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:700 17px Outfit,system-ui,sans-serif;text-transform:uppercase;padding:0 12px;letter-spacing:.06em}
 .skcode button{min-height:48px;padding:0 16px;border-radius:12px;border:none;background:var(--accent);color:#03292e;font-weight:800;font-size:15px;cursor:pointer}
 #skCustom{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px}#skCustom[hidden]{display:none!important}#skCustom p{margin:0!important;font-size:14px}
@@ -412,6 +418,9 @@ body.lefty .pad{flex-direction:row-reverse}
   <label for="skIn" style="font-size:14px;color:var(--muted)">Have a code?</label>
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
+  <div class="idea"><label for="idIn">Have an idea for a bundle? Let us know!</label>
+    <textarea id="idIn" maxlength="400" rows="3" placeholder="A taco tank with salsa bullets and a crunch sound..."></textarea>
+    <button id="idGo" type="button">Send idea</button><p class="note" id="idMsg"></p></div>
   <button class="cta alt" id="skDone">Done</button>
 </div></div>
 <div class="ov" id="rep" role="button" aria-label="Battle report. Tap to continue"><div class="card">
@@ -1887,6 +1896,15 @@ function renderBullets(){const g=$('bugrid');g.innerHTML='';const list=[...BULLE
   for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedBul.includes(id),id===bulSel,true,()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}cloudPush();sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
+let idBusy=false,idLast=0;
+async function sendIdea(){if(idBusy)return;const t=$('idIn').value.trim(),m=$('idMsg');m.className='note';
+  if(t.length<3){m.className='note bad';m.textContent='Tell us a little more first.';return}
+  if(Date.now()-idLast<60000){m.className='note bad';m.textContent='Thanks! Give it a minute before sending another.';return}
+  idBusy=true;$('idGo').disabled=true;m.textContent='Sending...';
+  try{const sb=await getSB();const {error}=await sb.rpc('submit_bundle_idea',{p_idea:t});if(error)throw error;
+    idLast=Date.now();$('idIn').value='';m.className='note good';m.textContent='Got it, thank you! Your idea might become a future bundle.'}
+  catch(e){m.className='note bad';m.textContent=navigator.onLine===false?'You look offline. Try again when you are connected.':'That did not send. Please try again.'}
+  finally{idBusy=false;$('idGo').disabled=false}}
 async function redeemCode(){
   if(skBusy)return;const raw=$('skIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const m=$('skMsg');m.className='note';
   if(raw.length<8){m.textContent='Codes look like TANK-XXXX-XXXX.';m.classList.add('bad');return}
@@ -1908,6 +1926,7 @@ async function redeemCode(){
       cloudPush();const loose=got.filter(k=>!bundles.some(b=>[b.skin,b.bullet,b.sound].includes(k.id)));m.textContent=`Unlocked ${[...bundles.map(b=>'the '+b.name+' bundle'),...loose.map(k=>k.name)].join(' + ')}! `+(acct.user?'Saved to your account.':'Saved on this phone.');m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
   }catch(e){m.textContent="Couldn't check the code right now. Make sure you're online and playing from the GitHub Pages link.";m.classList.add('bad')}
   skBusy=false}
+$('idGo').addEventListener('click',()=>{A();sendIdea()});
 $('ovSkins').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
 $('skDone').addEventListener('click',()=>{A();$('skinov').classList.remove('show');backTo()});
 $('skGo').addEventListener('click',()=>{A();redeemCode()});

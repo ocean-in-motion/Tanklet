@@ -83,6 +83,12 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
   <button class="btn alt" id="refresh">Refresh</button>
   <button class="btn alt" id="forget">Forget my key on this phone</button>
 </section>
+
+<section>
+  <h2>Bundle ideas from players</h2>
+  <ul class="hist" id="ideas"></ul>
+  <button class="btn alt" id="ideasRef">Refresh ideas</button>
+</section>
 </div>
 </main>
 <script>
@@ -270,16 +276,23 @@ function buildGrid(){const g=$('grid');g.innerHTML='';
   const bg=$('bgrid');bg.innerHTML='';
   for(const k of SKINS){if(k.id==='tankie'||k.free||BUNDLES.some(b=>b.skin===k.id))continue;card(k.name,'tank skin only',cv=>preview(cv,k),k.id,bg)}}
 async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Paste your owner key first.','bad');return}setMsg('keyMsg','Checking…');
-  try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();loadHist()}
+  try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();loadHist();loadIdeas()}
   catch(e){setMsg('keyMsg',/not allowed/.test(e.message||'')?"That key isn't right.":"Couldn't reach the code bank. Check your connection, and that the setup SQL was run in Supabase.",'bad')}}
 async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one bundle.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
   try{const ids=[...picked];const who=$('who').value.trim()||null;const uses=Math.max(1,Math.min(20,parseInt($('uses').value)||1));
     const code=await rpc('create_skin_code',{p_secret:KEY,p_skins:ids,p_note:who,p_max_uses:uses});
-    lastMsg=`Your Tanklet unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins & bullets and enter the code.`;
+    lastMsg=`Your Tanklet unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Skins on the home screen, type the code in "Have a code?" and tap Unlock.`;
     $('codeOut').textContent=code;$('forOut').textContent=names(ids)+(who?' · for '+who:'');$('sms').href='sms:?&body='+encodeURIComponent(lastMsg);
     $('result').hidden=false;setMsg('makeMsg','Code created.','good');setMsg('sendMsg','');$('result').scrollIntoView({behavior:'smooth',block:'start'});loadHist()}
   catch(e){setMsg('makeMsg',"Couldn't create the code: "+(e.message||'unknown error'),'bad')}
   $('make').disabled=false}
+async function loadIdeas(){try{const rows=await rpc('list_bundle_ideas',{p_secret:KEY});const ul=$('ideas');ul.innerHTML='';
+  if(!rows.length){const li=document.createElement('li');li.textContent='No ideas yet.';ul.appendChild(li);return}
+  for(const r of rows){const li=document.createElement('li');const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=r.idea;
+    const sm=document.createElement('small');sm.textContent=new Date(r.created_at).toLocaleString()+(r.signed_in?' · signed-in player':'');
+    const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini';del.textContent='Delete';del.setAttribute('aria-label','Delete this idea');
+    del.addEventListener('click',async()=>{if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Sure?';return}try{await rpc('delete_bundle_idea',{p_secret:KEY,p_id:r.id});loadIdeas()}catch(e){}});
+    st.appendChild(del);li.append(b,sm,st);ul.appendChild(li)}}catch(e){}}
 async function loadHist(){try{const rows=await rpc('list_skin_codes',{p_secret:KEY});const ul=$('hist');ul.innerHTML='';
   if(!rows.length){const li=document.createElement('li');li.textContent='No codes yet.';ul.appendChild(li);return}
   for(const r of rows){const li=document.createElement('li');const b=document.createElement('b');b.textContent=r.code;const sm=document.createElement('small');sm.textContent=names(r.skins)+(r.note?' · '+r.note:'');
@@ -287,7 +300,7 @@ async function loadHist(){try{const rows=await rpc('list_skin_codes',{p_secret:K
     if(r.uses>0){const rb=document.createElement('button');rb.className='mini';rb.textContent='Reset';rb.setAttribute('aria-label','Let '+r.code+' be used again');rb.addEventListener('click',async()=>{try{await rpc('reset_skin_code',{p_secret:KEY,p_code:r.code});loadHist()}catch(e){}});st.appendChild(rb)}
     li.append(b,sm,st);ul.appendChild(li)}}catch(e){}}
 $('saveKey').addEventListener('click',unlock);$('key').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-$('make').addEventListener('click',make);$('refresh').addEventListener('click',loadHist);
+$('make').addEventListener('click',make);$('refresh').addEventListener('click',loadHist);$('ideasRef').addEventListener('click',loadIdeas);
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastMsg);setMsg('sendMsg','Copied. Paste it into a text or DM.','good')}catch(e){setMsg('sendMsg','Copy was blocked. Press and hold the code to copy it.','bad')}});
 $('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({text:lastMsg})}catch(e){}}else setMsg('sendMsg','Sharing isn\'t available here. Use Copy or Text it.','bad')});
 $('forget').addEventListener('click',()=>{try{localStorage.removeItem('tankie.makerKey')}catch(e){}KEY='';$('key').value='';$('tools').hidden=true;$('keyBox').hidden=false});
