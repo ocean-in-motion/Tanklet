@@ -1644,7 +1644,7 @@ function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" ari
 let repTimers=[],repReady=false;
 function showReport(){
   paused=true;repTimers.forEach(clearTimeout);repTimers=[];repReady=false;
-  const order='bgtyrnpwk'.split('').filter(k=>kills[k]>0),total=order.reduce((a,k)=>a+kills[k],0),max=Math.max(1,...order.map(k=>kills[k]));
+  const order=Object.keys(SPECS).filter(k=>k!=='P'&&kills[k]>0),total=order.reduce((a,k)=>a+kills[k],0),max=Math.max(1,...order.map(k=>kills[k]));
   $('repSub').textContent=`You reached mission ${mission+1}`;$('rtap').classList.remove('on');
   $('rrows').innerHTML=total?order.map(k=>`<div class="rrow" data-k="${k}">${tankIcon(SPECS[k].color)}<div><span>${SPECS[k].name}</span><em><i style="background:${SPECS[k].color}"></i></em></div><b data-n="${kills[k]}">0</b></div>`).join('')+`<div class="rrow tot"><span>Total destroyed</span><b data-n="${total}">0</b></div>`:'<p class="rnone">No enemy tanks destroyed</p>';
   const rows=[...$('rrows').querySelectorAll('.rrow')];
@@ -1658,7 +1658,7 @@ function showReport(){
   $('rep').classList.add('show');
 }
 $('rep').addEventListener('click',()=>{A();
-  if(!repReady){repTimers.forEach(clearTimeout);repTimers=[];$('rrows').querySelectorAll('.rrow').forEach(r=>{r.getAnimations().forEach(a=>a.finish());r.style.opacity=1;const b=r.querySelector('b');b.textContent=b.dataset.n;const bar=r.querySelector('em i');if(bar){const m=Math.max(1,...Object.values(kills));bar.style.width=(kills[r.dataset.k]||0)/m*100+'%'}});repReady=true;$('rtap').classList.add('on');return}
+  if(!repReady){repTimers.forEach(clearTimeout);repTimers=[];$('rrows').querySelectorAll('.rrow').forEach(r=>{r.getAnimations().forEach(a=>{try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(_){}});r.style.opacity=1;const b=r.querySelector('b');b.textContent=b.dataset.n;const bar=r.querySelector('em i');if(bar){const m=Math.max(1,...Object.values(kills));bar.style.width=(kills[r.dataset.k]||0)/m*100+'%'}});repReady=true;$('rtap').classList.add('on');return}
   const r=$('rep');r.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease-in'}).finished.then(()=>{r.classList.remove('show');showOv('over')}).catch(()=>{r.classList.remove('show');showOv('over')})});
 $('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').classList.contains('on')){lifeDone();return}
   lifeT.forEach(clearTimeout);lifeT=[];try{giveLife()}catch(e){}
@@ -2490,7 +2490,8 @@ function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_P
 function slotFill(strip,final,n){const cells=[];for(let i=0;i<n;i++)cells.push(SYMS[Math.random()*SYMS.length|0]);cells.push(final);strip.innerHTML=cells.map(k=>`<div>${symSVG(k)}</div>`).join('');return cells.length}
 function slotIdle(){document.querySelectorAll('#slotov .strip').forEach((st,i)=>{st.style.transition='none';st.style.transform='none';st.innerHTML=`<div>${symSVG(SYMS[(i*2+1)%SYMS.length])}</div>`})}
 function openSlot(){hideScr();subFrom='home';$('slMsg').textContent='';$('slMsg').className='note';$('slotov').classList.add('show');document.querySelector('.slot').classList.remove('won','spinning');if(!slotBusy)slotIdle();slotPrizes();slotUI()}
-function slotSpin(){if(slotBusy)return;const v=slotDay();if(!v.free){v.free=true}else if(slotCredit>0){slotCredit--}else return;slotSave(v);
+function slotSpin(){if(slotBusy)return;try{slotSpin2()}catch(e){console.error(e);slotBusy=false;try{slotUI()}catch(_){}}}
+function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredit>0){slotCredit--}else return;slotSave(v);
   slotBusy=true;const machine=document.querySelector('.slot');machine.classList.remove('won');machine.classList.add('spinning');$('slMsg').textContent='';slotUI();
   const win=Math.random()<SLOT_ODDS;let res;
   if(win){const k=SYMS[Math.random()*SYMS.length|0];res=[k,k,k]}
