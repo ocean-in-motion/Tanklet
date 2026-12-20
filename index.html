@@ -1114,9 +1114,10 @@ async function loadCustom(){try{const d=await idb();if(!d)return;const st=d.tran
 // +1 life every 5 missions: its own full screen, then the next mission starts.
 let lifeDone=null,lifeT=[];
 let lifeGot=true;function giveLife(){if(lifeGot)return;lifeGot=true;lives=Math.min(LIVES_MAX,lives+1);if(coop&&NET.mode!=='guest')lives2=Math.min(LIVES_MAX,lives2+1);hud(true);save()}
+setInterval(()=>{for(const[id,f]of[['lifeov',()=>lifeDone],['powov',()=>powDone]]){const o=$(id);if(!o||!o.classList.contains('show'))continue;if(!f()){o._stray=(o._stray||0)+1;if(o._stray>=2){o.classList.remove('show');o._stray=0}}else o._stray=0}},1000);
 function lifeScreen(next){lifeGot=NET.mode==='guest';
   if(NET.mode==='host')netFlush({e:'life'});paused=true;lifeDone=()=>{lifeT.forEach(clearTimeout);lifeT=[];lifeDone=null;const o=$('lifeov');
-    paused=false;last=performance.now();next();o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in'}).finished.catch(()=>{}).then(()=>{o.classList.remove('show')})};
+    paused=false;last=performance.now();try{o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in'})}catch(e){}setTimeout(()=>o.classList.remove('show'),370);try{next()}catch(e){console.error(e);o.classList.remove('show');try{advance()}catch(_){showMap()}}};
   const o=$('lifeov');$('lsub').textContent=`Mission ${mission+1} complete`;$('ltap').classList.remove('on');
   const old=Math.max(0,lives),show=Math.min(old,7);
   $('lrow').innerHTML='<i></i>'.repeat(show)+(old>7?`<b>×${old}</b>`:'')+'<i class="new"></i>';
@@ -1137,7 +1138,7 @@ function powerScreen(p,next){
   $('pwName').textContent=p.name;$('pwDesc').textContent=p.desc;$('pwUse').textContent=p.use;$('pwIcon').innerHTML=picon(p.id,96);
   $('pwNum').textContent=`Unlocked for clearing mission ${p.m}`;$('ptap').classList.remove('on');
   powDone=()=>{powT.forEach(clearTimeout);powT=[];powDone=null;if(!p.passive){powSel=p.id;try{localStorage.setItem('treads.pow',powSel)}catch(e){}lastPw=''}
-    paused=false;last=performance.now();next();o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in'}).finished.catch(()=>{}).then(()=>{o.classList.remove('show')})};
+    paused=false;last=performance.now();try{o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in'})}catch(e){}setTimeout(()=>o.classList.remove('show'),370);try{next()}catch(e){console.error(e);o.classList.remove('show');try{advance()}catch(_){showMap()}}};
   o.classList.add('show');
   const ic=o.querySelector('.pwic');
   o.querySelector('.pwk').animate([{opacity:0,letterSpacing:'.6em'},{opacity:1,letterSpacing:'.22em'}],{duration:700,delay:150,fill:'both',easing:'ease-out'});
@@ -1659,7 +1660,10 @@ function showReport(){
 $('rep').addEventListener('click',()=>{A();
   if(!repReady){repTimers.forEach(clearTimeout);repTimers=[];$('rrows').querySelectorAll('.rrow').forEach(r=>{r.getAnimations().forEach(a=>a.finish());r.style.opacity=1;const b=r.querySelector('b');b.textContent=b.dataset.n;const bar=r.querySelector('em i');if(bar){const m=Math.max(1,...Object.values(kills));bar.style.width=(kills[r.dataset.k]||0)/m*100+'%'}});repReady=true;$('rtap').classList.add('on');return}
   const r=$('rep');r.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease-in'}).finished.then(()=>{r.classList.remove('show');showOv('over')}).catch(()=>{r.classList.remove('show');showOv('over')})});
-$('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').classList.contains('on'))lifeDone();else{lifeT.forEach(clearTimeout);lifeT=[];giveLife();$('lifeov').querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.finish()));$('lrow').querySelector('.new').style.opacity=1;$('ltap').classList.add('on')}});
+$('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').classList.contains('on')){lifeDone();return}
+  lifeT.forEach(clearTimeout);lifeT=[];try{giveLife()}catch(e){}
+  try{$('lifeov').querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>{try{const et=a.effect&&a.effect.getComputedTiming().endTime;if(isFinite(et))a.finish()}catch(_){}}))}catch(e){}
+  const nw=$('lrow').querySelector('.new');if(nw)nw.style.opacity=1;$('ltap').classList.add('on');lifeT.push(setTimeout(()=>{lifeDone&&lifeDone()},5000))});
 $('powov').addEventListener('click',()=>{A();if(powDone&&$('ptap').classList.contains('on'))powDone()});
 function gameOver(){if(NET.mode==='host')netFlush({e:'go',k:kills,m:mission});showReport()}
 $('pause').addEventListener('click',()=>{A();togglePause()});
