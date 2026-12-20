@@ -116,7 +116,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-@keyframes spinFlake{to{transform:rotate(360deg)}}.vcard{min-width:250px;max-width:88%!important;align-items:stretch!important;text-align:left!important;gap:6px!important}.vh{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.vh b{font-size:16px}.vh small{color:#9fb6bc!important;font-weight:500!important}
+@keyframes spinFlake{to{transform:rotate(360deg)}}.chmore{margin-left:auto;font:800 22px/1 Outfit,sans-serif!important;color:#eaf6f8}.shopt.danger{border-color:#7a2a35}.shopt.danger b{color:#ff8a95}.chmsgs>*{flex-shrink:0}.vcard>*{flex-shrink:0}.vopt{min-height:52px}.skbuy{min-height:32px;padding:6px 12px!important}#garov #garTro,#garov>.card>.sethead{display:none}@media (max-width:360px){.ideaRow{flex-wrap:wrap}.ideaRow #idGo{width:100%}.ideaN{width:100%;text-align:right}}.vcard{min-width:250px;max-width:88%!important;align-items:stretch!important;text-align:left!important;gap:6px!important}.vh{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.vh b{font-size:16px}.vh small{color:#9fb6bc!important;font-weight:500!important}
 .vbadge{display:inline-block;align-self:flex-start;padding:3px 9px;border-radius:999px;background:#ffd34d;color:#2a1d00;font:800 10.5px Outfit,sans-serif;letter-spacing:.4px}.vbadge.pink{background:#ff2d95;color:#fff}
 .vopt{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;border:2px solid #2a5260;background:#0f1f26;color:#eaf6f8;text-align:left;cursor:pointer;overflow:hidden;font:600 14px Outfit,sans-serif}
 .vopt div{flex:1;display:flex;flex-direction:column;position:relative;z-index:1}.vopt small{color:#9fb6bc!important;font-weight:500!important}.vopt .av{position:relative;z-index:1}.vopt em{position:relative;z-index:1;font-style:normal;font-weight:800;color:#bff4fa}
@@ -446,6 +446,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8fe9f2;margin-right:8px;animation:rtap 1.2s infinite}
 </style>
 <div class="ov" id="netov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="netCancel"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Play together</h2><p>Team up on two phones. One of you hosts, the other joins with the code.</p>
   <div id="netHome"><button class="cta" id="netHost">Host a game</button><button class="cta alt" id="netJoinBtn">Join a game</button></div>
   <div id="netHostBox" hidden><p>Your game code</p><div class="code" id="netCode">----</div></div>
@@ -630,6 +631,7 @@ body.lefty .pad{flex-direction:row-reverse}
   </form>
   <div id="acSigned" hidden><button class="cta alt" id="acSync" type="button">Sync now</button><button class="cta alt" id="acOut" type="button">Sign out</button><button class="cta alt" id="acDel" type="button" style="color:#ffb38a">Delete my account</button></div>
   <p class="note" id="acMsg"></p>
+  <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:#22d3ee">Privacy policy</a></p>
   <button class="cta alt" id="acDone" type="button">Done</button>
 </div></div>
 <div class="ov" id="pwlistov"><div class="card">
@@ -814,11 +816,11 @@ body.lefty .pad{flex-direction:row-reverse}
 <div class="ov" id="cfov"><div class="card"><div id="cfPic" class="cfpic" hidden></div><h2 id="cfT">Are you sure?</h2><div id="cfPr" class="cfpr" hidden></div><p id="cfM"></p><button class="cta" id="cfYes">Yes</button><button class="cta alt" id="cfNo">Cancel</button></div></div>
 <div class="scr" id="chatL"><div class="g2top"><button class="g2b" id="chLBack" aria-label="Back to friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Messages</h2></div>
   <div class="chtl" id="chtList"></div></div>
-<div class="scr" id="chatS"><div class="g2top"><button class="g2b" id="chBack" aria-label="Back to messages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span id="chAv"></span><h2 id="chName" class="chnm"></h2></div>
+<div class="scr" id="chatS"><div class="g2top"><button class="g2b" id="chBack" aria-label="Back to messages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span id="chAv"></span><h2 id="chName" class="chnm"></h2><button class="g2b chmore" id="chMore" aria-label="Report or block">⋯</button></div>
   <div class="chmsgs" id="chMsgs"></div>
   <div class="chbar"><div class="chquick" id="chQuick"></div>
     <div class="chrow2"><button class="chsh" id="chShare" aria-label="Share something">＋</button><input id="chIn" maxlength="200" placeholder="Message" autocomplete="off" enterkeyhint="send"><p class="note" id="chOffNote" hidden>Free chat is off. Quick messages and ＋ cards still work.</p><button class="cta" id="chSend">Send</button></div></div></div>
-<div class="ov" id="shov"><div class="card"><button class="xbtn" type="button" aria-label="Close" id="shX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Share</h2><div class="shlist" id="shList"></div></div></div>
+<div class="ov" id="shov"><div class="card"><button class="xbtn" type="button" aria-label="Close" id="shX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="shT">Share</h2><div class="shlist" id="shList"></div></div></div>
 <div class="ov" id="pinov"><div class="card"><h2 id="pinT">Parent PIN</h2><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-number PIN"><p class="note bad" id="pinMsg"></p><button class="cta" id="pinOk">OK</button><button class="cta alt" id="pinX">Cancel</button></div></div>
 <div class="ov" id="podov"><div class="card pod"><button class="xbtn" type="button" aria-label="Close" id="podX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <span class="vbadge">🗳️ BUNDLE OF THE MONTH</span><h2 id="podT">The votes are in!</h2><div class="podstage" id="podStage"></div><div class="podwin" id="podWin" hidden></div><div class="podb" id="podBundle" hidden></div><button class="cta alt" id="podOk">Awesome!</button></div></div>
@@ -859,6 +861,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <p class="sethead">Chat &amp; parental controls</p>
   <label class="srow tg"><span>Free chat (typing messages)</span><input type="checkbox" id="stChat"><i></i></label>
   <button class="cta alt" id="stPin">Set a parent PIN</button>
+  <button class="cta alt" id="stBlocked">Blocked players</button>
   <p class="note sethint">With free chat off, friends can only send quick messages and cards like maps and challenge times. Links, emails and phone numbers are always hidden.</p>
   <p class="sethead">Look</p>
   <label class="srow tg"><span>Screen shake</span><input type="checkbox" id="stShake"><i></i></label>
@@ -867,7 +870,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="cta alt" id="stTut">Play the tutorial again</button>
   <button class="cta alt" id="stAcct">Account</button>
   <button class="cta" id="stDone">Done</button>
-  <p class="note">Tanklet · Built by O.I.M.</p>
+  <p class="note">Tanklet · Built by O.I.M. · <a href="privacy.html" target="_blank" rel="noopener" style="color:#22d3ee">Privacy policy</a></p>
 </div></div>
 <div class="ov" id="ov"><div class="card">
   <h2 id="ovt">Paused</h2><p id="ovp"></p>
@@ -4153,7 +4156,7 @@ NICON.ocean='💌';setTimeout(()=>refreshUnread(),3000);
    ===================================================================== */
 const VOTE_EXTRA_COST=10,VOTE_EXTRA_MAX=5;
 function oceanCard(x){const w=document.createElement('div');w.className='chb them card vcard';w.innerHTML='<p class="spd">Loading…</p>';
-  const id=x.card.vote_id;rpcSB('tk_vote_get',{p_id:id}).then(v=>{if(!v){w.textContent='This vote was removed.';return}x.card.k==='results'?fillResults(w,v):fillVote(w,v)}).catch(()=>{w.textContent='Could not load this vote.'});
+  const id=x.card.vote_id;rpcSB('tk_vote_get',{p_id:id}).then(v=>{if(!v){w.textContent='This vote was removed.';return}const B=$('chMsgs'),end=B.scrollHeight-B.scrollTop-B.clientHeight<80||w===B.lastElementChild;x.card.k==='results'?fillResults(w,v):fillVote(w,v);if(end)B.scrollTop=B.scrollHeight}).catch(()=>{w.textContent='Could not load this vote.'});
   const t=document.createElement('time');t.textContent=chTime(x.created_at).includes(':')?chTime(x.created_at):'';w.appendChild(t);return w}
 function fillVote(w,v){const t=w.querySelector('time');w.innerHTML='';const h=document.createElement('div');h.className='vh';h.innerHTML='<span class="vbadge">🗳️ BUNDLE OF THE MONTH VOTE</span><b></b><small></small>';h.querySelector('b').textContent=v.title;
   const left=Math.max(0,Math.ceil((new Date(v.closes_at)-Date.now())/864e5));h.querySelector('small').textContent=v.status==='open'?(v.mine==null?'Pick your favorite! Your vote is free.':`Thanks for voting! Closes in ${left} day${left===1?'':'s'}.`):v.status==='closed'?'Voting is closed. Results soon!':'The results are in!';w.appendChild(h);
@@ -4225,6 +4228,22 @@ const _mmPaintW=typeof mmPaint==='function'?mmPaint:null;if(_mmPaintW)mmPaint=fu
 const _custStartW=custStart;custStart=function(mp,src){customPow=mp.w==null?null:mp.w;return _custStartW(mp,src)};
 const _chalRestoreW=chalRestore;chalRestore=function(){customPow=null;return _chalRestoreW()};
 const _renderMakerW=renderMaker;renderMaker=function(){_renderMakerW();try{document.querySelectorAll('#mmList .mmcard').forEach((d,i)=>{const mp=MM.tab==='mine'?MYMAPS[i]:null;if(!mp||mp.w==null)return;const sm=d.querySelector('small');if(sm)sm.textContent+=' · ⚡ '+powName(mp.w)})}catch(e){}};
+
+/* =====================================================================
+   SAFETY: report and block players
+   ===================================================================== */
+function sheet(title,items){$('shT').textContent=title;const L=$('shList');L.innerHTML='';for(const it of items){const b=document.createElement('button');b.className='shopt'+(it.danger?' danger':'');b.innerHTML='<span></span><div><b></b><small></small></div>';b.firstChild.textContent=it.ic||'';b.querySelector('b').textContent=it.t;b.querySelector('small').textContent=it.s||'';
+  b.addEventListener('click',()=>{A();if(!it.keep)$('shov').classList.remove('show');it.go(b)});L.appendChild(b)}if(!items.length)L.innerHTML='<p class="spd">Nobody here.</p>';$('shov').classList.add('show')}
+const _openShareSheetS=openShareSheet;openShareSheet=function(){$('shT').textContent='Share';_openShareSheetS()};
+const REASONS=[['😠','Being mean or bullying'],['🙈','Inappropriate words or pictures'],['🔒','Asking for personal info'],['📢','Spam'],['❓','Something else']];
+function reportFlow(f){sheet('Report '+f.name,REASONS.map(([ic,t])=>({ic,t,go:async()=>{if(!(await confirmBox('Send this report?',`Ocean will see ${f.name}'s recent messages to you and look into it. ${f.name} won't know you reported them.`,'Send report')))return;
+  try{await rpcSB('tk_report',{p_code:f.friend_code,p_reason:t,p_detail:''});toast('Thanks for telling us. Ocean will look into it 💙');if(await confirmBox('Block '+f.name+' too?','They\'ll be removed from your friends and can\'t message you or add you again.','Block',true))blockPlayer(f,true)}catch(e){toast(errText(e))}}})))}
+async function blockPlayer(f,sure){if(!sure&&!(await confirmBox('Block '+f.name+'?','They\'ll be removed from your friends and can\'t message you or add you again. You can unblock them in Settings.','Block',true)))return;
+  try{await rpcSB('tk_block',{p_code:f.friend_code});clearInterval(CH.poll);$('chatS').classList.remove('show');toast(f.name+' is blocked.');openChats()}catch(e){toast(errText(e))}}
+try{$('chMore').addEventListener('click',()=>{A();const f=CH.f;if(!f||f.ocean)return;sheet(f.name,[{ic:'🚩',t:'Report '+f.name,s:'Tell Ocean something is wrong',go:()=>reportFlow(f)},{ic:'🚫',t:'Block '+f.name,s:'Remove them and stop all messages',danger:1,go:()=>blockPlayer(f)}])});
+  $('stBlocked').addEventListener('click',async()=>{A();if(!acct.user){toast('Sign in to see blocked players.');return}let L=[];try{L=await rpcSB('tk_blocked_list')||[]}catch(e){toast(errText(e));return}
+    sheet('Blocked players',L.map(p=>({ic:'🚫',t:p.name,s:'Tap to unblock',go:async()=>{if(!(await confirmBox('Unblock '+p.name+'?','You can add each other as friends again.','Unblock')))return;try{await rpcSB('tk_unblock',{p_code:p.friend_code});toast(p.name+' is unblocked.')}catch(e){toast(errText(e))}}})))})}catch(e){}
+const _openChatS=openChat;openChat=function(f){_openChatS(f);$('chMore').hidden=!!f.ocean};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
