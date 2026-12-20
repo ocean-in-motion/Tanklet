@@ -41,3 +41,11 @@ Each of the 11 launch bundles is a tank skin + a matching bullet + a shot sound;
 ## Credits
 
 Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 1.1.
+
+## Friends, Weekly Challenge, Shop (Dec 2026)
+
+- **Friends:** signed-in players get a display name, a friend code (TNK-XXXX) and a custom icon (tank, colour, badge). Add friends by code, see what mission they're on and their challenge time, and send each friend one free gift a day (a supply crate: armour for the next mission plus a Pass point).
+- **Weekly Challenge:** one seeded map for everyone each week (new every Monday, UTC). One life, fastest clear wins. Friends and Everyone leaderboards. The top 10 each week earn the Champion trail.
+- **Shop (test mode):** Starter Pack, Tanklet Pass (Frost Season), No-ads rewards, every-bundle deal, trails and explosions, tip jar, gifting (coming with the app). Real payments arrive with the app version. On the website, buying only works on the private test link `?shoptest=1` (turn it off with `?shoptest=0`).
+- **Rewarded ads (test mode):** extra life on Game over (keeps your medal run), a daily supply drop, and a 3-mission bundle test drive. Opt-in only, 5 a day, skipped instantly with No-ads rewards.
+- **Cosmetics:** tread trails and explosion styles, picked in Customize.
