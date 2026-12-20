@@ -340,10 +340,13 @@ body.lefty .pad{flex-direction:row-reverse}
 .bxt .lk{position:absolute;top:5px;right:6px}
 .bxt.playing svg.sp{animation:sndPing .45s ease-out}
 .bxt.empty{visibility:hidden}
+.xbtn{position:sticky;top:-10px;float:right;margin:-12px -8px 0 0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#0b1519;color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.xbtn svg{width:18px;height:18px}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
 <div class="ov" id="acctov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="acDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 id="acH">Save your progress</h2><p id="acP">Sign in so your level, medals, skins and bullets follow you to any phone or browser.</p>
   <form id="acForm" autocomplete="on" onsubmit="return false">
     <input id="acEmail" type="email" autocomplete="username" inputmode="email" placeholder="Email" maxlength="120">
@@ -356,11 +359,13 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="cta alt" id="acDone" type="button">Done</button>
 </div></div>
 <div class="ov" id="pwlistov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="pwDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Power-ups</h2><p id="pwListSub">Earn a new one every 10 missions.</p>
   <div class="pwlist" id="pwList"></div>
   <button class="cta alt" id="pwDone" type="button">Done</button>
 </div></div>
 <div class="ov" id="skinov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="skDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Customize</h2><p>Tap any tank, bullet or sound you own to use it. Mix and match across bundles.</p>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
     <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
@@ -402,6 +407,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="mapBar"><div class="mapInfo"><b id="mapPickT">Mission 1</b><span id="mapFoes"></span></div><button class="big" id="mapGo">Play</button></div>
 </div>
 <div class="ov" id="setov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="stDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Settings</h2>
   <label class="srow"><span>Sound effects</span><input type="range" id="stVol" min="0" max="100" step="5"></label>
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
@@ -1679,6 +1685,7 @@ $('stDone').addEventListener('click',()=>{A();$('setov').classList.remove('show'
 $('ovRetry').addEventListener('click',()=>{A();loadMission();hideOv()});
 $('ovMap').addEventListener('click',()=>{A();$('ov').classList.remove('show');showMap()});
 $('ovHome').addEventListener('click',()=>{A();$('ov').classList.remove('show');showHome()});
+document.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).click()));
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
@@ -1704,7 +1711,7 @@ function renderSounds(){const g=$('sdgrid');g.innerHTML='';const list=[...SNDS].
 const VIBES={tankie:['#ff4fa3','#ffd1e6','#3a0a22'],custom:['linear-gradient(90deg,#ff5f6d,#ffc371,#7ee07e,#4dd2ff,#b38cff)','','#1a1a1a'],
  duck:['#ffe066','#8fd8ff','#2a2000'],roscoe:['#1c1d21','#e9e6df','#ffffff'],bubble:['#ff9ad5','#8fd8ff','#3a0a2a'],candy:['#ff3b5c','#ffe3e8','#4a0010'],
  gold:['#a8750c','#ffe27a','#2a1d00'],galaxy:['#140a3a','#7b4dff','#ffffff'],robot:['#4b5a66','#22d3ee','#ffffff'],knight:['#59626b','#e2c46a','#ffffff'],
- dragon:['#1f6b35','#ff8a1f','#ffffff'],bush:['#24521a','#9be37a','#ffffff'],bath:['#7fd3ff','#f2fbff','#0b3b52'],more:['#13262e','#24505c','#eaf6f8']};
+ dragon:['#1f6b35','#ff8a1f','#ffffff'],bush:['#24521a','#9be37a','#ffffff'],bath:['#1f6f9e','#6fbfe6','#ffffff'],more:['#13262e','#24505c','#eaf6f8']};
 const BUNDLE_PRICE='$2.99';
 function bxTile(type,id,boxEl){const owned=type==='k'?ownedSkins.includes(id):type==='b'?ownedBul.includes(id):ownedSnd.includes(id);
   const on=type==='k'?skinSel===id:type==='b'?bulSel===id:sndSel===id,item=type==='k'?SKINS.find(x=>x.id===id):type==='b'?BULLETS.find(x=>x.id===id):SNDS.find(x=>x.id===id);
@@ -1724,8 +1731,6 @@ function renderSkins(){const L=$('bxlist');const st=L.closest('.card')?.scrollTo
   L.appendChild(bxBox('tankie','Tanklet','FREE',[['k','tankie'],['b','std'],['s','std']]));
   L.appendChild(bxBox('custom','Color Wheel','FREE',[['k','custom'],['',null],['',null]]));
   for(const bd of BUNDLES){const all=ownedSkins.includes(bd.skin)&&ownedBul.includes(bd.bullet)&&ownedSnd.includes(bd.sound);L.appendChild(bxBox(bd.id,bd.name,all?'OWNED':(bd.price||BUNDLE_PRICE),[['k',bd.skin],['b',bd.bullet],['s',bd.sound]]))}
-  const singles=SKINS.filter(k=>!k.free&&k.id!=='tankie'&&!BUNDLES.some(b=>b.skin===k.id));
-  const more=bxBox('more','More tanks','',[]),row=more.lastChild;for(const k of singles)row.appendChild(bxTile('k',k.id,more));L.appendChild(more);
   const c=L.closest('.card');if(c)c.scrollTop=st}
 function renderSkinsOld(){renderBullets();renderSounds();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}const own=['tankie',...ownedSkins.filter(id=>id!=='tankie')],list=[...own.map(id=>SKINS.find(x=>x.id===id)).filter(Boolean),...SKINS.filter(k=>!own.includes(k.id))];
   for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}cloudPush();sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}

@@ -44,7 +44,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 </head>
 <body><main>
 <h1>Tank<span>let</span> code maker</h1>
-<p class="sub">Private. Pick bundles or skins, make a code, send it to whoever paid you.</p>
+<p class="sub">Private. Pick bundles, make a code, send it to whoever paid you.</p>
 
 <section id="keyBox">
   <h2>Your owner key</h2>
@@ -59,8 +59,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
   <h2>1. Pick what they bought</h2>
   <h3 class="gh">Bundles</h3>
   <div class="grid" id="grid"></div>
-  <h3 class="gh">Single tank skins</h3>
-  <div class="grid" id="bgrid"></div>
+  <div class="grid" id="bgrid" hidden></div>
   <label for="who">Who is it for? (just for your records)</label>
   <input id="who" maxlength="60" placeholder="e.g. Jess, paid $5 Cash App">
   <label for="uses">How many phones can use it?</label>
@@ -273,7 +272,7 @@ function buildGrid(){const g=$('grid');g.innerHTML='';
 async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Paste your owner key first.','bad');return}setMsg('keyMsg','Checking…');
   try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();loadHist()}
   catch(e){setMsg('keyMsg',/not allowed/.test(e.message||'')?"That key isn't right.":"Couldn't reach the code bank. Check your connection, and that the setup SQL was run in Supabase.",'bad')}}
-async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one bundle or skin.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
+async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one bundle.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
   try{const ids=[...picked];const who=$('who').value.trim()||null;const uses=Math.max(1,Math.min(20,parseInt($('uses').value)||1));
     const code=await rpc('create_skin_code',{p_secret:KEY,p_skins:ids,p_note:who,p_max_uses:uses});
     lastMsg=`Your Tanklet unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Pause > Skins & bullets and enter the code.`;
