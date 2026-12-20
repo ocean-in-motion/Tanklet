@@ -116,6 +116,14 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+.hbell{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:2px solid #2a5260;background:radial-gradient(circle at 35% 30%,#24505c,#0c1a1f);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #071114}
+.hbell:active{transform:translateY(3px);box-shadow:0 1px 0 #071114}
+.hbell b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff2d95;color:#fff;font:800 12px/20px Outfit,system-ui,sans-serif;border:2px solid #0b1519}
+.hbell.ring svg{animation:ring 1.6s ease-in-out 2}@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-14deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(0)}}
+.ntrow{cursor:pointer;border:1px solid transparent}.ntrow.unread{border-color:rgba(255,45,149,.5);background:rgba(255,45,149,.1)}.ntrow .nti{font-size:22px;width:34px;text-align:center;flex:none}.ntrow small{white-space:nowrap}
+#notov h2{font-size:clamp(20px,6vw,26px)}
+.sethead{margin:16px 0 4px!important;text-align:left;font-family:var(--px);font-size:14px;letter-spacing:.08em;color:#9fe3ec}.sethint{text-align:left;font-size:12px!important;color:var(--muted)}
+
 .invdots{display:flex;gap:8px;margin-top:10px}.invdots i{width:22px;height:22px;border-radius:50%;border:2px solid #ffd34d;background:rgba(255,211,77,.1)}.invdots i.on{background:#ffd34d;box-shadow:0 0 10px rgba(255,211,77,.6)}
 .invpick .schip{border:2px solid rgba(255,255,255,.25)}.invpick .schip.on{border-color:#fff}.invpick canvas{width:64px!important;height:auto!important;background:none!important;border:none!important;box-shadow:none!important}
 
@@ -517,6 +525,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <p class="rtap" id="rtap">Tap to continue</p>
 </div></div>
 <div class="scr" id="home" aria-label="Tanklet home">
+  <button class="hbell" id="hBell" aria-label="Notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><b id="hBellN" hidden>0</b></button>
   <div class="homeIn">
     <canvas id="homeTank" role="button" aria-label="Your tank. Tap it to fire"></canvas>
     <h1 class="logo">Tank<span>let</span></h1>
@@ -590,6 +599,14 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="slPrizes"><b>Prizes you can win</b><div class="sgrid" id="slPrizes"></div><small>About 1 in 14 spins wins. Spins are free and can't be bought.</small></div>
   <button class="cta alt" id="slDone">Done</button>
 </div></div>
+<div class="ov" id="notov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" data-close="ntDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Notifications</h2>
+  <div class="frlist" id="ntList"></div>
+  <p class="note" id="ntHint"></p>
+  <button class="cta alt" id="ntSet">Notification settings</button>
+  <button class="cta alt" id="ntDone">Done</button>
+</div></div>
 <div class="ov" id="adov"><div class="card adcard">
   <p class="adtag">AD · TEST</p><h2 id="adLbl">Prize</h2>
   <div class="adbox">Your real video ad will play here in the app.</div>
@@ -602,6 +619,14 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
+  <p class="sethead" id="stNotifH">Notifications</p>
+  <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
+  <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
+  <label class="srow tg"><span>Invites</span><input type="checkbox" id="stN_invites"><i></i></label>
+  <label class="srow tg"><span>New bundles &amp; seasons</span><input type="checkbox" id="stN_news"><i></i></label>
+  <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
+  <p class="note sethint">These show in the 🔔 inbox now, and as phone alerts once Tanklet is in the app stores. Never more than one a day, and never between 9pm and 9am.</p>
+  <p class="sethead">Look</p>
   <label class="srow tg"><span>Season effects (snow)</span><input type="checkbox" id="stSeason"><i></i></label>
   <label class="srow tg"><span>Old screen effect</span><input type="checkbox" id="stCrt"><i></i></label>
   <button class="cta alt" id="stTut">Play the tutorial again</button>
@@ -1536,7 +1561,7 @@ $('medalDl').addEventListener('click',async()=>{if(!medalUrl)return;
 $('mm').addEventListener('click',()=>{selM--;selUpdate();sfx.tick()});
 $('mp').addEventListener('click',()=>{selM++;selUpdate();sfx.tick()});
 function hideOv(){dirgeStop(1);$('ov').classList.remove('show');paused=false;last=performance.now()}
-function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov','slotov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
+function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shopov','frov','chov','adov','slotov','notov'].some(id=>$(id).classList.contains('show')))return;if($('ov').classList.contains('show')){if(ovMode==='pause')hideOv()}else showOv('pause')}
 function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><rect x="6" y="7" width="30" height="18" rx="4" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="15" y="9" width="14" height="14" rx="3" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".3"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1"/></svg>`}
 let repTimers=[],repReady=false;
 function showReport(){
@@ -1814,7 +1839,7 @@ const ZONES=[
  {n:'Candy Shop',c:'#ff5aa9'},{n:'Frozen Pond',c:'#bfefff'},{n:'Garage',c:'#a9b4bd'},{n:'Rooftop',c:'#ff6b4a'},{n:'Starlight',c:'#8f9bff'}];
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const zoneOf=m=>ZONES[Math.min(9,Math.floor((Math.max(1,m)-1)/10))];
-let settings={vol:80,mus:85,vib:true,lefty:false,crt:false,season:true};
+let settings={vol:80,mus:85,vib:true,lefty:false,crt:false,season:true,notif:{gifts:true,challenge:true,invites:true,news:true,spin:true}};
 try{const v=JSON.parse(localStorage.getItem('treads.settings')||'null');if(v)settings={...settings,...v}}catch(e){}
 function applySettings(){vol=settings.vol/100;if(master)master.gain.value=vol;document.body.classList.toggle('lefty',!!settings.lefty)}
 function saveSettings(){try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
@@ -1858,7 +1883,7 @@ function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelR
   c.rotate(HB.aim-body);c.translate(-HB.rec*3,0);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
   c.restore()}
 function homeLoop(ts){if(!homeAnim)return;const dt=Math.min(.05,(ts-(HB.last||ts))/1000);HB.last=ts;stepHome(dt);drawHomeTank(ts/1000);drawHomeFx();requestAnimationFrame(homeLoop)}
-function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
+function showHome(){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
   const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
   if(typeof homeExtras==='function')homeExtras();$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)}}
 
@@ -1955,7 +1980,7 @@ function mapInfo(){const m=mapSel;if(m===101){$('mapPickT').textContent=mission>
   $('mapPickT').textContent=`Mission ${m}`;$('mapZone').textContent=z.n;$('mapSub').textContent=`${Math.min(best,100)} of 100 cleared`;
   $('mapFoes').innerHTML=Object.keys(cnt).map(k=>tankIcon(SPECS[k].color)+(cnt[k]>1?`<em>×${cnt[k]}</em>`:'')).join('')+`<em>${comp.length} ${comp.length===1?'tank':'tanks'}</em>`;
   $('mapGo').textContent=m===mission+1?(best>=m?'Replay':'Play'):m<=best?'Replay':'Play'}
-function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
+function showMap(advance){if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
   buildMap();
   const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
   if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)}}
@@ -2098,7 +2123,7 @@ const boot=d=>{if(d&&typeof d.mission==='number'){mission=d.mission;lives=d.live
 const TEST=(()=>{try{const q=location.search;if(/[?&]shoptest=1/.test(q))localStorage.setItem('treads.shoptest','1');if(/[?&]shoptest=0/.test(q))localStorage.removeItem('treads.shoptest');return localStorage.getItem('treads.shoptest')==='1'}catch(e){return false}})();
 const LS={get(k,d){try{const v=localStorage.getItem('treads.'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('treads.'+k,v)}catch(e){}},
   json(k,d){try{const v=localStorage.getItem('treads.'+k);return v?JSON.parse(v):d}catch(e){return d}},put(k,v){try{localStorage.setItem('treads.'+k,JSON.stringify(v))}catch(e){}}};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 if(!LS.get('first',''))LS.set('first',String(Date.now()));
 function fmtT(ms){ms=Math.max(0,ms|0);const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,t=Math.floor(ms/100)%10;return m+':'+String(s).padStart(2,'0')+'.'+t}
 function partShape(c,sh,x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();
@@ -2453,6 +2478,43 @@ const _rf=renderFriends;renderFriends=async function(){await _rf();const B=$('fr
   const anchor=B.querySelector('.fred');const holder=document.createElement('div');anchor?B.insertBefore(holder,anchor.nextSibling):B.appendChild(holder);inviteCard(holder)};
 const _sb=socialBoot;socialBoot=async function(){await _sb();inviteCheck()};
 const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)};
+
+
+/* ---------- Notifications: in-game inbox now, phone alerts with the app ---------- */
+if(!settings.notif||typeof settings.notif!=='object')settings.notif={gifts:true,challenge:true,invites:true,news:true,spin:true};
+const NKEYS=['gifts','challenge','invites','news','spin'],KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge'};
+const NEWS=[{id:'frost-s1',from:'2026-12-19',to:PASS.ends,title:'❄️ Frost Season is here: the Frosty tank, Snowball bullets and a brand-new Tanklet Pass.'}];
+let serverNotes=[];
+function localNotes(){const L=[],w=tkWeek(),now=new Date();
+  for(const n of NEWS)if(now>=new Date(n.from)&&now<=new Date(n.to+'T23:59:59'))L.push({id:'n:'+n.id,kind:'news',title:n.title,at:new Date(n.from)});
+  const wkStart=new Date(((w*7)-3)*864e5);L.push({id:'cw:'+w,kind:'chal_new',title:'🏆 A new Weekly Challenge map is live. One life, fastest clear wins.',at:wkStart});
+  const left=((w+1)*7-3)*864e5-Date.now();if(left<24*36e5&&+LS.get('chal_'+w,'0'))L.push({id:'ce:'+w,kind:'chal_end',title:'⏰ The Weekly Challenge ends in under a day. One more run?',at:new Date(Date.now()-60000)});
+  if(slotFree()){const t9=new Date();t9.setHours(9,0,0,0);if(t9>Date.now())t9.setHours(0,0,0,0);L.push({id:'sp:'+today(),kind:'spin',title:'🎰 Your free Lucky Spin is ready.',at:t9})}
+  const rd=new Set(LS.json('notes_read',[]));return L.map(n=>({...n,read:rd.has(n.id)}))}
+function allNotes(){const rd=new Set(LS.json('notes_read',[]));const srv=serverNotes.map(n=>({id:'s:'+n.id,kind:n.kind,title:n.title,at:new Date(n.created_at),read:n.read||rd.has('s:'+n.id)}));
+  return [...srv,...localNotes()].filter(n=>settings.notif[KIND_PREF[n.kind]]!==false).sort((a,b)=>b.at-a.at)}
+function bellUI(){const b=$('hBellN');if(!b)return;const n=allNotes().filter(x=>!x.read).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('hBell').classList.toggle('ring',n>0)}
+async function pullNotes(){if(!acct.user){serverNotes=[];bellUI();return}try{serverNotes=await rpcSB('tk_my_notes')||[]}catch(e){}bellUI()}
+const ago=d=>{const s=(Date.now()-d)/1000;return s<3600?Math.max(1,Math.round(s/60))+'m ago':s<86400?Math.round(s/3600)+'h ago':Math.round(s/86400)+'d ago'};
+const NICON={gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰'};
+function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes();L.innerHTML='';
+  if(!list.length)L.innerHTML='<p class="spd">You are all caught up!</p>';
+  for(const n of list){const r=document.createElement('div');r.className='frrow ntrow'+(n.read?'':' unread');r.innerHTML='<span class="nti"></span><div><b></b><small></small></div>';
+    r.querySelector('.nti').textContent=NICON[n.kind]||'🔔';r.querySelector('b').textContent=n.title.replace(/^\S+\s/,'');r.querySelector('b').style.whiteSpace='normal';r.querySelector('small').textContent=ago(n.at);
+    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click()});L.appendChild(r)}
+  $('ntHint').textContent=acct.user?'':'Sign in to get messages from friends here too.';$('notov').classList.add('show');
+  LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...localNotes().map(n=>n.id),...serverNotes.map(n=>'s:'+n.id)])].slice(-120));
+  if(acct.user&&serverNotes.some(n=>!n.read)){rpcSB('tk_read_notes').catch(()=>{});serverNotes.forEach(n=>n.read=true)}bellUI()}
+$('hBell').addEventListener('click',()=>{A();openNotes()});
+$('ntDone').addEventListener('click',()=>{A();$('notov').classList.remove('show');backTo()});
+$('ntSet').addEventListener('click',()=>{A();$('notov').classList.remove('show');subFrom='home';openSettings();setTimeout(()=>{const h=$('stNotifH');h&&h.scrollIntoView({block:'start',behavior:'smooth'})},120)});
+function notifSync(){if(!acct.user)return;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}rpcSB('tk_set_notif',{p_notif:settings.notif,p_tz:tz}).catch(()=>{})}
+for(const k of NKEYS)$('stN_'+k).addEventListener('change',e=>{settings.notif={...settings.notif,[k]:e.target.checked};saveSettings();notifSync();bellUI()});
+const _os=openSettings;openSettings=function(){_os();for(const k of NKEYS)$('stN_'+k).checked=settings.notif[k]!==false};
+const _he3=homeExtras;homeExtras=function(){_he3();bellUI();pullNotes()};
+const _sb2=socialBoot;socialBoot=async function(){await _sb2();pullNotes();notifSync()};
+setInterval(()=>{if($('home').classList.contains('show')&&acct.user)pullNotes()},60000);
+bellUI();
 
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
