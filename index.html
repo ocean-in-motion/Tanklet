@@ -1263,9 +1263,9 @@ function ensureAc(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioC
 
 // ---- Ocean's sound pack: short clips in sfx/, decoded once and played through the master volume ----
 var SND={buf:{},loading:{}},slotTick=null;
-const SND_FILES=['jingle','star','teleport','trophy','armor','beep','coin','freeze','upgrade','gas','jackpot','missile','missile_hit','radar','reel_stop','reel_tick','shield','smoke','package'];
+const SND_FILES=['oneup','jingle','star','teleport','trophy','armor','beep','coin','freeze','upgrade','gas','jackpot','missile','missile_hit','radar','reel_stop','reel_tick','shield','smoke','package'];
 function sndLoad(k){if(SND.buf[k]||SND.loading[k])return;const a=ensureAc();if(!a)return;SND.loading[k]=1;
-  fetch('sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{SND.buf[k]=b;if(k==='jingle')defBuf.start={buf:b,gain:1};if(k==='beep')defBuf.beep={buf:b,gain:.9}}).catch(()=>{SND.loading[k]=0})}
+  fetch('sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{SND.buf[k]=b;if(k==='jingle')defBuf.start={buf:b,gain:1};if(k==='oneup')defBuf.life={buf:b,gain:1};if(k==='beep')defBuf.beep={buf:b,gain:.9}}).catch(()=>{SND.loading[k]=0})}
 function sndAll(){SND_FILES.forEach(sndLoad)}
 function sp(k,vm=1,rate=1,loop=false){if(!sound)return null;const b=SND.buf[k];if(!b){sndLoad(k);return null}const a=A();if(!a)return null;
   const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=rate;s.loop=loop;g.gain.value=vm;s.connect(g).connect(master);s.start();
@@ -4447,7 +4447,8 @@ function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){i
 function musLevel(){const base=MUS_LVL[MUS.cur]||0;const ducked=document.querySelector('#ov.show,#setov.show,#gasov.show,#slotov.show,#fixov.show,#pwlistov.show');return base*((settings.mus??85)/85)*(ducked?.45:1)}
 // first touch: unlock the one music element so later starts work on iPhone
 addEventListener('pointerup',()=>{if(MUS.ready)return;MUS.ready=true;musInit();const el=MUS.el;if(!el.getAttribute('src'))el.src=MUS_SRC.menu;const p=el.play();if(p&&p.then)p.then(()=>{if(!MUS.cur)el.pause()}).catch(()=>{})},{capture:true});
-const _playM=play;play=function(k,...r){if(k==='start')MUS.cue=performance.now();return _playM(k,...r)};
+const SND_OVR={start:['jingle',1],life:['oneup',1],beep:['beep',.9]};
+const _playM=play;play=function(k,...r){if(k==='start')MUS.cue=performance.now();const o=SND_OVR[k];if(o&&SND.buf[o[0]]&&(!defBuf[k]||defBuf[k].buf!==SND.buf[o[0]]))defBuf[k]={buf:SND.buf[o[0]],gain:o[1]};return _playM(k,...r)};
 function musTick(){if(!MUS.ready)return;const scr=document.querySelector('.scr.show'),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
   const was=MUS.lastPh;MUS.lastPh=inMission?phase:'menu';
   if(!sound||(typeof dirge!=='undefined'&&dirge.src)){if(MUS.cur)musSet(null);clearTimeout(MUS.t);MUS.pending=false;return}
