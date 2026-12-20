@@ -116,7 +116,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-@keyframes spinFlake{to{transform:rotate(360deg)}}.agrow{display:flex;gap:10px;margin:6px 0 4px}.agrow select{flex:1;min-width:0;font:600 16px Outfit,system-ui,sans-serif;color:#eaf6f8;background:#0d1f24;border:1.5px solid #2c4a52;border-radius:12px;padding:12px 10px;appearance:none;-webkit-appearance:none}.chmore{margin-left:auto;font:800 22px/1 Outfit,sans-serif!important;color:#eaf6f8}.shopt.danger{border-color:#7a2a35}.shopt.danger b{color:#ff8a95}.chmsgs>*{flex-shrink:0}.vcard>*{flex-shrink:0}.vopt{min-height:52px}.skbuy{min-height:32px;padding:6px 12px!important}#garov #garTro,#garov>.card>.sethead{display:none}@media (max-width:360px){.ideaRow{flex-wrap:wrap}.ideaRow #idGo{width:100%}.ideaN{width:100%;text-align:right}}.vcard{min-width:250px;max-width:88%!important;align-items:stretch!important;text-align:left!important;gap:6px!important}.vh{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.vh b{font-size:16px}.vh small{color:#9fb6bc!important;font-weight:500!important}
+@keyframes spinFlake{to{transform:rotate(360deg)}}#hGar,#hMini{min-width:0;overflow:hidden}#hGar>span,#hMini>span{min-width:0;flex:1;text-align:left}#hGar small,#hMini small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.fixbtns{display:flex;gap:8px}.fixbtns .cta{flex:1;margin:6px 0 0!important;width:auto!important}.fixcv{height:max(170px,min(52vh,340px,calc(100dvh - 250px)))}@media (max-height:620px){#fixov .card{padding-top:14px;padding-bottom:14px}#fixov .card h2{font-size:20px!important;margin:0 40px 2px}#fixov #fixMsg{margin:2px 0}.fixcv{height:max(150px,calc(100dvh - 175px))}}.agrow{display:flex;gap:10px;margin:6px 0 4px}.agrow select{flex:1;min-width:0;font:600 16px Outfit,system-ui,sans-serif;color:#eaf6f8;background:#0d1f24;border:1.5px solid #2c4a52;border-radius:12px;padding:12px 10px;appearance:none;-webkit-appearance:none}.chmore{margin-left:auto;font:800 22px/1 Outfit,sans-serif!important;color:#eaf6f8}.shopt.danger{border-color:#7a2a35}.shopt.danger b{color:#ff8a95}.chmsgs>*{flex-shrink:0}.vcard>*{flex-shrink:0}.vopt{min-height:52px}.skbuy{min-height:32px;padding:6px 12px!important}#garov #garTro,#garov>.card>.sethead{display:none}@media (max-width:360px){.ideaRow{flex-wrap:wrap}.ideaRow #idGo{width:100%}.ideaN{width:100%;text-align:right}}.vcard{min-width:250px;max-width:88%!important;align-items:stretch!important;text-align:left!important;gap:6px!important}.vh{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.vh b{font-size:16px}.vh small{color:#9fb6bc!important;font-weight:500!important}
 .vbadge{display:inline-block;align-self:flex-start;padding:3px 9px;border-radius:999px;background:#ffd34d;color:#2a1d00;font:800 10.5px Outfit,sans-serif;letter-spacing:.4px}.vbadge.pink{background:#ff2d95;color:#fff}
 .vopt{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;border:2px solid #2a5260;background:#0f1f26;color:#eaf6f8;text-align:left;cursor:pointer;overflow:hidden;font:600 14px Outfit,sans-serif}
 .vopt div{flex:1;display:flex;flex-direction:column;position:relative;z-index:1}.vopt small{color:#9fb6bc!important;font-weight:500!important}.vopt .av{position:relative;z-index:1}.vopt em{position:relative;z-index:1;font-style:normal;font-weight:800;color:#bff4fa}
@@ -364,7 +364,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .sel button{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:22px;cursor:pointer}
 .sel button:disabled{opacity:.3}
 .note{font-size:13px;margin:12px 0 0!important}
-.card{max-height:92vh;overflow:auto}
+.card{max-height:92vh;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 [hidden]{display:none!important}
 .medal{margin-top:18px;padding-top:14px;border-top:1px solid #24414c}
 .mwrap{width:110px;margin:0 auto 8px;animation:mflash 2.8s ease-in-out infinite}
@@ -377,7 +377,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .ov.show{animation:ovin .45s ease-out}
 @keyframes ovin{from{opacity:0}}
 #rep{cursor:pointer}
-#rep .card{overflow:hidden}
+#rep .card{overflow:hidden}#rep.ready .card{overflow-y:auto}@media (max-height:620px){.rrow{padding:5px 10px;margin:4px 0}.rrows{margin:8px 0 4px}}
 #rep h2{font-size:30px}
 .rrows{margin:14px 0 6px;min-height:40px}
 .rrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 12px;margin:7px 0;border-radius:14px;background:#0d1c22;border:1px solid #1f3640;text-align:left;opacity:0}
@@ -480,7 +480,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
   #pwName{margin:8px 0 2px;font-size:clamp(26px,8vh,40px)}
   #pwNum{margin:0 0 6px}
   #pwDesc{font-size:15px;margin:0 0 8px}
-  .card{max-height:94vh}
+  .card{max-height:94vh;max-height:calc(100dvh - 16px)}
 }
 </style>
 <style>
@@ -799,8 +799,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="xbtn" type="button" aria-label="Close" data-close="fixDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 id="fixT">Step 1: Wires</h2><p class="note" id="fixMsg"></p>
   <canvas id="fixcv" class="fixcv" aria-label="Repair puzzle"></canvas>
-  <button class="cta alt" id="fixNew">New puzzle</button>
-  <button class="cta alt" id="fixDone">Close</button>
+  <div class="fixbtns"><button class="cta alt" id="fixNew">New puzzle</button><button class="cta alt" id="fixDone">Close</button></div>
 </div></div>
 <div class="ov" id="mmov"><div class="card wide">
   <button class="xbtn" type="button" aria-label="Close" data-close="mmDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1823,7 +1822,7 @@ function togglePause(){if(scrOpen()||['setov','skinov','acctov','pwlistov','shop
 function tankIcon(c){return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><rect x="6" y="7" width="30" height="18" rx="4" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="15" y="9" width="14" height="14" rx="3" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".3"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width="1"/></svg>`}
 let repTimers=[],repReady=false;
 function showReport(){
-  paused=true;repTimers.forEach(clearTimeout);repTimers=[];repReady=false;
+  paused=true;repTimers.forEach(clearTimeout);repTimers=[];repReady=false;$('rep').classList.remove('ready');$('rep').querySelector('.card').scrollTop=0;
   const order=Object.keys(SPECS).filter(k=>k!=='P'&&kills[k]>0),total=order.reduce((a,k)=>a+kills[k],0),max=Math.max(1,...order.map(k=>kills[k]));
   $('repSub').textContent=`You reached mission ${mission+1}`;$('rtap').classList.remove('on');
   $('rrows').innerHTML=total?order.map(k=>`<div class="rrow" data-k="${k}">${tankIcon(SPECS[k].color)}<div><span>${SPECS[k].name}</span><em><i style="background:${SPECS[k].color}"></i></em></div><b data-n="${kills[k]}">0</b></div>`).join('')+`<div class="rrow tot"><span>Total destroyed</span><b data-n="${total}">0</b></div>`:'<p class="rnone">No enemy tanks destroyed</p>';
@@ -1831,14 +1830,14 @@ function showReport(){
   rows.forEach((row,i)=>{const last=row.classList.contains('tot'),at=300+i*260+(last?220:0);
     repTimers.push(setTimeout(()=>{
       row.animate([{transform:'translateY(-110vh) rotate(-7deg)',opacity:1},{transform:'translateY(14px) rotate(1.5deg)',opacity:1,offset:.6},{transform:'translateY(-5px) rotate(-.5deg)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
-      repTimers.push(setTimeout(()=>{play('thud',last?.9:.45);buzz(last?25:8);if(last)shake=0;
+      repTimers.push(setTimeout(()=>{const cd=$('rep').querySelector('.card'),rb=row.getBoundingClientRect(),cb=cd.getBoundingClientRect();if(rb.bottom>cb.bottom-40)cd.scrollTo({top:cd.scrollTop+rb.bottom-cb.bottom+60,behavior:'smooth'});play('thud',last?.9:.45);buzz(last?25:8);if(last)shake=0;
         const b=row.querySelector('b'),n=+b.dataset.n,t0=performance.now(),bar=row.querySelector('em i');if(bar)bar.style.width=(kills[row.dataset.k]||0)/max*100+'%';
         const tick=()=>{const p=Math.min(1,(performance.now()-t0)/500);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(tick)};tick()},370))},at))});
-  repTimers.push(setTimeout(()=>{repReady=true;$('rtap').classList.add('on')},300+rows.length*260+(rows.length?600:200)));
+  repTimers.push(setTimeout(()=>{repReady=true,$('rep').classList.add('ready');$('rtap').classList.add('on')},300+rows.length*260+(rows.length?600:200)));
   $('rep').classList.add('show');
 }
 $('rep').addEventListener('click',()=>{A();
-  if(!repReady){repTimers.forEach(clearTimeout);repTimers=[];$('rrows').querySelectorAll('.rrow').forEach(r=>{r.getAnimations().forEach(a=>{try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(_){}});r.style.opacity=1;const b=r.querySelector('b');b.textContent=b.dataset.n;const bar=r.querySelector('em i');if(bar){const m=Math.max(1,...Object.values(kills));bar.style.width=(kills[r.dataset.k]||0)/m*100+'%'}});repReady=true;$('rtap').classList.add('on');return}
+  if(!repReady){repTimers.forEach(clearTimeout);repTimers=[];$('rrows').querySelectorAll('.rrow').forEach(r=>{r.getAnimations().forEach(a=>{try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(_){}});r.style.opacity=1;const b=r.querySelector('b');b.textContent=b.dataset.n;const bar=r.querySelector('em i');if(bar){const m=Math.max(1,...Object.values(kills));bar.style.width=(kills[r.dataset.k]||0)/m*100+'%'}});repReady=true,$('rep').classList.add('ready');$('rtap').classList.add('on');return}
   const r=$('rep');r.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease-in'}).finished.then(()=>{r.classList.remove('show');showOv('over')}).catch(()=>{r.classList.remove('show');showOv('over')})});
 $('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').classList.contains('on')){lifeDone();return}
   lifeT.forEach(clearTimeout);lifeT=[];try{giveLife()}catch(e){}
