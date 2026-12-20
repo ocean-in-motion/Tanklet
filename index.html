@@ -3041,8 +3041,8 @@ const _as4=applySave;applySave=function(d){_as4(d);STARS=LS.json('stars',{});STA
 
 
 /* ---------- codes can unlock any prize ---------- */
-function isPrizeId(id){return id==='test:spins'||id==='test:missions'||/^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||['starter','noads','tip'].includes(id)}
-function prizeName(id){if(id==='test:spins')return 'unlimited Lucky Spins (tester)';if(id==='test:missions')return 'every mission unlocked (tester)';if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
+function isPrizeId(id){return id==='test:spins'||id==='test:missions'||id==='test:play'||/^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||['starter','noads','tip'].includes(id)}
+function prizeName(id){if(id==='test:spins')return 'unlimited Lucky Spins (tester)';if(id==='test:missions')return 'every mission (tester)';if(id==='test:play')return 'Garage actions any time (tester)';if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
 
 /* ================= Decor sets (Lucky Spin only) ================= */
 const DSETS=[['arcade','Arcade'],['cabin','Cozy Cabin'],['space','Space'],['candy','Candy'],['sea','Under the Sea'],['jungle','Jungle']];
@@ -3297,9 +3297,9 @@ function g2GoItem(it){const f=FUR[it.id],{w,h}=fdim(it),s=g2TankTile();
 function g2Say(t,ms=1800){g2.emote={t,until:performance.now()+ms}}
 function wake(){if(PET.sleep){PET.sleep=0;savePet();g2Say('Good morning!')}}
 function useItem(it){const f=FUR[it.id];if(!f)return;petTick();
-  if(f.use==='gas'){if(PET.gas>=97){g2Say('Tank is already full!');return}openGas();return}
-  if(f.use==='sleep'){if(PET.rest>=99){g2Say('Not sleepy!');return}const {w,h}=fdim(it);const c={x:g2.ox+(it.x+w/2)*g2.T,y:g2.oy+(it.y+h/2)*g2.T};g2.tank.x=c.x;g2.tank.y=c.y;PET.sleep=1;PET.sleepAt=Date.now();PET.r0=PET.rest;savePet();g2Say('Zzz...',1500);play('thud',.3);return}
-  if(f.use==='fix'){if(PET.cond>=99){g2Say('In great shape!');return}openFix();return}
+  if(f.use==='gas'){if(PET.gas>=97&&!owns('test:play')){g2Say('Tank is already full!');return}openGas();return}
+  if(f.use==='sleep'){if(PET.rest>=99&&!owns('test:play')){g2Say('Not sleepy!');return}const {w,h}=fdim(it);const c={x:g2.ox+(it.x+w/2)*g2.T,y:g2.oy+(it.y+h/2)*g2.T};g2.tank.x=c.x;g2.tank.y=c.y;PET.sleep=1;PET.sleepAt=Date.now();PET.r0=PET.rest;savePet();g2Say('Zzz...',1500);play('thud',.3);return}
+  if(f.use==='fix'){if(PET.cond>=99&&!owns('test:play')){g2Say('In great shape!');return}openFix();return}
   if(f.use==='emote'){g2Say(f.say||'Nice!');if(it.id==='disco'){g2.party=performance.now()+6000}play('bounce',.5);buzz(10)}}
 /* ---------- drawing ---------- */
 function g2DrawFloor(c){const T=g2.T,x0=g2.ox,y0=g2.oy,W=T*G2.COLS,H=T*G2.ROWS,f=ROOM.floor;
@@ -3537,7 +3537,7 @@ const _showHome7=showHome;showHome=function(){$('gar2')&&$('gar2').classList.rem
 const _showMap7=showMap;showMap=function(){$('gar2')&&$('gar2').classList.remove('show');_showMap7()};
 const _colDone7=()=>{};
 // home tile: show the tank's mood
-const _homeEx7=homeExtras;homeExtras=function(){_homeEx7();petTick();const t=$('hGarT'),m=Math.min(PET.gas,PET.rest,PET.cond);if(t)t.textContent=(m<25?(PET.gas<25?'⛽ Needs gas':PET.rest<25?'💤 Sleepy':'🔧 Needs a tune-up'):moodFace()+(m<45?' Could use some love':' Happy tank'))+' · ★ '+starTotal();const gd=$('hGarDot');if(gd)gd.hidden=!(m<25)};
+const _homeEx7=homeExtras;homeExtras=function(){_homeEx7();petTick();const t=$('hGarT'),m=Math.min(PET.gas,PET.rest,PET.cond);if(t)t.textContent=(m<25?(PET.gas<25?'⛽ Needs gas':PET.rest<25?'💤 Sleepy':'🔧 Needs a tune-up'):moodFace()+(m<45?' Could use some love':' Happy tank'));const gd=$('hGarDot');if(gd)gd.hidden=!(m<25)};
 // 🔔 reminders when your tank needs you
 const _localNotes7=localNotes;localNotes=function(){const L=_localNotes7();try{petTick();const rd=new Set(LS.json('notes_read',[])),d=today();
   for(const[k,v,t]of[['gas',PET.gas,'⛽ Your tank is almost out of gas. Fill it up in the Garage!'],['rest',PET.rest,'💤 Your tank is sleepy. Put it to bed in the Garage.'],['cond',PET.cond,'🔧 Your tank needs a tune-up at the workbench.']])
