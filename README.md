@@ -69,3 +69,10 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - Mini Games › Map Maker: paint walls, crates and holes, place your start and up to 10 enemies (bosses you've beaten too).
 - Beat your own map once to unlock sharing. Send it to a friend (shows in their 🔔 inbox and "From friends"), or share a link.
 - Custom maps are one-life runs and don't give stars or pass points. Upgrades now live on the mission map (cyan star button).
+
+## Chat, shop and repairs (Dec 2026)
+- **Friend chat:** Friends → Messages, or 💬 next to a friend. Typed messages, quick messages, and share cards (play my map, weekly challenge time, "I did this today"). Nothing is sent by itself. Links, emails and phone numbers are masked. Server: `tk_chat` table plus `tk_chat_send`, `tk_chat_with`, `tk_chat_threads` and `tk_set_chat_off`.
+- **Parental control:** Settings → Free chat. With it off, only quick messages and cards work. An optional 4-number parent PIN is needed to turn it back on.
+- **Buy in place:** the Shop sells T Bucks, the Tanklet Pass, the Starter Pack, No-ads, coffee and gifts. Skins sells bundles, trails and explosions. The Garage sells furniture, floors, walls and decor. Running short on T Bucks offers a trip to the Shop.
+- **Repair gearbox:** drag small, medium and large gears and belts of length 2 and 3 onto pegs. Each puzzle is random and always solvable, with decoy parts in the tray.
+- **Gas pump:** snap the nozzle in, tap Pay 1 T Buck, swipe the card, then pump for as long as the ad runs (a real rewarded ad in the app).
