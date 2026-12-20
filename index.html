@@ -552,6 +552,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
+  <label class="srow tg"><span>Old screen effect</span><input type="checkbox" id="stCrt"><i></i></label>
   <button class="cta alt" id="stTut">Play the tutorial again</button>
   <button class="cta alt" id="stAcct">Account</button>
   <button class="cta" id="stDone">Done</button>
@@ -1441,7 +1442,7 @@ function hud(force){const n=enemies().length,s=mission+'|'+n+'|'+lives+'|'+lives
 function sndIcon(){$('snd').innerHTML=sound?'<svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#86a0a8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function save(){try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}cloudPush();try{if(medalCoop)localStorage.setItem('treads.medalCoop',medalCoop);localStorage.setItem('treads.kills',JSON.stringify(kills));localStorage.setItem('treads.run',runOk?'1':'0');if(medalDate)localStorage.setItem('treads.medal',medalDate);localStorage.setItem('treads.mission',mission);localStorage.setItem('treads.lives',lives);localStorage.setItem('treads.best',best);localStorage.setItem('treads.unlocked',unlocked?'1':'0');localStorage.setItem('treads.sound',sound?'1':'0')}catch(e){}}
 let ovMode='pause';
-let crtP=null,crtV=null,crtWH='';function crt(){try{if(!crtP){const c=document.createElement('canvas');c.width=1;c.height=3;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,.075)';x.fillRect(0,0,1,1);crtP=ctx.createPattern(c,'repeat')}
+let crtP=null,crtV=null,crtWH='';function crt(){if(!settings.crt)return;try{if(!crtP){const c=document.createElement('canvas');c.width=1;c.height=3;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,.075)';x.fillRect(0,0,1,1);crtP=ctx.createPattern(c,'repeat')}
   if(crtWH!==W+'x'+H){crtWH=W+'x'+H;crtV=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.58);crtV.addColorStop(0,'rgba(0,0,0,0)');crtV.addColorStop(1,'rgba(0,0,0,.26)')}
   ctx.save();ctx.fillStyle=crtP;ctx.fillRect(0,0,W,H);ctx.fillStyle=crtV;ctx.fillRect(0,0,W,H);ctx.restore()}catch(e){}}
 function advance(){if(typeof onClear==='function')onClear();mission++;best=Math.max(best,mission);loadMission();save();if(!NET.mode&&mission<100&&!tut&&!/[?&]play=1/.test(location.search))showMap(true)}
@@ -1762,7 +1763,7 @@ const ZONES=[
  {n:'Candy Shop',c:'#ff5aa9'},{n:'Frozen Pond',c:'#bfefff'},{n:'Garage',c:'#a9b4bd'},{n:'Rooftop',c:'#ff6b4a'},{n:'Starlight',c:'#8f9bff'}];
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const zoneOf=m=>ZONES[Math.min(9,Math.floor((Math.max(1,m)-1)/10))];
-let settings={vol:80,mus:85,vib:true,lefty:false};
+let settings={vol:80,mus:85,vib:true,lefty:false,crt:false};
 try{const v=JSON.parse(localStorage.getItem('treads.settings')||'null');if(v)settings={...settings,...v}}catch(e){}
 function applySettings(){vol=settings.vol/100;if(master)master.gain.value=vol;document.body.classList.toggle('lefty',!!settings.lefty)}
 function saveSettings(){try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
@@ -1923,11 +1924,12 @@ $('hSet').addEventListener('click',()=>{A();subFrom='home';hideScr();openSetting
 // (account now opens from Settings > Account and from Friends)
 
 /* settings */
-function openSettings(){$('stVol').value=settings.vol;$('stMus').value=settings.mus;$('stVib').checked=!!settings.vib;$('stLefty').checked=!!settings.lefty;$('ov').classList.remove('show');$('setov').classList.add('show');paused=true}
+function openSettings(){$('stVol').value=settings.vol;$('stMus').value=settings.mus;$('stVib').checked=!!settings.vib;$('stLefty').checked=!!settings.lefty;$('stCrt').checked=!!settings.crt;$('ov').classList.remove('show');$('setov').classList.add('show');paused=true}
 $('stVol').addEventListener('input',e=>{settings.vol=+e.target.value;saveSettings()});
 $('stVol').addEventListener('change',()=>{if(!sound){sound=true;sndIcon();save()}play('bounce')});
 $('stMus').addEventListener('input',e=>{settings.mus=+e.target.value;saveSettings()});
 $('stVib').addEventListener('change',e=>{settings.vib=e.target.checked;saveSettings();if(settings.vib)buzz(30)});
+$('stCrt').addEventListener('change',e=>{settings.crt=e.target.checked;saveSettings()});
 $('stLefty').addEventListener('change',e=>{settings.lefty=e.target.checked;saveSettings();try{fit()}catch(_){}});
 $('stTut').addEventListener('click',()=>{A();$('setov').classList.remove('show');hideScr();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();paused=false;last=performance.now()});
 $('stAcct').addEventListener('click',()=>{A();$('setov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
