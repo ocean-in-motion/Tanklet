@@ -324,6 +324,22 @@ body.lefty .pad{flex-direction:row-reverse}
 .snd svg.sp{width:34px;height:34px}.snd.on{border-color:#ff2d95;box-shadow:0 0 12px rgba(255,45,149,.45)}
 .snd.locked svg.sp{opacity:.45}.snd .lk{top:4px;right:4px}.snd.playing svg.sp{animation:sndPing .45s ease-out}
 @keyframes sndPing{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bxlist{display:flex;flex-direction:column;gap:14px;margin:12px 0 6px}
+.bx{border-radius:22px;padding:12px 12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);text-align:center}
+.bxh{font:800 17px Outfit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 10px;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+.bxh small{font-size:13px;letter-spacing:.04em;opacity:.85;margin-left:6px}
+.bxh .own{display:inline-block;font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.25);color:#fff;margin-left:6px;vertical-align:2px}
+.bxt3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bxt{position:relative;aspect-ratio:1.05;border-radius:18px;border:3px solid transparent;background:rgba(255,255,255,.6);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .12s}
+.bxt:active{transform:scale(.96)}
+.bxt canvas{width:84px;max-width:92%;height:auto;aspect-ratio:84/64;background:none!important;box-shadow:none!important;border-radius:0!important}
+.bxt svg.sp{width:42px;height:42px}
+.bxt.on{border-color:#fff;box-shadow:0 0 0 3px #ff2d95,0 0 16px rgba(255,45,149,.6)}
+.bxt.on::after{content:"✓";position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#ff2d95;color:#fff;font:800 13px/22px Outfit,system-ui,sans-serif}
+.bxt.locked{background:rgba(255,255,255,.32)}.bxt.locked canvas,.bxt.locked svg.sp{opacity:.55}
+.bxt .lk{position:absolute;top:5px;right:6px}
+.bxt.playing svg.sp{animation:sndPing .45s ease-out}
+.bxt.empty{visibility:hidden}
 #skMsg{min-height:20px;margin:8px 0 0!important;font-size:14px}
 #skMsg.good{color:#8fe9b0!important}#skMsg.bad{color:#ffb38a!important}
 </style>
@@ -345,14 +361,11 @@ body.lefty .pad{flex-direction:row-reverse}
   <button class="cta alt" id="pwDone" type="button">Done</button>
 </div></div>
 <div class="ov" id="skinov"><div class="card">
-  <h2>Skins &amp; bullets</h2><p>Tap one to use it. Locked ones open with a code.</p>
+  <h2>Customize</h2><p>Tap any tank, bullet or sound you own to use it. Mix and match across bundles.</p>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
     <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
-  <div class="skgrid" id="skgrid"></div>
-  <h3 class="skh">Bullets</h3>
-  <div class="skgrid" id="bugrid"></div>
-  <h3 class="skh">Shot sounds</h3>
-  <div class="skgrid sndgrid" id="sdgrid"></div>
+  <div class="bxlist" id="bxlist"></div>
+  <div hidden><div id="skgrid"></div><div id="bugrid"></div><div id="sdgrid"></div></div>
   <label for="skIn" style="font-size:14px;color:var(--muted)">Have a code?</label>
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
@@ -1675,7 +1688,7 @@ function drawWheel(){const cv=$('skWheel'),c=cv.getContext('2d'),W=cv.width,R=W/
   for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-R+.5,dy=y-R+.5,r=Math.hypot(dx,dy);if(r>R)continue;const hx=hslHex((Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(100,r/R*100),L),n=parseInt(hx.slice(1),16),i=(y*W+x)*4;d[i]=n>>16;d[i+1]=n>>8&255;d[i+2]=n&255;d[i+3]=r>R-1.5?Math.round((R-r)/1.5*255):255}
   c.putImageData(img,0,0);const a=customHSL.h*Math.PI/180,rr=customHSL.s/100*R;c.lineWidth=4;c.strokeStyle='#fff';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,11,0,7);c.stroke();c.lineWidth=2;c.strokeStyle='#000';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,14,0,7);c.stroke()}
 let wheelRAF=0;function setCustom(){customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);try{localStorage.setItem('treads.custom',JSON.stringify(customHSL))}catch(e){}cloudPush();
-  if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();const b=document.querySelector('.sk[data-id="custom"] canvas');if(b)skinPreview(b,SKINS.find(k=>k.id==='custom'))})}
+  if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();const b=document.querySelector('.bxt[data-t="k"][data-id="custom"] canvas');if(b)skinPreview(b,SKINS.find(k=>k.id==='custom'))})}
 function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;customHSL.h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360);customHSL.s=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);setCustom()}
 $('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
 $('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
@@ -1687,7 +1700,34 @@ function renderSounds(){const g=$('sdgrid');g.innerHTML='';const list=[...SNDS].
     b.addEventListener('click',()=>{A();b.classList.remove('playing');void b.offsetWidth;b.classList.add('playing');if(k.id==='std')play('shot');else playSfx(k.id);
       if(owned){sndSel=k.id;try{localStorage.setItem('treads.sfxSel',sndSel)}catch(e){}cloudPush();$('sdgrid').querySelectorAll('.snd').forEach(x=>x.classList.toggle('on',x.dataset.id===sndSel))}
       else lockedTap(k,'s')});g.appendChild(b)})}
-function renderSkins(){renderBullets();renderSounds();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}const own=['tankie',...ownedSkins.filter(id=>id!=='tankie')],list=[...own.map(id=>SKINS.find(x=>x.id===id)).filter(Boolean),...SKINS.filter(k=>!own.includes(k.id))];
+// Customize menu: one box per bundle (tank + bullet + sound). Tap any piece you own to use it.
+const VIBES={tankie:['#ff4fa3','#ffd1e6','#3a0a22'],custom:['linear-gradient(90deg,#ff5f6d,#ffc371,#7ee07e,#4dd2ff,#b38cff)','','#1a1a1a'],
+ duck:['#ffe066','#8fd8ff','#2a2000'],roscoe:['#1c1d21','#e9e6df','#ffffff'],bubble:['#ff9ad5','#8fd8ff','#3a0a2a'],candy:['#ff3b5c','#ffe3e8','#4a0010'],
+ gold:['#a8750c','#ffe27a','#2a1d00'],galaxy:['#140a3a','#7b4dff','#ffffff'],robot:['#4b5a66','#22d3ee','#ffffff'],knight:['#59626b','#e2c46a','#ffffff'],
+ dragon:['#1f6b35','#ff8a1f','#ffffff'],bush:['#24521a','#9be37a','#ffffff'],bath:['#7fd3ff','#f2fbff','#0b3b52'],more:['#13262e','#24505c','#eaf6f8']};
+const BUNDLE_PRICE='$2.99';
+function bxTile(type,id,boxEl){const owned=type==='k'?ownedSkins.includes(id):type==='b'?ownedBul.includes(id):ownedSnd.includes(id);
+  const on=type==='k'?skinSel===id:type==='b'?bulSel===id:sndSel===id,item=type==='k'?SKINS.find(x=>x.id===id):type==='b'?BULLETS.find(x=>x.id===id):SNDS.find(x=>x.id===id);
+  const t=document.createElement('button');t.className='bxt'+(on?' on':'')+(owned?'':' locked');t.dataset.t=type;t.dataset.id=id;
+  t.setAttribute('aria-label',(owned?(on?'Using ':'Use '):'Locked: ')+(type==='s'?item.name+'. Tap to hear it':item.name+(type==='b'?' bullets':' tank')));
+  if(type==='s')t.innerHTML=SPEAKER.replace('stroke="#eaf6f8"','stroke="#111"').replace('fill="#eaf6f8"','fill="#111"');else{const cv=document.createElement('canvas');t.appendChild(cv);type==='k'?skinPreview(cv,item):bulPreview(cv,id)}
+  if(!owned)t.insertAdjacentHTML('beforeend','<i class="lk">'+LOCK_SVG+'</i>');
+  t.addEventListener('click',()=>{A();if(type==='s'){t.classList.remove('playing');void t.offsetWidth;t.classList.add('playing');id==='std'?play('shot'):playSfx(id)}
+    if(!owned){lockedTap(item,type==='s'?'s':type==='b');return}
+    if(type==='k'){skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}}else if(type==='b'){bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}}else{sndSel=id;try{localStorage.setItem('treads.sfxSel',id)}catch(e){}}
+    cloudPush();if(type!=='s')sfx.tick();renderSkins()});
+  return t}
+function bxBox(key,title,tag,tiles){const v=VIBES[key]||VIBES.more,b=document.createElement('div');b.className='bx';b.dataset.box=key;b.style.background=v[1]?`linear-gradient(90deg,${v[0]},${v[1]})`:v[0];b.style.color=v[2];
+  b.innerHTML=`<div class="bxh"></div><div class="bxt3"></div>`;const h=b.firstChild;h.textContent=title;if(tag){const sm=document.createElement(tag==='OWNED'?'span':'small');sm.className=tag==='OWNED'?'own':'';sm.textContent=tag==='OWNED'?'Owned':' - '+tag;h.appendChild(sm)}
+  const row=b.lastChild;for(const [t,id] of tiles)row.appendChild(id?bxTile(t,id,b):Object.assign(document.createElement('span'),{className:'bxt empty'}));return b}
+function renderSkins(){const L=$('bxlist');const st=L.closest('.card')?.scrollTop||0;L.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}
+  L.appendChild(bxBox('tankie','Tanklet','FREE',[['k','tankie'],['b','std'],['s','std']]));
+  L.appendChild(bxBox('custom','Color Wheel','FREE',[['k','custom'],['',null],['',null]]));
+  for(const bd of BUNDLES){const all=ownedSkins.includes(bd.skin)&&ownedBul.includes(bd.bullet)&&ownedSnd.includes(bd.sound);L.appendChild(bxBox(bd.id,bd.name,all?'OWNED':(bd.price||BUNDLE_PRICE),[['k',bd.skin],['b',bd.bullet],['s',bd.sound]]))}
+  const singles=SKINS.filter(k=>!k.free&&k.id!=='tankie'&&!BUNDLES.some(b=>b.skin===k.id));
+  const more=bxBox('more','More tanks','',[]),row=more.lastChild;for(const k of singles)row.appendChild(bxTile('k',k.id,more));L.appendChild(more);
+  const c=L.closest('.card');if(c)c.scrollTop=st}
+function renderSkinsOld(){renderBullets();renderSounds();const g=$('skgrid');g.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}const own=['tankie',...ownedSkins.filter(id=>id!=='tankie')],list=[...own.map(id=>SKINS.find(x=>x.id===id)).filter(Boolean),...SKINS.filter(k=>!own.includes(k.id))];
   for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}cloudPush();sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#cfe3e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function lockedTap(k,isBul){const m=$('skMsg');m.className='note';const type=isBul==='s'?'sound':isBul?'bullet':'skin',bd=bundleOf(type,k.id);
