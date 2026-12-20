@@ -470,7 +470,6 @@ async function loadHome(){let S=null;try{S=await rpc('tk_admin_stats',{p_secret:
   const seenIdeas=+LS2.get('seenIdeas','0');if(S.ideas>seenIdeas)T.push(['💡',`${S.ideas-seenIdeas} new loadout idea${S.ideas-seenIdeas>1?'s':''}`,'ideas']);
   let votes=[];try{votes=await rpc('tk_vote_admin',{p_secret:KEY})||[]}catch(e){}const open=votes.find(v=>v.status==='open');
   if(open&&new Date(open.closes_at)<new Date())T.push(['🏆','Voting has closed. Reveal the Loadout of the Month','votes']);else if(!open&&S.ideas>=3)T.push(['🗳️','No vote running. Start a Loadout of the Month vote','votes']);
-  if(!rows.some(r=>r.kind==='out'))T.push(['📣','Send your first message to everyone','msgs']);
   $('todo').innerHTML='';if(!T.length){$('todo').innerHTML='<div class="ok">✓ All caught up. Nothing needs you right now.</div>';return}
   for(const[ic,txt,tab]of T){const b=document.createElement('button');b.type='button';b.innerHTML=`${ic}<span></span><em>Open ›</em>`;b.querySelector('span').textContent=txt;b.addEventListener('click',()=>document.querySelector(`#atabs button[data-t="${tab}"]`).click());$('todo').appendChild(b)}}
 $('homeRef').addEventListener('click',loadHome);
