@@ -21,6 +21,8 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 6px}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:600 16px Outfit,system-ui,sans-serif;padding:0 12px}
 input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gh{margin:14px 0 8px;font-size:15px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pgh{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}.pgh h3{margin:0}.pgh button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:5px 10px;font:600 12px Outfit,system-ui,sans-serif;cursor:pointer}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}.pc{border:2px solid var(--line);background:#0b1519;border-radius:12px;padding:8px 12px;color:inherit;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer;position:relative}.pc[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,45,149,.16)}.pc[aria-pressed="true"]::before{content:"✓ ";color:var(--pink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .sk{border:2px solid var(--line);background:#0b1519;border-radius:16px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 14px Outfit,system-ui,sans-serif;color:var(--ink);position:relative}
 .sk canvas{width:84px;height:64px}
@@ -60,6 +62,8 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
   <h3 class="gh">Bundles</h3>
   <div class="grid" id="grid"></div>
   <div class="grid" id="bgrid" hidden></div>
+  <div id="pgrid"></div>
+  <button class="btn alt" id="allPick" type="button">Test kit: pick everything</button>
   <label for="who">Who is it for? (just for your records)</label>
   <input id="who" maxlength="60" placeholder="e.g. Jess, paid $5 Cash App">
   <label for="uses">How many phones can use it?</label>
@@ -263,7 +267,21 @@ function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rec
 function preview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
   c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);if(hasBow(k))drawBow(c,-12,0,Math.PI/2,.45,null,k.bow)}
-function names(ids){return ids.map(id=>{const bd=BUNDLES.find(b=>b.id===id);if(bd)return `${bd.name} bundle (${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound)`;const k=SKINS.find(x=>x.id===id);return k?k.name+' tank skin':(BULLETS.find(x=>x.id===id)||{name:id}).name}).join(' + ')}
+function names(ids){return ids.map(id=>{if(PRIZE_NAME[id])return PRIZE_NAME[id];const bd=BUNDLES.find(b=>b.id===id);if(bd)return `${bd.name} bundle (${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound)`;const k=SKINS.find(x=>x.id===id);return k?k.name+' tank skin':(BULLETS.find(x=>x.id===id)||{name:id}).name}).join(' + ')}
+
+// Every other prize in Tanklet, so codes can unlock anything (for players and for testing).
+const PRIZES=[
+ ['Tread trails',[['trail:sparkle','Sparkles'],['trail:flame','Flames'],['trail:heart','Hearts'],['trail:bubbles','Bubbles (Pass)'],['trail:snow','Snowfall (Pass)'],['trail:champ','Champion'],['trail:rainbow','Rainbow (Spin)'],['trail:comet','Comet (Trophy)']]],
+ ['Explosions',[['boom:confetti','Confetti'],['boom:hearts','Hearts'],['boom:pixel','Pixels (Pass)'],['boom:frost','Frost (Pass)'],['boom:fireworks','Fireworks (Spin)'],['boom:starburst','Starburst (Trophy)']]],
+ ['Badges',[['emb:snow','Snowflake'],['emb:cherry','Cherry'],['emb:seven','Lucky 7'],['emb:clover','Clover'],['emb:diamond','Diamond'],['emb:target','Target'],['emb:bomb','Bomb'],['emb:trophy','Trophy']]],
+ ['Garage decor',[['dec:poster','Tank poster'],['dec:neon8','8-ball neon'],['dec:shieldsign','Untouchable sign'],['dec:neonheart','Neon heart'],['dec:pennant','Tanklet pennant'],['dec:rugstar','Star rug'],['dec:checker','Checkered rug'],['dec:trophy','Boss trophy'],['dec:scrap','Scrap pile'],['dec:toolbox','Toolbox'],['dec:disco','Disco ball'],['dec:goldtank','Golden tank'],['dec:throne','Throne'],['dec:arcade','Arcade machine']]],
+ ['Season & shop',[['k:frosty','Frosty tank'],['b:snowball','Snowball bullets'],['pass:s1','Premium Tanklet Pass'],['starter','Founder gold bow'],['noads','No-ads rewards'],['tip','Supporter heart']]]];
+const PRIZE_NAME=Object.fromEntries(PRIZES.flatMap(([g,L])=>L.map(([id,n])=>[id,n.replace(/ \((Pass|Spin|Trophy)\)$/,'')+(g==='Tread trails'?' trail':g==='Explosions'?' explosion':g==='Badges'?' badge':g==='Garage decor'?' (Garage)':'')])));
+function buildPrizes(){const P=$('pgrid');P.innerHTML='';for(const[g,L]of PRIZES){const h=document.createElement('div');h.className='pgh';h.innerHTML='<h3 class="gh"></h3><button type="button">Pick all</button>';h.querySelector('h3').textContent=g;
+  const wrap=document.createElement('div');wrap.className='pchips';const btns=[];
+  for(const[id,n]of L){const b=document.createElement('button');b.type='button';b.className='pc';b.textContent=n;b.setAttribute('aria-pressed',picked.has(id));b.addEventListener('click',()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id))});btns.push([b,id]);wrap.appendChild(b)}
+  h.querySelector('button').addEventListener('click',()=>{const all=btns.every(([,id])=>picked.has(id));for(const[b,id]of btns){all?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id))}});P.append(h,wrap)}}
+function pickAll(){for(const bd of BUNDLES)picked.add(bd.id);for(const[,L]of PRIZES)for(const[id]of L)picked.add(id);buildGrid();buildPrizes();setMsg('makeMsg','Everything picked. Set who it is for, then tap Create code.','good')}
 function setMsg(id,t,cls){const e=$(id);e.textContent=t;e.className='msg'+(cls?' '+cls:'')}
 async function client(){if(sb)return sb;if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});return sb}
 async function rpc(fn,args){const c=await client();const {data,error}=await c.rpc(fn,args);if(error)throw error;return data}
@@ -276,9 +294,9 @@ function buildGrid(){const g=$('grid');g.innerHTML='';
   const bg=$('bgrid');bg.innerHTML='';
   for(const k of SKINS){if(k.id==='tankie'||k.free||BUNDLES.some(b=>b.skin===k.id))continue;card(k.name,'tank skin only',cv=>preview(cv,k),k.id,bg)}}
 async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Paste your owner key first.','bad');return}setMsg('keyMsg','Checking…');
-  try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();loadHist();loadIdeas()}
+  try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();buildPrizes();if(!$('allPick').dataset.on){$('allPick').dataset.on=1;$('allPick').addEventListener('click',pickAll)}loadHist();loadIdeas()}
   catch(e){setMsg('keyMsg',/not allowed/.test(e.message||'')?"That key isn't right.":"Couldn't reach the code bank. Check your connection, and that the setup SQL was run in Supabase.",'bad')}}
-async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one bundle.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
+async function make(){if(!picked.size){setMsg('makeMsg','Pick at least one prize.','bad');return}$('make').disabled=true;setMsg('makeMsg','Creating…');
   try{const ids=[...picked];const who=$('who').value.trim()||null;const uses=Math.max(1,Math.min(20,parseInt($('uses').value)||1));
     const code=await rpc('create_skin_code',{p_secret:KEY,p_skins:ids,p_note:who,p_max_uses:uses});
     lastMsg=`Your Tanklet unlock code: ${code}\nIt unlocks: ${names(ids)}\nOpen ${GAME} then tap Skins on the home screen, type the code in "Have a code?" and tap Unlock.`;
