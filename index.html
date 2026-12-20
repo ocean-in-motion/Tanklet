@@ -264,7 +264,9 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
 #home{align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 20%,#1d4a56 0%,#0b1d23 55%,#050c0f 100%)}
 #home::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(61,188,202,.07) 0 8deg,transparent 8deg 18deg);pointer-events:none}
 .homeIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));width:min(100%,440px)}
-#homeTank,#mapMe{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
+#homeFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#homeTank{cursor:pointer;touch-action:manipulation;position:relative;z-index:4}
+#homeTank,#mapMe,#homeFx{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
 #homeTank{width:min(70vw,260px);height:min(58vw,216px)}
 .logo{font-size:clamp(52px,15vw,76px);margin:-6px 0 0;letter-spacing:-.02em;line-height:1;text-shadow:0 6px 0 #071114,0 0 30px rgba(255,45,149,.35)}
 .logo span{color:#ff2d95}
@@ -383,7 +385,7 @@ body.lefty .pad{flex-direction:row-reverse}
 </div></div>
 <div class="scr" id="home" aria-label="Tanklet home">
   <div class="homeIn">
-    <canvas id="homeTank" aria-hidden="true"></canvas>
+    <canvas id="homeTank" role="button" aria-label="Your tank. Tap it to fire"></canvas>
     <h1 class="logo">Tank<span>let</span></h1>
     <p class="tag" id="homeTag">Mission 1 · Toy Room</p>
     <button class="big" id="hPlay">Play</button>
@@ -395,6 +397,7 @@ body.lefty .pad{flex-direction:row-reverse}
     </div>
     <p class="by">Built by O.I.M.</p>
   </div>
+  <canvas id="homeFx" aria-hidden="true"></canvas>
 </div>
 <div class="scr" id="mapov" aria-label="Mission map">
   <div class="mapTop">
@@ -1608,15 +1611,38 @@ function hideScr(){$('home').classList.remove('show');$('mapov').classList.remov
 
 /* home */
 let homeAnim=false;
+// Home screen tank: tap it to fire, tap anywhere else to aim there and fire. It bounces when you poke it.
+const HB={y:0,vy:0,sq:0,sqv:0,aim:-Math.PI/2,want:-Math.PI/2,rec:0,last:0,idle:0,shells:[],parts:[]};
+function homeGeo(){const cv=$('homeTank'),r=cv.getBoundingClientRect(),hr=$('home').getBoundingClientRect();return {cx:r.left-hr.left+r.width/2,cy:r.top-hr.top+r.height/2,sc:Math.min(r.width,r.height)/46,r}}
+function homeFire(){const g=homeGeo(),a=HB.aim,mx=g.cx+Math.cos(a)*24*g.sc,my=g.cy+HB.y+Math.sin(a)*24*g.sc,sp=Math.max(innerWidth,innerHeight)*1.1;
+  HB.shells.push({x:mx,y:my,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a,age:0,gc:GUM[Math.random()*GUM.length|0],tr:[]});
+  for(let i=0;i<10;i++){const q=a+(Math.random()-.5)*1.1,v=60+Math.random()*160;HB.parts.push({x:mx,y:my,vx:Math.cos(q)*v,vy:Math.sin(q)*v,life:.35,max:.35,r:3+Math.random()*4,c:i%2?'#ffd38a':'#ffffff'})}
+  HB.rec=1;if(sndSel!=='std'&&SFX_CLIPS[sndSel])playSfx(sndSel);else play('shot');buzz(12)}
+function homePoke(){HB.vy-=320;HB.sqv+=9}
+$('home').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;A();const g=homeGeo(),x=e.clientX-$('home').getBoundingClientRect().left,y=e.clientY-$('home').getBoundingClientRect().top;
+  const onTank=e.target===$('homeTank')||Math.hypot(x-g.cx,y-(g.cy+HB.y))<g.r.width*.42;HB.idle=0;
+  if(onTank){homePoke();homeFire()}else{HB.want=Math.atan2(y-(g.cy+HB.y),x-g.cx);HB.pend=.12}});
+function stepHome(dt){HB.idle+=dt;if(HB.idle>2.5)HB.want=-Math.PI/2+Math.sin(HB.idle*.9)*.5;
+  let d=HB.want-HB.aim;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;HB.aim+=d*Math.min(1,dt*(HB.pend?22:4));
+  if(HB.pend){HB.pend-=dt;if(HB.pend<=0||Math.abs(d)<.06){HB.pend=0;homeFire();homePoke();HB.vy+=160}}
+  HB.vy+=(-170*HB.y-11*HB.vy)*dt;HB.y+=HB.vy*dt;HB.sqv+=(-260*HB.sq-12*HB.sqv)*dt;HB.sq+=HB.sqv*dt;HB.rec=Math.max(0,HB.rec-dt*5);
+  const W=innerWidth+80,H=innerHeight+80;for(const s of HB.shells){s.age+=dt;s.tr.push([s.x,s.y]);if(s.tr.length>10)s.tr.shift();s.x+=s.vx*dt;s.y+=s.vy*dt}
+  HB.shells=HB.shells.filter(s=>s.x>-80&&s.y>-80&&s.x<W&&s.y<H);for(const q of HB.parts){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.9;q.vy*=.9}HB.parts=HB.parts.filter(q=>q.life>0)}
+function drawHomeFx(){const cv=$('homeFx'),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);const st=bulSel!=='std'?BULLETS.find(x=>x.id===bulSel):null;
+  for(const s of HB.shells){c.strokeStyle=st&&st.trail?st.trail:'rgba(220,240,245,.8)';c.lineCap='round';for(let i=1;i<s.tr.length;i++){c.globalAlpha=i/s.tr.length*.55;c.lineWidth=2+i*.5;c.beginPath();c.moveTo(s.tr[i-1][0],s.tr[i-1][1]);c.lineTo(s.tr[i][0],s.tr[i][1]);c.stroke()}c.globalAlpha=1;
+    c.save();c.translate(s.x,s.y);c.rotate(s.a);c.scale(2.4,2.4);drawShot(c,st?st.id:'std',s.age,st&&st.id==='gumball'?s.gc:mySkin().body);c.restore()}
+  for(const q of HB.parts){c.globalAlpha=Math.max(0,q.life/q.max);c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}c.globalAlpha=1}
 function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
-  const c=cv.getContext('2d'),k=mySkin(),sc=Math.min(w,h)/46;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
-  c.save();c.translate(w/2,h/2+Math.sin(t*2.2)*3);c.scale(sc,sc);c.rotate(-Math.PI/2+Math.sin(t*.7)*.12);
+  const c=cv.getContext('2d'),k=mySkin(),sc=Math.min(w,h)/46,body=-Math.PI/2+Math.sin(t*.7)*.08;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  c.save();c.translate(w/2,h/2+HB.y*.5+Math.sin(t*2.2)*2);c.scale(sc*(1+HB.sq*.1),sc*(1-HB.sq*.1));c.rotate(body);
   c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(2,2,19,16,0,0,7);c.fill();
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle='#3a464c';const off=(t*14)%5;for(let x=-16+off;x<16;x+=5){c.fillRect(x,-15,2,8);c.fillRect(x,7,2,8)}
   c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.beginPath();c.roundRect?c.roundRect(-14,-10,28,20,4):c.rect(-14,-10,28,20);c.stroke();
-  c.rotate(Math.sin(t*1.3)*.35);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
-  c.rotate(-Math.sin(t*1.3)*.35);if(hasBow(k))drawBow(c,-13,0,Math.PI/2,.5,k.id==='tankie'?'pink':null,k.bow);c.restore()}
-function homeLoop(ts){if(!homeAnim)return;drawHomeTank(ts/1000);requestAnimationFrame(homeLoop)}
+  if(hasBow(k))drawBow(c,-13,0,Math.PI/2,.5,k.id==='tankie'?'pink':null,k.bow);
+  c.rotate(HB.aim-body);c.translate(-HB.rec*3,0);c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,20,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.beginPath();c.roundRect?c.roundRect(-9,-9,18,18,3):c.rect(-9,-9,18,18);c.stroke();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-6,-6,12,4);turPat(c,k);
+  c.restore()}
+function homeLoop(ts){if(!homeAnim)return;const dt=Math.min(.05,(ts-(HB.last||ts))/1000);HB.last=ts;stepHome(dt);drawHomeTank(ts/1000);drawHomeFx();requestAnimationFrame(homeLoop)}
 function showHome(){['ov','setov','skinov','acctov','pwlistov'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
   const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
   $('hAcctT').textContent=acct.user?'Signed in':'Sign in';$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)}}
