@@ -35,8 +35,8 @@ Pebble (mission 1), Scout (2), Zipper (4), Digger (7), Splitter (9: shells split
 ## Home, map and settings
 The game opens on a home screen (Play, Skins, Co-op, Settings, Account). Play opens a mission map: 100 stops across 10 zones (Toy Room, Sandbox, Backyard, Puddle Park, Pillow Fort, Candy Shop, Frozen Pond, Garage, Rooftop, Starlight) with power-up gates between them, then Endless at the top. After each win your tank moves to the next stop. Settings: sound and music volume, vibration, left-handed controls, tutorial, account (including Delete my account, required by Apple).
 
-## Bundles
-Each of the 11 launch bundles is a tank skin + a matching bullet + a shot sound; one code unlocks all three and players mix and match. Rubber Ducky, Roscoe, Bubblegum, Peppermint, Gold, Galaxy, Robot, Knight, Dragon, Bush, Bubble Bath. Single skins (code unlock): Camo, Silver, Copper, Midnight, Ocean, Hot Rod, Military. Free: Tanklet (with its own bullet and sound) and Color Wheel.
+## Loadouts
+Each of the 11 launch loadouts is a tank skin + a matching bullet + a shot sound; one code unlocks all three and players mix and match. Rubber Ducky, Roscoe, Bubblegum, Peppermint, Gold, Galaxy, Robot, Knight, Dragon, Bush, Bubble Bath. Single skins (code unlock): Camo, Silver, Copper, Midnight, Ocean, Hot Rod, Military. Free: Tanklet (with its own bullet and sound) and Color Wheel.
 
 ## Credits
 
@@ -46,8 +46,8 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 
 - **Friends:** signed-in players get a display name, a friend code (TNK-XXXX) and a custom icon (tank, colour, badge). Add friends by code, see what mission they're on and their challenge time, and send each friend one free gift a day (a supply crate: armour for the next mission plus a Pass point).
 - **Weekly Challenge:** one seeded map for everyone each week (new every Monday, UTC). One life, fastest clear wins. Friends and Everyone leaderboards. The top 10 each week earn the Champion trail.
-- **Shop (test mode):** Starter Pack, Tanklet Pass (Frost Season), No-ads rewards, every-bundle deal, trails and explosions, tip jar, gifting (coming with the app). Real payments arrive with the app version. On the website, buying only works on the private test link `?shoptest=1` (turn it off with `?shoptest=0`).
-- **Rewarded ads (test mode):** extra life on Game over (keeps your medal run), a daily supply drop, and a 3-mission bundle test drive. Opt-in only, 5 a day, skipped instantly with No-ads rewards.
+- **Shop (test mode):** Starter Pack, Tanklet Pass (Frost Season), No-ads rewards, every-loadout deal, trails and explosions, tip jar, gifting (coming with the app). Real payments arrive with the app version. On the website, buying only works on the private test link `?shoptest=1` (turn it off with `?shoptest=0`).
+- **Rewarded ads (test mode):** extra life on Game over (keeps your medal run), a daily supply drop, and a 3-mission loadout test drive. Opt-in only, 5 a day, skipped instantly with No-ads rewards.
 - **Cosmetics:** tread trails and explosion styles, picked in Customize.
 
 ## Bosses, stars, trophies and the Garage (Dec 2026)
@@ -73,13 +73,13 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 ## Chat, shop and repairs (Dec 2026)
 - **Friend chat:** Friends → Messages, or 💬 next to a friend. Typed messages, quick messages, and share cards (play my map, weekly challenge time, "I did this today"). Nothing is sent by itself. Links, emails and phone numbers are masked. Server: `tk_chat` table plus `tk_chat_send`, `tk_chat_with`, `tk_chat_threads` and `tk_set_chat_off`.
 - **Parental control:** Settings → Free chat. With it off, only quick messages and cards work. An optional 4-number parent PIN is needed to turn it back on.
-- **Buy in place:** the Shop sells T Bucks, the Tanklet Pass, the Starter Pack, No-ads, coffee and gifts. Skins sells bundles, trails and explosions. The Garage sells furniture, floors, walls and decor. Running short on T Bucks offers a trip to the Shop.
+- **Buy in place:** the Shop sells T Bucks, the Tanklet Pass, the Starter Pack, No-ads, coffee and gifts. Skins sells loadouts, trails and explosions. The Garage sells furniture, floors, walls and decor. Running short on T Bucks offers a trip to the Shop.
 - **Repair gearbox:** drag small, medium and large gears and belts of length 2 and 3 onto pegs. Each puzzle is random and always solvable, with decoy parts in the tray.
 - **Gas pump:** snap the nozzle in, tap Pay 1 T Buck, swipe the card, then pump for as long as the ad runs (a real rewarded ad in the app).
 
 ## Ocean chat, votes and Admin (Dec 2026)
 - **Ocean chat:** pinned at the top of everyone's Messages. Player messages are emailed to oceaninmotionco@gmail.com with the subject "NEW TANKLET MESSAGE". Supabase: `tk_ocean_msgs`, `tk_ocean_inbox`, `tk_ocean_feed`, `tk_ocean_send`.
 - **Admin page** (`admin.html`; `maker.html` redirects there): Codes, Ideas, Messages (send to everyone, reply to one player) and Votes.
-- **Bundle of the Month vote:** pick 3 ideas in Admin → Votes. A vote card goes to everyone's Ocean chat. Each player gets 1 free vote, plus up to 5 extra votes at 10 T Bucks each. Reveal shows the podium pop-up with the top 3 and the Bundle of the Month.
+- **Loadout of the Month vote:** pick 3 ideas in Admin → Votes. A vote card goes to everyone's Ocean chat. Each player gets 1 free vote, plus up to 5 extra votes at 10 T Bucks each. Reveal shows the podium pop-up with the top 3 and the Loadout of the Month.
 - **Invites:** 3 friends who make an account from your link and clear their first mission = 500 T Bucks, up to 2 times.
 - **Map Maker weapon:** pick which special weapon players get on your map (or none, or their own). It's stored in the share link.

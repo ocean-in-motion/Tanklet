@@ -66,7 +66,7 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 <nav class="atabs" id="atabs"><button data-t="codes" class="on">Codes</button><button data-t="ideas">Ideas</button><button data-t="msgs">Messages <i id="inN" hidden></i></button><button data-t="votes">Votes</button></nav>
 <section data-tab="codes">
   <h2>1. Pick what they bought</h2>
-  <h3 class="gh">Bundles</h3>
+  <h3 class="gh">Loadouts</h3>
   <div class="grid" id="grid"></div>
   <div class="grid" id="bgrid" hidden></div>
   <div id="pgrid"></div>
@@ -96,7 +96,7 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 </section>
 
 <section data-tab="ideas">
-  <h2>Bundle ideas from players</h2>
+  <h2>Loadout ideas from players</h2>
   <ul class="hist" id="ideas"></ul>
   <button class="btn alt" id="ideasRef">Refresh ideas</button>
 </section>
@@ -119,9 +119,9 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
   <ul class="hist" id="outbox"></ul>
 </section>
 <section data-tab="votes" hidden>
-  <h2>Start a Bundle of the Month vote</h2>
+  <h2>Start a Loadout of the Month vote</h2>
   <label for="vTitle">Title players see</label>
-  <input id="vTitle" maxlength="80" value="Vote for next month's bundle!">
+  <input id="vTitle" maxlength="80" value="Vote for next month's loadout!">
   <label for="vDays">How many days to vote</label>
   <input id="vDays" type="number" inputmode="numeric" min="1" max="30" value="7">
   <label>Pick exactly 3 ideas <span id="vPickN">(0 of 3)</span></label>
@@ -131,7 +131,7 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 </section>
 <section data-tab="votes" hidden>
   <h2>Votes</h2>
-  <p class="sub" style="margin:0 0 10px">Extra votes cost players 10 T Bucks each (up to 5). When you reveal, everyone sees the podium and the Bundle of the Month.</p>
+  <p class="sub" style="margin:0 0 10px">Extra votes cost players 10 T Bucks each (up to 5). When you reveal, everyone sees the podium and the Loadout of the Month.</p>
   <ul class="hist" id="vList"></ul>
   <button class="btn alt" id="vRef">Refresh</button>
 </section>
@@ -257,7 +257,7 @@ const BULLETS=[
 ];
 // A code for a package unlocks everything in it.
 // Bundles: one code unlocks the tank, its bullet and its shot sound. Players can mix and match them.
-const BUNDLES=[
+const LOADOUTS=[
  {id:'duck',name:'Rubber Ducky',skin:'duck',bullet:'duckies',sound:'quack'},
  {id:'roscoe',name:'Roscoe',skin:'roscoe',bullet:'can',sound:'psk'},
  {id:'bubble',name:'Bubblegum',skin:'bubble',bullet:'gumball',sound:'pop'},
@@ -269,9 +269,9 @@ const BUNDLES=[
  {id:'dragon',name:'Dragon',skin:'dragon',bullet:'fireball',sound:'whoosh'},
  {id:'bush',name:'Bush',skin:'bush',bullet:'apple',sound:'crunch'},
  {id:'bath',name:'Bubble Bath',skin:'bath',bullet:'bubble',sound:'pop2'}];
-const SNDS=[{id:'std',name:'Tanklet',free:1},...BUNDLES.map(b=>({id:b.sound,name:b.name+' sound'}))];
-const bundleOf=(type,id)=>BUNDLES.find(b=>b[type]===id);
-const PACKAGES=Object.fromEntries(BUNDLES.map(b=>[b.id,['k:'+b.skin,'b:'+b.bullet,'s:'+b.sound]]));
+const SNDS=[{id:'std',name:'Tanklet',free:1},...LOADOUTS.map(b=>({id:b.sound,name:b.name+' sound'}))];
+const bundleOf=(type,id)=>LOADOUTS.find(b=>b[type]===id);
+const PACKAGES=Object.fromEntries(LOADOUTS.map(b=>[b.id,['k:'+b.skin,'b:'+b.bullet,'s:'+b.sound]]));
 const GUM=['#ff4d8d','#4dd2ff','#ffd34d','#7ee07e','#b38cff','#ff8a3d'];
 function drawShot(c,st,age,col){c.save();
   if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
@@ -309,7 +309,7 @@ function rr2(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rec
 function preview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
   c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,13,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);if(hasBow(k))drawBow(c,-12,0,Math.PI/2,.45,null,k.bow)}
-function names(ids){return ids.map(id=>{if(PRIZE_NAME[id])return PRIZE_NAME[id];const bd=BUNDLES.find(b=>b.id===id);if(bd)return `${bd.name} bundle (${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound)`;const k=SKINS.find(x=>x.id===id);return k?k.name+' tank skin':(BULLETS.find(x=>x.id===id)||{name:id}).name}).join(' + ')}
+function names(ids){return ids.map(id=>{if(PRIZE_NAME[id])return PRIZE_NAME[id];const bd=LOADOUTS.find(b=>b.id===id);if(bd)return `${bd.name} loadout (${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound)`;const k=SKINS.find(x=>x.id===id);return k?k.name+' tank skin':(BULLETS.find(x=>x.id===id)||{name:id}).name}).join(' + ')}
 
 // Every other prize in Tanklet, so codes can unlock anything (for players and for testing).
 const PRIZES=[
@@ -326,7 +326,7 @@ function buildPrizes(){const P=$('pgrid');P.innerHTML='';for(const[g,L]of PRIZES
   const wrap=document.createElement('div');wrap.className='pchips';const btns=[];
   for(const[id,n]of L){const b=document.createElement('button');b.type='button';b.className='pc';b.textContent=n;b.setAttribute('aria-pressed',picked.has(id));b.addEventListener('click',()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id))});btns.push([b,id]);wrap.appendChild(b)}
   h.querySelector('button').addEventListener('click',()=>{const all=btns.every(([,id])=>picked.has(id));for(const[b,id]of btns){all?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id))}});P.append(h,wrap)}}
-function pickAll(){for(const bd of BUNDLES)picked.add(bd.id);for(const[,L]of PRIZES)for(const[id]of L)picked.add(id);buildGrid();buildPrizes();setMsg('makeMsg','Everything picked. Set who it is for, then tap Create code.','good')}
+function pickAll(){for(const bd of LOADOUTS)picked.add(bd.id);for(const[,L]of PRIZES)for(const[id]of L)picked.add(id);buildGrid();buildPrizes();setMsg('makeMsg','Everything picked. Set who it is for, then tap Create code.','good')}
 function setMsg(id,t,cls){const e=$(id);e.textContent=t;e.className='msg'+(cls?' '+cls:'')}
 async function client(){if(sb)return sb;if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});return sb}
 async function rpc(fn,args){const c=await client();const {data,error}=await c.rpc(fn,args);if(error)throw error;return data}
@@ -334,10 +334,10 @@ function card(label,sub,draw,id,parent){const b=document.createElement('button')
   if(sub){const sm=document.createElement('small');sm.textContent=sub;sm.style.cssText='font-size:11px;color:var(--muted);font-weight:500';b.appendChild(sm)}
   b.addEventListener('click',()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id))});parent.appendChild(b);draw(cv)}
 function buildGrid(){const g=$('grid');g.innerHTML='';
-  for(const bd of BUNDLES){const k=SKINS.find(x=>x.id===bd.skin),bl=BULLETS.find(x=>x.id===bd.bullet);
+  for(const bd of LOADOUTS){const k=SKINS.find(x=>x.id===bd.skin),bl=BULLETS.find(x=>x.id===bd.bullet);
     card(bd.name,'tank + '+bl.name.toLowerCase()+' + sound',cv=>{preview(cv,k);const c=cv.getContext('2d');c.setTransform(4,0,0,4,cv.width-44,cv.height-30);drawShot(c,bd.bullet,.35,'#ff4d8d')},bd.id,g)}
   const bg=$('bgrid');bg.innerHTML='';
-  for(const k of SKINS){if(k.id==='tankie'||k.free||BUNDLES.some(b=>b.skin===k.id))continue;card(k.name,'tank skin only',cv=>preview(cv,k),k.id,bg)}}
+  for(const k of SKINS){if(k.id==='tankie'||k.free||LOADOUTS.some(b=>b.skin===k.id))continue;card(k.name,'tank skin only',cv=>preview(cv,k),k.id,bg)}}
 async function unlock(){KEY=$('key').value.trim();if(!KEY){setMsg('keyMsg','Paste your owner key first.','bad');return}setMsg('keyMsg','Checking…');
   try{await rpc('list_skin_codes',{p_secret:KEY});try{localStorage.setItem('tankie.makerKey',KEY)}catch(e){}$('keyBox').hidden=true;$('tools').hidden=false;buildGrid();buildPrizes();if(!$('allPick').dataset.on){$('allPick').dataset.on=1;$('allPick').addEventListener('click',pickAll)}loadHist();loadIdeas()}
   catch(e){setMsg('keyMsg',/not allowed/.test(e.message||'')?"That key isn't right.":"Couldn't reach the code bank. Check your connection, and that the setup SQL was run in Supabase.",'bad')}}
@@ -412,9 +412,9 @@ $('vGo').addEventListener('click',async()=>{if(vSel.length!==3){setMsg('vMsg','P
   catch(e){setMsg('vMsg',"Couldn't start the vote: "+(e.message||''),'bad')}$('vGo').disabled=false;$('vGo').textContent='Send the vote to everyone'});
 async function loadVotes(){let rows=[];try{rows=await rpc('tk_vote_admin',{p_secret:KEY})||[]}catch(e){}const ul=$('vList');ul.innerHTML='';if(!rows.length){ul.innerHTML='<li>No votes yet.</li>';return}
   for(const v of rows){const li=document.createElement('li');li.style.display='block';const tot=(v.counts||[]).reduce((a,b)=>a+b,0);const closed=new Date(v.closes_at)<new Date();
-    const h=document.createElement('b');h.textContent=v.title;const st=document.createElement('small');st.textContent=v.status==='revealed'?`Revealed · Bundle of the Month: ${v.bundle||'(none)'}`:(closed?'Voting closed, ready to reveal':`Open until ${new Date(v.closes_at).toLocaleDateString()}`)+` · ${v.voters} voter${v.voters===1?'':'s'}, ${tot} vote${tot===1?'':'s'}`;li.append(h,st);
+    const h=document.createElement('b');h.textContent=v.title;const st=document.createElement('small');st.textContent=v.status==='revealed'?`Revealed · Loadout of the Month: ${v.bundle||'(none)'}`:(closed?'Voting closed, ready to reveal':`Open until ${new Date(v.closes_at).toLocaleDateString()}`)+` · ${v.voters} voter${v.voters===1?'':'s'}, ${tot} vote${tot===1?'':'s'}`;li.append(h,st);
     const top=Math.max(...v.counts);v.options.forEach((o,i)=>{const r=document.createElement('div');r.className='vrow';r.innerHTML='<span></span><span></span>';r.firstChild.textContent=(v.status==='revealed'&&v.winner===i?'🏆 ':'')+o.text.slice(0,70)+' · '+o.name;r.lastChild.textContent=v.counts[i];const bar=document.createElement('div');bar.className='vbar'+(v.counts[i]===top&&top>0?' w':'');bar.innerHTML=`<i style="width:${tot?v.counts[i]/tot*100:0}%"></i>`;li.append(r,bar)});
-    if(v.status!=='revealed'){const box=document.createElement('div');box.className='vrev';box.innerHTML='<input maxlength="60" placeholder="Bundle of the Month name or id"><button class="mini">Reveal winner</button>';li.appendChild(box);const btn=box.querySelector('button');
+    if(v.status!=='revealed'){const box=document.createElement('div');box.className='vrev';box.innerHTML='<input maxlength="60" placeholder="Loadout of the Month name or id"><button class="mini">Reveal winner</button>';li.appendChild(box);const btn=box.querySelector('button');
       btn.addEventListener('click',async()=>{if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Sure? Everyone sees it';return}try{await rpc('tk_vote_reveal',{p_secret:KEY,p_id:v.id,p_bundle:box.querySelector('input').value});loadVotes()}catch(e){btn.textContent="Couldn't reveal"}})}
     ul.appendChild(li)}}
 $('vRef').addEventListener('click',loadVotes);
