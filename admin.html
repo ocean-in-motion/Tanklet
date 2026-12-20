@@ -46,6 +46,8 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 .atabs i{font-style:normal;display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#ff2d95;color:#fff;font-size:11px;line-height:18px;margin-left:2px}
 textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #2a5260;background:#0b1519;color:#eaf6f8;font:500 15px/1.4 Outfit,system-ui,sans-serif;padding:10px 12px;margin-top:6px}
 .cnt{margin:4px 0 8px;font-size:12px;color:#8fb0b7;text-align:right}.msgbody{white-space:pre-wrap;display:block;margin:4px 0;font-weight:500!important;letter-spacing:0!important}.rep{margin-top:8px}.rep .row2{display:flex;gap:6px;margin-top:6px}
+.vpick li{cursor:pointer}.vpick li.on{outline:2px solid #22d3ee;border-radius:10px}.vpick li b{font-weight:600!important;letter-spacing:0!important}.vbar{height:8px;border-radius:4px;background:#16303a;margin:3px 0 6px;overflow:hidden}.vbar i{display:block;height:100%;background:#22d3ee}.vbar.w i{background:#ffd34d}
+.vrow{display:flex;justify-content:space-between;gap:8px;font-size:13px}.vrev{display:flex;gap:6px;margin-top:8px}.vrev input{flex:1;margin:0}
 </style>
 </head>
 <body><main>
@@ -117,8 +119,21 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
   <ul class="hist" id="outbox"></ul>
 </section>
 <section data-tab="votes" hidden>
-  <h2>Bundle of the month vote</h2>
-  <p class="sub" style="margin:0">Coming soon: pick three player ideas, send the vote to everyone's Ocean chat, and reveal the winner on a podium.</p>
+  <h2>Start a Bundle of the Month vote</h2>
+  <label for="vTitle">Title players see</label>
+  <input id="vTitle" maxlength="80" value="Vote for next month's bundle!">
+  <label for="vDays">How many days to vote</label>
+  <input id="vDays" type="number" inputmode="numeric" min="1" max="30" value="7">
+  <label>Pick exactly 3 ideas <span id="vPickN">(0 of 3)</span></label>
+  <ul class="hist vpick" id="vIdeas"></ul>
+  <button class="btn" id="vGo">Send the vote to everyone</button>
+  <p class="msg" id="vMsg"></p>
+</section>
+<section data-tab="votes" hidden>
+  <h2>Votes</h2>
+  <p class="sub" style="margin:0 0 10px">Extra votes cost players 10 T Bucks each (up to 5). When you reveal, everyone sees the podium and the Bundle of the Month.</p>
+  <ul class="hist" id="vList"></ul>
+  <button class="btn alt" id="vRef">Refresh</button>
 </section>
 </div>
 </main>
@@ -381,6 +396,26 @@ async function loadMsgs(){let rows=[];try{rows=await rpc('tk_ocean_admin',{p_sec
 $('inRef').addEventListener('click',loadMsgs);
 async function checkInbox(){if(!KEY)return;try{const rows=await rpc('tk_ocean_admin',{p_secret:KEY})||[];const n=rows.filter(r=>r.kind==='in'&&r.id>+LS2.get('seenIn','0')).length;$('inN').textContent=n;$('inN').hidden=!n}catch(e){}}
 setTimeout(checkInbox,1500);
+
+/* ---------- Votes ---------- */
+let vSel=[];
+async function loadVoteIdeas(){let rows=[];try{rows=await rpc('list_bundle_ideas',{p_secret:KEY})||[]}catch(e){}const ul=$('vIdeas');ul.innerHTML='';if(!rows.length){ul.innerHTML='<li>No ideas yet.</li>';return}
+  for(const r of rows){const li=document.createElement('li');li.className=vSel.includes(r.id)?'on':'';const b=document.createElement('b');b.textContent=(vSel.includes(r.id)?'✅ ':'⬜ ')+r.idea;const sm=document.createElement('small');sm.textContent=new Date(r.created_at).toLocaleDateString()+(r.signed_in?'':' · not signed in');li.append(b,sm);
+    li.addEventListener('click',()=>{if(vSel.includes(r.id))vSel=vSel.filter(x=>x!==r.id);else if(vSel.length<3)vSel.push(r.id);else{setMsg('vMsg','You already picked 3. Tap one to unpick it.','bad');return}setMsg('vMsg','');$('vPickN').textContent=`(${vSel.length} of 3)`;loadVoteIdeas()});ul.appendChild(li)}}
+$('vGo').addEventListener('click',async()=>{if(vSel.length!==3){setMsg('vMsg','Pick exactly 3 ideas.','bad');return}
+  if($('vGo').dataset.sure!=='1'){$('vGo').dataset.sure='1';$('vGo').textContent='Tap again to send the vote to EVERY player';setTimeout(()=>{$('vGo').dataset.sure='';$('vGo').textContent='Send the vote to everyone'},5000);return}
+  $('vGo').dataset.sure='';$('vGo').disabled=true;setMsg('vMsg','Sending…');
+  try{await rpc('tk_vote_create',{p_secret:KEY,p_title:$('vTitle').value,p_ideas:vSel,p_days:parseInt($('vDays').value)||7});vSel=[];$('vPickN').textContent='(0 of 3)';setMsg('vMsg','The vote is live in everyone\'s Ocean chat! 🗳️','good');loadVoteIdeas();loadVotes()}
+  catch(e){setMsg('vMsg',"Couldn't start the vote: "+(e.message||''),'bad')}$('vGo').disabled=false;$('vGo').textContent='Send the vote to everyone'});
+async function loadVotes(){let rows=[];try{rows=await rpc('tk_vote_admin',{p_secret:KEY})||[]}catch(e){}const ul=$('vList');ul.innerHTML='';if(!rows.length){ul.innerHTML='<li>No votes yet.</li>';return}
+  for(const v of rows){const li=document.createElement('li');li.style.display='block';const tot=(v.counts||[]).reduce((a,b)=>a+b,0);const closed=new Date(v.closes_at)<new Date();
+    const h=document.createElement('b');h.textContent=v.title;const st=document.createElement('small');st.textContent=v.status==='revealed'?`Revealed · Bundle of the Month: ${v.bundle||'(none)'}`:(closed?'Voting closed, ready to reveal':`Open until ${new Date(v.closes_at).toLocaleDateString()}`)+` · ${v.voters} voter${v.voters===1?'':'s'}, ${tot} vote${tot===1?'':'s'}`;li.append(h,st);
+    const top=Math.max(...v.counts);v.options.forEach((o,i)=>{const r=document.createElement('div');r.className='vrow';r.innerHTML='<span></span><span></span>';r.firstChild.textContent=(v.status==='revealed'&&v.winner===i?'🏆 ':'')+o.text.slice(0,70)+' · '+o.name;r.lastChild.textContent=v.counts[i];const bar=document.createElement('div');bar.className='vbar'+(v.counts[i]===top&&top>0?' w':'');bar.innerHTML=`<i style="width:${tot?v.counts[i]/tot*100:0}%"></i>`;li.append(r,bar)});
+    if(v.status!=='revealed'){const box=document.createElement('div');box.className='vrev';box.innerHTML='<input maxlength="60" placeholder="Bundle of the Month name or id"><button class="mini">Reveal winner</button>';li.appendChild(box);const btn=box.querySelector('button');
+      btn.addEventListener('click',async()=>{if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Sure? Everyone sees it';return}try{await rpc('tk_vote_reveal',{p_secret:KEY,p_id:v.id,p_bundle:box.querySelector('input').value});loadVotes()}catch(e){btn.textContent="Couldn't reveal"}})}
+    ul.appendChild(li)}}
+$('vRef').addEventListener('click',loadVotes);
+document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='votes'){loadVoteIdeas();loadVotes()}}));
 }
 </script>
 </body>

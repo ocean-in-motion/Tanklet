@@ -76,3 +76,10 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - **Buy in place:** the Shop sells T Bucks, the Tanklet Pass, the Starter Pack, No-ads, coffee and gifts. Skins sells bundles, trails and explosions. The Garage sells furniture, floors, walls and decor. Running short on T Bucks offers a trip to the Shop.
 - **Repair gearbox:** drag small, medium and large gears and belts of length 2 and 3 onto pegs. Each puzzle is random and always solvable, with decoy parts in the tray.
 - **Gas pump:** snap the nozzle in, tap Pay 1 T Buck, swipe the card, then pump for as long as the ad runs (a real rewarded ad in the app).
+
+## Ocean chat, votes and Admin (Dec 2026)
+- **Ocean chat:** pinned at the top of everyone's Messages. Player messages are emailed to oceaninmotionco@gmail.com with the subject "NEW TANKLET MESSAGE". Supabase: `tk_ocean_msgs`, `tk_ocean_inbox`, `tk_ocean_feed`, `tk_ocean_send`.
+- **Admin page** (`admin.html`; `maker.html` redirects there): Codes, Ideas, Messages (send to everyone, reply to one player) and Votes.
+- **Bundle of the Month vote:** pick 3 ideas in Admin → Votes. A vote card goes to everyone's Ocean chat. Each player gets 1 free vote, plus up to 5 extra votes at 10 T Bucks each. Reveal shows the podium pop-up with the top 3 and the Bundle of the Month.
+- **Invites:** 3 friends who make an account from your link and clear their first mission = 500 T Bucks, up to 2 times.
+- **Map Maker weapon:** pick which special weapon players get on your map (or none, or their own). It's stored in the share link.
