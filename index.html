@@ -116,6 +116,29 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+.htb{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:5;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 8px;border-radius:20px;border:2px solid #4b5a61;background:linear-gradient(180deg,#24343a,#121c20);color:#eef2f4;font:800 16px Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #071114}
+.htb:active{transform:translateY(2px);box-shadow:0 1px 0 #071114}.tbc{flex:none;vertical-align:middle;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.hfbar{display:block;height:6px;margin-top:5px;border-radius:3px;background:rgba(0,0,0,.35);overflow:hidden}.hfbar b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#8fe9ff,#ffffff);box-shadow:0 0 8px #8fe9ff;transition:width .6s}
+.shtop{margin:-4px 0 10px;padding:2px 0 4px}
+.shbal{display:flex;align-items:center;justify-content:center;gap:6px;font:800 20px Outfit,system-ui,sans-serif;color:#eef2f4;margin-bottom:8px}
+.shtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
+.shtab{flex:none;padding:8px 13px;border-radius:999px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer}.shtab.on{border-color:#ff2d95;background:#ff2d95;color:#fff}
+.stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:8px}
+.stile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(61,188,202,.18);text-align:center}
+.stile.got{border-color:rgba(126,224,126,.4)}.stile>b{font-size:13px;line-height:1.2}.stile small{font-size:11.5px;color:var(--muted)}
+.stile .spb{margin:0!important;width:100%!important;padding:7px 6px!important;font-size:14px!important}.stile.pack>b{font-size:20px}.stile.pack small{color:#ffd34d;font-weight:700}
+.tbb{display:flex!important;align-items:center;justify-content:center;gap:6px}.spb.short{background:#5a2a35!important}
+.rpic{position:relative;display:grid;place-items:center;min-width:46px;min-height:46px}.rpic i{position:absolute;bottom:-4px;right:-6px;font:800 12px Outfit,sans-serif;font-style:normal;color:#fff;background:#3a464c;border-radius:8px;padding:0 5px}
+.rpic.bigpic{min-height:66px}.rpic .bmini{position:absolute;right:-8px;bottom:-4px}
+.ptrack2{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding:2px 2px 6px;scroll-behavior:smooth}
+.plab{flex:none;display:flex;flex-direction:column;gap:6px;position:sticky;left:0;z-index:2;background:var(--card,#0f1c21);padding-right:4px}.plab span{height:64px;display:grid;place-items:center;font:700 11px Outfit,sans-serif;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}.plab span:first-child{height:20px}
+.pt2{flex:none;display:flex;flex-direction:column;gap:6px;align-items:center}.pt2 em{height:20px;min-width:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:800 12px Outfit,sans-serif;font-style:normal;background:#1b2a31;color:var(--muted)}
+.pt2.got em{background:#8fe9ff;color:#0b1519}.pt2.next em{background:#ff2d95;color:#fff}
+.pr{position:relative;width:64px;height:64px;border-radius:12px;border:2px solid #24414c;background:#0b1519;display:grid;place-items:center;padding:0;cursor:pointer}
+.pr.premium{border-color:#6a5a2a;background:linear-gradient(160deg,#2a2410,#0b1519)}.pr.none{opacity:.35;cursor:default}.pr.lock .rpic{opacity:.55}.pr.have{border-color:#7ee07e;box-shadow:0 0 10px rgba(126,224,126,.35)}
+.lk3{position:absolute;right:3px;top:3px;width:16px;height:16px;opacity:.9}.lk3 svg{width:16px;height:16px}
+.earn{list-style:none;margin:8px 0 0;padding:0}.earn li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;text-align:left}.earn em{font-style:normal;font-weight:800;display:flex;align-items:center;gap:4px;white-space:nowrap}
+
 .card.wide{max-width:520px}
 .garcv{width:100%;max-width:440px;aspect-ratio:320/200;display:block;margin:4px auto 10px;border-radius:14px;border:2px solid #2a5260;background:#13252b;image-rendering:auto}
 .gtabs{display:flex;gap:6px;justify-content:center;margin:0 0 8px}.gtab{flex:1;max-width:100px;padding:8px 6px;border-radius:10px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer}.gtab.on{border-color:#ff2d95;background:rgba(255,45,149,.14);color:#fff}
@@ -553,7 +576,7 @@ body.lefty .pad{flex-direction:row-reverse}
     <button class="hchal" id="hChal"><svg viewBox="0 0 24 24" width="22" height="22" fill="#ffd34d"><path d="M7 3h10v3a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4" fill="none" stroke="#ffd34d" stroke-width="2"/><path d="M10 13h4v3h-4zM8 18h8v3H8z"/></svg><span><b>Challenge</b><small id="hChalT"></small></span></button>
     <button class="hchal hspin" id="hSpin"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="16" height="15" rx="3" fill="#ff2d95"/><rect x="5.5" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="9.4" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="13.3" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><path d="M20 7v6" stroke="#cfe3e6" stroke-width="1.6"/><circle cx="20" cy="6" r="1.8" fill="#ffd34d"/></svg><span><b>Lucky Spin</b><small id="hSpinT"></small></span><i class="dot" id="hSpinDot" hidden></i></button>
     </div>
-    <button class="hfrost" id="hFrost" hidden><span class="flake">❄</span><span><b>Frost Season</b><small id="hFrostT"></small></span><em>›</em></button>
+    <button class="hfrost" id="hFrost" hidden><span class="flake">❄</span><span><b>Frost Season</b><small id="hFrostT"></small><i class="hfbar"><b id="hFrostBar"></b></i></span><em>›</em></button>
     <button class="hdrop" id="hDrop" hidden>🎁 Daily supply drop: watch an ad for a free crate</button>
     <p class="hsup" id="hSup" hidden>💖 Supporter</p>
     <div class="rbtns">
@@ -606,7 +629,7 @@ body.lefty .pad{flex-direction:row-reverse}
 </div></div>
 <div class="ov" id="slotov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="slDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2>Lucky Spin</h2><p class="chsub">Match three to win a tank or icon prize</p>
+  <h2>Lucky Spin</h2><p class="chsub">Match three to win a prize. Two of a kind pays 5 T Bucks!</p>
   <div class="slot"><div class="slotTop">★ TANKLET ★</div>
     <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline"></div></div>
     <div class="slotLights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -675,7 +698,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <p class="note sethint">These show in the 🔔 inbox now, and as phone alerts once Tanklet is in the app stores. Never more than one a day, and never between 9pm and 9am.</p>
   <p class="sethead">Look</p>
   <label class="srow tg"><span>Screen shake</span><input type="checkbox" id="stShake"><i></i></label>
-  <label class="srow tg"><span>Season effects (snow)</span><input type="checkbox" id="stSeason"><i></i></label>
+  <label class="srow tg"><span>Particles</span><input type="checkbox" id="stSeason"><i></i></label>
   <label class="srow tg"><span>Old screen effect</span><input type="checkbox" id="stCrt"><i></i></label>
   <button class="cta alt" id="stTut">Play the tutorial again</button>
   <button class="cta alt" id="stAcct">Account</button>
@@ -2119,7 +2142,7 @@ function renderSkinsOld(){renderBullets();renderSounds();const g=$('skgrid');g.i
   for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedSkins.includes(id),id===skinSel,false,()=>{skinSel=id;try{localStorage.setItem('treads.skin',id)}catch(e){}cloudPush();sfx.tick();renderSkins()});g.appendChild(b);skinPreview(cv2,k)}}
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#cfe3e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function lockedTap(k,isBul){const m=$('skMsg');m.className='note';const type=isBul==='s'?'sound':isBul?'bullet':'skin',bd=bundleOf(type,k.id);
-  m.textContent=bd?`${type==='sound'?'This sound':k.name} is part of the ${bd.name} bundle: the ${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound. Enter a code below to unlock it.`:`${k.name}${isBul?' bullets are':' is'} locked. Enter a code below to unlock ${isBul?'them':'it'}.`;
+  m.textContent=bd?`${type==='sound'?'This sound':k.name} is part of the ${bd.name} bundle: the ${SKINS.find(x=>x.id===bd.skin).name} tank, ${BULLETS.find(x=>x.id===bd.bullet).name.toLowerCase()} and a shot sound. Get it in the Shop for 300 T Bucks, or enter a code below.`:`${k.name}${isBul?' bullets are':' is'} locked. Enter a code below to unlock ${isBul?'them':'it'}.`;
   sfx.tick();$('skIn').focus({preventScroll:true});$('skIn').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function skCard(k,owned,on,isBul,pick){const b=document.createElement('button');b.className='sk'+(on?' on':'')+(owned?'':' locked');b.dataset.id=k.id;b.setAttribute('aria-label',owned?(isBul?'Use ':'Wear ')+k.name:k.name+', locked');
   const cv2=document.createElement('canvas');b.appendChild(cv2);const n=document.createElement('span');n.textContent=k.name;b.appendChild(n);if(!owned){const l=document.createElement('i');l.className='lk';l.innerHTML=LOCK_SVG;b.appendChild(l)}
@@ -2157,7 +2180,7 @@ async function redeemCode(){
     const extra=ids.filter(isPrizeId),got=ids.map(look).filter(Boolean),bundles=String(data||'').split(',').map(x=>BUNDLES.find(b=>b.id===x.trim())).filter(Boolean);
     if(data==='used'){m.textContent='That code has already been used on another phone.';m.classList.add('bad')}
     else if(!got.length&&!extra.length){m.textContent="That code didn't work. Check it and try again.";m.classList.add('bad')}
-    else{if(extra.length){grant(extra);if(extra.includes('pass:'+PASS.id))passGrant()}const gs=got.filter(k=>SKINS.includes(k)),gb=got.filter(k=>BULLETS.includes(k)),gd=got.filter(k=>SNDS.includes(k));for(const k of gs)if(!ownedSkins.includes(k.id))ownedSkins.push(k.id);for(const k of gb)if(!ownedBul.includes(k.id))ownedBul.push(k.id);for(const k of gd)if(!ownedSnd.includes(k.id))ownedSnd.push(k.id);if(gs.length)skinSel=gs[0].id;if(gb.length)bulSel=gb[0].id;if(gd.length)sndSel=gd[0].id;
+    else{if(extra.length){grant(extra.map(x=>/^tb:\d+$/.test(x)?x+':'+code:x));if(extra.includes('pass:'+PASS.id))passGrant()}const gs=got.filter(k=>SKINS.includes(k)),gb=got.filter(k=>BULLETS.includes(k)),gd=got.filter(k=>SNDS.includes(k));for(const k of gs)if(!ownedSkins.includes(k.id))ownedSkins.push(k.id);for(const k of gb)if(!ownedBul.includes(k.id))ownedBul.push(k.id);for(const k of gd)if(!ownedSnd.includes(k.id))ownedSnd.push(k.id);if(gs.length)skinSel=gs[0].id;if(gb.length)bulSel=gb[0].id;if(gd.length)sndSel=gd[0].id;
       try{localStorage.setItem('treads.sfx',JSON.stringify(ownedSnd));localStorage.setItem('treads.sfxSel',sndSel)}catch(e){}
       try{localStorage.setItem('treads.skins',JSON.stringify(ownedSkins));localStorage.setItem('treads.skin',skinSel);localStorage.setItem('treads.bullets',JSON.stringify(ownedBul));localStorage.setItem('treads.bullet',bulSel)}catch(e){}
       cloudPush();const loose=got.filter(k=>!bundles.some(b=>[b.skin,b.bullet,b.sound].includes(k.id)));m.textContent=`Unlocked ${[...bundles.map(b=>'the '+b.name+' bundle'),...loose.map(k=>k.name),...extra.map(prizeName)].join(' + ')}! `+(acct.user?'Saved to your account.':'Saved on this phone.');m.classList.add('good');$('skIn').value='';play('life');renderSkins()}
@@ -2760,7 +2783,7 @@ function openTrophies(from){troFrom=from||'home';hideScr();checkAch();const L=$(
   $('colSum').textContent=`${done} of ${ACH.length} trophies · ★ ${starTotal()} stars · ${STATS.kills||0} tanks destroyed`;
   for(const a of ACH){const got=owns('ach:'+a.id),v=Math.min(a.goal,achVal(a.st)),r=document.createElement('div');r.className='achrow'+(got?' got':'');
     r.innerHTML=`<span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="${got?'#ffd34d':'#3a4a52'}">${EMBLEMS.trophy}</svg></span><div><b></b><small></small><div class="pbar"><i style="width:${v/a.goal*100}%"></i></div><em></em></div>`;
-    r.querySelector('b').textContent=a.name;r.querySelector('small').textContent=a.d;r.querySelector('em').textContent=(got?'Got it: ':`${v}/${a.goal} · Reward: `)+rwName(a.rw);L.appendChild(r)}
+    r.querySelector('b').textContent=a.name;r.querySelector('small').textContent=a.d;r.querySelector('em').textContent=(got?'Got it: ':`${v}/${a.goal} · Reward: `)+rwName(a.rw)+' + 25 T Bucks';L.appendChild(r)}
   const G=$('colGrid');G.innerHTML='';
   const groups=[['Tread trails',TRAILS.map(t=>({ic:fxIcon('trail',t.id),name:t.name,ok:hasTrail(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Lucky Spin':t.champ?'Weekly Challenge top 10':t.pass?'Tanklet Pass':'Shop'}))],
     ['Explosions',BOOMS.map(t=>({ic:fxIcon('boom',t.id),name:t.name,ok:hasBoom(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Lucky Spin':t.pass?'Tanklet Pass':'Shop'}))],
@@ -2807,8 +2830,160 @@ const _as4=applySave;applySave=function(d){_as4(d);STARS=LS.json('stars',{});STA
 
 
 /* ---------- codes can unlock any prize ---------- */
-function isPrizeId(id){return /^(trail|boom|emb|dec|pass):[a-z0-9]+$/.test(id)||['starter','noads','tip'].includes(id)}
-function prizeName(id){if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
+function isPrizeId(id){return /^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||['starter','noads','tip'].includes(id)}
+function prizeName(id){if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
+
+/* ================= Decor sets (Lucky Spin only) ================= */
+const DSETS=[['arcade','Arcade'],['cabin','Cozy Cabin'],['space','Space'],['candy','Candy'],['sea','Under the Sea'],['jungle','Jungle']];
+DECOR_ITEMS.push(
+ {id:'arc_sign',slot:'wall',name:'PLAY neon',set:'arcade',spin:1},{id:'arc_carpet',slot:'floor',name:'Arcade carpet',set:'arcade',spin:1},{id:'arc_claw',slot:'left',name:'Claw machine',set:'arcade',spin:1},{id:'arc_pin',slot:'right',name:'Pinball',set:'arcade',spin:1},
+ {id:'cab_window',slot:'wall',name:'Snowy window',set:'cabin',spin:1},{id:'cab_plaid',slot:'floor',name:'Plaid rug',set:'cabin',spin:1},{id:'cab_fire',slot:'left',name:'Fireplace',set:'cabin',spin:1},{id:'cab_chair',slot:'right',name:'Comfy chair',set:'cabin',spin:1},
+ {id:'sp_port',slot:'wall',name:'Star window',set:'space',spin:1},{id:'sp_pad',slot:'floor',name:'Landing pad',set:'space',spin:1},{id:'sp_rocket',slot:'left',name:'Rocket',set:'space',spin:1},{id:'sp_helmet',slot:'right',name:'Space helmet',set:'space',spin:1},
+ {id:'cd_lolli',slot:'wall',name:'Lollipop',set:'candy',spin:1},{id:'cd_rug',slot:'floor',name:'Candy stripe rug',set:'candy',spin:1},{id:'cd_gum',slot:'left',name:'Gumball machine',set:'candy',spin:1},{id:'cd_cake',slot:'right',name:'Giant cupcake',set:'candy',spin:1},
+ {id:'sea_port',slot:'wall',name:'Fish porthole',set:'sea',spin:1},{id:'sea_sand',slot:'floor',name:'Beach sand',set:'sea',spin:1},{id:'sea_coral',slot:'left',name:'Coral',set:'sea',spin:1},{id:'sea_tank',slot:'right',name:'Fish tank',set:'sea',spin:1},
+ {id:'jg_vines',slot:'wall',name:'Jungle vines',set:'jungle',spin:1},{id:'jg_leaf',slot:'floor',name:'Leaf rug',set:'jungle',spin:1},{id:'jg_palm',slot:'left',name:'Palm tree',set:'jungle',spin:1},{id:'jg_tiki',slot:'right',name:'Tiki torch',set:'jungle',spin:1});
+const ell=(c,rx=72,ry=16)=>{c.beginPath();c.ellipse(0,0,rx,ry,0,0,7)};
+const fl=(c,x,y,s=1)=>{const f=Math.sin(clock*9+x)*1.5;c.fillStyle='#ff8a1f';c.beginPath();c.moveTo(x-6*s,y);c.quadraticCurveTo(x-7*s,y-10*s,x+f,y-18*s);c.quadraticCurveTo(x+7*s,y-10*s,x+6*s,y);c.fill();c.fillStyle='#ffd34d';c.beginPath();c.moveTo(x-3*s,y);c.quadraticCurveTo(x-3*s,y-6*s,x+f*.6,y-11*s);c.quadraticCurveTo(x+3*s,y-6*s,x+3*s,y);c.fill()};
+Object.assign(DRAW,{
+ arc_sign(c){c.fillStyle='#14101f';rr2(c,-30,-15,60,30,6);glow(c,'#ff2d95',12);c.fillStyle='#ff5fa8';c.font='700 16px "Silkscreen",sans-serif';c.textAlign='center';c.fillText('PLAY',0,6);c.shadowBlur=0;c.strokeStyle='#22d3ee';c.lineWidth=2;c.strokeRect(-30,-15,60,30)},
+ arc_carpet(c){c.fillStyle='#1c1238';ell(c);c.fill();const S=[['#22d3ee',-46,-2],['#ff2d95',-14,5],['#ffd34d',18,-5],['#7ee07e',46,3]];for(const[col,x,y]of S){c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x-6,y+3);c.lineTo(x,y-4);c.lineTo(x+6,y+3);c.closePath();c.stroke()}},
+ arc_claw(c){c.fillStyle='#ff2d95';c.fillRect(-17,-66,34,66);c.fillStyle='#cfeef4';c.fillRect(-13,-60,26,34);const B=[['#ffd34d',-7,-30],['#22d3ee',2,-31],['#7ee07e',8,-29],['#b38cff',-2,-36]];for(const[col,x,y]of B){c.fillStyle=col;c.beginPath();c.arc(x,y,4,0,7);c.fill()}c.strokeStyle='#5d676d';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-60);c.lineTo(0,-48);c.moveTo(-4,-44);c.lineTo(0,-48);c.lineTo(4,-44);c.stroke();c.fillStyle='#ffd34d';c.fillRect(-6,-20,12,6)},
+ arc_pin(c){c.fillStyle='#3a2a6b';c.beginPath();c.moveTo(-20,-26);c.lineTo(20,-34);c.lineTo(20,-24);c.lineTo(-20,-16);c.fill();c.fillStyle='#22d3ee';c.fillRect(14,-62,6,30);c.fillStyle='#2b1f4a';c.fillRect(12,-66,10,8);c.strokeStyle='#cfd8dc';c.lineWidth=2.5;c.beginPath();c.moveTo(-16,-18);c.lineTo(-16,0);c.moveTo(16,-26);c.lineTo(16,0);c.stroke();c.fillStyle='#ff2d95';c.beginPath();c.arc(-4,-24,3,0,7);c.arc(6,-27,3,0,7);c.fill()},
+ cab_window(c){c.fillStyle='#6b4a2a';c.fillRect(-28,-24,56,48);c.fillStyle='#16224a';c.fillRect(-23,-19,46,38);c.fillStyle='#fff7d0';c.beginPath();c.arc(12,-9,6,0,7);c.fill();c.fillStyle='#fff';for(let i=0;i<9;i++){c.fillRect(-20+((i*13+clock*6)%40),-17+((i*7+clock*9)%34),1.6,1.6)}c.fillStyle='#6b4a2a';c.fillRect(-2,-19,4,38);c.fillRect(-23,-1,46,3)},
+ cab_plaid(c){c.save();ell(c);c.clip();c.fillStyle='#b8322a';c.fillRect(-72,-16,144,32);c.fillStyle='rgba(20,10,10,.35)';for(let x=-72;x<72;x+=18)c.fillRect(x,-16,6,32);for(let y=-16;y<16;y+=10)c.fillRect(-72,y,144,3);c.restore()},
+ cab_fire(c){c.fillStyle='#7d858a';c.fillRect(-22,-56,44,56);c.fillStyle='#5d676d';for(let y=-52;y<0;y+=8)for(let x=-22+((y/8)&1)*6;x<22;x+=12)c.fillRect(x,y,10,6);c.fillStyle='#1a1210';c.fillRect(-14,-30,28,30);fl(c,-4,0,.9);fl(c,5,0,.7);c.fillStyle='#6b4a2a';c.fillRect(-26,-60,52,6)},
+ cab_chair(c){c.fillStyle='#9e2f3a';rr2(c,-20,-50,40,30,8);rr2(c,-24,-30,48,22,6);c.fillStyle='#7d1f2a';rr2(c,-26,-34,10,26,4);rr2(c,16,-34,10,26,4);c.fillStyle='#4a2a16';c.fillRect(-20,-8,4,8);c.fillRect(16,-8,4,8)},
+ sp_port(c){c.fillStyle='#5d676d';c.beginPath();c.arc(0,0,24,0,7);c.fill();c.fillStyle='#070a1e';c.beginPath();c.arc(0,0,19,0,7);c.fill();c.fillStyle='#fff';for(const[x,y]of[[-9,-8],[6,-12],[10,6],[-12,7],[2,12]])c.fillRect(x,y,1.6,1.6);c.fillStyle='#ff8a3d';c.beginPath();c.arc(-2,2,7,0,7);c.fill();c.strokeStyle='#ffd38a';c.lineWidth=1.5;c.beginPath();c.ellipse(-2,2,12,3,-.3,0,7);c.stroke();c.fillStyle='#a9b4bd';for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.arc(Math.cos(a)*21.5,Math.sin(a)*21.5,1.6,0,7);c.fill()}},
+ sp_pad(c){c.fillStyle='#3a464c';ell(c);c.fill();c.strokeStyle='#ffd34d';c.lineWidth=2;c.beginPath();c.ellipse(0,0,44,10,0,0,7);c.stroke();c.fillStyle='#ffd34d';c.font='700 14px "Silkscreen",sans-serif';c.textAlign='center';c.save();c.scale(1.6,.6);c.fillText('H',0,6);c.restore()},
+ sp_rocket(c){c.fillStyle='#e0453a';c.beginPath();c.moveTo(-14,0);c.lineTo(-8,-18);c.lineTo(-8,0);c.fill();c.beginPath();c.moveTo(14,0);c.lineTo(8,-18);c.lineTo(8,0);c.fill();c.fillStyle='#eef2f4';c.beginPath();c.moveTo(-9,0);c.lineTo(-9,-46);c.quadraticCurveTo(0,-72,9,-46);c.lineTo(9,0);c.fill();c.fillStyle='#22d3ee';c.beginPath();c.arc(0,-40,4.5,0,7);c.fill();c.fillStyle='#e0453a';c.beginPath();c.moveTo(-6,-56);c.quadraticCurveTo(0,-72,6,-56);c.fill()},
+ sp_helmet(c){c.fillStyle='#5d676d';c.fillRect(-10,-14,20,14);c.fillStyle='#eef2f4';c.beginPath();c.arc(0,-34,20,0,7);c.fill();c.fillStyle='#22313a';c.beginPath();c.ellipse(0,-34,13,10,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(-5,-38,4,3,-.4,0,7);c.fill();c.fillStyle='#e0453a';c.fillRect(-20,-18,40,5)},
+ cd_lolli(c){c.strokeStyle='#eef2f4';c.lineWidth=3;c.beginPath();c.moveTo(0,4);c.lineTo(0,24);c.stroke();c.fillStyle='#ff5fa8';c.beginPath();c.arc(0,-6,18,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();for(let a=0;a<12;a+=.3){const r=a*1.4;c.lineTo(Math.cos(a)*r,-6+Math.sin(a)*r)}c.stroke()},
+ cd_rug(c){c.save();ell(c);c.clip();for(let x=-80;x<80;x+=12){c.fillStyle=((x/12)&1)?'#ffffff':'#ff7ab8';c.beginPath();c.moveTo(x,-16);c.lineTo(x+12,-16);c.lineTo(x+20,16);c.lineTo(x+8,16);c.fill()}c.restore()},
+ cd_gum(c){c.fillStyle='#e0453a';c.fillRect(-10,-24,20,24);c.fillStyle='#ffd34d';c.fillRect(-4,-14,8,6);c.fillStyle='rgba(220,245,255,.85)';c.beginPath();c.arc(0,-42,17,0,7);c.fill();const G=['#ff3d9a','#22d3ee','#ffd52e','#2fd067','#a24dff'];for(let i=0;i<11;i++){c.fillStyle=G[i%5];c.beginPath();c.arc(-10+(i%4)*6.5,-36-Math.floor(i/4)*6,3,0,7);c.fill()}c.fillStyle='#e0453a';c.fillRect(-6,-62,12,5)},
+ cd_cake(c){c.fillStyle='#ff9ac9';c.beginPath();c.moveTo(-18,-22);c.lineTo(18,-22);c.lineTo(13,0);c.lineTo(-13,0);c.fill();c.strokeStyle='#e06fa3';c.lineWidth=1.5;for(let x=-12;x<=12;x+=6){c.beginPath();c.moveTo(x,-21);c.lineTo(x*.75,-1);c.stroke()}c.fillStyle='#fff3f8';for(const[x,y,r]of[[-10,-26,9],[10,-26,9],[0,-30,11],[0,-40,8]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.fillStyle='#e0453a';c.beginPath();c.arc(0,-50,4,0,7);c.fill();for(const[x,y,col]of[[-8,-30,'#22d3ee'],[6,-34,'#ffd34d'],[2,-26,'#7ee07e']]){c.fillStyle=col;c.fillRect(x,y,3,1.6)}},
+ sea_port(c){c.fillStyle='#b5873a';c.beginPath();c.arc(0,0,24,0,7);c.fill();c.fillStyle='#1b6f9a';c.beginPath();c.arc(0,0,19,0,7);c.fill();const fx=Math.sin(clock*1.5)*8;c.fillStyle='#ffa53d';c.beginPath();c.ellipse(fx,2,7,4,0,0,7);c.fill();c.beginPath();c.moveTo(fx-6,2);c.lineTo(fx-11,-2);c.lineTo(fx-11,6);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(8,-9,2,0,7);c.arc(11,-14,1.4,0,7);c.fill()},
+ sea_sand(c){c.fillStyle='#e8cf8f';ell(c);c.fill();c.fillStyle='#ff7a6b';starPath(c,-40,0,6);c.fill();c.fillStyle='#fff3e0';c.beginPath();c.arc(30,-2,5,Math.PI,0);c.fill();c.beginPath();c.arc(8,4,3,0,7);c.fill()},
+ sea_coral(c){c.lineCap='round';const br=(x,col,h)=>{c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.moveTo(x,0);c.lineTo(x,-h);c.moveTo(x,-h*.5);c.lineTo(x-8,-h*.8);c.moveTo(x,-h*.6);c.lineTo(x+8,-h*.95);c.stroke()};br(-8,'#ff6b8a',44);br(8,'#ff9a3d',34);c.lineCap='butt'},
+ sea_tank(c){c.fillStyle='#4a2a16';c.fillRect(-22,-12,44,12);c.fillStyle='rgba(120,210,255,.45)';c.fillRect(-22,-48,44,36);c.strokeStyle='#cfeef4';c.lineWidth=2;c.strokeRect(-22,-48,44,36);c.fillStyle='#e8cf8f';c.fillRect(-21,-18,42,6);const fx=Math.sin(clock*1.3)*10;c.fillStyle='#ffd34d';c.beginPath();c.ellipse(fx,-32,5,3,0,0,7);c.fill();c.fillStyle='#ff5fa8';c.beginPath();c.ellipse(-fx*.6,-24,4,2.5,0,0,7);c.fill();c.strokeStyle='#3fae5a';c.lineWidth=2;c.beginPath();c.moveTo(14,-18);c.quadraticCurveTo(18,-28,13,-38);c.stroke()},
+ jg_vines(c){c.strokeStyle='#2e7a3e';c.lineWidth=2;for(const x of[-28,-8,14,30]){c.beginPath();c.moveTo(x,-28);c.quadraticCurveTo(x+6,-6,x-2,18+((x/2)&7));c.stroke();c.fillStyle='#3fae5a';for(let y=-20;y<16;y+=9){c.beginPath();c.ellipse(x+3+(y&4?3:-3),y,4,2.4,.6,0,7);c.fill()}}},
+ jg_leaf(c){c.fillStyle='#2e7a3e';c.beginPath();c.moveTo(-72,0);c.quadraticCurveTo(0,-30,72,0);c.quadraticCurveTo(0,30,-72,0);c.fill();c.strokeStyle='#7ee07e';c.lineWidth=1.5;c.beginPath();c.moveTo(-66,0);c.lineTo(66,0);for(let x=-48;x<60;x+=16){c.moveTo(x,0);c.lineTo(x+10,-9);c.moveTo(x,0);c.lineTo(x+10,9)}c.stroke()},
+ jg_palm(c){c.fillStyle='#b5653a';c.fillRect(-12,-16,24,16);c.strokeStyle='#8a5a2b';c.lineWidth=5;c.beginPath();c.moveTo(0,-16);c.quadraticCurveTo(4,-40,0,-58);c.stroke();c.fillStyle='#3fae5a';for(const a of[-2.6,-2,-1.2,-.5,.2]){c.save();c.translate(0,-58);c.rotate(a);c.beginPath();c.ellipse(16,0,17,4.5,0,0,7);c.fill();c.restore()}},
+ jg_tiki(c){c.fillStyle='#8a5a2b';c.fillRect(-3,-56,6,56);c.fillStyle='#6b4a1f';c.fillRect(-7,-62,14,10);fl(c,0,-62,1)}});
+SLOT_PRIZES.push(...DECOR_ITEMS.filter(d=>d.spin).map(d=>({id:'dec:'+d.id,kind:'dec',k:d.id,name:d.name+' ('+(DSETS.find(s=>s[0]===d.set)||[,''])[1]+' set)'})));
+// Garage tank parks facing you
+garTank=function(c,x,y,s){const k=mySkin();c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,4,16,20,0,0,7);c.fill();c.rotate(Math.PI/2);
+  c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle=k.body;rr2(c,-14,-10,28,20,4);skinPattern(c,k);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-14,-10,28,20);
+  c.fillStyle=shadeC(k.body,-.25);rr2(c,2,-3.5,15,7,2);c.fillStyle=k.tur;rr2(c,-9,-9,18,18,3);c.strokeRect(-9,-9,18,18);turPat(c,k);if(hasBow(k))drawBow(c,-12,0,Math.PI/2,.45,k.id==='tankie'?'pink':null,k.bow);c.restore()};
+
+/* ================= T Bucks ================= */
+function coinSVG(s=20){return `<svg class="tbc" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3cdd2"/><stop offset="1" stop-color="#7b878e"/></linearGradient></defs><path d="M8 1.5h8l6.5 6.5v8L16 22.5H8L1.5 16V8z" fill="url(#tbg)" stroke="#56636a" stroke-width="1"/><path d="M12 5.3l5.8 3.35v6.7L12 18.7l-5.8-3.35v-6.7z" fill="#8f9ba2" stroke="#56636a" stroke-width=".9"/><path d="M12 6.3l5 2.9" stroke="#5f6b72" stroke-width=".9" fill="none"/><path d="M8.7 9h6.6v2H13v5h-2v-5H8.7z" fill="#f3f6f7"/></svg>`}
+var TBC=Object.assign({b:0,w:0,s:0},LS.json('tbc',{}));
+function tbEarned(){const clears=Object.values(STARS).filter(v=>v&1).length;let m=0;for(const id of owned)if(id.startsWith('tb:'))m+=parseInt(id.split(':')[1])||0;
+  return 5*clears+2*starTotal()+20*popc(STATS.bm||0)+25*ACH.filter(a=>owns('ach:'+a.id)).length+m}
+const tbBal=()=>Math.max(0,tbEarned()+TBC.b+TBC.w-TBC.s);
+const fmtTB=n=>Number(n).toLocaleString();
+function saveTBC(){LS.put('tbc',TBC);if(typeof cloudPush==='function')cloudPush();tbUI()}
+function tbAdd(n,k='b'){TBC[k]=(TBC[k]||0)+n;saveTBC()}
+function tbSpend(n){if(tbBal()<n)return false;TBC.s+=n;saveTBC();return true}
+function tbUI(){const h=$('hTBn');if(h)h.textContent=fmtTB(tbBal());const s=$('shopBal');if(s)s.innerHTML=coinSVG(20)+'<b>'+fmtTB(tbBal())+'</b>'}
+SAVE_KEYS.push('tbc');
+const _ms5=mergeSaves;mergeSaves=function(loc,cl,top){const o=_ms5(loc,cl,top);let a={},b={};try{a=JSON.parse(loc.tbc||'{}')}catch(e){}try{b=JSON.parse(cl.tbc||'{}')}catch(e){}o.tbc=JSON.stringify({b:Math.max(a.b||0,b.b||0),w:Math.max(a.w||0,b.w||0),s:Math.max(a.s||0,b.s||0)});return o};
+const _as5=applySave;applySave=function(d){_as5(d);TBC=Object.assign({b:0,w:0,s:0},LS.json('tbc',{}));tbUI()};
+// "+12 T Bucks" after a mission
+const _runReset2=runReset;runReset=function(keep){_runReset2(keep);if(!keep)RUN.tb0=tbEarned()};
+const _onWin2=onWin;onWin=function(post){_onWin2(post);const d=tbEarned()-(RUN.tb0==null?tbEarned():RUN.tb0);RUN.tb0=tbEarned();if(d>0){pop(W/2,H/2-92,'+'+d+' T Bucks','#e9eef0',22,3);tbUI()}};
+// home pill
+(function(){try{const h=$('home');if(!h||!h.appendChild)return;const b=document.createElement('button');b.className='htb';b.id='hTB';b.setAttribute('aria-label','T Bucks');b.innerHTML=coinSVG(22)+'<b id="hTBn">0</b>';h.appendChild(b);
+  b.addEventListener('click',()=>{A();openShop('tbucks')})}catch(e){}})();
+const _homeEx5=homeExtras;homeExtras=function(){_homeEx5();tbUI();const f=$('hFrostBar');if(f)f.style.width=Math.min(100,(passTier()+(passTier()>=PASS.tiers.length?0:(passPts%PASS.per)/PASS.per))/PASS.tiers.length*100)+'%'};
+// Pass: T Bucks on the empty tiers
+Object.assign(PASS.tiers[1],{free:'tb:40:s1a',premium:'tb:60:s1b'});Object.assign(PASS.tiers[4],{free:'tb:40:s1c',premium:'tb:100:s1d'});Object.assign(PASS.tiers[7],{free:'tb:40:s1e',premium:'tb:100:s1f'});
+
+/* ================= Reward pictures (pass track, shop) ================= */
+function cvImg(fn,w,h){const cv=document.createElement('canvas');fn(cv);const im=document.createElement('img');im.src=cv.toDataURL();im.width=w;im.height=h;im.alt='';return im}
+function rewardLabel(id){if(!id)return '';const [t,k]=id.split(':');if(t==='tb')return k+' T Bucks';if(t==='k')return (SKINS.find(x=>x.id===k)||{}).name+' tank';if(t==='b')return (BULLETS.find(x=>x.id===k)||{}).name;return rwName(id).replace(' (Garage)','')}
+function rewardPic(id,sz=48){const d=document.createElement('span');d.className='rpic';if(!id)return d;const [t,k,]=id.split(':');
+  if(t==='k'||t==='b')d.appendChild(cvImg(cv=>t==='k'?skinPreview(cv,SKINS.find(x=>x.id===k)):bulPreview(cv,k),sz,Math.round(sz*.76)));
+  else if(t==='tb')d.innerHTML=coinSVG(Math.round(sz*.62))+`<i>${k}</i>`;
+  else if(t==='emb')d.innerHTML=`<svg viewBox="0 0 24 24" width="${Math.round(sz*.66)}" height="${Math.round(sz*.66)}" fill="#eaf6f8">${EMBLEMS[k]}</svg>`;
+  else if(t==='dec')d.innerHTML=decImg(k,Math.round(sz*.8));
+  else d.innerHTML=fxIcon(t,k).replace(/width="30" height="30"/,`width="${Math.round(sz*.7)}" height="${Math.round(sz*.7)}"`);
+  return d}
+passCard=function(){const d=document.createElement('div');d.className='shp pass';const prem=owns('pass:'+PASS.id),t=passTier(),pts=passPts%PASS.per,maxed=t>=PASS.tiers.length;
+  const ends=Math.max(0,Math.ceil((new Date(PASS.ends+'T23:59:59')-Date.now())/864e5));
+  d.innerHTML=`<div class="sph"><b>Tanklet Pass · ${PASS.name}</b><small>${passOn()?'Ends in '+ends+' days':'Season over'}</small></div>
+    <p class="spd">Clear missions to climb 10 tiers. Free rewards for everyone. Premium adds the Frosty tank, Snowball bullets, the Snowfall trail, the Frost explosion and extra T Bucks.</p>
+    <div class="pbar"><i style="width:${(t+(maxed?0:pts/PASS.per))/PASS.tiers.length*100}%"></i></div><div class="pmeta">Tier ${t} of ${PASS.tiers.length}${maxed?'':` · ${PASS.per-pts} more mission${PASS.per-pts===1?'':'s'} to tier ${t+1}`}</div>
+    <div class="ptrack2"><div class="plab"><span></span><span>Free</span><span>Premium</span></div></div>`;
+  const tr=d.querySelector('.ptrack2');PASS.tiers.forEach((r,i)=>{const c=document.createElement('div');c.className='pt2'+(i<t?' got':'')+(i===t?' next':'');c.innerHTML=`<em>${i+1}</em>`;
+    for(const [k] of [['free'],['premium']]){const s=document.createElement('button');s.type='button';s.className='pr '+k+(r[k]?'':' none')+(k==='premium'&&!prem?' lock':'')+(i<t&&r[k]&&(k==='free'||prem)?' have':'');
+      if(r[k]){s.appendChild(rewardPic(r[k],46));s.setAttribute('aria-label',rewardLabel(r[k]));s.addEventListener('click',()=>{A();sfx.tick();toast(`Tier ${i+1} ${k==='free'?'free':'Premium'} reward: ${rewardLabel(r[k])}`+(k==='premium'&&!prem?' (needs Premium)':''))})}
+      if(k==='premium'&&!prem&&r[k])s.insertAdjacentHTML('beforeend','<i class="lk3">'+LOCK_SVG+'</i>');c.appendChild(s)}tr.appendChild(c)});
+  const b=document.createElement('button');b.className='spb tbb';b.innerHTML=prem?'Premium pass active ✓':'Get Premium · '+coinSVG(18)+' 400';b.disabled=prem;
+  b.addEventListener('click',()=>{A();tbBuy({id:'pass:'+PASS.id,name:'Premium Tanklet Pass',cost:400,give:['pass:'+PASS.id],after:()=>passGrant()},b)});d.appendChild(b);
+  setTimeout(()=>{const nx=tr.querySelector('.pt2.next')||tr.querySelector('.pt2:last-child');if(nx)tr.scrollLeft=Math.max(0,nx.offsetLeft-tr.clientWidth/2)},30);return d};
+
+/* ================= The shop (T Bucks) ================= */
+const PRICE={bundle:300,allBundles:2400,trail:100,boom:100,decor:75,decorPack:250,pass:400};
+const TB_PACKS=[{n:500,p:'$4.99'},{n:1100,p:'$9.99',tag:'+10% bonus'},{n:2800,p:'$24.99',tag:'+12% bonus'},{n:6000,p:'$49.99',tag:'Best value'}];
+let shopTab='featured',tbArm='';
+function tbBuy(it,btn){if(it.give.every(i=>have(i))){toast('You already own that.');return}const bal=tbBal();
+  if(bal<it.cost){btn.classList.add('short');btn.innerHTML=`Need ${fmtTB(it.cost-bal)} more`;setTimeout(()=>{shopTab='tbucks';renderShop()},900);return}
+  if(tbArm!==it.id){tbArm=it.id;btn.innerHTML='Tap again to buy';return}
+  tbArm='';if(!tbSpend(it.cost))return;grant(it.give);if(it.after)it.after();play('life');toast(`${it.name} is yours!`);renderShop();homeExtras()}
+function realBuy(it,btn){if(!TEST){toast('Real-money purchases arrive with the app. You can still spend T Bucks!');return}
+  if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}shopArm='';if(it.give)grant(it.give);if(it.tb)tbAdd(it.tb,'b');if(it.after)it.after();play('win');toast(`Test purchase: ${it.name} (no money taken)`);renderShop();homeExtras()}
+function priceBtn(cost,owned){const b=document.createElement('button');b.className='spb tbb';b.disabled=!!owned;b.innerHTML=owned?'Owned ✓':coinSVG(18)+' '+fmtTB(cost);return b}
+function shpCard(title,sub,desc){const d=document.createElement('div');d.className='shp';d.innerHTML='<div class="sph"><b></b><small></small></div>'+(desc?'<p class="spd"></p>':'');d.querySelector('b').textContent=title;d.querySelector('small').textContent=sub||'';if(desc)d.querySelector('.spd').textContent=desc;return d}
+function tileGrid(){const g=document.createElement('div');g.className='stiles';return g}
+function stile(pic,name,cost,ownedNow,it){const t=document.createElement('div');t.className='stile'+(ownedNow?' got':'');t.appendChild(pic);const n=document.createElement('b');n.textContent=name;t.appendChild(n);
+  const b=priceBtn(cost,ownedNow);b.addEventListener('click',()=>{A();tbBuy(it,b)});t.appendChild(b);return t}
+renderShop=function(){const L=$('shopList');L.innerHTML='';const note=$('shopNote');note.className='note'+(TEST?' good':'');note.textContent=TEST?'Test mode: real-money buys are free and only on this phone.':'';
+  const top=document.createElement('div');top.className='shtop';top.innerHTML=`<div class="shbal" id="shopBal"></div><div class="shtabs" role="tablist"></div>`;L.appendChild(top);
+  const tabs=[['featured','Featured'],['bundles','Bundles'],['style','Style'],['garage','Garage'],['tbucks','T Bucks']];
+  for(const[k,lab]of tabs){const b=document.createElement('button');b.className='shtab'+(shopTab===k?' on':'');b.textContent=lab;b.setAttribute('role','tab');b.setAttribute('aria-selected',shopTab===k);b.addEventListener('click',()=>{A();sfx.tick();shopTab=k;tbArm='';renderShop();$('shopov').querySelector('.card').scrollTop=0});top.lastChild.appendChild(b)}
+  tbUI();const items=SHOP_ITEMS();
+  if(shopTab==='featured'){const st=items.find(i=>i.id==='starter');
+    if(st){const d=shpCard('Starter Pack',st.note,'The Rubber Ducky bundle, the Sparkles trail, a gold Founder bow and 300 T Bucks.');d.classList.add('feat');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'Buy · $1.99':'$1.99 · with the app';b.addEventListener('click',()=>{A();realBuy({id:'starter',name:'Starter Pack',give:[...st.give,'tb:300:starter']},b)});d.appendChild(b);L.appendChild(d)}
+    if(passOn())L.appendChild(passCard());
+    if(!owns('noads')){const d=shpCard('No-ads rewards','Forever','Get every ad prize instantly, without watching anything.');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'Buy · $9.99':'$9.99 · with the app';b.addEventListener('click',()=>{A();realBuy({id:'noads',name:'No-ads rewards',give:['noads']},b)});d.appendChild(b);L.appendChild(d)}
+    const tip=shpCard('Buy the dev a snack','$0.99',owns('tip')?'Thank you! Your supporter heart is on the home screen. 💖':'Say thanks and get a supporter heart on your home screen.');const tb=document.createElement('button');tb.className='spb';tb.textContent=TEST?(owns('tip')?'Tip again · $0.99':'Tip · $0.99'):'$0.99 · with the app';tb.addEventListener('click',()=>{A();realBuy({id:'tip',name:'Snack tip',give:['tip']},tb)});tip.appendChild(tb);L.appendChild(tip);
+    const gf=shpCard('Gift a bundle','Coming with the app','Buy a bundle for a friend and send it to them.');L.appendChild(gf)}
+  if(shopTab==='bundles'){const miss=BUNDLES.filter(bd=>bundleIds(bd).some(i=>!have(i)));
+    if(miss.length>1){const d=shpCard('Every bundle',`${miss.length} bundles`,`Everything you don't have yet, in one go. Saves ${fmtTB(miss.length*PRICE.bundle-PRICE.allBundles)} T Bucks.`);d.classList.add('feat');const b=priceBtn(PRICE.allBundles);b.addEventListener('click',()=>{A();tbBuy({id:'allbundles',name:'Every bundle',cost:PRICE.allBundles,give:miss.flatMap(bundleIds)},b)});d.appendChild(b);L.appendChild(d)}
+    const d=shpCard('Bundles','Tank + bullets + shot sound','Each bundle is a tank, matching bullets and a sound for them. Mix and match after you get them.');const g=tileGrid();
+    for(const bd of BUNDLES){const pic=document.createElement('span');pic.className='rpic bigpic';pic.appendChild(cvImg(cv=>skinPreview(cv,SKINS.find(x=>x.id===bd.skin)),84,64));const b2=cvImg(cv=>bulPreview(cv,bd.bullet),36,27);b2.className='bmini';pic.appendChild(b2);
+      g.appendChild(stile(pic,bd.name,PRICE.bundle,bundleIds(bd).every(i=>have(i)),{id:'bundle:'+bd.id,name:'The '+bd.name+' bundle',cost:PRICE.bundle,give:bundleIds(bd)}))}
+    d.appendChild(g);L.appendChild(d)}
+  if(shopTab==='style'){for(const[kind,list,hasF,lab]of[['trail',TRAILS,hasTrail,'Tread trails'],['boom',BOOMS,hasBoom,'Explosions']]){const buyable=list.filter(t=>!t.free&&!t.pass&&!t.champ&&!t.slot&&!t.ach);
+      const d=shpCard(lab,fmtTB(PRICE[kind])+' T Bucks each');const g=tileGrid();for(const it of buyable)g.appendChild(stile(rewardPic(kind+':'+it.id,48),it.name,PRICE[kind],hasF(it.id),{id:kind+':'+it.id,name:it.name+(kind==='trail'?' trail':' explosion'),cost:PRICE[kind],give:[kind+':'+it.id]}));d.appendChild(g);L.appendChild(d)}
+    const n=shpCard('Want more?','','Rainbow, Fireworks and the lucky badges only come from the Lucky Spin. Season styles come from the Tanklet Pass, and Comet and Starburst are Trophy rewards.');L.appendChild(n)}
+  if(shopTab==='garage'){const shopDec=DECOR_ITEMS.filter(x=>x.shop),miss=shopDec.filter(x=>!hasDec(x.id));
+    const d=shpCard('Garage decor',fmtTB(PRICE.decor)+' T Bucks each','Make your Garage yours. Decor is just for looks.');const g=tileGrid();
+    for(const it of shopDec)g.appendChild(stile(rewardPic('dec:'+it.id,52),it.name,PRICE.decor,hasDec(it.id),{id:'dec:'+it.id,name:it.name,cost:PRICE.decor,give:['dec:'+it.id]}));d.appendChild(g);
+    if(miss.length>1){const b=priceBtn(PRICE.decorPack);b.innerHTML=`All ${miss.length} for `+coinSVG(18)+' '+fmtTB(PRICE.decorPack);b.addEventListener('click',()=>{A();tbBuy({id:'decorpack',name:'Decor pack',cost:PRICE.decorPack,give:miss.map(x=>'dec:'+x.id)},b)});d.appendChild(b)}L.appendChild(d);
+    const sp=shpCard('Lucky Spin decor sets',DSETS.length+' sets','These sets can only be won in the Lucky Spin, so they never show up here.');const g2=tileGrid();
+    for(const[sid,sn]of DSETS){const its=DECOR_ITEMS.filter(x=>x.set===sid),n=its.filter(x=>hasDec(x.id)).length,t=document.createElement('div');t.className='stile set';const pic=rewardPic('dec:'+its[2].id,52);t.appendChild(pic);const b=document.createElement('b');b.textContent=sn;t.appendChild(b);const s=document.createElement('small');s.textContent=`${n}/${its.length} won`;t.appendChild(s);g2.appendChild(t)}
+    sp.appendChild(g2);L.appendChild(sp)}
+  if(shopTab==='tbucks'){const d=shpCard('T Bucks',TEST?'Test mode':'With the app','Spend T Bucks on bundles, styles, decor and the Premium Pass.');const g=tileGrid();
+    for(const pk of TB_PACKS){const t=document.createElement('div');t.className='stile pack';t.innerHTML=coinSVG(pk.n>=2800?48:pk.n>=1100?42:36)+`<b>${fmtTB(pk.n)}</b>`+(pk.tag?`<small>${pk.tag}</small>`:'');const b=document.createElement('button');b.className='spb';b.textContent=TEST?pk.p:pk.p+' · app';b.addEventListener('click',()=>{A();realBuy({id:'tb'+pk.n,name:fmtTB(pk.n)+' T Bucks',tb:pk.n},b)});t.appendChild(b);g.appendChild(t)}
+    d.appendChild(g);L.appendChild(d);
+    const e=shpCard('Earn free T Bucks','Just by playing');const ul=document.createElement('ul');ul.className='earn';
+    for(const[a,b]of[['Clear a mission for the first time','5'],['Every star you earn','2'],['Beat a boss for the first time','20'],['Every trophy','25'],['Two of a kind in the Lucky Spin','5'],['Tanklet Pass tiers','40–100']]){const li=document.createElement('li');li.innerHTML=`<span></span><em>${coinSVG(16)} ${b}</em>`;li.firstChild.textContent=a;ul.appendChild(li)}
+    e.appendChild(ul);L.appendChild(e)}};
+function openShop(tab){if(tab)shopTab=tab;subFrom='home';hideScr();shopArm='';tbArm='';renderShop();$('shopov').classList.add('show')}
+$('hFrost').addEventListener('click',()=>{shopTab='featured'},true);
+$('hShop').addEventListener('click',()=>{shopTab='featured'},true);
+
+/* ================= Lucky Spin pays out pairs ================= */
+const _slotDone=slotDone;slotDone=function(win){_slotDone(win);if(!win){const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);
+  if(r[0]===r[1]||r[1]===r[2]){tbAdd(5,'w');const m=$('slMsg');m.className='note good';m.innerHTML='Two of a kind! +5 '+coinSVG(16)+' T Bucks';play('life',.6)}}};
+
+/* ================= Codes can give T Bucks; app vibration ================= */
+buzz=function(ms){if(typeof settings!=='undefined'&&!settings.vib)return;try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;const m=Array.isArray(ms)?Math.max(...ms):ms;
+  if(H){H.impact({style:m>=50?'HEAVY':m>=20?'MEDIUM':'LIGHT'});return}navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+if(PASS.tiers.some((r,i)=>i<passTier()&&((r.free&&!owns(r.free))||(r.premium&&owns('pass:'+PASS.id)&&!owns(r.premium)))))passGrant();tbUI();
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
