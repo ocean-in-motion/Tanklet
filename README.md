@@ -57,3 +57,10 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - 14 trophies unlock free rewards: trails, explosions, badges and Garage decor. Extra decor is in the Shop.
 - Juice: hit freeze, bounce sparks, Double/Triple/Bank shot text. Screen shake can be turned off in Settings.
 - Lives are capped at 5. Weekly Challenge and Lucky Spin live under Mini Games.
+
+## The Garage (Dec 2026)
+- A top-down room for your tank: walls, floors, rugs and furniture you can drag, rotate and put away (Edit room).
+- Drive with the joystick or tap the floor. Tap furniture to use it, and tap your tank to check its needs.
+- Needs: Gas (gas pump mini-game, 1 T Buck), Rest (sleep on the bed, keeps going while the app is closed) and Condition (workbench repair puzzle: wires, then gears, random every time).
+- Needs never hurt you in battle. A happy tank (all needs over 60%) earns 3 T Bucks a day.
+- Shop: furniture, furniture skins, floors and walls. All Garage decor and Lucky Spin sets work as furniture.
