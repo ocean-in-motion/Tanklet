@@ -264,7 +264,9 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .sk.on{border-color:#ff2d95;box-shadow:0 0 14px rgba(255,45,149,.45)}
 .skcode{display:flex;gap:8px;margin-top:6px}
 .idea{margin-top:16px;padding:14px;border-radius:14px;border:1px dashed #2f5866;background:rgba(61,188,202,.05);text-align:left}
-.idea label{display:block;font-weight:800;font-size:15px;color:var(--ink);margin-bottom:8px}
+.idea label{display:block;font-weight:800;font-size:15px;color:var(--ink);margin-bottom:4px}
+.ideaSub{margin:0 0 8px!important;font-size:13px!important;color:var(--muted);text-align:left}
+.idea.done textarea,.idea.done #idGo{display:none}
 .idea textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:72px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);font:500 15px/1.4 Outfit,system-ui,sans-serif;padding:10px 12px}
 .idea button{margin-top:8px;min-height:44px;padding:0 18px;border-radius:12px;border:none;background:var(--accent);color:#03292e;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .idea button:disabled{opacity:.5}
@@ -419,6 +421,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
   <div class="idea"><label for="idIn">Have an idea for a bundle? Let us know!</label>
+    <p class="ideaSub" id="idSub">You get one idea, so make it good. Yours might be picked for next month's new release!</p>
     <textarea id="idIn" maxlength="400" rows="3" placeholder="A taco tank with salsa bullets and a crunch sound..."></textarea>
     <button id="idGo" type="button">Send idea</button><p class="note" id="idMsg"></p></div>
   <button class="cta alt" id="skDone">Done</button>
@@ -1814,10 +1817,10 @@ function startFromMap(){A();const m=mapSel;hideScr();
 $('mapGo').addEventListener('click',startFromMap);
 $('mapHome').addEventListener('click',()=>{A();showHome()});
 $('mapPow').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
-$('mapSkins').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+$('mapSkins').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show')});
 addEventListener('resize',()=>{if($('mapov').classList.contains('show')&&Math.abs(($('mapWorld').clientWidth||0)-mapW)>2){buildMap();showMap()}});
 $('hPlay').addEventListener('click',()=>{A();showMap()});
-$('hSkins').addEventListener('click',()=>{A();subFrom='home';hideScr();renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+$('hSkins').addEventListener('click',()=>{A();subFrom='home';hideScr();renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show')});
 $('hFriend').addEventListener('click',()=>{A();netFromHome=true;hideScr();$('netBtn').click()});let netFromHome=false;
 $('hSet').addEventListener('click',()=>{A();subFrom='home';hideScr();openSettings()});
 $('hAcct').addEventListener('click',()=>{A();subFrom='home';hideScr();acMsg('');acctView();$('acctov').classList.add('show')});
@@ -1896,13 +1899,17 @@ function renderBullets(){const g=$('bugrid');g.innerHTML='';const list=[...BULLE
   for(const k of list){const id=k.id,[b,cv2]=skCard(k,ownedBul.includes(id),id===bulSel,true,()=>{bulSel=id;try{localStorage.setItem('treads.bullet',id)}catch(e){}cloudPush();sfx.tick();renderBullets()});g.appendChild(b);bulPreview(cv2,id)}}
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
-let idBusy=false,idLast=0;
-async function sendIdea(){if(idBusy)return;const t=$('idIn').value.trim(),m=$('idMsg');m.className='note';
+let idBusy=false;
+const IDEA_DONE='Your idea is in, thank you! Watch for next month\'s new release. It might be yours!';
+function ideaSent(){try{return localStorage.getItem('treads.ideaSent')==='1'}catch(e){return false}}
+function ideaState(){const done=ideaSent(),box=document.querySelector('.idea');if(!box)return;box.classList.toggle('done',done);
+  if(done){$('idSub').hidden=true;$('idMsg').className='note good';$('idMsg').textContent=IDEA_DONE}else $('idSub').hidden=false}
+async function sendIdea(){if(idBusy||ideaSent())return;const t=$('idIn').value.trim(),m=$('idMsg');m.className='note';
   if(t.length<3){m.className='note bad';m.textContent='Tell us a little more first.';return}
-  if(Date.now()-idLast<60000){m.className='note bad';m.textContent='Thanks! Give it a minute before sending another.';return}
   idBusy=true;$('idGo').disabled=true;m.textContent='Sending...';
-  try{const sb=await getSB();const {error}=await sb.rpc('submit_bundle_idea',{p_idea:t});if(error)throw error;
-    idLast=Date.now();$('idIn').value='';m.className='note good';m.textContent='Got it, thank you! Your idea might become a future bundle.'}
+  try{const sb=await getSB();const {data,error}=await sb.rpc('submit_bundle_idea',{p_idea:t});if(error)throw error;
+    try{localStorage.setItem('treads.ideaSent','1')}catch(e){}$('idIn').value='';
+    ideaState();if(data===false)$('idMsg').textContent='You already sent your idea from this account. Watch for next month\'s new release!'}
   catch(e){m.className='note bad';m.textContent=navigator.onLine===false?'You look offline. Try again when you are connected.':'That did not send. Please try again.'}
   finally{idBusy=false;$('idGo').disabled=false}}
 async function redeemCode(){
@@ -1927,7 +1934,7 @@ async function redeemCode(){
   }catch(e){m.textContent="Couldn't check the code right now. Make sure you're online and playing from the GitHub Pages link.";m.classList.add('bad')}
   skBusy=false}
 $('idGo').addEventListener('click',()=>{A();sendIdea()});
-$('ovSkins').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');renderSkins();$('skMsg').textContent='';$('skinov').classList.add('show')});
+$('ovSkins').addEventListener('click',()=>{A();subFrom='pause';$('ov').classList.remove('show');renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show')});
 $('skDone').addEventListener('click',()=>{A();$('skinov').classList.remove('show');backTo()});
 $('skGo').addEventListener('click',()=>{A();redeemCode()});
 $('skIn').addEventListener('keydown',e=>{if(e.key==='Enter')redeemCode()});
