@@ -34,3 +34,6 @@ Pebble (mission 1), Scout (2), Zipper (4), Digger (7), Splitter (9: shells split
 
 ## Home, map and settings
 The game opens on a home screen (Play, Skins, Co-op, Settings, Account). Play opens a mission map: 100 stops across 10 zones (Toy Room, Sandbox, Backyard, Puddle Park, Pillow Fort, Candy Shop, Frozen Pond, Garage, Rooftop, Starlight) with power-up gates between them, then Endless at the top. After each win your tank moves to the next stop. Settings: sound and music volume, vibration, left-handed controls, tutorial, account (including Delete my account, required by Apple).
+
+## Bundles
+Each of the 11 launch bundles is a tank skin + a matching bullet + a shot sound; one code unlocks all three and players mix and match. Rubber Ducky, Roscoe, Bubblegum, Peppermint, Gold, Galaxy, Robot, Knight, Dragon, Bush, Bubble Bath. Single skins (code unlock): Camo, Silver, Copper, Midnight, Ocean, Hot Rod, Military. Free: Tanklet (with its own bullet and sound) and Color Wheel.
