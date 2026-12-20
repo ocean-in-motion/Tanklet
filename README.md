@@ -49,3 +49,11 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - **Shop (test mode):** Starter Pack, Tanklet Pass (Frost Season), No-ads rewards, every-bundle deal, trails and explosions, tip jar, gifting (coming with the app). Real payments arrive with the app version. On the website, buying only works on the private test link `?shoptest=1` (turn it off with `?shoptest=0`).
 - **Rewarded ads (test mode):** extra life on Game over (keeps your medal run), a daily supply drop, and a 3-mission bundle test drive. Opt-in only, 5 a day, skipped instantly with No-ads rewards.
 - **Cosmetics:** tread trails and explosion styles, picked in Customize.
+
+## Bosses, stars, trophies and the Garage (Dec 2026)
+- Every 10th mission ends its zone with a boss: 10 bosses, each with its own trick, a health bar, and backup at half health.
+- Every mission has 3 stars: clear it, clear it without getting hit, and beat the target time.
+- Stars buy Garage upgrades (treads, shells, magazine, rubber rounds, boss plating). Upgrades are never sold and switch off in the Weekly Challenge.
+- 14 trophies unlock free rewards: trails, explosions, badges and Garage decor. Extra decor is in the Shop.
+- Juice: hit freeze, bounce sparks, Double/Triple/Bank shot text. Screen shake can be turned off in Settings.
+- Lives are capped at 5. Weekly Challenge and Lucky Spin live under Mini Games.
