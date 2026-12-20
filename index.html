@@ -3298,7 +3298,7 @@ function g2Say(t,ms=1800){g2.emote={t,until:performance.now()+ms}}
 function wake(){if(PET.sleep){PET.sleep=0;savePet();g2Say('Good morning!')}}
 function useItem(it){const f=FUR[it.id];if(!f)return;petTick();
   if(f.use==='gas'){if(PET.gas>=97){g2Say('Tank is already full!');return}openGas();return}
-  if(f.use==='sleep'){if(PET.rest>=99){g2Say('Not sleepy!');return}const {w,h}=fdim(it);const c={x:g2.ox+(it.x+w/2)*g2.T,y:g2.oy+(it.y+h/2)*g2.T};g2.tank.x=c.x;g2.tank.y=c.y;PET.sleep=1;savePet();g2Say('Zzz...',1500);play('thud',.3);return}
+  if(f.use==='sleep'){if(PET.rest>=99){g2Say('Not sleepy!');return}const {w,h}=fdim(it);const c={x:g2.ox+(it.x+w/2)*g2.T,y:g2.oy+(it.y+h/2)*g2.T};g2.tank.x=c.x;g2.tank.y=c.y;PET.sleep=1;PET.sleepAt=Date.now();PET.r0=PET.rest;savePet();g2Say('Zzz...',1500);play('thud',.3);return}
   if(f.use==='fix'){if(PET.cond>=99){g2Say('In great shape!');return}openFix();return}
   if(f.use==='emote'){g2Say(f.say||'Nice!');if(it.id==='disco'){g2.party=performance.now()+6000}play('bounce',.5);buzz(10)}}
 /* ---------- drawing ---------- */
@@ -4411,6 +4411,14 @@ const _renderMakerL=renderMaker;renderMaker=function(){_renderMakerL();try{docum
   if(del){del.className='mmdel';del.innerHTML=TRASH;del.setAttribute('aria-label','Delete map');d.appendChild(del)}d.appendChild(B);
   const order=['Play','Edit','Send','Link'];for(const t of order){const b=get(t);if(!b)continue;if(t==='Play')b.classList.add('go');b.innerHTML=(MMI[t]||'')+'<span>'+t+'</span>';b.setAttribute('aria-label',t);B.appendChild(b)}
   for(const b of bs)if(b!==del&&!order.includes(b.textContent.trim())&&b.parentNode===B)B.appendChild(b)})}catch(e){}};
+
+// ---- Naps are short: about 8 seconds, then the tank wakes up fully rested ----
+const NAP_MS=8000;
+const _petTickN=petTick;petTick=function(){_petTickN();if(!PET.sleep)return;if(!PET.sleepAt){PET.sleepAt=Date.now();PET.r0=PET.rest}
+  const k=Math.min(1,(Date.now()-PET.sleepAt)/NAP_MS);PET.rest=Math.max(PET.rest,(PET.r0||0)+(100-(PET.r0||0))*k);
+  if(k>=1){PET.rest=100;PET.sleep=0;PET.sleepAt=0;savePet();try{if($('gar2').classList.contains('show')){g2Say('Good morning! ☀️',1800);play('life',.5)}}catch(e){}}};
+const _wakeN=wake;wake=function(){PET.sleepAt=0;return _wakeN()};
+setInterval(()=>{if(PET.sleep)petTick()},400);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

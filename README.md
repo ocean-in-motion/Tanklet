@@ -83,3 +83,10 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - **Loadout of the Month vote:** pick 3 ideas in Admin → Votes. A vote card goes to everyone's Ocean chat. Each player gets 1 free vote, plus up to 5 extra votes at 10 T Bucks each. Reveal shows the podium pop-up with the top 3 and the Loadout of the Month.
 - **Invites:** 3 friends who make an account from your link and clear their first mission = 500 T Bucks, up to 2 times.
 - **Map Maker weapon:** pick which special weapon players get on your map (or none, or their own). It's stored in the share link.
+
+## Admin (admin.html)
+- **Home:** today's to-dos (new reports, messages, ideas, votes to start or reveal), player numbers, sign-ups for the last 14 days, quick links.
+- **Messages:** message everyone, player messages with Reply / Replied marks, and a separate list of player reports with a "Look up" button.
+- **Players:** search by friend code or name to see mission, friends, join date, last played, and reports. Message them or make them a code.
+- **Codes, Ideas, Votes:** as before.
+- Needs `admin.sql` (tk_admin_stats, tk_admin_player) run once in Supabase.
