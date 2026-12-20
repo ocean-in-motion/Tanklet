@@ -4078,6 +4078,12 @@ const _newGearsX=newGears;newGears=function(){_newGearsX();gxNew()};
 const _fixMsgX=fixMsg;fixMsg=function(){_fixMsgX();if(FX.stage==='gear')$('fixMsg').textContent='Drag gears and belts onto the pegs. Gears only mesh when their teeth touch. Turn the green motor gear into the red one. Tap a belt to turn it.'};
 const _fixDrawX=fixDraw;fixDraw=function(now){if(!$('fixov').classList.contains('show')){FX.raf=0;return}if(FX.stage==='gear'||(FX.stage==='done'&&FX.last==='gear')){gxDraw(now||performance.now());FX.raf=requestAnimationFrame(fixDraw);return}_fixDrawX(now)};
 try{$('fixNew').addEventListener('click',()=>{if(FX.stage==='gear'){$('fixMsg').textContent='New gearbox!'}},false)}catch(e){}
+
+/* rugs are 4 blocks wide */
+for(const id in FUR)if(FUR[id].kind==='rug')FUR[id].w=4;
+(function(){let ch=false;for(const it of ROOM.items){const f=FUR[it.id];if(!f||f.kind!=='rug')continue;const d=fdim(it);
+  if(it.x+d.w>G2.COLS){it.x=Math.max(0,G2.COLS-d.w);ch=true}if(it.y+d.h>G2.ROWS){it.y=Math.max(0,G2.ROWS-d.h);ch=true}
+  if(!fits(it,it.x,it.y)){const p=firstFree(it);if(p){it.x=p[0];it.y=p[1];ch=true}}}if(ch)saveRoom()})();
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
