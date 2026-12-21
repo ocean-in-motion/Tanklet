@@ -1,1 +1,59 @@
-{}
+{
+ "beep": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/beep/20261221-133917-c04cf2f8a5.wav",
+  "vol": 1.0
+ },
+ "coin": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/coin/20261221-134402-f03a5848bb.mp3",
+  "vol": 1.0
+ },
+ "drop": {
+  "file": false,
+  "src": null,
+  "vol": 0.9,
+  "volonly": true
+ },
+ "freeze": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/freeze/20261221-134147-a0dc79f781.wav",
+  "vol": 1.0
+ },
+ "gas": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/gas/20261221-134601-e8b918096d.wav",
+  "vol": 0.35
+ },
+ "jingle": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jingle/20261221-132824-5a071ff17a.wav",
+  "vol": 1.0
+ },
+ "oneup": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/oneup/20261221-133758-9e7757c9b7.wav",
+  "vol": 0.8
+ },
+ "reel_stop": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/reel_stop/20261221-134743-cf335ddf0e.wav",
+  "vol": 1.0
+ },
+ "shield": {
+  "file": false,
+  "src": null,
+  "vol": 0.95
+ },
+ "sparkle": {
+  "file": false,
+  "src": null,
+  "vol": 1.1,
+  "volonly": true
+ },
+ "win": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/win/20261221-133631-dc27bf88f7.wav",
+  "vol": 0.75
+ }
+}
