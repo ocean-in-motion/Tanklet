@@ -4606,7 +4606,10 @@ const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV
     if(chat){chat.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span>'}
     if(vis){vis.innerHTML=HOUSE_SVG.replace('width="16" height="16"','width="18" height="18"')+'<span>Visit</span>'}
     if(go){const sent=go.disabled;go.innerHTML=sent?'<span>Sent ✓</span>':BTN_IC.gift.replace('class="bic"','class="bic sm"')+'<span>Gift</span>'}
-    [chat,vis,go].forEach(b=>b&&act.appendChild(b));if(x)act.appendChild(x);r.appendChild(act);
+    let x2=x;if(x){const nm=(r.querySelector('div>b')||{}).textContent||'this friend',f=fr[[...list.querySelectorAll('.frrow')].indexOf(r)];x2=x.cloneNode(true);x2.removeAttribute('data-sure');x2.textContent='✕';
+      x2.addEventListener('click',async()=>{A();const ok=await confirmBox('Remove friend?',`Do you want to remove ${nm} from your friends?`,'Remove',true);if(!ok||!f)return;
+        try{await rpcSB('tk_remove_friend',{p_code:f.friend_code});r.remove();toast(`${nm} was removed.`)}catch(e){toast(errText(e))}})}
+    [chat,vis,go].forEach(b=>b&&act.appendChild(b));if(x2)act.appendChild(x2);if(x&&x!==x2)x.remove();r.appendChild(act);
     const sm=r.querySelector('div>small');if(sm&&!sm.dataset.chips){sm.dataset.chips=1;const parts=sm.textContent.split(' · ');sm.textContent='';parts.forEach(t=>{const i=document.createElement('i');i.textContent=t;sm.appendChild(i)})}})
   // one tap gifts every friend who hasn't had a gift from you today
   list.querySelector('.giftall')?.remove();if(!fr.length)return;
