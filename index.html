@@ -3832,12 +3832,17 @@ function tbCoinC(c,x,y,r,sx=1){c.save();c.translate(x,y);c.scale(sx,1);const g=c
   c.fillStyle='#f3f6f7';c.fillRect(-r*.3,-r*.28,r*.6,r*.16);c.fillRect(-r*.08,-r*.28,r*.16,r*.6);c.restore()}
 function coinDropSnd(){sp('coin',1)?0:(osc(2400,2600,.05,'square',.04),setTimeout(()=>osc(3100,3000,.09,'sine',.07),70),setTimeout(()=>osc(1500,1450,.08,'sine',.05),190),setTimeout(()=>play('thud',.25),300))}
 function gas2Layout(){const cv=$('gascv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
-  const u=Math.min(w/7.2,h/6.2),px=u*.25,py=h*.06;GS2.L={w,h,d,u,pump:{x:px,y:py,w:u*3.1,h:h*.88},screen:{x:px+u*.3,y:py+u*.5,w:u*2.5,h:u*1.7},disp:{x:px+u*.3,y:py+u*2.4},btn:{x:px+u*.3,y:py+u*3.35,w:u*1.15,h:u*.55},slot:{x:px+u*1.55,y:py+u*4.35},holster:{x:px+u*3.35,y:py+u*3.1},cap:{x:w-u*1.55,y:h*.54}}}
+  const u=Math.min(w/7.2,h/6.2),px=u*.25,py=h*.06;GS2.L={w,h,d,u,pump:{x:px,y:py,w:u*3.1,h:h*.88},screen:{x:px+u*.3,y:py+u*.66,w:u*2.5,h:u*1.54},disp:{x:px+u*.3,y:py+u*2.4},btn:{x:px+u*.3,y:py+u*3.35,w:u*1.15,h:u*.55},slot:{x:px+u*1.55,y:py+u*4.35},holster:{x:px+u*3.35,y:py+u*3.1},cap:{x:w-u*1.55,y:h*.54}}}
 function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('show')){GS2.raf=0;return}gas2Layout();const c=cv.getContext('2d'),L=GS2.L,u=L.u;c.setTransform(L.d,0,0,L.d,0,0);c.clearRect(0,0,L.w,L.h);
   // station floor + canopy light
   c.fillStyle='#1a262b';c.fillRect(0,L.h*.82,L.w,L.h*.18);c.fillStyle='#ffd34d';for(let x=0;x<L.w;x+=u*.9)c.fillRect(x,L.h*.82,u*.45,3);
   // pump body
-  const P=L.pump;c.fillStyle='#b8322a';RR(c,P.x,P.y,P.w,P.h,14);c.fill();c.fillStyle='#e0453a';RR(c,P.x+6,P.y+6,P.w-12,u*.32,8);c.fill();c.fillStyle='#fff';c.font=`700 ${u*.2}px "Silkscreen",sans-serif`;c.textAlign='center';c.fillText('TANKLET FUEL',P.x+P.w/2,P.y+u*.29);
+  const P=L.pump;c.fillStyle='#b8322a';RR(c,P.x,P.y,P.w,P.h,14);c.fill();c.fillStyle='rgba(0,0,0,.18)';RR(c,P.x+P.w-10,P.y+10,6,P.h-20,3);c.fill();c.fillStyle='rgba(255,255,255,.08)';RR(c,P.x+4,P.y+10,6,P.h-20,3);c.fill();
+  c.fillStyle='#e0453a';RR(c,P.x+6,P.y+6,P.w-12,u*.34,8);c.fill();c.fillStyle='#fff';c.font=`700 ${u*.2}px "Silkscreen",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('TANKLET FUEL',P.x+P.w/2,P.y+6+u*.17+1);c.textBaseline='alphabetic';
+  {// lower panel: price sticker + kick plate so the bottom isn't empty
+   const sy=P.y+u*4.95,bh=P.y+P.h-u*.55-sy;if(bh>u*.5){c.fillStyle='#9e2a23';RR(c,P.x+u*.3,sy,P.w-u*.6,bh,10);c.fill();
+     c.fillStyle='#f3f6f7';RR(c,P.x+P.w/2-u*.95,sy+bh/2-u*.32,u*1.9,u*.64,8);c.fill();c.fillStyle='#b8322a';c.font=`800 ${u*.17}px Outfit,sans-serif`;c.textBaseline='middle';c.fillText('1 T BUCK',P.x+P.w/2,sy+bh/2-u*.11);c.fillStyle='#0b1519';c.font=`700 ${u*.12}px Outfit,sans-serif`;c.fillText('= FULL TANK',P.x+P.w/2,sy+bh/2+u*.14);c.textBaseline='alphabetic'}
+   c.fillStyle='#7d2019';RR(c,P.x+u*.18,P.y+P.h-u*.42,P.w-u*.36,u*.28,6);c.fill();c.fillStyle='rgba(0,0,0,.25)';for(let i=0;i<5;i++)c.fillRect(P.x+u*.4+i*(P.w-u*.8)/4-1,P.y+P.h-u*.36,2,u*.16)}
   // ad screen
   const S=L.screen;c.fillStyle='#0b1519';RR(c,S.x-4,S.y-4,S.w+8,S.h+8,8);c.fill();
   if(GS2.step===3){const el=Math.max(0,(performance.now()-GS2.t0)/1000),ad=ADS[GS2.ad%ADS.length],k=Math.min(1,el/GS2.dur);c.save();c.beginPath();c.rect(S.x,S.y,S.w,S.h);c.clip();
