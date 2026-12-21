@@ -2917,7 +2917,7 @@ function runReset(keep){winStars=null;combo=0;pops=[];if(!keep)RUN={t:0,hit:0,pa
 function runTick(dt){if(!chal)RUN.t+=dt}
 function runHit(){RUN.hit=1}
 function onWin(post){if(chal||mission>=100||NET.mode==='guest'){winStars=null;return}
-  const m=mission+1,mask=1|(RUN.hit||post?0:2)|(RUN.t<=RUN.par?4:0),old=STARS[m]||0;STARS[m]=old|mask;saveStars();
+  const m=mission+1,mask=1|(RUN.hit||post?0:2)|(!RUN.hit&&!post&&RUN.t<=RUN.par?4:0),old=STARS[m]||0;STARS[m]=old|mask;saveStars();
   winStars={m:mask,nw:mask&~old,par:RUN.par,sh:0};phaseT=3.8;checkAch();if(typeof cloudPush==='function')cloudPush()}
 function starPath(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.46:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}
 function drawWinStars(){const w=winStars,el=3.8-phaseT,labels=['Cleared','No hits','Under '+fmtS(w.par)];
