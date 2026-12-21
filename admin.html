@@ -507,7 +507,7 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 let SM=null,SOV={},SB0={},sac=null,cur=null,board=null;const sbuf={};
 const sndAc=()=>{if(!sac)sac=new (window.AudioContext||window.webkitAudioContext)();if(sac.state!=='running')sac.resume();return sac};
 const fileUrl=s=>SOV[s.key]&&SOV[s.key].url?SOV[s.key].url:(s.kind==='file'||s.kind==='music'||SB0[s.key]&&SB0[s.key].file)?'sfx/'+s.key+'.mp3?v='+((SB0[s.key]&&SB0[s.key].vol)||0):null;
-function stopAll(){if(cur){try{cur.src.stop()}catch(e){}cur.btn&&(cur.btn.classList.remove('on'),cur.btn.textContent='▶');cur=null}}
+function stopAll(){try{board&&board.contentWindow.__board.stop()}catch(e){}if(cur){try{cur.src.stop()}catch(e){}cur.btn&&(cur.btn.classList.remove('on'),cur.btn.textContent='▶');cur=null}}
 function getBoard(){if(board)return board;board=document.createElement('iframe');board.src='index.html?board=1';board.setAttribute('aria-hidden','true');board.tabIndex=-1;board.style.cssText='position:fixed;width:2px;height:2px;left:-10px;top:-10px;opacity:0;border:0;pointer-events:none';document.body.appendChild(board);return board}
 async function listen(s,btn){if(cur&&cur.btn===btn){stopAll();return}stopAll();const v=SOV[s.key]?+SOV[s.key].vol:1,u=fileUrl(s);
   if(u){btn.textContent='…';try{const a=sndAc();if(!sbuf[u])sbuf[u]=await a.decodeAudioData(await (await fetch(u)).arrayBuffer());const src=a.createBufferSource(),g=a.createGain();src.buffer=sbuf[u];g.gain.value=v*(s.kind==='music'?.6:1);src.connect(g).connect(a.destination);src.start();cur={src,btn};btn.classList.add('on');btn.textContent='■';src.onended=()=>{if(cur&&cur.src===src)stopAll()}}catch(e){btn.textContent='▶';smsg('Could not play that file.','bad')}return}

@@ -12,6 +12,7 @@
     {"name": "Missions", "sounds": [
       {"key": "jingle", "kind": "file", "name": "Mission start", "where": "Plays as each mission begins"},
       {"key": "win", "kind": "code", "name": "Mission cleared", "where": "Last enemy tank destroyed"},
+      {"key": "death", "kind": "code", "name": "Game over song", "where": "Plays when your tank is destroyed"},
       {"key": "oneup", "kind": "file", "name": "1-up", "where": "You earn an extra life"},
       {"key": "star", "kind": "file", "name": "Star earned", "where": "Each star on the mission report"},
       {"key": "trophy", "kind": "file", "name": "Trophy", "where": "You unlock a trophy"}
@@ -26,6 +27,9 @@
       {"key": "drop", "kind": "code", "name": "Drop bomb", "where": "A bomb is placed"},
       {"key": "beep", "kind": "file", "name": "Bomb beeping", "where": "A bomb about to go off"},
       {"key": "mine", "kind": "code", "name": "Bomb explosion", "where": "A bomb goes off"},
+      {"key": "tread", "kind": "code", "name": "Tank treads", "where": "Loops while your tank is moving"},
+      {"key": "combo", "kind": "code", "name": "Combo", "where": "Double, triple and bigger kills in a row"},
+      {"key": "boss_hit", "kind": "code", "name": "Boss hit", "where": "Hitting a boss tank (plays with the shell-hits-wall sound)"},
       {"key": "empty", "kind": "code", "name": "Out of shots", "where": "You tap fire with no shells left"},
       {"key": "armor", "kind": "file", "name": "Armor hit", "where": "A shell hits an armored tank"},
       {"key": "teleport", "kind": "file", "name": "Teleport", "where": "Teleporting tanks and the Decoy power"}

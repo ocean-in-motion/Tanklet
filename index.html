@@ -1370,8 +1370,8 @@ function buzz(ms){if(typeof settings!=='undefined'&&!settings.vib)return;try{nav
 // Funeral music after your tank is destroyed (death.mp3 sits next to this page).
 const dirge={buf:null,src:null,g:null,loading:false};
 function dirgeLoad(){if(dirge.buf||dirge.loading)return;const a=ensureAc();if(!a)return;dirge.loading=true;
-  fetch('death.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{dirge.buf=b}).catch(()=>{dirge.loading=false})}
-function dirgePlay(){const a=A();if(!a||!dirge.buf)return;dirgeStop(0);const s=a.createBufferSource(),g=a.createGain();s.buffer=dirge.buf;g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.85*((typeof settings!=='undefined'?settings.mus:85)/85),a.currentTime+.6);s.connect(g).connect(master);s.start(a.currentTime+.5);dirge.src=s;dirge.g=g}
+  fetch((typeof sndOvUrl==='function'&&sndOvUrl('death'))||'death.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{dirge.buf=b}).catch(()=>{dirge.loading=false})}
+function dirgePlay(){const a=A();if(!a||!dirge.buf)return;dirgeStop(0);const s=a.createBufferSource(),g=a.createGain();s.buffer=dirge.buf;g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.85*((typeof settings!=='undefined'?settings.mus:85)/85)*(typeof sndOvVol==='function'?sndOvVol('death'):1),a.currentTime+.6);s.connect(g).connect(master);s.start(a.currentTime+.5);dirge.src=s;dirge.g=g}
 function dirgeStop(fade=1){if(!dirge.src||!ac)return;const s=dirge.src,g=dirge.g,t=ac.currentTime;dirge.src=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);s.stop(t+fade+.05)}catch(e){}}
 addEventListener('pointerdown',dirgeLoad,{once:true});
 // Light rumble when your tank is destroyed. Android uses vibrate; iPhone Safari has no vibrate,
@@ -1906,7 +1906,7 @@ let last=performance.now();
 const tread={p:null,e:null,buf:null};
 function treadVoice(rate){const a=ac,src=a.createBufferSource(),g=a.createGain();src.buffer=tread.buf;src.loop=true;src.playbackRate.value=rate;g.gain.value=0;src.connect(g).connect(master);src.start();return {src,g}}
 function treadUpdate(){
-  if(!ac||!master)return;const c=custom.tread||defBuf.tread,buf=c&&c.buf;
+  if(!ac||!master)return;const ob=typeof SND_OVB!=='undefined'&&SND_OVB.tread&&SND_OVB.tread.buf,c=custom.tread||(ob?{buf:ob}:null)||defBuf.tread,buf=(typeof sndOvVol==='function'&&sndOvVol('tread')===0)?null:c&&c.buf;
   if(buf!==tread.buf){for(const v of[tread.p,tread.e])if(v)try{v.src.stop()}catch(e){};tread.buf=buf;tread.p=tread.e=null;if(!buf)return;tread.p=treadVoice(1);tread.e=treadVoice(.84)}
   if(!tread.p)return;const live=sound&&!paused&&(phase==='play'||phase==='won')&&ac.state==='running';
   const pm=live&&P&&P.alive?Math.min(1,P.mv||0):0;let en=0;if(live)for(const t of tanks)if(!t.isP&&t.alive&&t.mv)en++;
@@ -2850,7 +2850,7 @@ function onKill(t){const c=KILLCTX,mine=!!(c&&c.owner===P&&NET.mode!=='guest');
   STATS.kills=(STATS.kills||0)+1;if(c.bank)STATS.bank=(STATS.bank||0)+1;if(c.mine)STATS.mine=(STATS.mine||0)+1;
   combo=clock-lastKill<1.5?combo+1:1;lastKill=clock;STATS.combo=Math.max(STATS.combo||0,combo);
   hitStop=Math.max(hitStop,combo>1?.14:.07);
-  if(combo>=2){pop(t.x,t.y-26,COMBO_TXT[combo]||'Rampage!','#ff5fa8',combo>=3?28:24,1.1);osc(520+combo*120,900+combo*160,.16,'square',.06)}
+  if(combo>=2){pop(t.x,t.y-26,COMBO_TXT[combo]||'Rampage!','#ff5fa8',combo>=3?28:24,1.1);ovPlay('combo',()=>osc(520+combo*120,900+combo*160,.16,'square',.06),.8)}
   else if(c.bank)pop(t.x,t.y-26,c.bank>1?'Double bank!':'Bank shot!','#8fe9f2',20,1);
   else if(c.mine)pop(t.x,t.y-26,'Boom!','#ffb35c',22,.9);
   saveStats();checkAch()}
@@ -2872,7 +2872,7 @@ const _compFor=compFor;compFor=function(m){const c=_compFor(m);if(!chal&&m>=10&&
 function freeSpot(away=150){const L=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(grid[r][c]!=='.')continue;const x=c*T+T/2,y=r*T+T/2;
   if(players().some(p=>p.alive&&Math.hypot(p.x-x,p.y-y)<away))continue;if(tanks.some(o=>o.alive&&Math.hypot(o.x-x,o.y-y)<T*1.4))continue;if(mines.some(m=>Math.hypot(m.x-x,m.y-y)<T))continue;L.push([x,y])}
   return L.length?L[Math.random()*L.length|0]:null}
-function bossHit(t){shake=Math.max(shake,10);buzz(25);play('wallhit',.8);osc(300,120,.18,'square',.07);pop(t.x,t.y-30,t.hp+' left',t.s.color,18,.8);
+function bossHit(t){shake=Math.max(shake,10);buzz(25);play('wallhit',.8);ovPlay('boss_hit',()=>osc(300,120,.18,'square',.07),.8);pop(t.x,t.y-30,t.hp+' left',t.s.color,18,.8);
   for(let k=0;k<16;k++){const a=Math.random()*6.28,s=80+Math.random()*180;parts.push({x:t.x,y:t.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.5,max:.5,r:3,c:k%2?'#ffffff':t.s.color,g:0,sq:1})}
   if(!t.summoned&&t.hp<=Math.ceil(t.hpMax/2)){t.summoned=1;t.mul=1.25;t.cdm=.85;pop(t.x,t.y-52,'Backup!','#ff5a5f',22,1.3);
     for(let i=0;i<2;i++){const sp=freeSpot();if(!sp)break;const e=mkTank(t.s.minion,sp[0],sp[1]);e.id=Math.max(...tanks.map(o=>o.id||0))+1;tanks.push(e);puff(sp[0],sp[1],16,e.s.color)}}}
@@ -4539,11 +4539,11 @@ function musOvApply(){for(const m of Object.keys(MUS_SRC0)){const k='music_'+m;M
 musOvApply();
 async function sndOvFetch(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/tk_sounds_get',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;const d=await r.json();
   if(!d||typeof d!=='object')return;const s=JSON.stringify(d);if(s===JSON.stringify(SND_OV))return;for(const k of Object.keys(SND_OV))delete SND_OV[k];Object.assign(SND_OV,d);try{localStorage.setItem('treads.sndov',s)}catch(e){}
-  musOvApply();if(MUS.el&&MUS.cur){const want=MUS_SRC[MUS.cur];if(want&&MUS.el.getAttribute('src')!==want)MUS.cur=null}sndOvApply()}catch(e){}}
+  musOvApply();if(dirge.buf&&!dirge.src){dirge.buf=null;dirge.loading=false;dirgeLoad()}if(MUS.el&&MUS.cur){const want=MUS_SRC[MUS.cur];if(want&&MUS.el.getAttribute('src')!==want)MUS.cur=null}sndOvApply()}catch(e){}}
 fetch('sfx/baked.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(b=>{SND_BAKED=b||{};sndOvApply()}).catch(()=>{});setTimeout(sndOvApply,1200);setTimeout(sndOvFetch,1500);setInterval(()=>{if(phase!=='play')sndOvFetch()},300000);
 // Admin preview: admin.html loads the game with ?board=1 and plays sounds through it
 if(/[?&]board=1/.test(location.search)){window.__board={play:(k)=>{sound=true;const a=A();a&&a.resume&&a.resume();
-  if(k==='spin_click')return ovPlay(k,()=>{});if(k==='tap')return sfx.tick();if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch}}
+  if(k==='spin_click')return ovPlay(k,()=>{});if(k==='tap')return sfx.tick();if(k==='combo')return ovPlay(k,()=>osc(760,1220,.16,'square',.06),.8);if(k==='boss_hit')return ovPlay(k,()=>osc(300,120,.18,'square',.07),.8);if(k==='death'){dirgeLoad();setTimeout(()=>dirgePlay(),dirge.buf?0:900);return}if(k==='tread'){const ob=SND_OVB.tread&&SND_OVB.tread.buf,c=custom.tread||(ob?{buf:ob}:null)||defBuf.tread;if(c&&c.buf){const a2=A(),s2=a2.createBufferSource(),g2=a2.createGain();s2.buffer=c.buf;g2.gain.value=.6*sndOvVol('tread');s2.connect(g2);g2.connect(master);s2.start();s2.stop(a2.currentTime+Math.min(2,c.buf.duration))}return}if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch,stop:()=>{try{dirgeStop(.2)}catch(e){}}}}
 
 // ---- No accidental zooming on phone browsers (iPhone ignores user-scalable=no) ----
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
