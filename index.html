@@ -4083,7 +4083,7 @@ const _renderShopB=renderShop;renderShop=function(){if(['bundles','style','garag
 /* =====================================================================
    GEARS 2: drag-and-drop gears of three sizes plus belts of different lengths
    ===================================================================== */
-const GR={S:.35,M:.65,L:1},GT={S:8,M:13,L:20},GCOL={S:'#ffd34d',M:'#22d3ee',L:'#c58bff'};
+const GR={S:.35,M:.65,L:1},GT={S:8,M:13,L:20},GCOL={S:'#b4bfc5',M:'#b4bfc5',L:'#b4bfc5'};
 const GX={};
 function gxRad(t){return GR[t]||0}
 function gxCollide(a,ta,b,tb){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);return gxRad(ta)+gxRad(tb)>d+.03}
@@ -4133,11 +4133,11 @@ function gxGeo(){const cv=$('fixcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.m
 function gxTray(g){const items=[];const keys=['S','M','L','b2','b3'].filter(k=>GX.parts[k]>0);const slot=Math.min(g.s*1.5,(g.w-16)/Math.max(1,keys.length));let x=(g.w-slot*keys.length)/2+slot/2;
   for(const k of keys){items.push({k,x,y:g.ty+g.s*.55,n:GX.left[k]-(GX.drag&&GX.drag.from==='tray'&&GX.drag.k===k?1:0)});x+=slot}return items}
 function gxPegXY(g,p){return [g.x0+p[0]*g.s,g.y0+p[1]*g.s]}
-function gxDrawBelt(c,g,a,b,on,ghost){const[ax,ay]=gxPegXY(g,a),[bx,by]=gxPegXY(g,b),r=g.s*.2;c.save();c.globalAlpha=ghost?.6:1;c.strokeStyle=on?'#ff8a3d':'#a0552a';c.lineWidth=g.s*.11;c.lineCap='round';
+function gxDrawBelt(c,g,a,b,on,ghost){const[ax,ay]=gxPegXY(g,a),[bx,by]=gxPegXY(g,b),r=g.s*.2;c.save();c.globalAlpha=ghost?.6:1;c.strokeStyle=GX.won?'#f4f8fa':on?'#22d3ee':'#2a7f8b';c.lineWidth=g.s*.11;c.lineCap='round';
   const ang=Math.atan2(by-ay,bx-ax),nx=-Math.sin(ang)*r,ny=Math.cos(ang)*r;c.beginPath();c.moveTo(ax+nx,ay+ny);c.lineTo(bx+nx,by+ny);c.moveTo(ax-nx,ay-ny);c.lineTo(bx-nx,by-ny);c.stroke();
   for(const[x,y]of[[ax,ay],[bx,by]]){c.fillStyle='#5d676d';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='#1b2226';c.lineWidth=2;c.stroke()}c.restore()}
-function gxDrawGear(c,x,y,t,s,rot,on,fixed){c.save();c.translate(x,y);gearShape(c,gxRad(t)*s*.98,GT[t],rot,fixed?(fixed==='m'?'#2fd067':'#ff5a5f'):(on?GCOL[t]:shadeHex(GCOL[t])),'#0b1519');c.restore()}
-function shadeHex(h){return h==='#ffd34d'?'#9a8436':h==='#22d3ee'?'#2a7f8b':'#7d5c9c'}
+function gxDrawGear(c,x,y,t,s,rot,on,fixed){c.save();c.translate(x,y);gearShape(c,gxRad(t)*s*.98,GT[t],rot,GX.won?'#f4f8fa':fixed?(fixed==='m'?'#f4f8fa':'#161b1e'):(on?GCOL[t]:shadeHex(GCOL[t])),GX.won||fixed!=='o'?'#0b1519':'#56626a');c.restore()}
+function shadeHex(h){return h==='#b4bfc5'?'#66727a':h==='#ffd34d'?'#9a8436':h==='#22d3ee'?'#2a7f8b':'#7d5c9c'}
 function gxDraw(now){const cv=$('fixcv'),g=gxGeo(),c=cv.getContext('2d'),s=g.s;c.setTransform(g.d,0,0,g.d,0,0);c.clearRect(0,0,g.w,g.h);
   c.fillStyle='#0f1f26';RR(c,4,4,g.w-8,g.h-8,14);c.fill();c.fillStyle='#0b171b';RR(c,8,g.ty-s*.2,g.w-16,s*1.5,10);c.fill();
   const P=gxPowered(),G=gxAllGears(),spin=GX.won?now/500:0;
@@ -4148,15 +4148,15 @@ function gxDraw(now){const cv=$('fixcv'),g=gxGeo(),c=cv.getContext('2d'),s=g.s;c
   // hover target
   const D=GX.drag;if(D&&D.tgt){const[px,py]=gxPegXY(g,D.tgt);c.strokeStyle=D.ok?'rgba(126,224,126,.9)':'rgba(255,90,95,.8)';c.lineWidth=2;c.setLineDash([4,4]);c.beginPath();c.arc(px,py,D.k[0]==='b'?s*.3:gxRad(D.k)*s,0,7);c.stroke();c.setLineDash([])}
   // tray
-  for(const it of gxTray(g)){const dim=it.n<=0;c.globalAlpha=dim?.3:1;if(it.k[0]==='b'){const L=+it.k[1],w=Math.min(s*1.2,s*.42*L);c.strokeStyle='#ff8a3d';c.lineWidth=s*.09;c.beginPath();c.moveTo(it.x-w/2,it.y-s*.13);c.lineTo(it.x+w/2,it.y-s*.13);c.moveTo(it.x-w/2,it.y+s*.13);c.lineTo(it.x+w/2,it.y+s*.13);c.stroke();
+  for(const it of gxTray(g)){const dim=it.n<=0;c.globalAlpha=dim?.3:1;if(it.k[0]==='b'){const L=+it.k[1],w=Math.min(s*1.2,s*.42*L);c.strokeStyle='#22d3ee';c.lineWidth=s*.09;c.beginPath();c.moveTo(it.x-w/2,it.y-s*.13);c.lineTo(it.x+w/2,it.y-s*.13);c.moveTo(it.x-w/2,it.y+s*.13);c.lineTo(it.x+w/2,it.y+s*.13);c.stroke();
       c.fillStyle='#eaf6f8';c.font=`700 ${s*.22}px Outfit,sans-serif`;c.textAlign='center';c.fillText(`belt ${L}`,it.x,it.y+s*.52)}
     else{c.save();c.translate(it.x,it.y-s*.08);gearShape(c,Math.min(s*.48,gxRad(it.k)*s*.62),GT[it.k],0,GCOL[it.k],'#0b1519');c.restore();c.fillStyle='#eaf6f8';c.font=`700 ${s*.22}px Outfit,sans-serif`;c.textAlign='center';c.fillText({S:'small',M:'medium',L:'large'}[it.k],it.x,it.y+s*.52)}
     c.globalAlpha=1;c.fillStyle=dim?'#5d676d':'#ff2d95';c.beginPath();c.arc(it.x+s*.42,it.y-s*.42,s*.17,0,7);c.fill();c.fillStyle='#fff';c.font=`800 ${s*.2}px Outfit,sans-serif`;c.fillText(it.n,it.x+s*.42,it.y-s*.35)}
   // dragged piece
-  if(D){if(D.k[0]==='b'){const L=+D.k[1];if(D.tgt&&D.belt)gxDrawBelt(c,g,D.belt.a,D.belt.b,false,true);else{const w=s*L;c.globalAlpha=.7;c.strokeStyle='#ff8a3d';c.lineWidth=s*.11;c.beginPath();c.moveTo(D.x,D.y-s*.2);c.lineTo(D.x+w,D.y-s*.2);c.moveTo(D.x,D.y+s*.2);c.lineTo(D.x+w,D.y+s*.2);c.stroke();c.globalAlpha=1}}
+  if(D){if(D.k[0]==='b'){const L=+D.k[1];if(D.tgt&&D.belt)gxDrawBelt(c,g,D.belt.a,D.belt.b,false,true);else{const w=s*L;c.globalAlpha=.7;c.strokeStyle='#22d3ee';c.lineWidth=s*.11;c.beginPath();c.moveTo(D.x,D.y-s*.2);c.lineTo(D.x+w,D.y-s*.2);c.moveTo(D.x,D.y+s*.2);c.lineTo(D.x+w,D.y+s*.2);c.stroke();c.globalAlpha=1}}
     else{c.globalAlpha=.85;gxDrawGear(c,D.x,D.y,D.k,s,0,true,'');c.globalAlpha=1}}
   if(!GX.won&&P.done)gxWin()}
-function gxWin(){GX.won=true;play('bounce');buzz([20,30,40]);$('fixMsg').textContent='It turns! ⚙️';setTimeout(()=>{FX.stage='done';FX.last='gear';PET.cond=100;petTick();savePet();play('win');buzz([30,40,60]);fixMsg()},1300)}
+function gxWin(){GX.won=true;sp('armor',1)||play('wallhit',1);play('win');buzz([30,40,60]);$('fixMsg').textContent='It turns! ⚙️';setTimeout(()=>{FX.stage='done';FX.last='gear';PET.cond=100;petTick();savePet();fixMsg()},1300)}
 function gxPick(g,x,y){for(const it of gxTray(g))if(it.n>0&&Math.abs(x-it.x)<g.s*.6&&Math.abs(y-it.y)<g.s*.65)return {from:'tray',k:it.k};
   for(const b of GX.belts){const[ax,ay]=gxPegXY(g,b.a),[bx,by]=gxPegXY(g,b.b);const t=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(y-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2||1))),d=Math.hypot(x-(ax+t*(bx-ax)),y-(ay+t*(by-ay)));
     const ng=[...GX.gears.keys()].some(k=>{const[px,py]=gxPegXY(g,k.split(',').map(Number));return Math.hypot(x-px,y-py)<g.s*.3});if(d<g.s*.16&&!ng)return {from:'belt',k:'b'+b.len,b}}
