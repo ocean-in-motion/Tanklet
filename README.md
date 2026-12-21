@@ -90,3 +90,7 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - **Players:** search by friend code or name to see mission, friends, join date, last played, and reports. Message them or make them a code.
 - **Codes, Ideas, Votes:** as before.
 - Needs `admin.sql` (tk_admin_stats, tk_admin_player) run once in Supabase.
+
+## Sounds
+Admin > Sounds lists every sound from `sfx/sounds.json`. When a new sound is added to the game, add it to that file too (key, kind, name, where).
+Sounds Ocean replaces in Admin are stored in the Supabase `sounds` bucket and the `tk_sounds` table; the game loads them at start.

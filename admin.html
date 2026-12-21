@@ -53,6 +53,8 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 .cnt{margin:4px 0 8px;font-size:12px;color:#8fb0b7;text-align:right}.msgbody{white-space:pre-wrap;display:block;margin:4px 0;font-weight:500!important;letter-spacing:0!important}.rep{margin-top:8px}.rep .row2{display:flex;gap:6px;margin-top:6px}
 .vpick li{cursor:pointer}.vpick li.on{outline:2px solid #22d3ee;border-radius:10px}.vpick li b{font-weight:600!important;letter-spacing:0!important}.vbar{height:8px;border-radius:4px;background:#16303a;margin:3px 0 6px;overflow:hidden}.vbar i{display:block;height:100%;background:#22d3ee}.vbar.w i{background:#ffd34d}
 .vrow{display:flex;justify-content:space-between;gap:8px;font-size:13px}.vrev{display:flex;gap:6px;margin-top:8px}.vrev input{flex:1;margin:0}
+.sgrp{margin:16px 0 6px;font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.srow2{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.srow2 .pl{grid-row:1/3;width:44px;height:44px;border-radius:50%;border:none;background:var(--pink);color:#fff;font-size:16px;cursor:pointer}.srow2 .pl.on{background:#22d3ee;color:#062a30}.srow2 b{font-size:15.5px}.srow2 small{color:var(--muted);font-size:12.5px;display:block}.srow2 .chg{color:#ffd34d}.sctl{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sctl label{margin:0;display:flex;align-items:center;gap:6px;flex:1 1 170px;font-size:13px}.sctl input[type=range]{flex:1;min-height:0;padding:0;accent-color:#ff2d95}.sctl .vv{min-width:40px;text-align:right;color:var(--ink);font-weight:700}.sctl .mini{flex:0 0 auto}.sctl .busy{opacity:.5;pointer-events:none}
+.atabs button{flex:1 0 66px!important;font-size:11.5px!important;letter-spacing:-.01em}
 </style>
 </head>
 <body><main>
@@ -67,7 +69,7 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 </section>
 
 <div id="tools" hidden>
-<nav class="atabs" id="atabs"><button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-t="msgs"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages <i id="inN" hidden></i></button><button data-t="players"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.6 5.5 5"/></svg>Players</button><button data-t="codes"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M12 11v4"/></svg>Codes</button><button data-t="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</button><button data-t="votes"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Votes</button></nav>
+<nav class="atabs" id="atabs"><button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-t="msgs"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages <i id="inN" hidden></i></button><button data-t="players"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.6 5.5 5"/></svg>Players</button><button data-t="codes"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M12 11v4"/></svg>Codes</button><button data-t="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</button><button data-t="votes"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Votes</button><button data-t="sounds"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sounds</button></nav>
 <section data-tab="home" id="homeSec">
   <div class="hrow"><h2>Today at a glance</h2><button class="mini" id="homeRef" type="button">Refresh</button></div>
   <div class="todo" id="todo"></div>
@@ -170,6 +172,12 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
   <p class="sub" style="margin:0 0 10px">Extra votes cost players 10 T Bucks each (up to 5). When you reveal, everyone sees the podium and the Loadout of the Month.</p>
   <ul class="hist" id="vList"></ul>
   <button class="btn alt" id="vRef">Refresh</button>
+</section>
+<section data-tab="sounds" hidden>
+  <div class="hrow"><h2>Sounds</h2><button class="mini" id="sndStop" type="button">Stop</button></div>
+  <p class="sub" style="margin:0 0 6px">Every sound in Tanklet. Tap ▶ to listen. <b>Replace</b> swaps in your own file (mp3, wav, m4a or ogg, up to 15 MB) and <b>Volume</b> makes it louder or quieter. Players get changes the next time they open the game.</p>
+  <p class="msg" id="sndMsg"></p>
+  <div id="sndList"></div>
 </section>
 </div>
 </main>
@@ -492,6 +500,38 @@ const _loadMsgsR=loadMsgs;loadMsgs=async function(){await _loadMsgsR();const R=$
   if(!R.children.length)R.innerHTML='<li>No reports. 🎉</li>';if(!$('inbox').children.length)$('inbox').innerHTML='<li>No messages yet.</li>'};
 document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='home')loadHome();if(t==='ideas')rpc('tk_admin_stats',{p_secret:KEY}).then(S=>LS2.set('seenIdeas',String(S.ideas))).catch(()=>{});if(t==='players')setTimeout(()=>$('pQ').focus(),50)}));
 (function(){const T=$('tools'),go=()=>{if(!T.hidden)document.querySelector('#atabs button[data-t="home"]').click()};new MutationObserver(go).observe(T,{attributes:true,attributeFilter:['hidden']});go()})();
+// ---- Sounds: list, listen, replace, volume ----
+{
+let SM=null,SOV={},sac=null,cur=null,board=null;const sbuf={};
+const sndAc=()=>{if(!sac)sac=new (window.AudioContext||window.webkitAudioContext)();if(sac.state!=='running')sac.resume();return sac};
+const fileUrl=s=>SOV[s.key]&&SOV[s.key].url?SOV[s.key].url:(s.kind==='file'||s.kind==='music')?'sfx/'+s.key+'.mp3':null;
+function stopAll(){if(cur){try{cur.src.stop()}catch(e){}cur.btn&&(cur.btn.classList.remove('on'),cur.btn.textContent='▶');cur=null}}
+function getBoard(){if(board)return board;board=document.createElement('iframe');board.src='index.html?board=1';board.setAttribute('aria-hidden','true');board.tabIndex=-1;board.style.cssText='position:fixed;width:2px;height:2px;left:-10px;top:-10px;opacity:0;border:0;pointer-events:none';document.body.appendChild(board);return board}
+async function listen(s,btn){if(cur&&cur.btn===btn){stopAll();return}stopAll();const v=SOV[s.key]?+SOV[s.key].vol:1,u=fileUrl(s);
+  if(u){btn.textContent='…';try{const a=sndAc();if(!sbuf[u])sbuf[u]=await a.decodeAudioData(await (await fetch(u)).arrayBuffer());const src=a.createBufferSource(),g=a.createGain();src.buffer=sbuf[u];g.gain.value=v*(s.kind==='music'?.6:1);src.connect(g).connect(a.destination);src.start();cur={src,btn};btn.classList.add('on');btn.textContent='■';src.onended=()=>{if(cur&&cur.src===src)stopAll()}}catch(e){btn.textContent='▶';smsg('Could not play that file.','bad')}return}
+  const f=getBoard();const go=()=>{try{f.contentWindow.__board.play(s.key)}catch(e){smsg('The game is still loading. Tap ▶ again in a second.','bad')}};if(f.contentWindow&&f.contentWindow.__board)go();else f.addEventListener('load',()=>setTimeout(go,1200),{once:true})}
+function smsg(t,c){const m=$('sndMsg');m.textContent=t;m.className='msg '+(c||'')}
+async function save(k,url,vol,name){await rpc('tk_admin_sound_set',{p_secret:KEY,p_key:k,p_url:url,p_vol:vol,p_name:name});if(url==null&&vol===1)delete SOV[k];else SOV[k]={url,vol,name,at:new Date().toISOString()};try{board&&board.contentWindow.__board.reload()}catch(e){}}
+async function replace(s,file,row){if(!file)return;if(file.size>15*1024*1024){smsg('That file is over 15 MB. Try a shorter or smaller one.','bad');return}
+  row.classList.add('busy');smsg('Uploading '+file.name+'…');try{const ext=(file.name.split('.').pop()||'mp3').toLowerCase();const path=await rpc('tk_admin_sound_ticket',{p_secret:KEY,p_key:s.key,p_ext:ext});
+    const c=await client();const {error}=await c.storage.from('sounds').upload(path,file,{contentType:file.type||'audio/mpeg',upsert:false});if(error)throw error;
+    const url=SB_URL+'/storage/v1/object/public/sounds/'+path;await save(s.key,url,SOV[s.key]?+SOV[s.key].vol:1,file.name);smsg('✓ '+s.name+' now uses '+file.name+'.','good');draw()}catch(e){smsg('Upload failed: '+(e.message||e),'bad')}row.classList.remove('busy')}
+function draw(){const L=$('sndList');L.innerHTML='';if(!SM)return;
+  for(const g of SM.groups){const h=document.createElement('p');h.className='sgrp';h.textContent=g.name;L.appendChild(h);
+    for(const s of g.sounds){const o=SOV[s.key],v=o?Math.round(+o.vol*100):100,row=document.createElement('div');row.className='srow2';
+      row.innerHTML=`<button class="pl" type="button" aria-label="Play">▶</button><b></b><small></small><div class="sctl"><label>Volume <input type="range" min="0" max="200" step="5"><span class="vv"></span></label><button class="mini rp" type="button">Replace</button><button class="mini rs" type="button" hidden>Use original</button><input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden></div>`;
+      row.querySelector('b').textContent=s.name;const sm=row.querySelector('small');sm.textContent=s.where;
+      if(o&&o.url){const c=document.createElement('small');c.className='chg';c.textContent='Your file: '+(o.name||'uploaded')+(o.at?' · '+new Date(o.at).toLocaleDateString():'');sm.after(c)}
+      const r=row.querySelector('input[type=range]'),vv=row.querySelector('.vv');r.value=v;vv.textContent=v+'%';r.setAttribute('aria-label',s.name+' volume');
+      let t=0;r.addEventListener('input',()=>{vv.textContent=r.value+'%';clearTimeout(t);t=setTimeout(async()=>{try{await save(s.key,o&&o.url||null,+r.value/100,o&&o.name||null);smsg('✓ '+s.name+' volume '+r.value+'%.','good');row.querySelector('.rs').hidden=!SOV[s.key]}catch(e){smsg('Could not save: '+(e.message||e),'bad')}},500)});
+      row.querySelector('.pl').addEventListener('click',e=>listen(s,e.currentTarget));
+      const fi=row.querySelector('input[type=file]');row.querySelector('.rp').addEventListener('click',()=>fi.click());fi.addEventListener('change',()=>replace(s,fi.files[0],row));
+      const rs=row.querySelector('.rs');rs.hidden=!o;rs.addEventListener('click',async()=>{if(rs.dataset.sure!=='1'){rs.dataset.sure='1';rs.textContent='Sure?';return}try{await save(s.key,null,1,null);smsg('✓ '+s.name+' is back to the original.','good');draw()}catch(e){smsg('Could not reset: '+(e.message||e),'bad')}});
+      L.appendChild(row)}}}
+async function loadSounds(){smsg('');try{const [m,o]=await Promise.all([fetch('sfx/sounds.json',{cache:'no-cache'}).then(r=>r.json()),rpc('tk_admin_sound_list',{p_secret:KEY})]);SM=m;SOV=o||{};draw()}catch(e){smsg('Could not load sounds: '+(e.message||e),'bad')}}
+$('sndStop').addEventListener('click',stopAll);
+document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='sounds')loadSounds();else stopAll()}));
+}
 }
 </script>
 </body>
