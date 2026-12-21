@@ -40,6 +40,11 @@
   "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/reel_stop/20261221-134743-cf335ddf0e.wav",
   "vol": 1.0
  },
+ "reel_tick": {
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/reel_tick/20261221-140642-31fc8acc00.mp3",
+  "vol": 1.0
+ },
  "shield": {
   "file": false,
   "src": null,
@@ -50,6 +55,21 @@
   "src": null,
   "vol": 1.1,
   "volonly": true
+ },
+ "spin_pair": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/spin_pair/20261221-140608-513901de5a.wav",
+  "vol": 1.0
+ },
+ "tap": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/tap/20261221-143053-c4f9c6c963.wav",
+  "vol": 0.75
+ },
+ "thud": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/thud/20261221-140023-3d53627617.mp3",
+  "vol": 1.1
  },
  "win": {
   "file": true,
