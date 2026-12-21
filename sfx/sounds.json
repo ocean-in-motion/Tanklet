@@ -40,7 +40,7 @@
       {"key": "coin", "kind": "file", "name": "Coin drop", "where": "T Buck dropped into the gas pump"},
       {"key": "gas", "kind": "file", "name": "Gas pump", "where": "Loops while the gas is pumping"},
       {"key": "reel_tick", "kind": "file", "name": "Lucky Spin spinning", "where": "Loops while the reels spin"},
-      {"key": "spin_click", "kind": "code", "name": "Lucky Spin clicks", "where": "Clicks as symbols pass while the reels spin"},
+      {"key": "spin_click", "kind": "code", "name": "Lucky Spin clicks", "where": "Clicks as symbols pass while the reels spin. Silent until you give it a sound"},
       {"key": "reel_stop", "kind": "file", "name": "Reel stop", "where": "Each reel stops"},
       {"key": "thud", "kind": "code", "name": "Thud", "where": "Report rows landing, nozzle docking, extra life, mini games"},
       {"key": "spin_pair", "kind": "code", "name": "Two of a kind", "where": "Lucky Spin two of a kind (+5 T Bucks). Uses the 1-up sound until you give it its own"},
