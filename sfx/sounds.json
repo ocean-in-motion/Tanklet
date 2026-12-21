@@ -358,10 +358,16 @@
           "where": "Loops while your jet is flying (quieter during Stealth)"
         },
         {
+          "key": "jet_gun",
+          "kind": "code",
+          "name": "Machine gun",
+          "where": "Each round when you tap or hold the battlefield (plays fast, keep it very short)"
+        },
+        {
           "key": "jet_missile",
           "kind": "code",
           "name": "AIM-120D missile",
-          "where": "You fire a heat-seeking missile"
+          "where": "You tap the Missiles button"
         },
         {
           "key": "jet_bomb",
