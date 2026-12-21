@@ -123,10 +123,11 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
 body.jetmode #pgrid .pt,body.jetmode #prow,body.jetmode #plabel{display:none!important}
-#jst{display:none}
+#jst,#jfl{display:none}
+body.jetmode #jfl{--js:max(var(--ps,64px),66px);display:grid;place-items:center;align-content:center;position:absolute;left:calc(50% - var(--R,80px)*1.12 - var(--js)/2);top:calc(50% - var(--js)/2);width:var(--js);height:var(--js);border-radius:50%;border:2px solid #6b4a1f;background:radial-gradient(circle at 35% 30%,#4a3720,#1a1209);color:#ffe08a;cursor:pointer;touch-action:none;box-shadow:0 5px 0 #071114;overflow:hidden;padding:0}
 body.jetmode #jst{--js:max(var(--ps,64px),66px);display:grid;place-items:center;align-content:center;gap:0;position:absolute;left:calc(50% - var(--js)/2);top:calc(50% - var(--R,80px) - var(--js)/2);width:var(--js);height:var(--js);border-radius:50%;border:2px solid #2a5260;background:radial-gradient(circle at 35% 30%,#2a4a55,#0c1a1f);color:#c4f7fd;cursor:pointer;touch-action:none;box-shadow:0 5px 0 #071114;overflow:hidden;padding:0}
-#jst small{font:800 10px Outfit,system-ui,sans-serif;letter-spacing:.02em;margin-top:-2px}
-#jst i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(4,12,15,.72) calc(var(--cdk,0)*360deg),transparent 0);pointer-events:none}
+#jfl small,#jst small{font:800 10px Outfit,system-ui,sans-serif;letter-spacing:.02em;margin-top:-2px}
+#jfl i,#jst i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(4,12,15,.72) calc(var(--cdk,0)*360deg),transparent 0);pointer-events:none}
 #jst.live{border-color:#c4f7fd;box-shadow:0 0 18px rgba(196,247,253,.6),0 5px 0 #071114}
 #jetov{z-index:32}.jetcard #jtJet{width:200px;height:100px;display:block;margin:0 auto 4px}
 .jthonor{margin:0 0 8px!important;color:#ffd34d!important;font-weight:800;letter-spacing:.04em}
@@ -1667,7 +1668,7 @@ function blinkPick(e){const free=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c+
 function blink(e){let to=e.blinkTo;e.blinkTo=null;if(to&&players().some(p=>p.alive&&Math.hypot(p.x-to[0],p.y-to[1])<90))to=null;if(!to)to=blinkPick(e);if(!to)return;const [x,y]=to;puff(e.x,e.y,14,e.s.color);e.x=x;e.y=y;puff(x,y,14,e.s.color);sp('teleport',.55)||play('drop',.6);e.wt=0}
 function updateEnemy(e,dt){
   const s=e.s;if(s.blink&&phase==='play'&&!(e.frozen>0)){if(e.blinkT==null)e.blinkT=3+Math.random()*2;e.blinkT-=dt;if(e.blinkT<=.9&&!e.blinkTo&&e.blinkT>0)e.blinkTo=blinkPick(e);if(e.blinkT<=0){blink(e);e.blinkT=4.5+Math.random()*2}}if(s.invis&&phase==='play'&&!radarOn())e.reveal=Math.max(0,e.reveal-dt);if(e.frozen>0){e.mv=0;return}e.cd-=dt;
-  let tgt=null,ref=null,bdd=1e9;if(decoy&&decoy.t>0)tgt=decoy;
+  let tgt=null,ref=null,bdd=1e9;if(decoy&&decoy.t>0)tgt=decoy;else if(typeof jetFlareTgt==='function'){const ft=jetFlareTgt(e);if(ft)tgt=ft}
   for(const p of players())if(p.alive){const d=dist(e,p);if(d<bdd){bdd=d;ref=p}}
   if(!tgt){let b2=1e9;for(const p of players())if(p.alive&&!pon('smoke',p)&&!(p.stealth>0)){const d=dist(e,p);if(d<b2){b2=d;tgt=p}}}
   if(s.speed>0){
@@ -4750,19 +4751,34 @@ function jetMove(t,inp,dt){const mx=inp.mx||0,my=inp.my||0,m=Math.hypot(mx,my);t
   if(t.x<B.x0){t.x=B.x0;t.body=Math.PI-t.body;hit=1}else if(t.x>B.x1){t.x=B.x1;t.body=Math.PI-t.body;hit=1}
   if(t.y<B.y0){t.y=B.y0;t.body=-t.body;hit=1}else if(t.y>B.y1){t.y=B.y1;t.body=-t.body;hit=1}
   if(hit&&t===P){play('bounce',.5);buzz(12)}
-  t.tur=t.aimA=t.body;t.mv=0;t.cd-=dt;t.bcd=Math.max(0,(t.bcd||0)-dt);t.stCd=Math.max(0,(t.stCd||0)-dt);t.stealth=Math.max(0,(t.stealth||0)-dt)}
+  t.tur=t.aimA=t.body;t.mv=0;t.cd-=dt;t.bcd=Math.max(0,(t.bcd||0)-dt);t.stCd=Math.max(0,(t.stCd||0)-dt);t.flCd=Math.max(0,(t.flCd||0)-dt);t.stealth=Math.max(0,(t.stealth||0)-dt)}
 // AIM-120D heat seekers: grey, home on the nearest enemy tank, fly over walls
 function jetMissile(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;
   if(t.cd>0||bullets.filter(b=>b.owner===t&&b.air).length>=JET_MIS_MAX){if(!quiet&&t===P)play('empty');return}
   t.cd=JET_MIS_CD;const a=t.body,x=t.x+Math.cos(a)*14,y=t.y+Math.sin(a)*14;
   bullets.push({x,y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,b:0,owner:t,age:0,trail:0,missile:1,air:1});
-  muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});if(!sp('missile',t===P?.6:.4))play('shot');if(t===P)buzz(10)}
+  muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)}
 // GBU-49 Paveway II: falls for a moment, glides forward, then a big blast on the ground
 function jetBomb(t){if(phase!=='play'||paused||!t.alive)return;if((t.bcd||0)>0){if(t===P)play('empty');return}
   t.bcd=JET_BOMB_CD;const b={x:t.x,y:t.y,vx:Math.cos(t.body)*JET_SPD*.45,vy:Math.sin(t.body)*JET_SPD*.45,t:.9,T:.9,owner:t};JB.push(b);
-  play('drop');if(t===P)buzz(15);emit({e:'gb',x:r1(b.x),y:r1(b.y),vx:r1(b.vx),vy:r1(b.vy)})}
+  ovPlay('jet_bomb',()=>play('drop'),t===P?1:.6);if(t===P)buzz(15);emit({e:'gb',x:r1(b.x),y:r1(b.y),vx:r1(b.vx),vy:r1(b.vy)})}
 function jetStealth(t){if(phase!=='play'||paused||!t.alive)return;if((t.stCd||0)>0){if(t===P)play('empty');return}
-  t.stealth=JET_ST_DUR;t.stCd=JET_ST_CD;if(!sp('smoke',t===P?.8:.5))osc(900,300,.3,'sine',.05);puff(t.x,t.y,10,'#8a969c');if(t===P)buzz(20)}
+  t.stealth=JET_ST_DUR;t.stCd=JET_ST_CD;ovPlay('jet_stealth',()=>{if(!sp('smoke',t===P?.8:.5))osc(900,300,.3,'sine',.05)},t===P?1:.6);puff(t.x,t.y,10,'#8a969c');if(t===P)buzz(20)}
+// Flares: a burst of hot decoys behind the jet. Enemies lock onto them, and enemy shots that reach a flare burn up.
+const JF=[],JET_FL_DUR=2,JET_FL_CD=7;
+function jetFlares(t){if(phase!=='play'||paused||!t.alive)return;if((t.flCd||0)>0){if(t===P)play('empty');return}t.flCd=JET_FL_CD;
+  jetFlareBurst(t.x,t.y,t.body,true);emit({e:'jfl',x:r1(t.x),y:r1(t.y),a:r2(t.body)});ovPlay('jet_flares',()=>{if(!sp('missile',t===P?.4:.3))osc(1600,500,.25,'sawtooth',.05)},t===P?1:.6);if(t===P)buzz([10,20,10])}
+function jetFlareBurst(x,y,h,real){for(let i=0;i<6;i++){const a=h+Math.PI+(i-2.5)*.38,sp=120+Math.random()*60;JF.push({x:x-Math.cos(h)*14,y:y-Math.sin(h)*14,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:JET_FL_DUR,T:JET_FL_DUR,real})}}
+function jetFlareTgt(e){let b=null,bd=1e9;for(const f of JF){if(!f.real||f.t<.2)continue;const d=Math.hypot(f.x-e.x,f.y-e.y);if(d<bd){bd=d;b=f}}if(!b)return null;
+  // only fool enemies while the jet is near its flares
+  if(!players().some(p=>p.alive&&p.jet&&Math.hypot(p.x-b.x,p.y-b.y)<260))return null;return {x:b.x,y:b.y,alive:1,flare:1}}
+function jetFlaresStep(dt){for(const f of JF){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=Math.pow(.18,dt);f.vy*=Math.pow(.18,dt);
+    if(Math.random()<dt*30)parts.push({x:f.x,y:f.y,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10,life:.5,max:.5,r:2.5,c:'#cfd6da',g:0,smoke:1});
+    if(f.real)for(const b of bullets)if(!b.dead&&!b.owner.isP&&Math.hypot(b.x-f.x,b.y-f.y)<18){b.dead=1;puff(b.x,b.y,8,'#ffe08a')}}
+  for(let i=JF.length-1;i>=0;i--)if(JF[i].t<=0)JF.splice(i,1)}
+function drawJetFlares(){for(const f of JF){const k=f.t/f.T,fl=.7+.3*Math.sin(clock*40+f.x);ctx.save();ctx.globalAlpha=Math.min(1,k*1.6);
+    const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,14);g.addColorStop(0,`rgba(255,250,220,${.95*fl})`);g.addColorStop(.35,'rgba(255,190,80,.6)');g.addColorStop(1,'rgba(255,120,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,14,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,2.6,0,7);ctx.fill();ctx.restore()}}
 function jetBombs(dt,real){for(const b of JB){b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.25,dt);b.vy*=Math.pow(.25,dt);
     if(b.t<=0){b.done=1;if(real)explode({x:b.x,y:b.y,owner:b.owner,fuse:0,age:9})}}
   for(let i=JB.length-1;i>=0;i--)if(JB[i].done)JB.splice(i,1)}
@@ -4779,6 +4795,22 @@ function drawJetAt(c,x,y,h,acc,alpha,sc=1){c.save();c.globalAlpha=alpha*.3;c.tra
   c.fillStyle=`rgba(255,${150+Math.random()*80|0},60,.9)`;c.beginPath();c.ellipse(-19.5,0,2.2+Math.random()*1.4,1.5,0,0,7);c.fill();c.restore()}
 function drawJet(t){const own=t===P,acc=own?'#ff2d95':'#22d3ee';const a=t.stealth>0?(own?.28:.18):1;
   drawJetAt(ctx,t.x,t.y,t.body,acc,a);if(t.stealth>0&&own){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#c4f7fd';ctx.setLineDash([3,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(t.x,t.y,20,0,7);ctx.stroke();ctx.restore()}}
+// jet engine sound: loops while flying; Admin can replace it (key jet_engine)
+const JEN={};
+function jetEngine(){const a=ac;if(!a||!master)return;const live=jetOn()&&sound&&!paused&&(phase==='play'||phase==='won')&&P&&P.alive&&a.state==='running';
+  const ob=SND_OVB.jet_engine&&SND_OVB.jet_engine.buf,vol=sndOvVol('jet_engine'),want=live&&vol>0?(ob?'file':'synth'):'';
+  if(JEN.mode!==want||(want==='file'&&JEN.buf!==ob)){if(JEN.nodes)for(const n of JEN.nodes)try{n.stop()}catch(e){}JEN.nodes=null;JEN.mode=want;JEN.buf=ob;if(!want)return;
+    const g=a.createGain();g.gain.value=0;g.connect(master);JEN.g=g;
+    if(want==='file'){const s=a.createBufferSource();s.buffer=ob;s.loop=true;s.connect(g);s.start();JEN.nodes=[s];JEN.base=.6}
+    else{const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;f.connect(g);const o1=a.createOscillator(),o2=a.createOscillator();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=58;o2.frequency.value=61.5;o1.connect(f);o2.connect(f);o1.start();o2.start();JEN.nodes=[o1,o2];JEN.base=.05}}
+  if(JEN.g){JEN.g.gain.setTargetAtTime(want?JEN.base*vol*(P.stealth>0?.35:1):0,a.currentTime,.15)}}
+if(window.__board){const _bp=window.__board.play;window.__board.play=function(k){sound=true;const a=A();a&&a.resume&&a.resume();
+  if(k==='jet_missile')return ovPlay(k,()=>{if(!sp('missile',.6))play('shot')});if(k==='jet_bomb')return ovPlay(k,()=>play('drop'));
+  if(k==='jet_stealth')return ovPlay(k,()=>{if(!sp('smoke',.8))osc(900,300,.3,'sine',.05)});if(k==='jet_flares')return ovPlay(k,()=>{if(!sp('missile',.4))osc(1600,500,.25,'sawtooth',.05)});
+  if(k==='jet_engine'){const ob=SND_OVB.jet_engine&&SND_OVB.jet_engine.buf,v=sndOvVol(k);if(!a||v<=0)return;const g=a.createGain();g.connect(master);
+    if(ob){const s2=a.createBufferSource();s2.buffer=ob;g.gain.value=.6*v;s2.connect(g);s2.start();s2.stop(a.currentTime+Math.min(2.5,ob.duration))}
+    else{const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;f.connect(g);g.gain.value=.05*v;for(const fr of[58,61.5]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start();o.stop(a.currentTime+2.5)}}return}
+  return _bp(k)}}
 let jetSmT=0;
 function jetSmoke(){const now=performance.now();if(now-jetSmT<35)return;jetSmT=now;if(phase==='intro')return;
   for(const t of players()){if(!t||!t.alive)continue;const tx=t.x-Math.cos(t.body)*19,ty=t.y-Math.sin(t.body)*19;
@@ -4792,36 +4824,39 @@ function drawJetBombs(){for(const b of JB){const k=Math.max(0,b.t/b.T);
 {const _up=updatePlayer;updatePlayer=function(t,inp,dt){if(t&&t.jet)return jetMove(t,inp,dt);return _up(t,inp,dt)}}
 {const _tf=tryFire;tryFire=function(quiet,t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetMissile(t,quiet);return _tf(quiet,t)}}
 {const _tb=tryBomb;tryBomb=function(t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetBomb(t);return _tb(t)}}
-{const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){if(NET.mode==='guest'){netAct({a:'u',id:'stealth'});return}if(t&&t.jet)jetStealth(t);return}return _u(t,id)}}
+{const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||id==='flares'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){const fid=id==='flares'?'flares':'stealth';if(NET.mode==='guest'){netAct({a:'u',id:fid});return}if(t&&t.jet){if(fid==='flares')jetFlares(t);else jetStealth(t)}return}return _u(t,id)}}
 {const _dt=drawTank;drawTank=function(t){if(t&&t.isP&&!t.decoyDraw&&(t.jet||JETG))return drawJet(t);return _dt(t)}}
 {const _lf=layoutFor;layoutFor=function(m){if(JET)return genMap(m*11+JET.seed*97);return _lf(m)}}
 {const _cf=compFor;compFor=function(m){if(!JET)return _cf(m);const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
 {const _uc=useCrate;useCrate=function(){if(JET)return false;return _uc()}}
 {const _lm=loadMission;loadMission=function(keep){_lm(keep);JB.length=0;if(!JET)return;const c={x:W/2,y:H/2};
-  for(const p of players()){p.jet=1;p.body=p.tur=p.aimA=ang(p,c);if(p.pw)p.pw.armor=false;p.stealth=0;p.stCd=0;p.bcd=0;p.cd=0}}}
+  for(const p of players()){p.jet=1;p.body=p.tur=p.aimA=ang(p,c);if(p.pw)p.pw.armor=false;p.stealth=0;p.stCd=0;p.flCd=0;p.bcd=0;p.cd=0}JF.length=0}}
 {const _sv=save;save=function(){if(JET)return;return _sv()}}
 {const _ow=onWin;onWin=function(post){if(JET){try{winStars=null}catch(e){}return}return _ow(post)}}
 {const _oc=onClear;onClear=function(){if(JET)return;return _oc()}}
 {const _go=gameOver;gameOver=function(){if(JET){jetOver();return}return _go()}}
-{const _st=step;step=function(dt){if(JET&&phase!=='intro'){for(const b of bullets)if(b.air){const B=jetBounds();if(b.age>3.2||b.x<B.x0-40||b.x>B.x1+40||b.y<B.y0-40||b.y>B.y1+40){if(!b.dead)puff(b.x,b.y,6,'#aab4b9');b.dead=1}}jetBombs(dt,true)}
+{const _st=step;step=function(dt){if(JET&&phase!=='intro'){for(const b of bullets)if(b.air){const B=jetBounds();if(b.age>3.2||b.x<B.x0-40||b.x>B.x1+40||b.y<B.y0-40||b.y>B.y1+40){if(!b.dead)puff(b.x,b.y,6,'#aab4b9');b.dead=1}}jetBombs(dt,true);jetFlaresStep(dt)}
   _st(dt);
   if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&dist(P,P2)<20){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw.t.shield=0}kill(j)}toast('Mid-air collision!')}}}
-{const _gs=guestStep;guestStep=function(dt){_gs(dt);if(JETG)jetBombs(dt,false)}}
-{const _ge=gEvent;gEvent=function(v){if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}return _ge(v)}}
-{const _dw=draw;draw=function(){jetUI();if(!jetOn())return _dw();jetSmoke();const s=JET_SC,ox=W*(1-s)/2,oy=H*(1-s)/2;
+{const _gs=guestStep;guestStep=function(dt){_gs(dt);if(JETG){jetBombs(dt,false);jetFlaresStep(dt)}}}
+{const _ge=gEvent;gEvent=function(v){if(v&&v.e==='jfl'){jetFlareBurst(v.x,v.y,v.a,false);return}if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}return _ge(v)}}
+{const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();const s=JET_SC,ox=W*(1-s)/2,oy=H*(1-s)/2;
   ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2230');g.addColorStop(1,'#071820');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(143,233,242,.32)';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.strokeRect(10,10,W-20,H-20);ctx.setLineDash([]);
   ctx.fillStyle='rgba(143,233,242,.45)';ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('AIRSPACE',16,H-16);
-  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetBombs();ctx.restore()}}
+  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetFlares();drawJetBombs();ctx.restore()}}
 {const _h=hud;hud=function(f){_h(f);if(jetOn()){const L=$('hmL');if(L&&L.firstChild)L.firstChild.textContent='Apex ';$('hm').textContent=Math.max(1,mission-99)}}}
 // --- controls: power ring becomes a single Stealth button; Bomb drops the GBU ---
 (function(){const G=$('pgrid');if(!G)return;const b=document.createElement('button');b.id='jst';b.type='button';b.setAttribute('aria-label','Stealth');
   b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c4f7fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 8.5 4.2 9.5 7-.4 1.1-1.2 2.5-2.4 3.8M6.6 6.6C4.6 8 3.1 10 2.5 12c1 2.8 4.5 7 9.5 7 1.8 0 3.4-.5 4.8-1.3"/></svg><small>Stealth</small><i></i>';
-  G.appendChild(b);press(b,()=>usePower(P,'stealth'))})();
+  G.appendChild(b);press(b,()=>usePower(P,'stealth'));
+  const f=document.createElement('button');f.id='jfl';f.type='button';f.setAttribute('aria-label','Flares');
+  f.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-linecap="round"><path d="M12 13l-6 7M12 13l-2 8M12 13l2 8M12 13l6 7" stroke="#ffb35c" stroke-width="1.8"/><circle cx="6" cy="20" r="1.6" fill="#ffe08a"/><circle cx="10" cy="21" r="1.6" fill="#ffe08a"/><circle cx="14" cy="21" r="1.6" fill="#ffe08a"/><circle cx="18" cy="20" r="1.6" fill="#ffe08a"/><path d="M12 3l2 6-2 3-2-3z" fill="#c4d0d6"/></svg><small>Flares</small><i></i>';
+  G.appendChild(f);press(f,()=>usePower(P,'flares'))})();
 let jetUIon=null;
 const TIP0=$('tipT')?$('tipT').textContent:'';
 function jetUI(){const on=jetOn();if(on!==jetUIon){jetUIon=on;document.body.classList.toggle('jetmode',on);const tp=$('tipT');if(tp)tp.textContent=on?'Tap the arena to fire heat-seekers · steer with the stick':TIP0}
-  if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0))}
+  if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0));const f=$('jfl');if(f)f.style.setProperty('--cdk',((P.flCd||0)/JET_FL_CD).toFixed(3))}
 // --- run flow: start, next / replay menu like the endless levels, game over, leave ---
 function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Apex Lightning');return}if(chal)chalQuit();
   if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest}};JET.seed=1+(Math.random()*1e6|0);
@@ -4845,7 +4880,7 @@ function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show')
 (function(){const o=document.createElement('div');o.className='ov';o.id='jetov';
   o.innerHTML=`<div class="card jetcard"><button class="xbtn" type="button" aria-label="Close" id="jtX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <canvas id="jtJet" width="240" height="120" aria-hidden="true"></canvas><h2 id="jtH">Apex Lightning</h2><p class="jthonor">In honor of Alexander</p><p class="note" id="jtSub"></p>
-    <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap the battlefield</b> to fire AIM-120D heat-seeking missiles.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li>In co-op, don't fly into your partner!</li></ul>
+    <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap the battlefield</b> to fire AIM-120D heat-seeking missiles.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li><b>Flares</b> pop hot decoys behind you. Tanks lock onto them, and their shots burn up in them.</li><li>In co-op, don't fly into your partner!</li></ul>
     <button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
   document.body.appendChild(o);
   const pv=()=>{const c=$('jtJet'),x=c.getContext('2d');x.clearRect(0,0,240,120);x.save();drawJetAt(x,120,58,-Math.PI/2+.0,'#ff2d95',1,2.6);x.restore()};

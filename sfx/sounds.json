@@ -1,71 +1,387 @@
 {
   "note": "Every sound in Tanklet. Admin > Sounds reads this list. When a sound is added to the game, add it here too.",
   "groups": [
-    {"name": "Music", "sounds": [
-      {"key": "music_menu", "kind": "music", "name": "Menu music", "where": "Home screen and menus"},
-      {"key": "music_battle", "kind": "music", "name": "Battle music", "where": "During missions 1 to 99"},
-      {"key": "music_boss", "kind": "music", "name": "Boss music", "where": "Boss missions"}
-    ]},
-    {"name": "Menus", "sounds": [
-      {"key": "tap", "kind": "code", "name": "Menu tap", "where": "The short beep for menu buttons, picking things and mini game taps (about 50 places)"}
-    ]},
-    {"name": "Missions", "sounds": [
-      {"key": "jingle", "kind": "file", "name": "Mission start", "where": "Plays as each mission begins"},
-      {"key": "win", "kind": "code", "name": "Mission cleared", "where": "Last enemy tank destroyed"},
-      {"key": "death", "kind": "code", "name": "Game over song", "where": "Plays when your tank is destroyed"},
-      {"key": "oneup", "kind": "file", "name": "1-up", "where": "You earn an extra life"},
-      {"key": "star", "kind": "file", "name": "Star earned", "where": "Each star on the mission report"},
-      {"key": "trophy", "kind": "file", "name": "Trophy", "where": "You unlock a trophy"}
-    ]},
-    {"name": "Battle", "sounds": [
-      {"key": "shot", "kind": "code", "name": "Your shot", "where": "You fire (standard sound)"},
-      {"key": "eshot", "kind": "code", "name": "Enemy shot", "where": "An enemy fires"},
-      {"key": "bounce", "kind": "code", "name": "Ricochet", "where": "A shell bounces off a wall"},
-      {"key": "wallhit", "kind": "code", "name": "Shell hits wall", "where": "A shell's last bounce"},
-      {"key": "fizz", "kind": "code", "name": "Shells collide", "where": "Two shells hit each other"},
-      {"key": "boom", "kind": "code", "name": "Tank destroyed", "where": "Any tank blows up"},
-      {"key": "drop", "kind": "code", "name": "Drop bomb", "where": "A bomb is placed"},
-      {"key": "beep", "kind": "file", "name": "Bomb beeping", "where": "A bomb about to go off"},
-      {"key": "mine", "kind": "code", "name": "Bomb explosion", "where": "A bomb goes off"},
-      {"key": "tread", "kind": "code", "name": "Tank treads", "where": "Loops while your tank is moving"},
-      {"key": "combo", "kind": "code", "name": "Combo", "where": "Double, triple and bigger kills in a row"},
-      {"key": "boss_hit", "kind": "code", "name": "Boss hit", "where": "Hitting a boss tank (plays with the shell-hits-wall sound)"},
-      {"key": "empty", "kind": "code", "name": "Out of shots", "where": "You tap fire with no shells left"},
-      {"key": "armor", "kind": "file", "name": "Armor hit", "where": "A shell hits an armored tank"},
-      {"key": "teleport", "kind": "file", "name": "Teleport", "where": "Teleporting tanks and the Decoy power"}
-    ]},
-    {"name": "Power-ups", "sounds": [
-      {"key": "shield", "kind": "file", "name": "Shield", "where": "Shield power"},
-      {"key": "missile", "kind": "file", "name": "Missile launch", "where": "Missile power"},
-      {"key": "missile_hit", "kind": "file", "name": "Missile hit", "where": "A missile explodes"},
-      {"key": "smoke", "kind": "file", "name": "Smoke screen", "where": "Smoke power"},
-      {"key": "radar", "kind": "file", "name": "Radar", "where": "Radar power"},
-      {"key": "freeze", "kind": "file", "name": "Freeze blast", "where": "Freeze power"}
-    ]},
-    {"name": "Garage and shop", "sounds": [
-      {"key": "upgrade", "kind": "file", "name": "Upgrade", "where": "Buying a Garage upgrade"},
-      {"key": "coin", "kind": "file", "name": "Coin drop", "where": "T Buck dropped into the gas pump"},
-      {"key": "gas", "kind": "file", "name": "Gas pump", "where": "Loops while the gas is pumping"},
-      {"key": "reel_tick", "kind": "file", "name": "Lucky Spin spinning", "where": "Loops while the reels spin"},
-      {"key": "spin_click", "kind": "code", "name": "Lucky Spin clicks", "where": "Clicks as symbols pass while the reels spin. Silent until you give it a sound"},
-      {"key": "reel_stop", "kind": "file", "name": "Reel stop", "where": "Each reel stops"},
-      {"key": "thud", "kind": "code", "name": "Thud", "where": "Report rows landing, nozzle docking, extra life, mini games"},
-      {"key": "spin_pair", "kind": "code", "name": "Two of a kind", "where": "Lucky Spin two of a kind (+5 T Bucks). Uses the 1-up sound until you give it its own"},
-      {"key": "jackpot", "kind": "file", "name": "Jackpot", "where": "Winning a Lucky Spin prize"}
-    ]},
-    {"name": "Shot sound packs", "sounds": [
-      {"key": "quack", "kind": "pack", "name": "Quack", "where": "Rubber Ducky shot sound"},
-      {"key": "psk", "kind": "pack", "name": "Psk", "where": "Roscoe shot sound"},
-      {"key": "pop", "kind": "pack", "name": "Pop", "where": "Bubblegum shot sound"},
-      {"key": "pop1", "kind": "pack", "name": "Pop (mint)", "where": "Peppermint shot sound"},
-      {"key": "pop2", "kind": "pack", "name": "Pop 2", "where": "Bubble Bath shot sound"},
-      {"key": "ching", "kind": "pack", "name": "Ching", "where": "Gold shot sound"},
-      {"key": "sparkle", "kind": "pack", "name": "Sparkle", "where": "Galaxy shot sound"},
-      {"key": "crunch", "kind": "pack", "name": "Crunch", "where": "Bush shot sound"},
-      {"key": "sword", "kind": "pack", "name": "Sword", "where": "Knight shot sound"},
-      {"key": "whoosh", "kind": "pack", "name": "Whoosh", "where": "Dragon shot sound"},
-      {"key": "pewpew", "kind": "pack", "name": "Pew pew", "where": "Robot shot sound"},
-      {"key": "snowball", "kind": "pack", "name": "Snowball", "where": "Frost Season shot sound"}
-    ]}
+    {
+      "name": "Music",
+      "sounds": [
+        {
+          "key": "music_menu",
+          "kind": "music",
+          "name": "Menu music",
+          "where": "Home screen and menus"
+        },
+        {
+          "key": "music_battle",
+          "kind": "music",
+          "name": "Battle music",
+          "where": "During missions 1 to 99"
+        },
+        {
+          "key": "music_boss",
+          "kind": "music",
+          "name": "Boss music",
+          "where": "Boss missions"
+        }
+      ]
+    },
+    {
+      "name": "Menus",
+      "sounds": [
+        {
+          "key": "tap",
+          "kind": "code",
+          "name": "Menu tap",
+          "where": "The short beep for menu buttons, picking things and mini game taps (about 50 places)"
+        }
+      ]
+    },
+    {
+      "name": "Missions",
+      "sounds": [
+        {
+          "key": "jingle",
+          "kind": "file",
+          "name": "Mission start",
+          "where": "Plays as each mission begins"
+        },
+        {
+          "key": "win",
+          "kind": "code",
+          "name": "Mission cleared",
+          "where": "Last enemy tank destroyed"
+        },
+        {
+          "key": "death",
+          "kind": "code",
+          "name": "Game over song",
+          "where": "Plays when your tank is destroyed"
+        },
+        {
+          "key": "oneup",
+          "kind": "file",
+          "name": "1-up",
+          "where": "You earn an extra life"
+        },
+        {
+          "key": "star",
+          "kind": "file",
+          "name": "Star earned",
+          "where": "Each star on the mission report"
+        },
+        {
+          "key": "trophy",
+          "kind": "file",
+          "name": "Trophy",
+          "where": "You unlock a trophy"
+        }
+      ]
+    },
+    {
+      "name": "Battle",
+      "sounds": [
+        {
+          "key": "shot",
+          "kind": "code",
+          "name": "Your shot",
+          "where": "You fire (standard sound)"
+        },
+        {
+          "key": "eshot",
+          "kind": "code",
+          "name": "Enemy shot",
+          "where": "An enemy fires"
+        },
+        {
+          "key": "bounce",
+          "kind": "code",
+          "name": "Ricochet",
+          "where": "A shell bounces off a wall"
+        },
+        {
+          "key": "wallhit",
+          "kind": "code",
+          "name": "Shell hits wall",
+          "where": "A shell's last bounce"
+        },
+        {
+          "key": "fizz",
+          "kind": "code",
+          "name": "Shells collide",
+          "where": "Two shells hit each other"
+        },
+        {
+          "key": "boom",
+          "kind": "code",
+          "name": "Tank destroyed",
+          "where": "Any tank blows up"
+        },
+        {
+          "key": "drop",
+          "kind": "code",
+          "name": "Drop bomb",
+          "where": "A bomb is placed"
+        },
+        {
+          "key": "beep",
+          "kind": "file",
+          "name": "Bomb beeping",
+          "where": "A bomb about to go off"
+        },
+        {
+          "key": "mine",
+          "kind": "code",
+          "name": "Bomb explosion",
+          "where": "A bomb goes off"
+        },
+        {
+          "key": "tread",
+          "kind": "code",
+          "name": "Tank treads",
+          "where": "Loops while your tank is moving"
+        },
+        {
+          "key": "combo",
+          "kind": "code",
+          "name": "Combo",
+          "where": "Double, triple and bigger kills in a row"
+        },
+        {
+          "key": "boss_hit",
+          "kind": "code",
+          "name": "Boss hit",
+          "where": "Hitting a boss tank (plays with the shell-hits-wall sound)"
+        },
+        {
+          "key": "empty",
+          "kind": "code",
+          "name": "Out of shots",
+          "where": "You tap fire with no shells left"
+        },
+        {
+          "key": "armor",
+          "kind": "file",
+          "name": "Armor hit",
+          "where": "A shell hits an armored tank"
+        },
+        {
+          "key": "teleport",
+          "kind": "file",
+          "name": "Teleport",
+          "where": "Teleporting tanks and the Decoy power"
+        }
+      ]
+    },
+    {
+      "name": "Power-ups",
+      "sounds": [
+        {
+          "key": "shield",
+          "kind": "file",
+          "name": "Shield",
+          "where": "Shield power"
+        },
+        {
+          "key": "missile",
+          "kind": "file",
+          "name": "Missile launch",
+          "where": "Missile power"
+        },
+        {
+          "key": "missile_hit",
+          "kind": "file",
+          "name": "Missile hit",
+          "where": "A missile explodes"
+        },
+        {
+          "key": "smoke",
+          "kind": "file",
+          "name": "Smoke screen",
+          "where": "Smoke power"
+        },
+        {
+          "key": "radar",
+          "kind": "file",
+          "name": "Radar",
+          "where": "Radar power"
+        },
+        {
+          "key": "freeze",
+          "kind": "file",
+          "name": "Freeze blast",
+          "where": "Freeze power"
+        }
+      ]
+    },
+    {
+      "name": "Garage and shop",
+      "sounds": [
+        {
+          "key": "upgrade",
+          "kind": "file",
+          "name": "Upgrade",
+          "where": "Buying a Garage upgrade"
+        },
+        {
+          "key": "coin",
+          "kind": "file",
+          "name": "Coin drop",
+          "where": "T Buck dropped into the gas pump"
+        },
+        {
+          "key": "gas",
+          "kind": "file",
+          "name": "Gas pump",
+          "where": "Loops while the gas is pumping"
+        },
+        {
+          "key": "reel_tick",
+          "kind": "file",
+          "name": "Lucky Spin spinning",
+          "where": "Loops while the reels spin"
+        },
+        {
+          "key": "spin_click",
+          "kind": "code",
+          "name": "Lucky Spin clicks",
+          "where": "Clicks as symbols pass while the reels spin. Silent until you give it a sound"
+        },
+        {
+          "key": "reel_stop",
+          "kind": "file",
+          "name": "Reel stop",
+          "where": "Each reel stops"
+        },
+        {
+          "key": "thud",
+          "kind": "code",
+          "name": "Thud",
+          "where": "Report rows landing, nozzle docking, extra life, mini games"
+        },
+        {
+          "key": "spin_pair",
+          "kind": "code",
+          "name": "Two of a kind",
+          "where": "Lucky Spin two of a kind (+5 T Bucks). Uses the 1-up sound until you give it its own"
+        },
+        {
+          "key": "jackpot",
+          "kind": "file",
+          "name": "Jackpot",
+          "where": "Winning a Lucky Spin prize"
+        }
+      ]
+    },
+    {
+      "name": "Shot sound packs",
+      "sounds": [
+        {
+          "key": "quack",
+          "kind": "pack",
+          "name": "Quack",
+          "where": "Rubber Ducky shot sound"
+        },
+        {
+          "key": "psk",
+          "kind": "pack",
+          "name": "Psk",
+          "where": "Roscoe shot sound"
+        },
+        {
+          "key": "pop",
+          "kind": "pack",
+          "name": "Pop",
+          "where": "Bubblegum shot sound"
+        },
+        {
+          "key": "pop1",
+          "kind": "pack",
+          "name": "Pop (mint)",
+          "where": "Peppermint shot sound"
+        },
+        {
+          "key": "pop2",
+          "kind": "pack",
+          "name": "Pop 2",
+          "where": "Bubble Bath shot sound"
+        },
+        {
+          "key": "ching",
+          "kind": "pack",
+          "name": "Ching",
+          "where": "Gold shot sound"
+        },
+        {
+          "key": "sparkle",
+          "kind": "pack",
+          "name": "Sparkle",
+          "where": "Galaxy shot sound"
+        },
+        {
+          "key": "crunch",
+          "kind": "pack",
+          "name": "Crunch",
+          "where": "Bush shot sound"
+        },
+        {
+          "key": "sword",
+          "kind": "pack",
+          "name": "Sword",
+          "where": "Knight shot sound"
+        },
+        {
+          "key": "whoosh",
+          "kind": "pack",
+          "name": "Whoosh",
+          "where": "Dragon shot sound"
+        },
+        {
+          "key": "pewpew",
+          "kind": "pack",
+          "name": "Pew pew",
+          "where": "Robot shot sound"
+        },
+        {
+          "key": "snowball",
+          "kind": "pack",
+          "name": "Snowball",
+          "where": "Frost Season shot sound"
+        }
+      ]
+    },
+    {
+      "name": "Apex Lightning (jet mini game)",
+      "sounds": [
+        {
+          "key": "jet_engine",
+          "kind": "code",
+          "name": "Jet engine",
+          "where": "Loops while your jet is flying (quieter during Stealth)"
+        },
+        {
+          "key": "jet_missile",
+          "kind": "code",
+          "name": "AIM-120D missile",
+          "where": "You fire a heat-seeking missile"
+        },
+        {
+          "key": "jet_bomb",
+          "kind": "code",
+          "name": "GBU-49 bomb drop",
+          "where": "You tap Bomb (the blast uses the Mine explosion sound)"
+        },
+        {
+          "key": "jet_stealth",
+          "kind": "code",
+          "name": "Stealth on",
+          "where": "You tap Stealth"
+        },
+        {
+          "key": "jet_flares",
+          "kind": "code",
+          "name": "Flares",
+          "where": "You tap Flares"
+        }
+      ]
+    }
   ]
 }
