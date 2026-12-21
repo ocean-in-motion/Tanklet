@@ -418,7 +418,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 <div class="ov" id="nextov"><div class="card">
   <h2 id="nxT">Mission cleared!</h2>
   <p class="nxnet" id="nxNet" hidden></p>
-  <div id="nxBtns"><button class="cta" id="nxGo">▶ Next mission</button><button class="cta alt" id="nxMap">Mission map</button></div>
+  <div id="nxBtns"><button class="cta" id="nxGo">▶ Next mission</button><button class="cta alt" id="nxRe">↺ Replay</button><button class="cta alt" id="nxMap">Mission map</button></div>
   <p class="note" id="nxWait" hidden></p>
 </div></div>
 <div class="ov" id="lifeov" role="button" aria-label="Extra life earned. Tap to continue"><div class="rays"></div><div class="lw">
@@ -1829,7 +1829,7 @@ let crtP=null,crtV=null,crtWH='';function crt(){if(!settings.crt)return;try{if(!
   if(crtWH!==W+'x'+H){crtWH=W+'x'+H;crtV=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.58);crtV.addColorStop(0,'rgba(0,0,0,0)');crtV.addColorStop(1,'rgba(0,0,0,.26)')}
   ctx.save();ctx.fillStyle=crtP;ctx.fillRect(0,0,W,H);ctx.fillStyle=crtV;ctx.fillRect(0,0,W,H);ctx.restore()}catch(e){}}
 function advance(){if(typeof onClear==='function')onClear();mission++;best=Math.max(best,mission);save();
-  if(mission>=100||tut||/[?&]play=1/.test(location.search)||NET.mode==='guest'){loadMission();return}
+  if(tut||/[?&]play=1/.test(location.search)||NET.mode==='guest'){loadMission();return}
   nextChoice()}
 // after a win: next mission or back to the map (solo and co-op host); the co-op partner waits for the host's pick
 let nxTimer=0;
@@ -1837,9 +1837,10 @@ function nxStatus(){const el=$('nxNet');if(!$('nextov').classList.contains('show
   if(!NET.mode){el.hidden=true;return}el.hidden=false;const ok=NET.peer&&performance.now()-(NET.last||0)<4000;
   el.className='nxnet '+(ok?'on':'off');el.innerHTML=`<i></i>${ok?(NET.mode==='host'?'Your partner is connected':'Connected to your partner'):'Your partner looks disconnected…'}`}
 function nxOpen(){$('nextov').classList.add('show');nxStatus();if(!nxTimer)nxTimer=setInterval(nxStatus,500)}
-function nextChoice(){paused=true;$('nxT').textContent=`Mission ${mission} cleared!`;$('nxGo').textContent=`▶ Next mission (${mission+1})`;
+function nextChoice(){paused=true;const end=mission>100;$('nxT').textContent=end?`Endless ${mission} cleared!`:`Mission ${mission} cleared!`;$('nxGo').textContent=end?`▶ Next level (${mission+1})`:`▶ Next mission (${mission+1})`;$('nxRe').textContent=end?'↺ Replay this level':'↺ Replay for more stars';$('nxMap').hidden=end;
   $('nxWait').hidden=true;$('nxBtns').hidden=false;nxOpen();if(NET.mode==='host')netFlush({e:'nx',m:mission})}
 $('nxGo').addEventListener('click',()=>{A();$('nextov').classList.remove('show');loadMission();paused=false;last=performance.now()});
+$('nxRe').addEventListener('click',()=>{A();$('nextov').classList.remove('show');mission=Math.max(0,mission-1);loadMission();paused=false;last=performance.now()});
 $('nxMap').addEventListener('click',()=>{A();$('nextov').classList.remove('show');if(NET.mode==='host')netFlush({e:'nxm'});showMap(true)});
 const maxSel=()=>owns('test:missions')?100:Math.min(100,best+1);
 function selUpdate(){selM=Math.max(1,Math.min(maxSel(),selM));$('msv').textContent=selM;$('ovB').textContent=`Play mission ${selM}`;$('mm').disabled=selM<=1;$('mp').disabled=selM>=maxSel();$('lockNote').textContent=unlocked?'All 100 missions unlocked':`Beat mission ${Math.min(100,best+1)} to unlock the next one`}
