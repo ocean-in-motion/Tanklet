@@ -6,6 +6,9 @@
       {"key": "music_battle", "kind": "music", "name": "Battle music", "where": "During missions 1 to 99"},
       {"key": "music_boss", "kind": "music", "name": "Boss music", "where": "Boss missions"}
     ]},
+    {"name": "Menus", "sounds": [
+      {"key": "tap", "kind": "code", "name": "Menu tap", "where": "The short beep for menu buttons, picking things and mini game taps (about 50 places)"}
+    ]},
     {"name": "Missions", "sounds": [
       {"key": "jingle", "kind": "file", "name": "Mission start", "where": "Plays as each mission begins"},
       {"key": "win", "kind": "code", "name": "Mission cleared", "where": "Last enemy tank destroyed"},

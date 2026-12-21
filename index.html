@@ -4543,7 +4543,7 @@ async function sndOvFetch(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/tk_soun
 fetch('sfx/baked.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(b=>{SND_BAKED=b||{};sndOvApply()}).catch(()=>{});setTimeout(sndOvApply,1200);setTimeout(sndOvFetch,1500);setInterval(()=>{if(phase!=='play')sndOvFetch()},300000);
 // Admin preview: admin.html loads the game with ?board=1 and plays sounds through it
 if(/[?&]board=1/.test(location.search)){window.__board={play:(k)=>{sound=true;const a=A();a&&a.resume&&a.resume();
-  if(k==='spin_click')return ovPlay(k,()=>{});if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch}}
+  if(k==='spin_click')return ovPlay(k,()=>{});if(k==='tap')return sfx.tick();if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch}}
 
 // ---- No accidental zooming on phone browsers (iPhone ignores user-scalable=no) ----
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -4626,6 +4626,9 @@ const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV
 
 // a sound with its own Admin entry that falls back to a shared sound until Ocean gives it its own file
 function ovPlay(k,fallback,vm=1){try{const b=SND_OVB[k];if(sound&&b&&b.buf){const a=A();if(!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b.buf;g.gain.value=vm*sndOvVol(k);s.connect(g);g.connect(master);s.start();s.stop(a.currentTime+Math.min(b.buf.duration,4));return}}catch(e){}if(sndOvVol(k)>0)fallback()}
+
+// the short menu/mini-game blip gets its own Admin entry ("Menu tap")
+{const _tickOv=sfx.tick;sfx.tick=()=>ovPlay('tap',_tickOv,.7)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
