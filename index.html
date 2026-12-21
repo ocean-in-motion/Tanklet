@@ -3514,7 +3514,7 @@ function gearLinked(){const {C,R,cells,start,end}=FX.g,on=new Map();on.set(start
   return {on,done:on.has(end+'')}}
 function openFix(){FX.stage='wire';newWire();newGears();$('fixov').classList.add('show');fixMsg();if(!FX.raf)FX.raf=requestAnimationFrame(fixDraw)}
 function fixMsg(){$('fixT').textContent=FX.stage==='wire'?'Step 1: Wires':FX.stage==='gear'?'Step 2: Gears':'All fixed!';
-  $('fixMsg').textContent=FX.stage==='wire'?'Tap the wire pieces to turn them. Connect the battery to the motor.':FX.stage==='gear'?`Tap the empty spots to drop in gears (${FX.g.left} left). Link the green motor to the red gear.`:'Your tank is running like new!';
+  $('fixMsg').textContent=FX.stage==='wire'?'Tap the wire pieces to turn them. Connect the battery to the motor.':FX.stage==='gear'?`Tap the empty spots to drop in gears (${FX.g.left} left). Link the white motor to the black gear.`:'Your tank is running like new!';
   $('fixNew').hidden=FX.stage==='done';$('fixDone').textContent=FX.stage==='done'?'Done':'Close'}
 function fixGeo(){const cv=$('fixcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
   const G=FX.stage==='gear'?FX.g:FX.w,C=G.C,R=G.R,pad=FX.stage==='wire'?1.3:0,s=Math.floor(Math.min((w-8)/(C+pad*2),(h-8)/R));return {w,h,d,s,x0:Math.round((w-s*C)/2),y0:Math.round((h-s*R)/2)}}
@@ -4168,7 +4168,7 @@ function gxNearPeg(g,x,y){const px=Math.round((x-g.x0)/g.s),py=Math.round((y-g.y
     if(p.from==='belt')GX.belts=GX.belts.filter(b=>b!==p.b);
     GX.drag={...p,x,y,sx:x,sy:y,t:performance.now(),moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}sfx.tick()},true);
   cv.addEventListener('pointermove',e=>{const D=GX.drag;if(FX.stage!=='gear'||!D)return;e.stopImmediatePropagation();const g=gxGeo(),[x,y]=pos(e);D.x=x;D.y=y;if(Math.hypot(x-D.sx,y-D.sy)>6)D.moved=true;
-    if(D.k[0]==='b'){const a=gxNearPeg(g,x,y);D.tgt=a;D.belt=null;D.ok=false;if(a){const L=+D.k[1];const pref=D.b&&D.b.dir?[D.b.dir,...GDIRS]:GDIRS;for(const dir of pref){const bt=gxBeltAt(a,dir,L);if(bt){D.belt=bt;D.ok=true;break}}}}
+    if(D.k[0]==='b'){const a=gxNearPeg(g,x,y);D.tgt=a;D.belt=null;D.ok=false;if(a){const L=+D.k[1];if(!D.order)D.order=[...GDIRS].sort(()=>Math.random()-.5);const pref=D.b&&D.b.dir?[D.b.dir,...GDIRS]:D.order;for(const dir of pref){const bt=gxBeltAt(a,dir,L);if(bt){D.belt=bt;D.ok=true;break}}}}
     else{const q=gxNearPeg(g,x,y);D.tgt=q;D.ok=q?gxCanGear(q+'',D.k):false}},true);
   const up=e=>{const D=GX.drag;if(FX.stage!=='gear'||!D)return;e.stopImmediatePropagation();GX.drag=null;
     const take=()=>{if(D.from==='tray')GX.left[D.k]--};
@@ -4180,7 +4180,7 @@ function gxNearPeg(g,x,y){const px=Math.round((x-g.x0)/g.s),py=Math.round((y-g.y
   cv.addEventListener('pointerup',up,true);cv.addEventListener('pointercancel',up,true)})();
 // stage hooks
 const _newGearsX=newGears;newGears=function(){_newGearsX();gxNew()};
-const _fixMsgX=fixMsg;fixMsg=function(){_fixMsgX();if(FX.stage==='gear')$('fixMsg').textContent='Drag gears and belts onto the pegs. Gears only mesh when their teeth touch. Turn the green motor gear into the red one. Tap a belt to turn it.'};
+const _fixMsgX=fixMsg;fixMsg=function(){_fixMsgX();if(FX.stage==='gear')$('fixMsg').textContent='Drag gears and belts onto the pegs. Gears only mesh when their teeth touch. Turn the white motor gear into the black one. Belts drop in facing any way: tap a belt to turn it.'};
 const _fixDrawX=fixDraw;fixDraw=function(now){if(!$('fixov').classList.contains('show')){FX.raf=0;return}if(FX.stage==='gear'||(FX.stage==='done'&&FX.last==='gear')){gxDraw(now||performance.now());FX.raf=requestAnimationFrame(fixDraw);return}_fixDrawX(now)};
 try{$('fixNew').addEventListener('click',()=>{if(FX.stage==='gear'){$('fixMsg').textContent='New gearbox!'}},false)}catch(e){}
 
