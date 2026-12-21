@@ -1,0 +1,19 @@
+name: Save my sounds as the new originals
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Copy the sounds from Admin into the game
+        run: python3 .github/scripts/bake_sounds.py
+      - name: Save to the repo
+        run: |
+          git config user.name "Ocean In Motion"
+          git config user.email "ocean-in-motion@users.noreply.github.com"
+          git add sfx
+          git diff --cached --quiet && echo "Nothing new to save" || (git commit -m "Save sounds from Admin as the new originals" && git push)

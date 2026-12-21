@@ -2721,7 +2721,7 @@ function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredi
     return {st,dist:(n-1)*cell,dur:(1.3+i*.55)*1000,cell,last:-1,end:false}});
   const finish=r=>{if(r.end)return;r.end=true;r.st.style.transform=`translate3d(0,${-r.dist}px,0)`;buzz(12);sp('reel_stop',.9)||play('thud',.35);if(++done===3){if(slotTick){slotTick.stop(.08);slotTick=null}slotDone(win)}};
   const step=now=>{let live=false;for(const r of R){if(r.end)continue;const t=Math.min(1,(now-t0)/r.dur),y=r.dist*ease(t);r.st.style.transform=`translate3d(0,${-y}px,0)`;
-      const c=Math.floor(y/r.cell);if(c!==r.last&&t<.97){r.last=c;if(r===R[R.length-1]||Math.random()<.5)sfx.tick&&sfx.tick()}if(t>=1)finish(r);else live=true}
+      const c=Math.floor(y/r.cell);if(c!==r.last&&t<.97){r.last=c;if(r===R[R.length-1]||Math.random()<.5)ovPlay('spin_click',()=>sfx.tick&&sfx.tick(),.8)}if(t>=1)finish(r);else live=true}
     if(live)requestAnimationFrame(step)};
   requestAnimationFrame(step);
   R.forEach(r=>setTimeout(()=>finish(r),r.dur+400))}
@@ -3214,7 +3214,7 @@ $('hShop').addEventListener('click',()=>{shopTab='featured'},true);
 
 /* ================= Lucky Spin pays out pairs ================= */
 const _slotDone=slotDone;slotDone=function(win){_slotDone(win);if(!win){const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);
-  if(r[0]===r[1]||r[1]===r[2]){tbAdd(5,'w');const m=$('slMsg');m.className='note good';m.innerHTML='Two of a kind! +5 '+coinSVG(16)+' T Bucks';play('life',.6)}}};
+  if(r[0]===r[1]||r[1]===r[2]){tbAdd(5,'w');const m=$('slMsg');m.className='note good';m.innerHTML='Two of a kind! +5 '+coinSVG(16)+' T Bucks';ovPlay('spin_pair',()=>play('life',.6),.6)}}};
 
 /* ================= Codes can give T Bucks; app vibration ================= */
 buzz=function(ms){if(typeof settings!=='undefined'&&!settings.vib)return;try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;const m=Array.isArray(ms)?Math.max(...ms):ms;
@@ -4513,13 +4513,14 @@ const _renderSkinsBow=renderSkins;renderSkins=function(){_renderSkinsBow();bowUI
 // ---- Sound changes Ocean makes in Admin > Sounds (new file and/or volume per sound) ----
 const SND_OV={};try{Object.assign(SND_OV,JSON.parse(localStorage.getItem('treads.sndov')||'{}'))}catch(e){}
 const SND_OVB={};
-function sndOvUrl(k){const o=SND_OV[k];return o&&o.url?o.url:null}
-function sndOvVol(k){const o=SND_OV[k];return o&&o.vol!=null?+o.vol:1}
+var SND_BAKED={};
+function sndOvUrl(k){const o=SND_OV[k];if(o&&o.url)return o.url;const b=SND_BAKED[k];return b&&b.file?'sfx/'+k+'.mp3':null}
+function sndOvVol(k){const o=SND_OV[k];if(o&&o.vol!=null)return +o.vol;const b=SND_BAKED[k];return b&&b.volonly?+b.vol:1}
 function sndOvLoad(k){const u=sndOvUrl(k);if(!u||SND_OVB[k]&&SND_OVB[k].u===u)return;const a=ensureAc();if(!a)return;SND_OVB[k]={u,buf:null};
   fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{if(SND_OVB[k]&&SND_OVB[k].u===u)SND_OVB[k].buf=b}).catch(()=>{delete SND_OVB[k]})}
 function sndOvApply(){for(const k of Object.keys(SND_OVB))if(!sndOvUrl(k))delete SND_OVB[k];
   for(const k of SND_FILES){const u=sndOvUrl(k);if(SND.buf[k]&&SND.buf[k]._ov!==u){delete SND.buf[k];SND.loading[k]=0;sndLoad(k)}}
-  for(const k of Object.keys(SND_OV))if(!SND_FILES.includes(k)&&!MUS_SRC[k.replace('music_','')])sndOvLoad(k);
+  for(const k of new Set([...Object.keys(SND_OV),...Object.keys(SND_BAKED)]))if(!SND_FILES.includes(k)&&!MUS_SRC[k.replace('music_','')])sndOvLoad(k);
   for(const k of Object.keys(sfxBuf))if(SND_OV[k]&&SND_OV[k].url)delete sfxBuf[k]}
 // files: load the new file in place of sfx/<key>.mp3, and scale the volume
 sndLoad=function(k){if(SND.buf[k]||SND.loading[k])return;const a=ensureAc();if(!a)return;SND.loading[k]=1;const u=sndOvUrl(k);
@@ -4539,10 +4540,10 @@ musOvApply();
 async function sndOvFetch(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/tk_sounds_get',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;const d=await r.json();
   if(!d||typeof d!=='object')return;const s=JSON.stringify(d);if(s===JSON.stringify(SND_OV))return;for(const k of Object.keys(SND_OV))delete SND_OV[k];Object.assign(SND_OV,d);try{localStorage.setItem('treads.sndov',s)}catch(e){}
   musOvApply();if(MUS.el&&MUS.cur){const want=MUS_SRC[MUS.cur];if(want&&MUS.el.getAttribute('src')!==want)MUS.cur=null}sndOvApply()}catch(e){}}
-setTimeout(sndOvApply,1200);setTimeout(sndOvFetch,1500);setInterval(()=>{if(phase!=='play')sndOvFetch()},300000);
+fetch('sfx/baked.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(b=>{SND_BAKED=b||{};sndOvApply()}).catch(()=>{});setTimeout(sndOvApply,1200);setTimeout(sndOvFetch,1500);setInterval(()=>{if(phase!=='play')sndOvFetch()},300000);
 // Admin preview: admin.html loads the game with ?board=1 and plays sounds through it
 if(/[?&]board=1/.test(location.search)){window.__board={play:(k)=>{sound=true;const a=A();a&&a.resume&&a.resume();
-  if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch}}
+  if(k==='spin_click')return ovPlay(k,()=>sfx.tick());if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch}}
 
 // ---- No accidental zooming on phone browsers (iPhone ignores user-scalable=no) ----
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -4607,6 +4608,9 @@ const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV
     if(go){const sent=go.disabled;go.innerHTML=sent?'<span>Sent ✓</span>':BTN_IC.gift.replace('class="bic"','class="bic sm"')+'<span>Gift</span>'}
     [chat,vis,go].forEach(b=>b&&act.appendChild(b));if(x)act.appendChild(x);r.appendChild(act);
     const sm=r.querySelector('div>small');if(sm&&!sm.dataset.chips){sm.dataset.chips=1;const parts=sm.textContent.split(' · ');sm.textContent='';parts.forEach(t=>{const i=document.createElement('i');i.textContent=t;sm.appendChild(i)})}})};
+
+// a sound with its own Admin entry that falls back to a shared sound until Ocean gives it its own file
+function ovPlay(k,fallback,vm=1){try{const b=SND_OVB[k];if(sound&&b&&b.buf){const a=A();if(!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b.buf;g.gain.value=vm*sndOvVol(k);s.connect(g);g.connect(master);s.start();s.stop(a.currentTime+Math.min(b.buf.duration,4));return}}catch(e){}if(sndOvVol(k)>0)fallback()}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
