@@ -1499,7 +1499,7 @@ function kill(t){
   if(!t.alive)return;
   if(t.isP&&phase==='won')return;
   if(t.hp>1){if(t.bossInv>0)return;t.hp--;t.flash=.2;t.bossInv=.12;if(typeof bossHit==='function')bossHit(t);hud();return}
-  if(t.isP&&t.pw){if(t.inv>0||pon('shield',t)){if(t===P&&pon('shield',t)&&typeof runHit==='function')runHit();return}
+  if(t.isP&&t.pw){if(t.inv>0||pon('shield',t))return;
     if(t===P&&typeof runHit==='function')runHit();
     if(t.pw.armor){t.pw.armor=false;t.inv=.8;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});return}}
   t.alive=0;if(t===P&&typeof RUN!=='undefined')RUN.died=1;if(!t.isP){kills[t.type]=(kills[t.type]||0)+1;if(t.slot!==undefined)downSlots.add(t.slot);if(typeof onKill==='function')onKill(t)}
