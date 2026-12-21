@@ -4153,7 +4153,7 @@ function gxGen(){const C=6,R=4;for(let tries=0;tries<4000;tries++){
       for(const[dx,dy]of[[1,0],[0,1],[0,-1],[-1,0]]){
         if(t!=='L'){const q=[cur[0]+dx,cur[1]+dy],nt=t==='S'?'M':'S';mv.push({q,nt,w:dx>0?3:1})}
         if(t==='L'){const q=[cur[0]+2*dx,cur[1]+2*dy];mv.push({q,nt:'L',w:dx>0?4:1})}
-        if(belts.length<2)for(const L of[2,3]){const q=[cur[0]+L*dx,cur[1]+L*dy];const nt=['S','M','L'][rnd(3)];mv.push({q,nt,belt:L,w:dx>0?2:.5})}
+        if(belts.length<2)for(const L of[2,3]){const q=[cur[0]+L*dx,cur[1]+L*dy];const nt=['S','M'][rnd(2)];mv.push({q,nt,belt:L,w:dx>0?2:.5})}
         if(t==='S'&&Math.random()<.5){/* S can also turn into L via belt only */}}
       const good=mv.filter(m=>{const[x,y]=m.q;if(x<0||y<0||x>=C||y>=R||used.has(m.q+''))return false;
         for(const[k,tt]of gears){const p=k.split(',').map(Number);if(gxCollide(p,tt,m.q,m.nt))return false;if(!m.belt&&p+''!==cur+''&&gxMesh(p,tt,m.q,m.nt))return false}
@@ -4163,13 +4163,13 @@ function gxGen(){const C=6,R=4;for(let tries=0;tries<4000;tries++){
       if(!pick.belt&&pick.nt==='L'&&t==='L')used.add([(cur[0]+pick.q[0])/2,(cur[1]+pick.q[1])/2]+'');
       cur=pick.q;steps++;if(cur[0]===C-1&&steps>=4){ok=true;break}}
     if(!ok)continue;
-    const kinds=[...gears.values()];if(!kinds.includes('S')||!kinds.includes('M'))continue;if(!belts.length&&!kinds.includes('L'))continue;
+    const kinds=[...gears.values()];if(!kinds.includes('S')||!kinds.includes('M'))continue;if(!belts.length)continue;
     const out=cur.slice(),ot=gears.get(out+''),start=[0,ry];
     // broken pegs: never on the solution, and they must not leave a trivial straight run
     const pegs=[];for(let y=0;y<R;y++)for(let x=0;x<C;x++){const k=x+','+y;if(used.has(k)||gears.has(k))continue;if(Math.random()<.28)dead.add(k)}
     const parts={S:0,M:0,L:0,b2:0,b3:0};for(const[k,tt]of gears){if(k===start+''||k===out+'')continue;parts[tt]++}for(const b of belts)parts['b'+b.len]++;
     const need=Object.values(parts).reduce((a,b)=>a+b,0);if(need<3)continue;
-    const decoy=[['S','M','L'][rnd(3)],Math.random()<.5?(belts.length?'b'+(5-belts[0].len):'b2'):['S','M','L'][rnd(3)]];for(const d of decoy)parts[d]++;
+    const decoy=[['S','M'][rnd(2)],Math.random()<.5?(belts.length?'b'+(5-belts[0].len):'b2'):['S','M'][rnd(2)]];for(const d of decoy)parts[d]++;
     return {C,R,start,st:mt,end:out,et:ot,dead,parts,sol:{gears:[...gears].filter(([k])=>k!==start+''&&k!==out+''),belts:belts.map(b=>({a:b.a,b:b.b,len:b.len}))}}}
   return null}
 function lineCells(a,b){const dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),L=[];let x=a[0],y=a[1];L.push([x,y]);while(x!==b[0]||y!==b[1]){x+=dx;y+=dy;L.push([x,y])}return L}
