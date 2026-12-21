@@ -98,6 +98,16 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
   <p class="msg" id="pMsg"></p>
   <ul class="plist" id="pList"></ul>
 </section>
+<section data-tab="players" hidden>
+  <h2>Reserved names</h2>
+  <p class="msg" style="margin-top:0">Nobody can use a reserved name (or any name containing it). Make a one-time code and send it to the one player who should have it. They type the code into their name box in Profile, or into "Have a code?" in Loadouts.</p>
+  <label for="rnName">Name</label>
+  <div class="srow"><input id="rnName" maxlength="16" autocomplete="off" spellcheck="false" value="Apex"><button class="btn" id="rnGo" type="button">Make code</button></div>
+  <div class="code" id="rnOut" hidden></div>
+  <button class="btn alt" id="rnCopy" type="button" hidden>Copy message</button>
+  <p class="msg" id="rnMsg"></p>
+  <ul class="hist" id="rnList"></ul>
+</section>
 <section data-tab="codes" hidden>
   <h2>1. Pick what they bought</h2>
   <h3 class="gh">Loadouts</h3>
@@ -539,6 +549,16 @@ $('sndStop').addEventListener('click',stopAll);
 document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='sounds')loadSounds();else stopAll()}));
 }
 }
+
+/* ---------- Reserved names (e.g. Apex) ---------- */
+async function loadReserved(){const ul=$('rnList');try{const rows=await rpc('tk_admin_reserved',{p_secret:KEY})||[];ul.innerHTML='';
+  for(const r of rows){const li=document.createElement('li');li.textContent=`${r.display}: `+(r.claimed?`claimed by ${r.holder||'a player'}`:r.code?`code ${r.code} (not used yet)`:'no code yet, nobody can use it');ul.appendChild(li)}}catch(e){ul.innerHTML='';$('rnMsg').textContent='Could not load reserved names.'}}
+$('rnGo').addEventListener('click',async()=>{const n=$('rnName').value.trim();const m=$('rnMsg');m.textContent='Making code…';
+  try{const c=await rpc('tk_admin_name_code',{p_secret:KEY,p_name:n});$('rnOut').textContent=c;$('rnOut').hidden=false;$('rnCopy').hidden=false;
+    $('rnCopy').dataset.msg=`Your Tanklet name code: ${c}\nSign in, tap the Profile button, tap Edit name & icon, type the code in the name box and tap Save. The name ${n} is yours.`;
+    m.textContent='Code made. It works once. Making a new one cancels the old one if it was not used yet.';loadReserved()}catch(e){m.textContent=(e&&e.message)||'Could not make the code.'}});
+$('rnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rnCopy').dataset.msg);$('rnMsg').textContent='Copied! Paste it in a text to them.'}catch(e){$('rnMsg').textContent=$('rnCopy').dataset.msg}});
+document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='players')loadReserved()}));
 </script>
 </body>
 </html>

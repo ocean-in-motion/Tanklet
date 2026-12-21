@@ -4717,6 +4717,13 @@ setTimeout(profBtn,300);setTimeout(profBtn,2500);
 /* Monthly idea box: open the Loadouts screen at the idea card */
 function openIdeaBox(){subFrom='home';hideScr&&hideScr();renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show');
   setTimeout(()=>{const b=document.querySelector('.idea');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});if(!ideaSent())setTimeout(()=>{try{$('idIn').focus({preventScroll:true})}catch(e){}},500)}},150)}
+
+/* Reserved-name codes (NAME-XXXX-XXXX): typed into the name box or the Loadouts code box */
+const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
+{const _rp=rpcSB;rpcSB=async function(fn,args){if(fn==='tk_set_name'&&args&&NAME_CODE.test(String(args.p_name||'').trim())){const n=await _rp('tk_claim_name',{p_code:args.p_name});if(me)me.name=n;toast(`The name ${n} is yours!`);try{play('win')}catch(e){}return n}return _rp(fn,args)}}
+{const _rc=redeemCode;redeemCode=async function(){const raw=$('skIn').value.trim();if(!NAME_CODE.test(raw))return _rc();const m=$('skMsg');m.className='note';
+  if(!acct.user){m.className='note bad';m.textContent='Sign in first, then use your name code.';return}
+  m.textContent='Checking…';try{const n=await rpcSB('tk_claim_name',{p_code:raw});if(me)me.name=n;$('skIn').value='';m.className='note good';m.textContent=`The name ${n} is yours! Your friends will see it.`;try{play('win')}catch(e){}profBtn()}catch(e){m.className='note bad';m.textContent=errText(e)}}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
