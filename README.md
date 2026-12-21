@@ -94,3 +94,4 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 ## Sounds
 Admin > Sounds lists every sound from `sfx/sounds.json`. When a new sound is added to the game, add it to that file too (key, kind, name, where).
 Sounds Ocean replaces in Admin are stored in the Supabase `sounds` bucket and the `tk_sounds` table; the game loads them at start.
+"Save as originals" in Admin > Sounds runs the GitHub workflow `.github/workflows/save-sounds.yml`, which copies the changed sounds into `sfx/` (volume built in) and lists built-in replacements in `sfx/baked.json`. Admin then clears the saved changes the next time the Sounds tab opens.
