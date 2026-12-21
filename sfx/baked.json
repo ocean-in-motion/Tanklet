@@ -27,8 +27,8 @@
  },
  "jingle": {
   "file": false,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jingle/20261221-132824-5a071ff17a.wav",
-  "vol": 1.0
+  "src": null,
+  "vol": 0.8
  },
  "oneup": {
   "file": false,
@@ -73,7 +73,7 @@
  },
  "win": {
   "file": true,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/win/20261221-133631-dc27bf88f7.wav",
-  "vol": 0.75
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/win/20261221-143618-c00e55fd36.wav",
+  "vol": 0.65
  }
 }
