@@ -366,8 +366,8 @@
         {
           "key": "jet_missile",
           "kind": "code",
-          "name": "AIM-120D missile",
-          "where": "You tap the Missiles button"
+          "name": "AGM-65D Maverick missile",
+          "where": "You tap the Missiles button (IR-guided AGM-65D)"
         },
         {
           "key": "jet_bomb",
