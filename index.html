@@ -8,6 +8,11 @@
 <link rel="icon" type="image/png" href="icon-512.png"><script>function typingIn(e){const t=e.target;return !!(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))}
 document.fonts&&document.fonts.load('700 40px "Silkscreen"').catch(()=>{})</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tanklet">
 <meta name="claude:search" content="Tanklet is a top-down toy tank battle game for phones. Drive with a thumbstick, fire bouncing shells and drop bombs across 100 missions, then endless random ones, against twelve kinds of enemy tanks, including invisible ones that only leave tracks, in a square arena with walls, holes and breakable crates. Dark teal arena with chunky toy blocks, sound effects and explosions. Similar to classic mini tank battle party games.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
@@ -459,7 +464,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 /* Landscape: stick on the left, arena in the middle, Power and Bomb on the right */
 @media (orientation:landscape){
   /* All controls on the left, battlefield on the right */
-  .app{max-width:none;display:grid;grid-template-columns:minmax(min-content,1fr) minmax(min-content,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:16px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  .app{max-width:none;display:grid;grid-template-columns:minmax(min-content,1fr) minmax(min-content,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:16px;padding:max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
   header{display:contents}
   header>div:first-child{grid-column:1;grid-row:1;align-self:start;justify-self:start;max-width:230px}
   header>.icons{grid-column:2;grid-row:1;justify-self:end;align-self:start}
