@@ -3524,12 +3524,12 @@ function fixDraw(now){const cv=$('fixcv');if(!$('fixov').classList.contains('sho
   c.fillStyle='#0f1f26';RR(c,4,4,g.w-8,g.h-8,14);c.fill();c.strokeStyle='rgba(255,255,255,.05)';for(let i=0;i<g.w;i+=18){c.beginPath();c.moveTo(i,4);c.lineTo(i,g.h-4);c.stroke()}
   if(FX.stage==='wire'||FX.stage==='done'&&FX.last==='wire'){const W=FX.w,pw=wirePowered();
     // battery & motor
-    const by=g.y0+W.r0*s+s/2,my=g.y0+W.r1*s+s/2;c.fillStyle='#2fd067';RR(c,g.x0-s*1.15,by-s*.32,s*.9,s*.64,6);c.fill();c.fillStyle='#0b1519';c.font=`700 ${s*.22}px "Silkscreen",sans-serif`;c.textAlign='center';c.fillText('+ −',g.x0-s*.7,by+s*.08);
-    c.fillStyle=pw.done?'#22d3ee':'#5d676d';RR(c,g.x0+W.C*s+s*.25,my-s*.34,s*.9,s*.68,8);c.fill();
+    const by=g.y0+W.r0*s+s/2,my=g.y0+W.r1*s+s/2;c.fillStyle='#f4f8fa';RR(c,g.x0-s*1.15,by-s*.32,s*.9,s*.64,6);c.fill();c.fillStyle='#0b1519';c.font=`700 ${s*.22}px "Silkscreen",sans-serif`;c.textAlign='center';c.fillText('+ −',g.x0-s*.7,by+s*.08);
+    c.fillStyle=pw.done?'#f4f8fa':'#5d676d';RR(c,g.x0+W.C*s+s*.25,my-s*.34,s*.9,s*.68,8);c.fill();
     c.save();c.translate(g.x0+W.C*s+s*.7,my);gearShape(c,s*.22,8,pw.done?now/200:0,'#cfd8dc','#5d676d');c.restore();
     for(let y=0;y<W.R;y++)for(let x=0;x<W.C;x++){const t=W.grid[y][x],cx=g.x0+x*s+s/2,cy=g.y0+y*s+s/2,on=pw.on.has(x+','+y);c.fillStyle='#16303a';RR(c,cx-s/2+2,cy-s/2+2,s-4,s-4,8);c.fill();
-      c.lineCap='round';for(const lw of[s*.2,s*.1]){c.strokeStyle=lw>s*.15?(on?'rgba(255,230,80,.35)':'rgba(0,0,0,.4)'):(on?'#ffe14d':'#7d8a90');c.lineWidth=lw;for(const[dx,dy,b]of DIRS)if(t.m&b){c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+dx*s/2,cy+dy*s/2);c.stroke()}}
-      c.fillStyle=on?'#fff7c0':'#a9b4bd';c.beginPath();c.arc(cx,cy,s*.09,0,7);c.fill();c.lineCap='butt'}
+      c.lineCap='round';for(const lw of[s*.2,s*.1]){c.strokeStyle=lw>s*.15?(on?(pw.done?'rgba(255,255,255,.35)':'rgba(34,211,238,.35)'):'rgba(0,0,0,.4)'):(on?(pw.done?'#f4f8fa':'#22d3ee'):'#7d8a90');c.lineWidth=lw;for(const[dx,dy,b]of DIRS)if(t.m&b){c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+dx*s/2,cy+dy*s/2);c.stroke()}}
+      c.fillStyle=on?(pw.done?'#ffffff':'#bff4fa'):'#a9b4bd';c.beginPath();c.arc(cx,cy,s*.09,0,7);c.fill();c.lineCap='butt'}
 }
   else{const G=FX.g,L=gearLinked();
     for(let y=0;y<G.R;y++)for(let x=0;x<G.C;x++){const v=G.cells[y][x],cx=g.x0+x*s+s/2,cy=g.y0+y*s+s/2,k=[x,y]+'',sp=L.done?now/320:0,dir=L.on.has(k)?(L.on.get(k)?-1:1):0;
@@ -3539,7 +3539,7 @@ function fixDraw(now){const cv=$('fixcv');if(!$('fixov').classList.contains('sho
       else{c.save();c.translate(cx,cy);const col=v===2?['#2fd067','#1b6b38']:v===3?(L.done?['#ff5a5f','#8a1f24']:['#a83a3e','#5a1f24']):(L.on.has(k)?['#d7e3e8','#5d676d']:['#8f9ba2','#3a464c']);gearShape(c,s*.46,9,(L.on.has(k)||v===2)?sp*(dir||1)+(x+y)*.35:(x+y)*.35,col[0],col[1]);c.restore()}}}
   FX.raf=requestAnimationFrame(fixDraw)}
 (function(){const cv=$('fixcv');if(!cv||!cv.addEventListener)return;cv.addEventListener('pointerdown',e=>{if(FX.stage==='done')return;const r=cv.getBoundingClientRect(),g=fixGeo(),x=Math.floor((e.clientX-r.left-g.x0)/g.s),y=Math.floor((e.clientY-r.top-g.y0)/g.s);
-  if(FX.stage==='wire'){const W=FX.w;if(x<0||y<0||x>=W.C||y>=W.R)return;W.grid[y][x].m=rotB(W.grid[y][x].m);sfx.tick();if(wirePowered().done){play('bounce');buzz(20);FX.last='wire';setTimeout(()=>{FX.stage='gear';fixMsg()},700);$('fixMsg').textContent='Powered up! ⚡'}}
+  if(FX.stage==='wire'){const W=FX.w;if(x<0||y<0||x>=W.C||y>=W.R)return;W.grid[y][x].m=rotB(W.grid[y][x].m);sfx.tick();if(wirePowered().done){play('win');buzz([30,40,60]);FX.last='wire';setTimeout(()=>{FX.stage='gear';fixMsg()},700);$('fixMsg').textContent='Powered up! ⚡'}}
   else{const G=FX.g;if(x<0||y<0||x>=G.C||y>=G.R)return;const v=G.cells[y][x];if(v===0){if(G.left<=0){$('fixMsg').textContent='Out of gears! Tap a gear to take it back.';return}G.cells[y][x]=1;G.left--;play('thud',.3)}else if(v===1){G.cells[y][x]=0;G.left++;sfx.tick()}else return;
     if(gearLinked().done){FX.stage='done';FX.last='gear';PET.cond=100;petTick();savePet();play('win');buzz([30,40,60]);fixMsg();return}fixMsg()}})})();
 $('fixNew')&&$('fixNew').addEventListener('click',()=>{A();if(FX.stage==='wire')newWire();else{newGears()}fixMsg()});
