@@ -662,7 +662,7 @@ body.lefty .pad{flex-direction:row-reverse}
 </div></div>
 <div class="ov" id="skinov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="skDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2>Customize</h2><p>Tap any tank, bullet or sound you own to use it. Mix and match across loadouts.</p>
+  <h2>Loadouts</h2><p>Tap any tank, bullet or sound you own to use it. Mix and match across loadouts.</p>
   <button class="bowtg" id="skBow" type="button" hidden></button>
   <div id="skCustom" hidden><p>Pick your colour</p><canvas id="skWheel" width="360" height="360" aria-label="Colour wheel"></canvas>
     <label class="skbr">Brightness<input type="range" id="skBr" min="18" max="82" value="52"></label></div>
@@ -673,9 +673,9 @@ body.lefty .pad{flex-direction:row-reverse}
   <div class="skcode"><input id="skIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TANK-XXXX-XXXX" maxlength="20"><button id="skGo">Unlock</button></div>
   <p class="note" id="skMsg"></p>
   <div class="idea"><div class="ideaIco" aria-hidden="true"><svg viewBox="0 0 64 56" width="72" height="63"><path d="M10 4h44a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H28l-12 10v-10h-6a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#13303a" stroke="#3DBCCA" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="20" r="12" fill="#ffd34d" opacity=".18"/><path d="M32 10a9 9 0 0 0-5.4 16.2c1 .8 1.6 1.9 1.6 3.1V31h7.6v-1.7c0-1.2.6-2.3 1.6-3.1A9 9 0 0 0 32 10z" fill="#ffd34d" stroke="#b8860b" stroke-width="1.4" stroke-linejoin="round"/><path d="M29.5 21.5l2.5 2.5 2.5-2.5" fill="none" stroke="#b8860b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="28.4" y="32" width="7.2" height="2.4" rx="1" fill="#cfe3e6"/><rect x="29.2" y="35.2" width="5.6" height="2.4" rx="1" fill="#9fb6bc"/><path d="M19 13l-3-2M45 13l3-2M17 21h-3.5M47 21h3.5" stroke="#ffd34d" stroke-width="1.8" stroke-linecap="round"/></svg></div><span class="ideaWin">🎁 WIN IT FREE</span><label for="idIn">Dream up a loadout. If we pick yours, it's yours free!</label>
-    <p class="ideaSub" id="idSub">Every month we pick a player idea for the new release, and that player gets the loadout free. You only get <b>one</b> send, so make it your best: a tank, its bullets and the sound they make.</p>
+    <p class="ideaSub" id="idSub">Every month we pick a player idea for the next LOADOUT drop, and that player gets it free. You get <b>one</b> send a month, so make it your best: a tank, its bullets and the sound they make.</p>
     <textarea id="idIn" maxlength="400" rows="3" placeholder="A taco tank with salsa bullets and a crunch sound..."></textarea>
-    <div class="ideaRow"><span class="ideaN" id="idN">400 characters left</span><button id="idGo" type="button">Send my one idea</button></div><p class="note" id="idMsg"></p></div>
+    <div class="ideaRow"><span class="ideaN" id="idN">400 characters left</span><button id="idGo" type="button">Send this month's idea</button></div><p class="note" id="idMsg"></p></div>
   <button class="cta alt" id="skDone">Done</button>
 </div></div>
 <div class="ov" id="rep" role="button" aria-label="Battle report. Tap to continue"><div class="card">
@@ -2409,16 +2409,19 @@ function renderBullets(){const g=$('bugrid');g.innerHTML='';const list=[...BULLE
 function deviceId(){try{let d=localStorage.getItem('treads.device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('treads.device',d)}return d}catch(e){return 'nodevice'}}
 let skBusy=false;
 let idBusy=false;
-const IDEA_DONE='Your idea is in, thank you! Check your email for a little thank-you. If we pick it, the loadout is yours free.';
-function ideaSent(){try{return localStorage.getItem('treads.ideaSent')==='1'}catch(e){return false}}
+const IDEA_DONE_F=()=>`Your idea for this month is in, thank you! Check your email for a little thank-you. If we pick it, the loadout is yours free. Your next send unlocks ${nextIdeaMonthName()} 1.`;
+function ideaMonth(d){try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit'}).formatToParts(d||new Date());return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value}catch(e){const n=d||new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}}
+function nextIdeaMonthName(){const [y,m]=ideaMonth().split('-').map(Number);return new Date(Date.UTC(y,m,15)).toLocaleString('en-US',{month:'long',timeZone:'UTC'})}
+try{if(localStorage.getItem('treads.ideaSent')==='1'&&!localStorage.getItem('treads.ideaMonth')){localStorage.setItem('treads.ideaMonth',ideaMonth());localStorage.removeItem('treads.ideaSent')}}catch(e){}
+function ideaSent(){try{return localStorage.getItem('treads.ideaMonth')===ideaMonth()}catch(e){return false}}
 function ideaState(){const done=ideaSent(),box=document.querySelector('.idea');if(!box)return;box.classList.toggle('done',done);
-  if(done){$('idSub').hidden=true;$('idMsg').className='note good';$('idMsg').textContent=IDEA_DONE}else $('idSub').hidden=false}
+  if(done){$('idSub').hidden=true;$('idMsg').className='note good';$('idMsg').textContent=IDEA_DONE_F()}else $('idSub').hidden=false}
 async function sendIdea(){if(idBusy||ideaSent())return;const t=$('idIn').value.trim(),m=$('idMsg');m.className='note';if(!acct.user){m.className='note bad';m.textContent='Sign in first to send your idea.';return}
   if(t.length<3){m.className='note bad';m.textContent='Tell us a little more first.';return}
   idBusy=true;$('idGo').disabled=true;m.textContent='Sending...';
   try{const sb=await getSB();const {data,error}=await sb.rpc('submit_bundle_idea',{p_idea:t});if(error)throw error;
-    try{localStorage.setItem('treads.ideaSent','1')}catch(e){}$('idIn').value='';
-    ideaState();if(data===false)$('idMsg').textContent='You already sent your idea from this account. Watch for next month\'s new release!'}
+    try{localStorage.setItem('treads.ideaMonth',ideaMonth())}catch(e){}$('idIn').value='';bellUI();
+    ideaState();if(data===false)$('idMsg').textContent=`You already sent this month's idea from your account. Your next send unlocks ${nextIdeaMonthName()} 1.`}
   catch(e){m.className='note bad';m.textContent=navigator.onLine===false?'You look offline. Try again when you are connected.':'That did not send. Please try again.'}
   finally{idBusy=false;$('idGo').disabled=false}}
 async function redeemCode(){
@@ -2546,7 +2549,7 @@ const SHOP_ITEMS=()=>{const L=[];const first=+LS.get('first',Date.now()),wk=Date
 const have=i=>i.startsWith('k:')?ownedSkins.includes(i.slice(2)):i.startsWith('b:')?ownedBul.includes(i.slice(2)):i.startsWith('s:')?ownedSnd.includes(i.slice(2)):owns(i);
 let shopArm='';
 function buy(it,btn){if(it.info){toast('Gifting arrives with the app version. For now, send them a code!');return}
-  if(!TEST){toast('Purchases arrive with the app version. Have a code? Use it in Customize.');return}
+  if(!TEST){toast('Purchases arrive with the app version. Have a code? Use it in Loadouts.');return}
   if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}
   shopArm='';grant(it.give);if(it.id==='pass:'+PASS.id)passGrant();play('win');toast(`Test purchase: ${it.name||'Tanklet Pass'} added (no money taken)`);renderShop();homeExtras()}
 function passCard(){const d=document.createElement('div');d.className='shp pass';const prem=owns('pass:'+PASS.id),t=passTier(),pts=passPts%PASS.per,maxed=t>=PASS.tiers.length;
@@ -2558,7 +2561,7 @@ function passCard(){const d=document.createElement('div');d.className='shp pass'
   const tr=d.querySelector('.ptrack');PASS.tiers.forEach((r,i)=>{const c=document.createElement('div');c.className='ptier'+(i<t?' got':'');c.innerHTML=`<em>${i+1}</em>`;
     for(const [k,lab] of [['free','Free'],['premium','Premium']]){const s=document.createElement('span');s.className=k+(r[k]?'':' none')+(k==='premium'&&!prem?' lock':'');s.textContent=r[k]?REWARD_NAME(r[k]):'·';s.title=lab;c.appendChild(s)}tr.appendChild(c)});
   const b=document.createElement('button');b.className='spb';b.textContent=prem?'Premium pass active ✓':'Get Premium · $3.99';b.disabled=prem;b.addEventListener('click',()=>{A();buy({id:'pass:'+PASS.id,name:'Premium Tanklet Pass',give:['pass:'+PASS.id]},b)});d.appendChild(b);return d}
-function renderShop(){const L=$('shopList');L.innerHTML='';$('shopNote').textContent=TEST?'Test mode: purchases are free and only on this device.':'Purchases arrive with the app version. Have a code? Enter it in Customize.';
+function renderShop(){const L=$('shopList');L.innerHTML='';$('shopNote').textContent=TEST?'Test mode: purchases are free and only on this device.':'Purchases arrive with the app version. Have a code? Enter it in Loadouts.';
   $('shopNote').className='note'+(TEST?' good':'');
   const smalls=[];for(const it of SHOP_ITEMS()){if(it.pass){L.appendChild(passCard());continue}if(it.small){smalls.push(it);continue}
     const d=document.createElement('div');d.className='shp'+(it.big?' feat':'');d.innerHTML=`<div class="sph"><b></b><small></small></div><p class="spd"></p>`;d.querySelector('b').textContent=it.name;d.querySelector('small').textContent=it.note||'';d.querySelector('.spd').textContent=it.desc;
@@ -2762,7 +2765,7 @@ function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredi
   R.forEach(r=>setTimeout(()=>finish(r),r.dur+400))}
 function slotDone(win){slotBusy=false;const machine=document.querySelector('.slot'),m=$('slMsg');machine.classList.remove('spinning');
   if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');sp('jackpot',.8)||play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
-    if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Customize.'}`}
+    if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Loadouts.'}`}
     else{addPass(3);m.className='note good';m.textContent='JACKPOT! You already own every prize, so here are 3 Tanklet Pass points.'}slotPrizes()}
   else{const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);m.className='note';m.textContent=r[0]===r[1]||r[1]===r[2]?'So close! Two out of three.':'No match this time.'}
   slotUI()}
@@ -2813,7 +2816,7 @@ async function inviteCard(box){const d=document.createElement('div');d.className
       for(const bd of left){const c=document.createElement('button');c.className='schip';const v=VIBES[bd.id]||VIBES.more;c.style.background=`linear-gradient(135deg,${v[0]},${v[1]||v[0]})`;c.style.color=v[2]||'#fff';
         const cv=document.createElement('canvas');c.appendChild(cv);try{skinPreview(cv,SKINS.find(k=>k.id===bd.skin))}catch(e){}const s=document.createElement('span');s.textContent=bd.name;c.appendChild(s);
         c.addEventListener('click',async()=>{A();if(c.dataset.sure!=='1'){g.querySelectorAll('.schip').forEach(x=>{x.dataset.sure='';x.classList.remove('on')});c.dataset.sure='1';c.classList.add('on');s.textContent='Tap again: '+bd.name;return}
-          try{await rpcSB('tk_claim_invite_reward',{p_bundle:bd.id});grant(bundleIds(bd));play('win');try{lifeBurst(c,36)}catch(e){}toast(`The ${bd.name} loadout is yours! Find it in Customize.`);setTimeout(renderFriends,1200)}catch(e){toast(errText(e))}});g.appendChild(c)}})}}
+          try{await rpcSB('tk_claim_invite_reward',{p_bundle:bd.id});grant(bundleIds(bd));play('win');try{lifeBurst(c,36)}catch(e){}toast(`The ${bd.name} loadout is yours! Find it in Loadouts.`);setTimeout(renderFriends,1200)}catch(e){toast(errText(e))}});g.appendChild(c)}})}}
 // hook into the Friends screen, sign-in and clearing missions
 const _rf=renderFriends;renderFriends=async function(){await _rf();const B=$('frBody');if(!acct.user){const p=document.createElement('p');p.className='spd';p.innerHTML='<b>Bonus:</b> invite 3 friends and get 500 T Bucks, up to 2 times.';B.insertBefore(p,B.lastChild);return}
   const anchor=B.querySelector('.fred');const holder=document.createElement('div');anchor?B.insertBefore(holder,anchor.nextSibling):B.appendChild(holder);inviteCard(holder)};
@@ -2823,7 +2826,7 @@ const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)}
 
 /* ---------- Notifications: in-game inbox now, phone alerts with the app ---------- */
 if(!settings.notif||typeof settings.notif!=='object')settings.notif={gifts:true,challenge:true,invites:true,news:true,spin:true};
-const NKEYS=['gifts','challenge','invites','news','spin'],KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge'};
+const NKEYS=['gifts','challenge','invites','news','spin'],KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge',idea:'news'};
 const NEWS=[{id:'frost-s1',from:'2026-12-19',to:PASS.ends,title:'❄️ Frost Season is here: the Frosty tank, Snowball bullets and a brand-new Tanklet Pass.'}];
 let serverNotes=[];
 function localNotes(){const L=[],w=tkWeek(),now=new Date();
@@ -2831,18 +2834,19 @@ function localNotes(){const L=[],w=tkWeek(),now=new Date();
   const wkStart=new Date(((w*7)-3)*864e5);L.push({id:'cw:'+w,kind:'chal_new',title:'🏆 A new Weekly Challenge map is live. One life, fastest clear wins.',at:wkStart});
   const left=((w+1)*7-3)*864e5-Date.now();if(left<24*36e5&&+LS.get('chal_'+w,'0'))L.push({id:'ce:'+w,kind:'chal_end',title:'⏰ The Weekly Challenge ends in under a day. One more run?',at:new Date(Date.now()-60000)});
   if(slotFree()){const t9=new Date();t9.setHours(9,0,0,0);if(t9>Date.now())t9.setHours(0,0,0,0);L.push({id:'sp:'+today(),kind:'spin',title:'🎰 Your free Lucky Spin is ready.',at:t9})}
+  let _kid=false;try{_kid=isKid()}catch(e){}if(!ideaSent()&&!_kid){const [iy,im]=ideaMonth().split('-').map(Number);L.push({id:'idea:'+ideaMonth(),kind:'idea',title:`💡 Idea box is open! Send in your idea for next month's LOADOUT drop. If we pick it, it's yours free.`,at:new Date(Date.UTC(iy,im-1,1,14))})}
   const rd=new Set(LS.json('notes_read',[]));return L.map(n=>({...n,read:rd.has(n.id)}))}
 function allNotes(){const rd=new Set(LS.json('notes_read',[]));const srv=serverNotes.map(n=>({id:'s:'+n.id,kind:n.kind,title:n.title,at:new Date(n.created_at),read:n.read||rd.has('s:'+n.id)}));
   return [...srv,...localNotes()].filter(n=>settings.notif[KIND_PREF[n.kind]]!==false).sort((a,b)=>b.at-a.at)}
 function bellUI(){const b=$('hBellN');if(!b)return;const n=allNotes().filter(x=>!x.read).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('hBell').classList.toggle('ring',n>0)}
 async function pullNotes(){if(!acct.user){serverNotes=[];bellUI();return}try{serverNotes=await rpcSB('tk_my_notes')||[]}catch(e){}bellUI()}
 const ago=d=>{const s=(Date.now()-d)/1000;return s<3600?Math.max(1,Math.round(s/60))+'m ago':s<86400?Math.round(s/3600)+'h ago':Math.round(s/86400)+'d ago'};
-const NICON={gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰'};
+const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰'};
 function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes();L.innerHTML='';
   if(!list.length)L.innerHTML='<p class="spd">You are all caught up!</p>';
   for(const n of list){const r=document.createElement('div');r.className='frrow ntrow'+(n.read?'':' unread');r.innerHTML='<span class="nti"></span><div><b></b><small></small></div>';
     r.querySelector('.nti').textContent=NICON[n.kind]||'🔔';r.querySelector('b').textContent=n.title.replace(/^\S+\s/,'');r.querySelector('b').style.whiteSpace='normal';r.querySelector('small').textContent=ago(n.at);
-    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()});L.appendChild(r)}
+    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='idea')openIdeaBox();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()});L.appendChild(r)}
   $('ntHint').textContent=acct.user?'':'Sign in to get messages from friends here too.';$('notov').classList.add('show');
   LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...localNotes().map(n=>n.id),...serverNotes.map(n=>'s:'+n.id)])].slice(-120));
   if(acct.user&&serverNotes.some(n=>!n.read)){rpcSB('tk_read_notes').catch(()=>{});serverNotes.forEach(n=>n.read=true)}bellUI()}
@@ -4709,6 +4713,10 @@ function _openFriendsAfter(){subFrom='home';hideScr&&hideScr();$('frov').classLi
 $('acOut').addEventListener('click',()=>setTimeout(profBtn,400));
 $('acDone').addEventListener('click',()=>{profAfter='';$('acWhy').hidden=true});
 setTimeout(profBtn,300);setTimeout(profBtn,2500);
+
+/* Monthly idea box: open the Loadouts screen at the idea card */
+function openIdeaBox(){subFrom='home';hideScr&&hideScr();renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show');
+  setTimeout(()=>{const b=document.querySelector('.idea');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});if(!ideaSent())setTimeout(()=>{try{$('idIn').focus({preventScroll:true})}catch(e){}},500)}},150)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

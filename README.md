@@ -48,7 +48,7 @@ Pixel font: Silkscreen by the Silkscreen Project Authors, SIL Open Font License 
 - **Weekly Challenge:** one seeded map for everyone each week (new every Monday, UTC). One life, fastest clear wins. Friends and Everyone leaderboards. The top 10 each week earn the Champion trail.
 - **Shop (test mode):** Starter Pack, Tanklet Pass (Frost Season), No-ads rewards, every-loadout deal, trails and explosions, tip jar, gifting (coming with the app). Real payments arrive with the app version. On the website, buying only works on the private test link `?shoptest=1` (turn it off with `?shoptest=0`).
 - **Rewarded ads (test mode):** extra life on Game over (keeps your medal run), a daily supply drop, and a 3-mission loadout test drive. Opt-in only, 5 a day, skipped instantly with No-ads rewards.
-- **Cosmetics:** tread trails and explosion styles, picked in Customize.
+- **Cosmetics:** tread trails and explosion styles, picked in Loadouts.
 
 ## Bosses, stars, trophies and the Garage (Dec 2026)
 - Every 10th mission ends its zone with a boss: 10 bosses, each with its own trick, a health bar, and backup at half health.
