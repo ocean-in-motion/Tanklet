@@ -76,6 +76,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px #23414a,0 10px 40px
   </div>
 </header>
 <div class="arena" id="wrap"><canvas id="cv"></canvas>
+  <div id="tapHint" aria-hidden="true"><i class="rip"></i><i class="rip r2"></i><svg viewBox="0 0 24 24" width="40" height="40"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5h-.8c-2 0-3.4-.8-4.6-2.3L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15.5" fill="#fff" stroke="#0a1a20" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Tap here</b></div>
   <div class="coach" id="coach" role="status" aria-live="polite"><div class="hd"><b id="ctT"></b><button id="ctSkip">Skip tutorial</button></div><p id="ctD"></p><div class="dots" id="ctDots"></div><button class="go" id="ctGo">Let's go</button></div>
 </div>
 <div class="tip"><span id="tipT">Tap the arena to fire there · drag to keep aiming</span></div>
@@ -122,6 +123,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+#tapHint{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4;display:none}#tapHint.show{display:block}#tapHint svg{position:absolute;left:-6px;top:2px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));animation:tapPoke 1.1s ease-in-out infinite;transform-origin:30% 10%}#tapHint .rip{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid #3dbcca;animation:tapRip 1.1s ease-out infinite}#tapHint .r2{animation-delay:.55s}#tapHint b{position:absolute;left:-40px;top:-50px;width:80px;text-align:center;font:800 13px Outfit,system-ui,sans-serif;color:#fff;background:#ff2d95;border-radius:10px;padding:3px 0;box-shadow:0 3px 10px rgba(0,0,0,.5)}@keyframes tapPoke{0%,100%{transform:translate(8px,10px)}45%{transform:translate(0,0) scale(.92)}}@keyframes tapRip{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
 #podov .card.pod{overflow-x:hidden;overflow-y:auto}.frrow .fract .mini{justify-content:center;min-width:0;margin:0;padding:6px 4px;gap:4px;font-size:13px}@media (max-width:370px){.frrow .fract .mini{flex-direction:column;gap:2px;font-size:11px;min-height:48px;padding:4px 2px}.frrow .fract .mini svg{width:16px;height:16px}}@media (max-height:500px){#podov .podstage{min-height:150px;margin:6px 0 2px}}
 #giftov{z-index:40}.giftcard{text-align:center}.giftcard .gav{display:flex;justify-content:center;margin-bottom:8px}.giftcard .gcoin{display:flex;justify-content:center;animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes gpop{from{transform:scale(.3) rotate(-30deg);opacity:0}}
 .nxready{margin:0 0 12px}.nxready .nxrow{display:flex;justify-content:center;gap:18px;font-weight:800;font-size:15px;color:#8fa6ab}.nxready .nxrow .ok{color:#7ee07e}.nxready .nxcount{margin-top:6px;font-size:14px;color:#cfe3e6}.nxready .nxcount b{color:#ffd34d}
@@ -1595,8 +1597,8 @@ function powerHud(){const p=curPower(),row=$('prow');if(!p){if(!row.hidden){row.
   const c=$('pcount');c.hidden=left===null;if(left!==null)c.textContent=left}
 /* ---------- tutorial (mission 1, skippable) ---------- */
 const TUT=[
+ {t:'Tap the battlefield',d:'This is how you shoot. Tap the battlefield where the hand is pointing and your tank fires there. Tap near an enemy and your aim locks onto it.',on:'tap',hl:'cv',must:1},
  {t:'Drive',d:'Drag the thumbstick to move your tank around.',on:'move',hl:'stick'},
- {t:'Aim and fire',d:'Tap anywhere on the arena to fire there. Tap near an enemy and your aim locks onto it.',on:'fire',hl:'cv'},
  {t:'Bank shots',d:'Shells bounce off a wall once. Keep your finger down and drag on the arena to see the shot path.',on:'aim',hl:'cv'},
  {t:'Drop a bomb',d:'Tap Bomb to plant a mine, then drive away. It blows up crates and any tank close by, yours too.',on:'bomb',hl:'bomb'},
  {t:'Your turn',d:'Destroy the Pebble tank to clear the mission. It shoots back now!',on:'go',hl:null}
@@ -1607,11 +1609,16 @@ function tutShow(){const c=$('coach');document.querySelectorAll('.glow').forEach
   if(!tut){c.classList.remove('show');return}
   const st=TUT[tut.step];$('ctT').textContent=st.t;$('ctD').textContent=st.d;
   $('ctDots').innerHTML=TUT.map((x,i)=>`<i class="${i<=tut.step?'on':''}"></i>`).join('');
-  $('ctGo').style.display=st.on==='go'?'block':'none';$('ctSkip').style.display=st.on==='go'?'none':'';
+  $('ctGo').style.display=st.on==='go'?'block':'none';$('ctSkip').style.display=st.on==='go'||st.must?'none':'';tapHintRun();
   if(st.hl)$(st.hl==='cv'?'cv':st.hl).classList.add('glow');
   c.classList.remove('show');void c.offsetWidth;c.classList.add('show');
   if(st.on==='go')tut.auto=setTimeout(tutEnd,6000);}
-function tutEnd(){if(!tut)return;clearTimeout(tut.auto);tut=null;try{localStorage.setItem('treads.tut','1')}catch(e){}tutShow()}
+function tapHintRun(){const h=$('tapHint');const on=()=>tut&&TUT[tut.step]&&TUT[tut.step].must;if(!on()){h.classList.remove('show');return}h.classList.add('show');
+  if(h._raf)return;const loop=()=>{if(!on()){h.classList.remove('show');h._raf=0;return}const cv=$('cv'),r=cv.getBoundingClientRect(),pr=$('wrap').getBoundingClientRect(),k=r.width/W;
+    const cb=$('coach').getBoundingClientRect(),top=Math.max(r.top,cb.bottom)+70,y=(top+r.bottom)/2;
+    h.style.left=(r.left-pr.left+r.width/2)+'px';h.style.top=(y-pr.top)+'px';h._raf=requestAnimationFrame(loop)};h._raf=requestAnimationFrame(loop)}
+$('cv').addEventListener('pointerdown',()=>tutEvent('tap'));
+function tutEnd(force){if(!tut)return;if(!force&&TUT[tut.step]&&TUT[tut.step].must)return;clearTimeout(tut.auto);tut=null;try{localStorage.setItem('treads.tut','1')}catch(e){}tutShow()}
 function tutEvent(k){if(!tut||phase!=='play')return;if(TUT[tut.step].on!==k)return;tut.step++;play('start');buzz(15);setTimeout(tutShow,250)}
 $('ctSkip').addEventListener('click',()=>{A();tutEnd()});
 $('ctGo').addEventListener('click',()=>{A();tutEnd()});
@@ -1745,7 +1752,7 @@ function step(dt){
     for(const t of tanks){t.recoil=Math.max(0,t.recoil-dt*6);if(t.flash)t.flash=Math.max(0,t.flash-dt);if(t.bossInv)t.bossInv-=dt}
     updateBullets(dt);updateMines(dt);updateParts(dt);
     if(phase==='play'){if(chal)chal.t+=dt;if(typeof runTick==='function')runTick(dt);
-      if(!enemies().length){tutEnd();phase='won';phaseT=2.6;play('win');buzz([20,40,20,40,60]);if(typeof onWin==='function')onWin(false)}
+      if(!enemies().length){tutEnd(1);phase='won';phaseT=2.6;play('win');buzz([20,40,20,40,60]);if(typeof onWin==='function')onWin(false)}
       else if(!players().some(p=>p.alive)){phase='dead';phaseT=3;posthumous=false}
     }else if(phase==='dead'&&!enemies().length){phase='won';posthumous=true;phaseT=2.6;play('win');buzz([20,40,20,40,60]);if(typeof onWin==='function')onWin(true)}
     else{phaseT-=dt;if(phaseT<=0){
