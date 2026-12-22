@@ -122,7 +122,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-@keyframes spinFlake{to{transform:rotate(360deg)}}
+@keyframes spinFlake{to{transform:rotate(360deg)}}@media (hover:hover) and (pointer:fine){.g2tray{scrollbar-width:thin;scrollbar-color:#3d6b78 transparent;padding-bottom:8px;cursor:grab}.g2tray::-webkit-scrollbar{display:block;height:8px}.g2tray::-webkit-scrollbar-thumb{background:#3d6b78;border-radius:8px}.g2tray.dragscroll{cursor:grabbing}.g2tray.dragscroll *{pointer-events:none}}
 @media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:700px){.card{width:min(88vw,420px)}#skinov .card{width:min(92vw,540px)}.ov .card{font-size:1.04em}}
 @media (hover:hover) and (pointer:fine) and (min-width:1400px) and (min-height:900px){.card{width:min(88vw,460px)}#skinov .card{width:min(92vw,580px)}}
 @media (hover:hover) and (pointer:fine){#g2joy{display:none}#gar2 .g2bot{padding-top:4px;padding-bottom:10px}}
@@ -5343,6 +5343,13 @@ const JLG=[];
     if(hit)JLG.splice(k,1)}
   for(const b of JLG)bullets.push(b)}}
 
+
+/* ---- PC: click and drag any sideways row (garage items, tabs) to scroll it ---- */
+{let D=null;
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;let el=e.target;
+  while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2){D={el,x:e.clientX,sl:el.scrollLeft,moved:false};return}el=el.parentElement}},true);
+addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x;if(!D.moved&&Math.abs(dx)>6){D.moved=true;D.el.classList.add('dragscroll')}if(D.moved)D.el.scrollLeft=D.sl-dx},true);
+addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;d.el.classList.remove('dragscroll');if(d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),60)}},true);}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
