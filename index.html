@@ -123,6 +123,8 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine){#g2joy{display:none}#gar2 .g2bot{padding-top:4px;padding-bottom:10px}}
+.g2hint kbd{display:inline-block;min-width:18px;padding:0 5px;margin:0 1px;border:1px solid #2f5260;border-bottom-width:2px;border-radius:5px;background:#10232a;color:#eaf6f8;font:700 11px Outfit,system-ui,sans-serif;text-align:center}
 .shbtn{display:flex;align-items:center;justify-content:center;gap:8px}.lvcard{text-align:center}.lvbadge{font-size:46px;line-height:1;margin:6px 0 2px}#lvshov{z-index:47}
 #linkov,#holdov{z-index:46}.linkcard{text-align:center;max-width:360px}
 .radar{position:relative;width:150px;height:150px;margin:2px auto 8px;border-radius:50%;background:radial-gradient(circle,#0f3a42 0%,#081d22 70%);border:2px solid #2a6b78;overflow:hidden;box-shadow:0 0 30px rgba(61,188,202,.25),inset 0 0 30px rgba(0,0,0,.6)}
@@ -3541,9 +3543,9 @@ function furThumb(id,sz){const f=FUR[id];if(f.dec&&DRAW[id])return decImg(id,sz)
 /* pointer: tap to drive / tap furniture / drag in edit mode */
 function g2Pointer(){const cv=$('g2cv');let down=null;
   const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
-  cv.addEventListener('pointerdown',e=>{const p=pos(e),q=toTile(p.x,p.y);down={p,q,t:performance.now(),moved:false};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;const p=pos(e),q=toTile(p.x,p.y);down={p,q,t:performance.now(),moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}
     if(g2.edit){const inWall=p.y<g2.oy&&p.y>g2.oy-g2.T*G2.WH;const it=inWall?itemAtTile(q.gx,-1,true):(itemAtTile(q.gx,q.gy,false));if(it){g2.sel=it;g2.drag={it,ox:q.gx-it.x,oy:inWall?0:q.gy-it.y,sx:it.x,sy:it.y};cv.setPointerCapture(e.pointerId)}else g2.sel=null;g2EditBar()}});
-  cv.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);if(Math.hypot(p.x-down.p.x,p.y-down.p.y)>6)down.moved=true;if(g2.edit&&g2.drag){const q=toTile(p.x,p.y),it=g2.drag.it,f=FUR[it.id],{w,h}=fdim(it);it.x=Math.max(0,Math.min(G2.COLS-w,q.gx-g2.drag.ox));if(f.kind!=='wall')it.y=Math.max(0,Math.min(G2.ROWS-h,q.gy-g2.drag.oy))}});
+  cv.addEventListener('pointermove',e=>{g2Hover(e,pos(e));if(!down)return;const p=pos(e);if(Math.hypot(p.x-down.p.x,p.y-down.p.y)>(e.pointerType==='mouse'?14:6))down.moved=true;if(g2.edit&&g2.drag){const q=toTile(p.x,p.y),it=g2.drag.it,f=FUR[it.id],{w,h}=fdim(it);it.x=Math.max(0,Math.min(G2.COLS-w,q.gx-g2.drag.ox));if(f.kind!=='wall')it.y=Math.max(0,Math.min(G2.ROWS-h,q.gy-g2.drag.oy))}});
   cv.addEventListener('pointerup',e=>{if(!down)return;const p=pos(e),q=toTile(p.x,p.y),wasTap=!down.moved;
     if(g2.edit){if(g2.drag){const it=g2.drag.it;if(!fits(it,it.x,it.y)){it.x=g2.drag.sx;it.y=g2.drag.sy;toast('That spot is taken.')}else sfx.tick();g2.drag=null;saveRoom()}down=null;return}
     down=null;if(!wasTap)return;A();
@@ -5252,6 +5254,31 @@ function jetCrash(){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw
 {const _cw=clampW;clampW=function(p){if(!((typeof JET!=='undefined'&&JET)||JETG))return _cw(p);const B=jetBounds();return {x:Math.max(B.x0,Math.min(B.x1,p.x)),y:Math.max(B.y0,Math.min(B.y1,p.y))}}}
 // leaving the shot-down card stops the game-over tune
 ['jtGo','jtDone','jtX','jtNew'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{try{dirgeStop(.4)}catch(e){}})});
+
+/* ================= Garage on a computer: keyboard driving, E to use, hand cursor, clearer hint ================= */
+function g2Hover(e,p){const cv=$('g2cv');if(!cv||e.pointerType!=='mouse')return;let hit=false;
+  try{if(g2.edit){const q=toTile(p.x,p.y);hit=!!itemAtTile(q.gx,q.gy,false)||(p.y<g2.oy&&!!itemAtTile(q.gx,-1,true))}
+    else{const t=g2.tank;if(Math.hypot(p.x-t.x,p.y-t.y)<g2.T*.6)hit=true;else{const q=toTile(p.x,p.y);if(p.y<g2.oy&&p.y>g2.oy-g2.T*G2.WH)hit=!!itemAtTile(q.gx,-1,true);else if(q.gx>=0&&q.gy>=0&&q.gx<G2.COLS&&q.gy<G2.ROWS){const it=itemAtTile(q.gx,q.gy,false);hit=!!(it&&FUR[it.id]&&(FUR[it.id].use||FUR[it.id].kind==='bed'))}}}}catch(x){}
+  cv.style.cursor=hit?'pointer':g2.edit?'default':'crosshair'}
+const G2K={};
+function g2KeysOn(){return $('gar2').classList.contains('show')&&!document.querySelector('.ov.show')}
+function g2KeyVec(){const x=(G2K.d||G2K.arrowright?1:0)-(G2K.a||G2K.arrowleft?1:0),y=(G2K.s||G2K.arrowdown?1:0)-(G2K.w||G2K.arrowup?1:0);
+  if(!x&&!y){if(g2.kb){g2.kb=false;if(!g2.joyTouch){g2.joy.on=false;g2.joy.x=g2.joy.y=0}}return}
+  const m=Math.hypot(x,y);g2.kb=true;g2.joy.on=true;g2.joy.x=x/m;g2.joy.y=y/m}
+function g2Nearest(){const t=g2.tank,T=g2.T;let best=null,bd=1e9;
+  for(const it of ROOM.items){const f=FUR[it.id];if(!f||!(f.use||f.kind==='bed'))continue;const {w,h}=fdim(it),wall=f.kind==='wall';
+    const cx=g2.ox+(it.x+w/2)*T,cy=wall?g2.oy:g2.oy+(it.y+h/2)*T,d=Math.hypot(cx-t.x,cy-t.y)-Math.max(w,h)*T/2;if(d<bd){bd=d;best=it}}
+  return bd<T*1.3?best:null}
+addEventListener('keydown',e=>{if(!g2KeysOn()||typingIn(e))return;const k=e.key.toLowerCase();
+  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){if(g2.edit)return;G2K[k]=1;g2KeyVec();e.preventDefault();e.stopImmediatePropagation();return}
+  if((k==='e'||k==='enter'||k===' ')&&!g2.edit&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();A();const it=g2Nearest();if(it)g2GoItem(it);else openPet()}},true);
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in G2K){G2K[k]=0;g2KeyVec()}});
+addEventListener('blur',()=>{for(const k in G2K)G2K[k]=0;g2KeyVec()});
+// the on-screen stick still works alongside the keys
+(function(){const J=$('g2joy');if(!J)return;J.addEventListener('pointerdown',()=>{g2.joyTouch=true});const off=()=>{g2.joyTouch=false};J.addEventListener('pointerup',off);J.addEventListener('pointercancel',off)})();
+// computer hint
+(function(){const h=document.querySelector('#gar2 .g2hint');if(!h)return;const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(pc)h.innerHTML='<b>Click</b> the floor to drive, or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <b>Click</b> furniture to use it, or press <kbd>E</kbd> next to it. <b>Click</b> your tank to check on it.'})();
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
