@@ -1308,6 +1308,9 @@ try{mission=+localStorage.getItem('treads.mission')||0;lives=+localStorage.getIt
 mission=Math.min(99999,Math.max(0,mission));
 // Endless mode: after mission 100, every map and enemy line-up is freshly generated.
 let endSeed=0,endBest=0;try{endSeed=+localStorage.getItem('treads.endSeed')||0;endBest=+localStorage.getItem('treads.endBest')||0}catch(e){}
+// an endless run is kept aside when you go play a normal mission, and picked back up from the Endless node
+function endStash(){if(mission>=100&&!JET&&lives>0)try{localStorage.setItem('treads.endRun',JSON.stringify({m:mission,l:lives,l2:lives2,s:endSeed,k:kills}))}catch(e){}}
+function endPeek(){try{const r=JSON.parse(localStorage.getItem('treads.endRun')||'null');return r&&r.m>=100?r:null}catch(e){return null}}
 function newEndless(){endSeed=1+(Math.random()*1e6|0);try{localStorage.setItem('treads.endSeed',endSeed)}catch(e){}}
 try{kills=JSON.parse(localStorage.getItem('treads.kills')||'{}')||{}}catch(e){kills={}}
 try{const r=localStorage.getItem('treads.run');runOk=r===null?mission===0:r==='1';medalDate=localStorage.getItem('treads.medal')||''}catch(e){}
@@ -1866,7 +1869,7 @@ function nxStatus(){const el=$('nxNet');if(!$('nextov').classList.contains('show
   if(!NET.mode){el.hidden=true;return}el.hidden=false;const ok=NET.peer&&performance.now()-(NET.last||0)<4000;
   el.className='nxnet '+(ok?'on':'off');el.innerHTML=`<i></i>${ok?(NET.mode==='host'?'Your partner is connected':'Connected to your partner'):'Your partner looks disconnected…'}`}
 function nxOpen(){$('nextov').classList.add('show');nxStatus();if(!nxTimer)nxTimer=setInterval(nxStatus,500)}
-function nextChoice(){paused=true;const end=mission>100;$('nxT').textContent=end?`Endless ${mission} cleared!`:`Mission ${mission} cleared!`;$('nxGo').textContent=end?`▶ Next level (${mission+1})`:`▶ Next mission (${mission+1})`;$('nxRe').textContent=end?'↺ Replay this level':'↺ Replay for more stars';$('nxMap').hidden=end;
+function nextChoice(){paused=true;const end=mission>100;$('nxT').textContent=end?`Endless ${mission} cleared!`:`Mission ${mission} cleared!`;$('nxGo').textContent=end?`▶ Next level (${mission+1})`:`▶ Next mission (${mission+1})`;$('nxRe').textContent=end?'↺ Replay this level':'↺ Replay for more stars';$('nxMap').hidden=false;
   $('nxWait').hidden=true;$('nxBtns').hidden=false;nxOpen();if(NET.mode==='host')netFlush({e:'nx',m:mission})}
 $('nxGo').addEventListener('click',()=>{A();$('nextov').classList.remove('show');loadMission();paused=false;last=performance.now()});
 $('nxRe').addEventListener('click',()=>{A();$('nextov').classList.remove('show');mission=Math.max(0,mission-1);loadMission();paused=false;last=performance.now()});
@@ -1879,7 +1882,7 @@ function showOv(mode){ovMode=mode;paused=true;const o=$('ov');selM=mode==='victo
   else{$('ovt').textContent='All 100 cleared!';$('ovp').textContent=(runOk?'From start to finish. Legendary.':'You beat every mission. Legendary.')+' Keep going: from here every map is brand new.';$('ovA').textContent='Keep going: endless missions';play('win')}
   selUpdate();
   const p=mode==='pause';$('ovB').hidden=p;if(mode==='victory')$('ovB').textContent='Play again from mission 1';['ovTut','ovSkins','ovPow','ovAcct','lockNote'].forEach(id=>$(id).hidden=true);acctBtn();document.querySelector('.sel').hidden=true;
-  ['ovRetry','ovMap','ovHome'].forEach(id=>$(id).hidden=!p||!!NET.mode);
+  ['ovRetry','ovMap','ovHome'].forEach(id=>$(id).hidden=!(p||(mode==='over'&&id!=='ovRetry'))||!!NET.mode);
   if(mode==='over')$('ovB').textContent='Start over';
   if(NET.mode==='guest'){$('ovA').hidden=mode!=='pause';$('ovB').hidden=false;['ovRetry','ovMap','ovHome'].forEach(id=>$(id).hidden=true);$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=mode==='pause';if(mode!=='pause')$('lockNote').textContent='Waiting for the host to choose…'}
   else if(NET.mode==='host'&&mode==='pause'){$('ovB').hidden=false;$('ovB').textContent='Leave co-op';document.querySelector('.sel').hidden=true;$('ovTut').hidden=true;$('lockNote').hidden=true}
@@ -1939,8 +1942,8 @@ $('powov').addEventListener('click',()=>{A();if(powDone&&$('ptap').classList.con
 function gameOver(){if(NET.mode==='host')netFlush({e:'go',k:kills,m:mission});showReport()}
 $('pause').addEventListener('click',()=>{A();togglePause()});
 $('ovA').addEventListener('click',()=>{A();if(NET.mode==='guest'){hideOv();return}if(ovMode==='over'){lives=3;lives2=3;runOk=false;loadMission(true)}else if(ovMode==='victory'){newEndless();mission=100;best=Math.max(best,100);loadMission()}hideOv()});
-$('ovTut').addEventListener('click',()=>{A();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();hideOv()});
-$('ovB').addEventListener('click',()=>{A();if(NET.mode&&$('ovB').textContent==='Leave co-op'){leaveNet();hideOv();return}mission=ovMode==='over'||ovMode==='victory'?0:selM-1;lives=3;lives2=3;kills={};runOk=mission===0;loadMission();hideOv()});
+$('ovTut').addEventListener('click',()=>{A();endStash();mission=0;lives=3;kills={};runOk=true;tutForce=true;loadMission();hideOv()});
+$('ovB').addEventListener('click',()=>{A();if(NET.mode&&$('ovB').textContent==='Leave co-op'){leaveNet();hideOv();return}if(ovMode==='pause')endStash();mission=ovMode==='over'||ovMode==='victory'?0:selM-1;lives=3;lives2=3;kills={};runOk=mission===0;loadMission();hideOv()});
 $('snd').addEventListener('click',()=>{sound=!sound;if(!sound)dirgeStop(.2);save();sndIcon();if(sound)sfx.bounce()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&phase==='play')showOv('pause')});
 
@@ -2330,7 +2333,7 @@ function placeMe(m,instant){const me=$('mapMe');if(!me)return;const k=Math.min(1
 function scrollToNode(m,smooth){const k=Math.min(101,m),y=k===101?ENDY:nodeY(k),sc=$('mapScroll');sc.scrollTo({top:Math.max(0,y-sc.clientHeight*.55),behavior:smooth?'smooth':'auto'})}
 function mapPick(m){if(!playable(m)){toast(m===101?'Beat mission 100 to unlock Endless mode':`Beat mission ${m-1} to unlock this one`);sfx.tick&&sfx.tick();return}
   const moved=mapSel!==m;mapSel=m;sfx.tick&&sfx.tick();mapInfo();mapState();if(moved)placeMe(m)}
-function mapInfo(){const m=mapSel;if(m===101){$('mapPickT').textContent=mission>=100?`Endless mission ${mission+1}`:'Endless mode';$('mapFoes').innerHTML='<em>A brand-new random map every time</em>';$('mapGo').textContent='Play';$('mapZone').textContent='Endless';$('mapSub').textContent=endBest?`Best: mission ${endBest}`:'Every map is brand new';return}
+function mapInfo(){const m=mapSel;if(m===101){const r=mission>=100?{m:mission,l:lives}:endPeek();$('mapPickT').textContent=r?`Endless mission ${r.m+1}`:'Endless mode';$('mapFoes').innerHTML='<em>A brand-new random map every time</em>';$('mapGo').textContent=r&&r.m>100?'Continue':'Play';$('mapZone').textContent='Endless';$('mapSub').textContent=(r&&r.m>100?`Run saved · ${r.l} ${r.l===1?'life':'lives'} left`+(endBest?` · best ${endBest}`:''):endBest?`Best: mission ${endBest}`:'Every map is brand new');return}
   const z=zoneOf(m),comp=compFor(m),cnt={};for(const ch of comp)cnt[ch]=(cnt[ch]||0)+1;
   $('mapPickT').textContent=`Mission ${m}`;$('mapZone').textContent=z.n;$('mapSub').textContent=`${Math.min(best,100)} of 100 cleared`;
   $('mapFoes').innerHTML=Object.keys(cnt).map(k=>tankIcon(SPECS[k].color)+(cnt[k]>1?`<em>×${cnt[k]}</em>`:'')).join('')+`<em>${comp.length} ${comp.length===1?'tank':'tanks'}</em>`;
@@ -2340,8 +2343,9 @@ function showMap(advance){if(chal)chalQuit();try{$('mapHome').hidden=!!NET.mode}
   const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
   if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)}}
 function startFromMap(){A();const m=mapSel;hideScr();
-  if(m===101){if(mission<100){newEndless();mission=100;best=Math.max(best,100)}}
-  else if(m!==mission+1){mission=m-1;lives=3;lives2=3;kills={};runOk=mission===0}
+  if(m===101){if(mission<100){const r=endPeek();try{localStorage.removeItem('treads.endRun')}catch(e){}
+    if(r){mission=r.m;lives=r.l;lives2=r.l2??3;kills=r.k||{};runOk=false;endSeed=r.s;try{localStorage.setItem('treads.endSeed',endSeed)}catch(e){}}else{newEndless();mission=100}best=Math.max(best,100)}}
+  else if(m!==mission+1){endStash();mission=m-1;lives=3;lives2=3;kills={};runOk=mission===0}
   save();loadMission();paused=false;last=performance.now()}
 $('mapGo').addEventListener('click',startFromMap);
 $('mapHome').addEventListener('click',()=>{A();showHome()});
@@ -2367,8 +2371,9 @@ $('stTut').addEventListener('click',()=>{A();$('setov').classList.remove('show')
 $('stAcct').addEventListener('click',()=>{A();$('setov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show')});
 $('stDone').addEventListener('click',()=>{A();$('setov').classList.remove('show');backTo()});
 $('ovRetry').addEventListener('click',()=>{A();if(chal){chalStart();hideOv();return}loadMission();hideOv()});
-$('ovMap').addEventListener('click',()=>{A();$('ov').classList.remove('show');showMap()});
-$('ovHome').addEventListener('click',()=>{A();$('ov').classList.remove('show');showHome()});
+const ovOverFix=()=>{if(ovMode==='over'){lives=3;lives2=3;runOk=false;save()}};
+$('ovMap').addEventListener('click',()=>{A();ovOverFix();$('ov').classList.remove('show');showMap()});
+$('ovHome').addEventListener('click',()=>{A();ovOverFix();$('ov').classList.remove('show');showHome()});
 document.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.close&&$(b.dataset.close);if(t)t.click()}));
 /* ---------- skins menu + code redemption ---------- */
 function skinPreview(cnv,k){const c=cnv.getContext('2d'),d=2;cnv.width=84*d;cnv.height=64*d;c.setTransform(d*2,0,0,d*2,84*d/2,64*d/2);
@@ -4901,11 +4906,13 @@ function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Apex Li
   if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest}};JET.seed=1+(Math.random()*1e6|0);
   mission=99+Math.max(1,L|0);lives=3;lives2=3;hideScr();['jetov','mgov','ov','nextov','rep'].forEach(id=>$(id)&&$(id).classList.remove('show'));
   paused=false;loadMission();hud(true);last=performance.now()}
-function jetEnd(){if(!JET)return;const s=JET.saved;JET=null;JB.length=0;mission=s.mission;lives=s.lives;lives2=s.lives2;kills=s.kills;endBest=s.endBest;
+const jetSaved=()=>{try{const r=JSON.parse(localStorage.getItem('treads.jetRun')||'null');return r&&r.L>=1&&r.l>0?r:null}catch(e){return null}};
+const jetDrop=()=>{try{localStorage.removeItem('treads.jetRun')}catch(e){}};
+function jetEnd(){if(!JET)return;if(!NET.mode){if(lives>0&&mission>=100)try{localStorage.setItem('treads.jetRun',JSON.stringify({L:mission-99,l:lives}))}catch(e){}else jetDrop()}const s=JET.saved;JET=null;JB.length=0;mission=s.mission;lives=s.lives;lives2=s.lives2;kills=s.kills;endBest=s.endBest;
   bullets=[];loadMission();paused=true;hud(true);try{save()}catch(e){}jetUI()}
 function jetBestUp(L){if(L>jetBest){jetBest=L;LS.set('jetBest',String(jetBest))}}
 const NXMAP_TXT=$('nxMap').textContent;
-{const _nc=nextChoice;nextChoice=function(){_nc();if(!JET){$('nxMap').textContent=NXMAP_TXT;return}const L=mission-100;jetBestUp(L);
+{const _nc=nextChoice;nextChoice=function(){_nc();if(!JET){$('nxMap').textContent=mission>100?'Mission map · run saved':NXMAP_TXT;return}const L=mission-100;jetBestUp(L);
   $('nxT').textContent=`Apex Lightning · Level ${L} cleared!`;$('nxGo').textContent=`▶ Next level (${L+1})`;$('nxRe').textContent='↺ Replay this level';$('nxMap').hidden=false;$('nxMap').textContent='✕ Back to Mini Games'}}
 $('nxMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagation();A();$('nextov').classList.remove('show');jetEnd();openMini()},true);
 {const _sh=showHome;showHome=function(){if(JET)jetEnd();$('jetov')&&$('jetov').classList.remove('show');return _sh.apply(this,arguments)}}
@@ -4913,17 +4920,19 @@ $('nxMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagatio
 function jetCard(mode){const o=$('jetov'),over=mode==='over',L=Math.max(1,mission-99);paused=true;
   $('jtH').textContent=over?'Shot down!':'Apex Lightning';
   $('jtSub').textContent=over?`You made it to level ${L}.`+(jetBest?` Your best: level ${jetBest} cleared.`:''):jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?';
-  $('jtHelp').hidden=over;$('jtGo').textContent=over?'↺ Try again from level 1':'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
-function jetOver(){jetBestUp(Math.max(0,mission-100));jetCard('over')}
+  const sv=!over&&!NET.mode?jetSaved():null;$('jtNew').hidden=!sv;if(sv)$('jtSub').textContent=`Run saved: level ${sv.L}, ${sv.l} ${sv.l===1?'life':'lives'} left.`+(jetBest?` Your best: level ${jetBest}`:'');
+  $('jtHelp').hidden=over;$('jtGo').textContent=over?'↺ Try again from level 1':sv?`▶ Continue · level ${sv.L}`:'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
+function jetOver(){jetDrop();jetBestUp(Math.max(0,mission-100));jetCard('over')}
 function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show'));subFrom='home';jetCard('start')}
 (function(){const o=document.createElement('div');o.className='ov';o.id='jetov';
   o.innerHTML=`<div class="card jetcard"><button class="xbtn" type="button" aria-label="Close" id="jtX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <canvas id="jtJet" width="240" height="120" aria-hidden="true"></canvas><h2 id="jtH">Apex Lightning</h2><p class="jthonor">In honor of Alexander</p><p class="note" id="jtSub"></p>
     <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead. It takes 3 hits to stop a tank, and it overheats if you hold it too long.</li><li><b>AGM-65D</b> fires an IR-guided Maverick missile at the nearest tank.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li><b>Flares</b> pop hot decoys behind you. Tanks lock onto them, and their shots burn up in them.</li><li>In co-op, don't fly into your partner!</li></ul>
-    <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
+    <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtNew" type="button" hidden>Start over from level 1</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
   document.body.appendChild(o);
   const pv=()=>{const c=$('jtJet'),x=c.getContext('2d');x.clearRect(0,0,240,120);x.save();drawJetAt(x,120,58,-Math.PI/2+.0,'#ff2d95',1,2.6);x.restore()};
-  $('jtGo').addEventListener('click',()=>{A();jetRun(1)});
+  $('jtGo').addEventListener('click',()=>{A();const sv=$('jtGo').textContent.startsWith('▶ Continue')?jetSaved():null;jetDrop();if(sv){jetRun(sv.L);lives=sv.l;hud(true)}else jetRun(1)});
+  $('jtNew').addEventListener('click',()=>{A();jetDrop();jetRun(1)});
   const back=()=>{A();o.classList.remove('show');if(JET)jetEnd();openMini()};$('jtDone').addEventListener('click',back);$('jtX').addEventListener('click',back);
   new MutationObserver(()=>{if(o.classList.contains('show'))pv()}).observe(o,{attributes:true,attributeFilter:['class']});
   // Mini Games tile
