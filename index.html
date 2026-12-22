@@ -1704,7 +1704,7 @@ function missileFx(x,y){for(let k=0;k<18;k++){const a=Math.random()*6.28,s=50+Ma
 function updateBullets(dt){
   for(const b of bullets){
     b.age+=dt;b.trail-=dt;if(!b.gun&&b.trail<=0){b.trail=b.missile?.02:.03;parts.push({x:b.x,y:b.y,vx:0,vy:0,life:b.missile?.5:.35,max:b.missile?.5:.35,r:b.missile?4:b.fast?3.5:shotStyle(b)?.id==='fireball'?3.6:2.5,c:b.air?'#aab4b9':b.missile?'#ff8cc6':shotStyle(b)?.trail||(b.fast?'#ffb35c':'#9fb2b6'),g:3})}
-    if(b.missile){if(b.age>6){b.dead=1;puff(b.x,b.y,10,'#ff8cc6');continue}let tg=null,bd=1e9;for(const e of tanks){if(e.isP||!e.alive||(e.s.invis&&e.reveal<=0))continue;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;tg=e}}
+    if(b.missile){if(b.age>6){b.dead=1;puff(b.x,b.y,10,'#ff8cc6');continue}let tg=null,bd=1e9;for(const e of tanks){if(e.isP||!e.alive||(e.s.invis&&e.reveal<=0))continue;if(b.air){const da=Math.atan2(e.y-b.y,e.x-b.x)-Math.atan2(b.vy,b.vx);if(Math.abs(Math.atan2(Math.sin(da),Math.cos(da)))>Math.PI/4)continue}const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;tg=e}}
       if(tg){const sp0=Math.hypot(b.vx,b.vy),cur=Math.atan2(b.vy,b.vx),want=Math.atan2(tg.y-b.y,tg.x-b.x),na=turn(cur,want,3.2,dt);b.vx=Math.cos(na)*sp0;b.vy=Math.sin(na)*sp0}}
     const sp=Math.hypot(b.vx,b.vy),steps=Math.max(1,Math.ceil(sp*dt/4));
     for(let s=0;s<steps&&!b.dead;s++){
@@ -4749,10 +4749,11 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
 
 /* ================= Apex Lightning: jet mini game (in honor of Alexander) ================= */
 var JET=null,JETG=false;const JB=[];
-const JET_SPD=205,JET_TURN=2.5,JET_SC=.86,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
+const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
+const jetSc=()=>(!NET.mode&&innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches)?.7:.86;
 let jetBest=+LS.get('jetBest','0')||0;
 const jetOn=()=>!!(JET||JETG);
-function jetBounds(){const ox=W*(1-JET_SC)/2,oy=H*(1-JET_SC)/2,pad=14;return {x0:(pad-ox)/JET_SC,y0:(pad-oy)/JET_SC,x1:(W-pad-ox)/JET_SC,y1:(H-pad-oy)/JET_SC}}
+function jetBounds(){const ox=W*(1-jetSc())/2,oy=H*(1-jetSc())/2,pad=14;return {x0:(pad-ox)/jetSc(),y0:(pad-oy)/jetSc(),x1:(W-pad-ox)/jetSc(),y1:(H-pad-oy)/jetSc()}}
 // the jet always flies forward; the stick only sets where to turn, and it turns slowly
 function jetMove(t,inp,dt){const mx=inp.mx||0,my=inp.my||0,m=Math.hypot(mx,my);t.hold=!!inp.hold;
   if(m>.2)t.body=turn(t.body,Math.atan2(my,mx),JET_TURN,dt);
@@ -4871,7 +4872,7 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
   if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0)&&dist(P,P2)<20){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw.t.shield=0}kill(j)}toast('Mid-air collision!')}}}
 {const _gs=guestStep;guestStep=function(dt){_gs(dt);if(JETG){jetBombs(dt,false);jetFlaresStep(dt)}}}
 {const _ge=gEvent;gEvent=function(v){if(v&&v.e==='jfl'){jetFlareBurst(v.x,v.y,v.a,false);return}if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}return _ge(v)}}
-{const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();const s=JET_SC,ox=W*(1-s)/2,oy=H*(1-s)/2;
+{const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();const s=jetSc(),ox=W*(1-s)/2,oy=H*(1-s)/2;
   ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2230');g.addColorStop(1,'#071820');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(143,233,242,.32)';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.strokeRect(10,10,W-20,H-20);ctx.setLineDash([]);
   ctx.fillStyle='rgba(143,233,242,.45)';ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('AIRSPACE',16,H-16);
