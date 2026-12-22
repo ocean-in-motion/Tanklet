@@ -1882,7 +1882,7 @@ let ovMode='pause';
 let crtP=null,crtV=null,crtWH='';function crt(){if(!settings.crt)return;try{if(!crtP){const c=document.createElement('canvas');c.width=1;c.height=3;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,.075)';x.fillRect(0,0,1,1);crtP=ctx.createPattern(c,'repeat')}
   if(crtWH!==W+'x'+H){crtWH=W+'x'+H;crtV=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.58);crtV.addColorStop(0,'rgba(0,0,0,0)');crtV.addColorStop(1,'rgba(0,0,0,.26)')}
   ctx.save();ctx.fillStyle=crtP;ctx.fillRect(0,0,W,H);ctx.fillStyle=crtV;ctx.fillRect(0,0,W,H);ctx.restore()}catch(e){}}
-function advance(){if(typeof onClear==='function')onClear();mission++;best=Math.max(best,mission);save();
+function advance(){if(typeof onClear==='function')onClear();mission++;if(!(typeof JET!=='undefined'&&JET))best=Math.max(best,mission);save();
   if(tut||/[?&]play=1/.test(location.search)||NET.mode==='guest'){loadMission();return}
   nextChoice()}
 // after a win: next mission or back to the map (solo and co-op host); the co-op partner waits for the host's pick
@@ -4971,12 +4971,12 @@ function jetUI(){const on=jetOn();if(on!==jetUIon){jetUIon=on;document.body.clas
   if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0));const f=$('jfl');if(f)f.style.setProperty('--cdk',((P.flCd||0)/JET_FL_CD).toFixed(3));const mi=$('jmi');if(mi)mi.style.setProperty('--cdk',(Math.max(0,P.cd||0)/JET_MIS_CD).toFixed(3));const bo=$('jbo');if(bo)bo.style.setProperty('--cdk',((P.bcd||0)/JET_BOMB_CD).toFixed(3))}
 // --- run flow: start, next / replay menu like the endless levels, game over, leave ---
 function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Apex Lightning');return}if(chal)chalQuit();
-  if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest}};JET.seed=1+(Math.random()*1e6|0);
+  if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest,best}};JET.seed=1+(Math.random()*1e6|0);
   mission=99+Math.max(1,L|0);lives=3;lives2=3;hideScr();['jetov','mgov','ov','nextov','rep'].forEach(id=>$(id)&&$(id).classList.remove('show'));
   paused=false;loadMission();hud(true);last=performance.now()}
 const jetSaved=()=>{try{const r=JSON.parse(localStorage.getItem('treads.jetRun')||'null');return r&&r.L>=1&&r.l>0?r:null}catch(e){return null}};
 const jetDrop=()=>{try{localStorage.removeItem('treads.jetRun')}catch(e){}};
-function jetEnd(){if(!JET)return;if(!NET.mode){if(lives>0&&mission>=100)try{localStorage.setItem('treads.jetRun',JSON.stringify({L:mission-99,l:lives}))}catch(e){}else jetDrop()}const s=JET.saved;JET=null;JB.length=0;mission=s.mission;lives=s.lives;lives2=s.lives2;kills=s.kills;endBest=s.endBest;
+function jetEnd(){if(!JET)return;if(!NET.mode){if(lives>0&&mission>=100)try{localStorage.setItem('treads.jetRun',JSON.stringify({L:mission-99,l:lives}))}catch(e){}else jetDrop()}const s=JET.saved;JET=null;JB.length=0;mission=s.mission;lives=s.lives;lives2=s.lives2;kills=s.kills;endBest=s.endBest;if(s.best!=null)best=s.best;
   bullets=[];loadMission();paused=true;hud(true);try{save()}catch(e){}jetUI()}
 function jetBestUp(L){if(L>jetBest){jetBest=L;LS.set('jetBest',String(jetBest))}}
 const NXMAP_TXT=$('nxMap').textContent;
@@ -5171,6 +5171,13 @@ async function netRebuild(){if(!NET.mode||NET.rb)return;NET.rb=1;const mode=NET.
   NET.rb=0;NET.rbT=performance.now()}
 setInterval(()=>{if(!NET.mode||!NET.peer||NET.rb)return;const now=performance.now(),q=now-(NET.last||0);if(q>4000&&now-(NET.rbT||0)>5000){NET.rbT=now;netRebuild()}},1000);
 {const _st=startNet;startNet=async function(m,c){NET.sbuf=[];NET.offs=[];NET.off=null;NET.cur=null;NET.gq=0;NET.eq=0;NET.un=[];NET.ack=0;NET.wc=0;NET.wcSeen=-1;NET.loadQ=0;NET.ackOK=0;NET.inp={};NET.ibuf=[];NET.hoffs=[];NET.hoff=null;return _st(m,c)}}
+
+/* ---- repair: Apex Lightning used to raise "best mission" past 100 without beating mission 100 ---- */
+function bestRepair(){if(typeof JET!=='undefined'&&JET)return false;if(best<100||((STARS[100]||0)&1))return false;
+  let m=0;for(const k in STARS)if((STARS[k]&1)&&+k<=100)m=Math.max(m,+k);if(m>=best)return false;
+  best=m;if(mission>best)mission=best;lives=Math.max(1,lives||3);try{localStorage.removeItem('treads.endRun')}catch(e){}save();if(typeof tkSyncSoon==='function')tkSyncSoon();return true}
+{const _a=applySave;applySave=function(d){_a(d);try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}}}
+setTimeout(()=>{try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}},1500);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
