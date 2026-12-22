@@ -4750,6 +4750,7 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
 /* ================= Apex Lightning: jet mini game (in honor of Alexander) ================= */
 var JET=null,JETG=false;const JB=[];
 const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
+let jetTop=0;// jets are drawn last, above tanks, walls and shots
 const jetSc=()=>(!NET.mode&&innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches)?.7:.86;
 let jetBest=+LS.get('jetBest','0')||0;
 const jetOn=()=>!!(JET||JETG);
@@ -4849,7 +4850,7 @@ function jetGun(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)re
 {const _tf=tryFire;tryFire=function(quiet,t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetGun(t,quiet);return _tf(quiet,t)}}
 {const _tb=tryBomb;tryBomb=function(t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetBomb(t);return _tb(t)}}
 {const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||id==='flares'||id==='jmis'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){const fid=id==='flares'||id==='jmis'?id:'stealth';if(NET.mode==='guest'){netAct({a:'u',id:fid});return}if(t&&t.jet){if(fid==='flares')jetFlares(t);else if(fid==='jmis')jetMissile(t);else jetStealth(t)}return}return _u(t,id)}}
-{const _dt=drawTank;drawTank=function(t){if(t&&t.isP&&!t.decoyDraw&&(t.jet||JETG))return drawJet(t);return _dt(t)}}
+{const _dt=drawTank;drawTank=function(t){if(t&&t.isP&&!t.decoyDraw&&(t.jet||JETG)){if(jetTop)drawJet(t);return}return _dt(t)}}
 {const _lf=layoutFor;layoutFor=function(m){if(JET)return genMap(m*11+JET.seed*97);return _lf(m)}}
 {const _cf=compFor;compFor=function(m){if(!JET)return _cf(m);const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
 {const _uc=useCrate;useCrate=function(){if(JET)return false;return _uc()}}
@@ -4876,7 +4877,7 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
   ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2230');g.addColorStop(1,'#071820');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(143,233,242,.32)';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.strokeRect(10,10,W-20,H-20);ctx.setLineDash([]);
   ctx.fillStyle='rgba(143,233,242,.45)';ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('AIRSPACE',16,H-16);
-  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetFlares();drawJetBombs();ctx.restore()}}
+  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetFlares();drawJetBombs();jetTop=1;try{for(const t of [P,P2])if(t&&t.alive&&(t.jet||JETG))drawTank(t)}finally{jetTop=0}ctx.restore()}}
 {const _h=hud;hud=function(f){_h(f);if(jetOn()){const L=$('hmL');if(L&&L.firstChild)L.firstChild.textContent='Apex ';$('hm').textContent=Math.max(1,mission-99)}}}
 // --- controls: power ring becomes a single Stealth button; Bomb drops the GBU ---
 (function(){const G=$('pgrid');if(!G)return;const b=document.createElement('button');b.id='jst';b.type='button';b.setAttribute('aria-label','Stealth');
