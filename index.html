@@ -123,6 +123,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+.shbtn{display:flex;align-items:center;justify-content:center;gap:8px}.lvcard{text-align:center}.lvbadge{font-size:46px;line-height:1;margin:6px 0 2px}#lvshov{z-index:47}
 #linkov,#holdov{z-index:46}.linkcard{text-align:center;max-width:360px}
 .radar{position:relative;width:150px;height:150px;margin:2px auto 8px;border-radius:50%;background:radial-gradient(circle,#0f3a42 0%,#081d22 70%);border:2px solid #2a6b78;overflow:hidden;box-shadow:0 0 30px rgba(61,188,202,.25),inset 0 0 30px rgba(0,0,0,.6)}
 .radar.small{width:96px;height:96px}
@@ -137,7 +138,7 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .lksteps em{margin-left:auto;font-style:normal;color:#3dbcca;font-size:13px}
 .lkbars{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:22px;margin:2px 0 12px}.lkbars i{width:7px;border-radius:2px;background:#1d3a42}.lkbars i:nth-child(1){height:6px}.lkbars i:nth-child(2){height:11px}.lkbars i:nth-child(3){height:16px}.lkbars i:nth-child(4){height:22px}
 .lkbars i.on{background:#3dbcca}@media (max-height:520px){.linkcard .radar{width:64px;height:64px;margin:0 auto 2px}.linkcard h2{font-size:17px!important;margin:2px 0!important;line-height:1.15!important}.linkcard .note{margin:2px 0}.lksteps{gap:3px;margin:4px 0}.lksteps li{font-size:13px}.lkbars{margin:0 0 6px;height:16px}.linkcard .cta{padding:8px}}.lkbars[data-lv="1"] i.on{background:#ff8a3b}.lkbars[data-lv="2"] i.on{background:#ffd34d}
-.shtab.ps{display:inline-flex;align-items:center;gap:6px;border-color:#6d55b0;color:#e5dbff}.shtab.ps.on{background:#7b5cd6;border-color:#b38cff;color:#fff}.shtab.ps.locked{opacity:.6;border-style:dashed}.psc{border-color:#6d55b0!important;background:linear-gradient(160deg,#21183d,#100c1f)!important}.psbal{display:flex;align-items:center;gap:12px;margin:10px 0}.psbal b{display:block;font:800 30px Outfit,system-ui,sans-serif;color:#efe6ff}.psbal small{color:#c9b8f5}.psrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.psrow .spb{background:#7b5cd6;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px}.psrow .spb small{display:inline-flex;align-items:center;gap:3px;font-size:11px;opacity:.9}.psrow .spb:disabled{opacity:.35}.pslock{text-align:center}.psbig{position:relative;display:inline-block;margin:4px 0 6px}.pslk{position:absolute;right:-8px;bottom:-4px;background:#7b5cd6;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.5)}.psl{text-align:left}.mst.pst i.on{background:#b38cff!important}
+.shtab.ps{display:inline-flex;align-items:center;gap:6px;border-color:#6d55b0;color:#e5dbff}.shtab.ps.on{background:#7b5cd6;border-color:#b38cff;color:#fff}.shtab.ps.locked{opacity:.6;border-style:dashed}.psc{border-color:#6d55b0!important;background:linear-gradient(160deg,#21183d,#100c1f)!important}.psbal{display:flex;align-items:center;gap:12px;margin:10px 0}.psbal b{display:block;font:800 30px Outfit,system-ui,sans-serif;color:#efe6ff}.psbal small{color:#c9b8f5}.psrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.psrow .spb{background:#7b5cd6;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px}.psrow .spb small{display:inline-flex;align-items:center;gap:3px;font-size:11px;opacity:.9}.psrow .spb:disabled{opacity:.35}.pslock{text-align:center;max-height:94vh;max-height:94dvh;overflow-y:auto}@media (max-height:520px){.pslock .psbig svg{width:40px;height:40px}.pslock h2{font-size:18px!important;margin:2px 0!important}.pslock .earn li{font-size:12px}.pslock .note{margin:2px 0}}.psbig{position:relative;display:inline-block;margin:4px 0 6px}.pslk{position:absolute;right:-8px;bottom:-4px;background:#7b5cd6;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.5)}.psl{text-align:left}.mst.pst i.on{background:#b38cff!important}
 #tapHint{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4;display:none}#tapHint.show{display:block}#tapHint svg{position:absolute;left:-6px;top:2px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));animation:tapPoke 1.1s ease-in-out infinite;transform-origin:30% 10%}#tapHint .rip{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid #3dbcca;animation:tapRip 1.1s ease-out infinite}#tapHint .r2{animation-delay:.55s}#tapHint b{position:absolute;left:-40px;top:-50px;width:80px;text-align:center;font:800 13px Outfit,system-ui,sans-serif;color:#fff;background:#ff2d95;border-radius:10px;padding:3px 0;box-shadow:0 3px 10px rgba(0,0,0,.5)}@keyframes tapPoke{0%,100%{transform:translate(8px,10px)}45%{transform:translate(0,0) scale(.92)}}@keyframes tapRip{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
 #podov .card.pod{overflow-x:hidden;overflow-y:auto}.frrow .fract .mini{justify-content:center;min-width:0;margin:0;padding:6px 4px;gap:4px;font-size:13px}@media (max-width:370px){.frrow .fract .mini{flex-direction:column;gap:2px;font-size:11px;min-height:48px;padding:4px 2px}.frrow .fract .mini svg{width:16px;height:16px}}@media (max-height:500px){#podov .podstage{min-height:150px;margin:6px 0 2px}}
 #giftov{z-index:40}.giftcard{text-align:center}.giftcard .gav{display:flex;justify-content:center;margin-bottom:8px}.giftcard .gcoin{display:flex;justify-content:center;animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes gpop{from{transform:scale(.3) rotate(-30deg);opacity:0}}
@@ -463,7 +464,7 @@ body.jetmode #jfl{left:calc(50% - var(--jd) - var(--js)/2);border:2px solid #6b4
 <div class="ov" id="nextov"><div class="card">
   <h2 id="nxT">Mission cleared!</h2>
   <p class="nxnet" id="nxNet" hidden></p>
-  <div id="nxBtns"><button class="cta" id="nxGo">▶ Next mission</button><button class="cta alt" id="nxRe">↺ Replay</button><button class="cta alt" id="nxMap">Mission map</button></div>
+  <div id="nxBtns"><button class="cta" id="nxGo">▶ Next mission</button><button class="cta alt" id="nxRe">↺ Replay</button><button class="cta alt" id="nxMap">Mission map</button><button class="cta alt shbtn" id="nxShare" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Share my level</button></div>
   <p class="note" id="nxWait" hidden></p>
 </div></div>
 <div class="ov" id="lifeov" role="button" aria-label="Extra life earned. Tap to continue"><div class="rays"></div><div class="lw">
@@ -4105,8 +4106,9 @@ function bragList(){const S=daySnap(),L=[],k=(STATS.kills||0)-S.kills,st=starTot
   if(k>0)L.push({t:'I did this today!',s:`Destroyed ${k} tank${k>1?'s':''}`,ic:'💥'});
   for(const a of ACH)if(owns('ach:'+a.id)&&!S.ach.includes(a.id))L.push({t:'I did this today!',s:`Unlocked the ${a.name} trophy`,ic:'🏆'});
   L.push({t:'Look how far I got!',s:best>=100?'I beat all 100 missions!':`I'm on mission ${Math.min(100,best+1)}`,ic:'🗺️'});
+  if(endBest>0)L.push(lvCard('endless',endBest));if(typeof jetBest!=='undefined'&&jetBest>0)L.push(lvCard('apex',jetBest));
   L.push({t:'My collection',s:`★ ${starTotal()} stars · ${ACH.filter(a=>owns('ach:'+a.id)).length} trophies`,ic:'✨'});
-  return L.map(x=>({k:'brag',...x}))}
+  return L.map(x=>(x.k?x:{k:'brag',...x}))}
 function chalCard(){const w=tkWeek(),ms=+LS.get('chal_'+w,'0');return ms?{k:'chal',t:'I beat the weekly challenge with this time!',s:fmtT(ms),ic:'🏆',w,ms}:null}
 function mapCard(mp){return {k:'map',t:'Play my new map!',s:mp.name,ic:'🗺️',d:mmEncode(mp)}}
 /* ---------- screens ---------- */
@@ -4134,6 +4136,7 @@ async function loadChat(scroll){if(!CH.f)return;let m=[];try{m=await rpcSB('tk_c
 function bubble(x){const w=document.createElement('div');w.className='chb '+(x.mine?'me':'them')+(x.kind==='card'?' card':'');
   if(x.kind==='card'&&x.card){const c=x.card;w.innerHTML=`<span class="chic"></span><b></b><small></small>`;w.querySelector('.chic').textContent=c.ic||'✨';w.querySelector('b').textContent=c.t||'';w.querySelector('small').textContent=c.s||'';
     if(!x.mine&&c.k==='map'&&c.d){const b=document.createElement('button');b.className='mini go';b.textContent='▶ Play it';b.addEventListener('click',()=>{A();const mp=mmDecode(c.d);if(!mp){toast('That map looks broken.');return}mp.from=CH.f.name;mp.code=c.d;$('chatS').classList.remove('show');clearInterval(CH.poll);custStart(mp,'chat')});w.appendChild(b)}
+    if(!x.mine&&c.k==='lvl'){const b=document.createElement('button');b.className='mini go';b.textContent='Try to beat it';b.addEventListener('click',()=>{A();$('chatS').classList.remove('show');clearInterval(CH.poll);lvTry(c.m)});w.appendChild(b)}
     if(!x.mine&&c.k==='chal'){const b=document.createElement('button');b.className='mini go';b.textContent=c.w===tkWeek()?'Try to beat it':'Open challenge';b.addEventListener('click',()=>{A();$('chatS').classList.remove('show');clearInterval(CH.poll);openChallenge()});w.appendChild(b)}}
   else if(x.body==null){w.classList.add('hid');w.textContent='Message hidden. Free chat is off.'}
   else w.textContent=x.body;
@@ -4996,7 +4999,7 @@ function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show')
   o.innerHTML=`<div class="card jetcard"><button class="xbtn" type="button" aria-label="Close" id="jtX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <canvas id="jtJet" width="240" height="120" aria-hidden="true"></canvas><h2 id="jtH">Apex Lightning</h2><p class="jthonor">In honor of Alexander</p><p class="note" id="jtSub"></p>
     <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead. It takes 3 hits to stop a tank, and it overheats if you hold it too long.</li><li><b>AGM-65D</b> fires an IR-guided Maverick missile at the nearest tank.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li><b>Flares</b> pop hot decoys behind you. Tanks lock onto them, and their shots burn up in them.</li><li>In co-op, don't fly into your partner!</li></ul>
-    <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtNew" type="button" hidden>Start over from level 1</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
+    <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtNew" type="button" hidden>Start over from level 1</button><button class="cta alt shbtn" id="jtShare" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Share my level</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
   document.body.appendChild(o);
   const pv=()=>{const c=$('jtJet'),x=c.getContext('2d');x.clearRect(0,0,240,120);x.save();drawJetAt(x,120,58,-Math.PI/2+.0,'#ff2d95',1,2.6);x.restore()};
   $('jtGo').addEventListener('click',()=>{A();const sv=$('jtGo').textContent.startsWith('▶ Continue')?jetSaved():null;jetDrop();if(sv){jetRun(sv.L);lives=sv.l;hud(true)}else jetRun(1)});
@@ -5178,6 +5181,52 @@ function bestRepair(){if(typeof JET!=='undefined'&&JET)return false;if(best<100|
   best=m;if(mission>best)mission=best;lives=Math.max(1,lives||3);try{localStorage.removeItem('treads.endRun')}catch(e){}save();if(typeof tkSyncSoon==='function')tkSyncSoon();return true}
 {const _a=applySave;applySave=function(d){_a(d);try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}}}
 setTimeout(()=>{try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}},1500);
+
+/* ================= Share your Apex / Endless level ================= */
+function lvCard(m,L){return m==='apex'?{k:'lvl',m,L,ic:'✈️',t:'Look how far I flew!',s:`Apex Lightning · level ${L}`}:{k:'lvl',m,L,ic:'♾️',t:'Look how far I got!',s:`Endless mode · level ${L}`}}
+function lvNow(){if(typeof JET!=='undefined'&&JET){const L=phase==='won'||$('nextov').classList.contains('show')?mission-100:mission-99;return {m:'apex',L:Math.max(1,L)}}
+  if(mission>=100){const L=$('nextov').classList.contains('show')?mission:mission+1;return {m:'endless',L}}return null}
+function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{mapPick(101)}catch(e){}}else toast(`Endless unlocks after mission 100. You're on mission ${Math.min(100,best+1)}.`)}
+(function(){const o=document.createElement('div');o.className='ov';o.id='lvshov';
+  o.innerHTML=`<div class="card lvcard"><button class="xbtn" type="button" aria-label="Close" id="lvX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lvbadge" id="lvIc"></div><h2 id="lvH">Share my level</h2><p class="note" id="lvS"></p>
+    <button class="cta" type="button" id="lvFr">Send to a friend</button><button class="cta alt" type="button" id="lvOut">Share outside the game</button><button class="cta alt" type="button" id="lvDone">Done</button></div>`;document.body.appendChild(o);
+  const close=()=>{A();o.classList.remove('show')};$('lvX').addEventListener('click',close);$('lvDone').addEventListener('click',close);o.addEventListener('click',e=>{if(e.target===o)close()});
+  $('lvFr').addEventListener('click',()=>{A();const c=o._c;if(!c)return;if(!acct.user){o.classList.remove('show');openProfile('home','home','Sign in or create an account first, then you can send your level to friends.');return}shareToFriends(c,'Send my level to…')});
+  $('lvOut').addEventListener('click',async()=>{A();const c=o._c;if(!c)return;const link=typeof inviteLink==='function'?inviteLink():'https://ocean-in-motion.github.io/Tanklet/';
+    const t=c.m==='apex'?`I made it to level ${c.L} in Apex Lightning on Tanklet! Can you fly further? ${link}`:`I made it to Endless level ${c.L} on Tanklet! Can you beat it? ${link}`;
+    try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Copied! Paste it anywhere.')}catch(e){if(e&&e.name==='AbortError')return;toast('Could not open sharing here.')}})})();
+function lvShare(){const n=lvNow();if(!n)return;const c=lvCard(n.m,n.L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=n.m==='apex'?`Apex level ${n.L}`:`Endless level ${n.L}`;
+  $('lvS').textContent=n.m==='apex'?'Show your friends how far you flew.':'Show your friends how far you made it.';$('lvFr').textContent=acct.user?'Send to a friend':'Sign in to send to friends';o.classList.add('show')}
+$('nxShare').addEventListener('click',()=>{A();lvShare()});$('jtShare').addEventListener('click',()=>{A();if(!JET&&o_jl)lvShareL('apex',o_jl);else lvShare()});
+var o_jl=0;function lvShareL(m,L){const c=lvCard(m,L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=m==='apex'?`Apex level ${L}`:`Endless level ${L}`;$('lvS').textContent='Show your friends how far you made it.';$('lvFr').textContent=acct.user?'Send to a friend':'Sign in to send to friends';o.classList.add('show')}
+{const _nc=nextChoice;nextChoice=function(){_nc();$('nxShare').hidden=!(NET.mode!=='guest'&&((typeof JET!=='undefined'&&JET)||mission>100))}}
+{const _jc=jetCard;jetCard=function(mode){_jc(mode);const over=mode==='over';o_jl=over?Math.max(1,mission-99):0;$('jtShare').hidden=!over||!!NET.mode}}
+// Game over and pause in Endless or Apex: share button too
+(function(){const b=document.createElement('button');b.className='cta alt shbtn';b.id='ovShare';b.type='button';b.hidden=true;b.innerHTML=$('nxShare').innerHTML;b.addEventListener('click',()=>{A();lvShare()});
+  const anchor=$('ovMap');anchor.parentNode.insertBefore(b,anchor)})();
+{const _so=showOv;showOv=function(mode,...a){const r=_so(mode,...a);try{$('ovShare').hidden=!((mode==='over'||mode==='pause')&&NET.mode!=='guest'&&((typeof JET!=='undefined'&&JET)||mission>=100))}catch(e){}return r}}
+
+/* ================= Universal back: phone back gesture / back button and Escape always lead somewhere ================= */
+function topLayer(){const L=[...document.querySelectorAll('.ov.show,.scr.show')].filter(e=>getComputedStyle(e).display!=='none');if(!L.length)return null;
+  return L.map((e,i)=>({e,i,z:+getComputedStyle(e).zIndex||0})).sort((a,b)=>a.z-b.z||a.i-b.i).pop().e}
+function backStep(){const t=topLayer();const vis=b=>b&&!b.disabled&&!b.hidden&&b.offsetParent!==null;
+  if(!t){if(typeof phase!=='undefined'&&(phase==='play'||phase==='intro')&&!paused&&!$('ov').classList.contains('show')){togglePause();return true}return false}
+  const id=t.id;
+  if(['linkov','holdov','lostov','nextov','ageov','pinov','cfov'].includes(id)){if(id==='cfov'||id==='pinov'){const c=[...t.querySelectorAll('button')].find(b=>vis(b)&&/^(Cancel|No)/.test(b.textContent.trim()));if(c){c.click();return true}}return true}
+  if(id==='home')return false;
+  if(id==='ov'){if(typeof ovMode!=='undefined'&&ovMode==='pause'&&vis($('ovA'))){$('ovA').click();return true}return true}
+  if(t.getAttribute('role')==='button'){t.click();return true}
+  if(id==='mapov'&&vis($('mapHome'))){$('mapHome').click();return true}
+  const bs=[...t.querySelectorAll('button')].filter(vis);
+  const pick=bs.find(b=>b.matches('[data-close],.xbtn'))||bs.find(b=>/^(Done|Close|Cancel|Got it|Not now|Back|✕)/.test((b.getAttribute('aria-label')||b.textContent||'').trim()));
+  if(pick){pick.click();return true}
+  t.classList.remove('show');if(!document.querySelector('.ov.show,.scr.show')&&!(phase==='play'||phase==='intro'))$('home').classList.add('show');return true}
+addEventListener('keydown',e=>{if(e.key!=='Escape'||typingIn(e))return;const t=topLayer();if(!t)return;e.stopImmediatePropagation();e.preventDefault();backStep()},true);
+try{if(!/[?&]play=1/.test(location.search)){history.pushState({tk:1},'');addEventListener('popstate',()=>{if(backStep())history.pushState({tk:1},'')})}}catch(e){}
+// tapping the dark area around a card with a close button closes it
+document.addEventListener('click',e=>{const o=e.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;
+  if(['ov','nextov','linkov','holdov','lostov','ageov','pinov','cfov','rep','lifeov','powov','adov'].includes(o.id))return;const x=o.querySelector('.xbtn');if(x&&x.offsetParent!==null)x.click()});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
