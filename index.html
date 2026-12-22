@@ -123,6 +123,8 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @keyframes spinFlake{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:700px){.card{width:min(88vw,420px)}#skinov .card{width:min(92vw,540px)}.ov .card{font-size:1.04em}}
+@media (hover:hover) and (pointer:fine) and (min-width:1400px) and (min-height:900px){.card{width:min(88vw,460px)}#skinov .card{width:min(92vw,580px)}}
 @media (hover:hover) and (pointer:fine){#g2joy{display:none}#gar2 .g2bot{padding-top:4px;padding-bottom:10px}}
 .g2hint kbd{display:inline-block;min-width:18px;padding:0 5px;margin:0 1px;border:1px solid #2f5260;border-bottom-width:2px;border-radius:5px;background:#10232a;color:#eaf6f8;font:700 11px Outfit,system-ui,sans-serif;text-align:center}
 .shbtn{display:flex;align-items:center;justify-content:center;gap:8px}.lvcard{text-align:center}.lvbadge{font-size:46px;line-height:1;margin:6px 0 2px}#lvshov{z-index:47}
@@ -2031,11 +2033,19 @@ async function startNet(mode,code){
       else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){netStatus("Couldn't reach the game server. Online play only works from the GitHub Pages link.",true)}})}
   catch(e){netStatus("Couldn't load online play. Check your connection, and open the game from the GitHub Pages link.",true);NET.mode=null}
 }
-function leaveNet(quiet){
-  if(NET.tr){try{NET.tr.send('bye',{})}catch(e){}NET.tr.close()}
-  const was=NET.mode;NET.tr=null;NET.mode=null;NET.peer=false;NET.evq=[];netPaused=false;
-  if(was&&!quiet){coop=false;P2=null;lives2=3;['lifeov','powov','rep'].forEach(id=>$(id).classList.remove('show'));lifeDone=null;powDone=null;paused=false;
-    if(was==='guest'){mission=0;lives=3;kills={};runOk=true}loadMission()}
+function leaveNet(quiet,msg){
+  if(NET.tr){const tr=NET.tr;try{tr.send('bye',{})}catch(e){}setTimeout(()=>{try{tr.close()}catch(e){}},700)}
+  const was=NET.mode,hadPeer=NET.peer;NET.tr=null;NET.mode=null;NET.peer=false;NET.evq=[];netPaused=false;
+  if(!was)return;coop=false;P2=null;lives2=3;['lifeov','powov','rep','lostov','holdov','linkov','nextov','ov','jetov'].forEach(id=>$(id)&&$(id).classList.remove('show'));lifeDone=null;powDone=null;
+  // end any shared Apex run without touching your own progress
+  if(typeof JET!=='undefined'&&JET){JET=null;try{JB.length=0;JF.length=0}catch(e){}}JETG=false;document.body.classList.remove('jetmode');try{jetEngine&&jetEngine(false)}catch(e){}
+  const S=NET.solo;NET.solo=null;
+  if(S){mission=S.mission;lives=S.lives;kills=S.kills||{};runOk=S.runOk;endBest=Math.max(endBest||0,S.endBest||0);best=Math.max(best,S.best||0)}
+  else if(was==='guest'){try{mission=+(localStorage.getItem('treads.mission')||0);lives=+(localStorage.getItem('treads.lives')||3)||3}catch(e){mission=0;lives=3}}
+  if(mission>best&&mission<100)mission=best;
+  tanks=[];bullets=[];mines=[];decoy=null;paused=true;
+  try{save()}catch(e){}
+  showHome();if(!quiet||msg)toast(msg||'You left co-op. Your own progress is right where you left it.')
 }
 function onNet(ev,p){
   NET.last=performance.now();
@@ -2054,8 +2064,9 @@ function onNet(ev,p){
     if(ev==='bye'){hostLeft()}
   }
 }
-function partnerLeft(){if(!NET.peer)return;NET.peer=false;if(P2){P2.alive=0}coop=false;toast('Your partner left. Playing solo.');leaveNet(true);P2=null;hud(true)}
-function hostLeft(){if(NET.mode!=='guest')return;toast('The host left the game.');leaveNet()}
+function partnerLeft(){if(NET.mode!=='host')return;leaveNet(true,hadMsg('Your partner left the game.'))}
+function hostLeft(){if(NET.mode!=='guest')return;leaveNet(true,'The host left the game.')}
+function hadMsg(m){return m}
 let toastT=0;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(8,24,28,.94);border:1px solid #2a5260;color:#fff;padding:10px 16px;border-radius:14px;font:600 15px Outfit,system-ui,sans-serif;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s';document.body.appendChild(el)}el.textContent=t;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,3200)}
 const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0);
 function netSendState(){
@@ -2302,8 +2313,8 @@ function drawHomeFx(){const cv=$('homeFx'),d=Math.min(2,window.devicePixelRatio|
   for(const s of HB.shells){c.strokeStyle=st&&st.trail?st.trail:'rgba(220,240,245,.8)';c.lineCap='round';for(let i=1;i<s.tr.length;i++){c.globalAlpha=i/s.tr.length*.55;c.lineWidth=2+i*.5;c.beginPath();c.moveTo(s.tr[i-1][0],s.tr[i-1][1]);c.lineTo(s.tr[i][0],s.tr[i][1]);c.stroke()}c.globalAlpha=1;
     c.save();c.translate(s.x,s.y);c.rotate(s.a);c.scale(2.4,2.4);drawShot(c,st?st.id:'std',s.age,st&&st.id==='gumball'?s.gc:mySkin().body);c.restore()}
   for(const q of HB.parts){c.globalAlpha=Math.max(0,q.life/q.max);c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}c.globalAlpha=1}
-function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
-  const c=cv.getContext('2d'),k=mySkin(),sc=Math.min(w,h)/58,body=-Math.PI/2+Math.sin(t*.7)*.08;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const pw=Math.round(w*d),ph=Math.round(h*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+  const c=cv.getContext('2d'),k=mySkin(),sc=Math.min(w,h)/64,body=-Math.PI/2+Math.sin(t*.7)*.08;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
   c.save();c.translate(w/2,h/2+HB.y*.5+Math.sin(t*2.2)*2);c.scale(sc*(1+HB.sq*.1),sc*(1-HB.sq*.1));c.rotate(body);
   c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(2,2,19,16,0,0,7);c.fill();
   c.fillStyle='#1b2226';rr2(c,-17,-15,34,8,3);rr2(c,-17,7,34,8,3);c.fillStyle='#3a464c';const off=(t*14)%5;for(let x=-16+off;x<16;x+=5){c.fillRect(x,-15,2,8);c.fillRect(x,7,2,8)}
@@ -4830,10 +4841,22 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
 var JET=null,JETG=false;const JB=[];
 const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
 let jetTop=0;// jets are drawn last, above tanks, walls and shots
-const jetSc=()=>(!NET.mode&&innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches)?.7:.86;
+// one airspace size for everyone (PC, phone, co-op cross-play); small screens zoom in and the camera follows your jet
+const JET_WS=.7;
+const jetSc=()=>(innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches)?JET_WS:.86;
+const JCAM={x:null,y:null};
+function jetView(){const s=jetSc(),fx=W*(1-JET_WS)/2,fy=H*(1-JET_WS)/2;
+  if(s<=JET_WS+1e-6)return {s,ox:W*(1-s)/2,oy:H*(1-s)/2};
+  // whole airspace in world units, and how much of it fits on screen
+  const ax0=-fx/JET_WS,ay0=-fy/JET_WS,ax1=(W-fx)/JET_WS,ay1=(H-fy)/JET_WS,vw=W/s,vh=H/s;
+  const me=(P&&P.alive)?P:null;let tx=me?me.x+Math.cos(me.body||0)*40:(JCAM.x??W/2),ty=me?me.y+Math.sin(me.body||0)*40:(JCAM.y??H/2);
+  tx=Math.max(ax0+vw/2,Math.min(ax1-vw/2,tx));ty=Math.max(ay0+vh/2,Math.min(ay1-vh/2,ty));
+  if(JCAM.x==null||Math.abs(JCAM.x-tx)>400){JCAM.x=tx;JCAM.y=ty}
+  return {s,ox:W/2-JCAM.x*s,oy:H/2-JCAM.y*s,tx,ty}}
+function jetCamStep(){const v=jetView();if(v.tx==null)return;JCAM.x+=(v.tx-JCAM.x)*.12;JCAM.y+=(v.ty-JCAM.y)*.12}
 let jetBest=+LS.get('jetBest','0')||0;
 const jetOn=()=>!!(JET||JETG);
-function jetBounds(){const ox=W*(1-jetSc())/2,oy=H*(1-jetSc())/2,pad=14;return {x0:(pad-ox)/jetSc(),y0:(pad-oy)/jetSc(),x1:(W-pad-ox)/jetSc(),y1:(H-pad-oy)/jetSc()}}
+function jetBounds(){const k=JET_WS,ox=W*(1-k)/2,oy=H*(1-k)/2,pad=14;return {x0:(pad-ox)/k,y0:(pad-oy)/k,x1:(W-pad-ox)/k,y1:(H-pad-oy)/k}}
 // the jet always flies forward; the stick only sets where to turn, and it turns slowly
 function jetMove(t,inp,dt){const mx=inp.mx||0,my=inp.my||0,m=Math.hypot(mx,my);t.hold=!!inp.hold;
   if(m>.2)t.body=turn(t.body,Math.atan2(my,mx),JET_TURN,dt);
@@ -4952,11 +4975,17 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
   if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0)&&jetTouch())jetCrash();if(P){P._jx=P.x;P._jy=P.y}if(P2){P2._jx=P2.x;P2._jy=P2.y}}}
 {const _gs=guestStep;guestStep=function(dt){_gs(dt);if(JETG){jetBombs(dt,false);jetFlaresStep(dt)}}}
 {const _ge=gEvent;gEvent=function(v){if(v&&v.e==='jfl'){jetFlareBurst(v.x,v.y,v.a,false);return}if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}return _ge(v)}}
-{const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();const s=jetSc(),ox=W*(1-s)/2,oy=H*(1-s)/2;
+{const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();jetCamStep();const {s,ox,oy}=jetView();
   ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2230');g.addColorStop(1,'#071820');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(143,233,242,.32)';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.strokeRect(10,10,W-20,H-20);ctx.setLineDash([]);
-  ctx.fillStyle='rgba(143,233,242,.45)';ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('AIRSPACE',16,H-16);
-  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetFlares();drawJetBombs();jetTop=1;try{for(const t of [P,P2])if(t&&t.alive&&(t.jet||JETG))drawTank(t)}finally{jetTop=0}ctx.restore()}}
+  // the airspace edge lives in the world, so it scrolls into view on small screens
+  const k=JET_WS,fx=W*(1-k)/2,fy=H*(1-k)/2,ex=(10-fx)/k,ey=(10-fy)/k,ew=(W-20)/k,eh=(H-20)/k;
+  ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);ctx.strokeStyle='rgba(143,233,242,.32)';ctx.setLineDash([10/k,8/k]);ctx.lineWidth=2/k;ctx.strokeRect(ex,ey,ew,eh);ctx.setLineDash([]);
+  ctx.fillStyle='rgba(143,233,242,.45)';ctx.font='700 '+(12/k)+'px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('AIRSPACE',ex+6/k,ey+eh-6/k);ctx.restore();
+  ctx.translate(ox,oy);ctx.scale(s,s);_dw();drawJetFlares();drawJetBombs();jetTop=1;try{for(const t of [P,P2])if(t&&t.alive&&(t.jet||JETG))drawTank(t)}finally{jetTop=0}ctx.restore();
+  // partner out of view: little arrow on the screen edge pointing at them
+  const Q=P2&&P2.alive&&(P2.jet||JETG)?P2:null;if(Q){const qx=Q.x*s+ox,qy=Q.y*s+oy,m=22;if(qx<0||qy<0||qx>W||qy>H){const cx=W/2,cy=H/2,a=Math.atan2(qy-cy,qx-cx);
+    const t=Math.min((W/2-m)/Math.abs(Math.cos(a)||1e-6),(H/2-m)/Math.abs(Math.sin(a)||1e-6)),px=cx+Math.cos(a)*t,py=cy+Math.sin(a)*t;
+    ctx.save();ctx.translate(px,py);ctx.rotate(a);ctx.fillStyle=Q.role===2?'#ff8fc8':'#8fe9f2';ctx.strokeStyle='#071820';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-7,-8);ctx.lineTo(-3,0);ctx.lineTo(-7,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}}}}
 {const _h=hud;hud=function(f){_h(f);if(jetOn()){const L=$('hmL');if(L&&L.firstChild)L.firstChild.textContent='Apex ';$('hm').textContent=Math.max(1,mission-99)}}}
 // --- controls: power ring becomes a single Stealth button; Bomb drops the GBU ---
 (function(){const G=$('pgrid');if(!G)return;const b=document.createElement('button');b.id='jst';b.type='button';b.setAttribute('aria-label','Stealth');
@@ -5159,7 +5188,7 @@ function linkPong(p){if(!LK||LK.role!=='host')return;const r=performance.now()-p
 function linkPing(p){if(!LK||LK.role!=='guest')return;LK.n++;if(p.r!=null)LK.rtt=p.r;if(LK.n>=5&&!LK.done.sig){LK.done.sig=1;LK.weak=LK.rtt!=null&&LK.rtt>300}linkUI()}
 function linkEnd(quiet){if(!LK)return;clearInterval(LK.iv);LK=null;$('linkov').classList.remove('show')}
 {const _ge=gEvent;gEvent=function(v){if(v&&v.e==='lk'){if(LK){if(v.r!=null)LK.rtt=v.r;LK.done.sig=LK.done.sync=LK.done.go=1;linkUI();setTimeout(()=>linkEnd(),800)}return}return _ge(v)}}
-{const _lv=leaveNet;leaveNet=function(q){linkEnd(true);holdEnd();return _lv(q)}}
+{const _lv=leaveNet;leaveNet=function(...q){linkEnd(true);holdEnd();return _lv(...q)}}
 
 // host: if the partner's signal drops, the battle holds still until it's back
 let HOLD=null;
@@ -5250,7 +5279,7 @@ function jetCrash(){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw
   Object.assign(JET.saved,{mission,lives,lives2,kills:{...kills},best,endBest});({mission,lives,lives2,best,endBest,runOk}=live);kills=live.kills}}
 
 /* ---- Apex: crosshair follows the mouse/finger everywhere, airspace included ---- */
-{const _tw=toWorld;toWorld=function(e){const p=_tw(e);if(!((typeof JET!=='undefined'&&JET)||JETG))return p;const s=jetSc(),ox=W*(1-s)/2,oy=H*(1-s)/2;return {x:(p.x-ox)/s,y:(p.y-oy)/s}}}
+{const _tw=toWorld;toWorld=function(e){const p=_tw(e);if(!((typeof JET!=='undefined'&&JET)||JETG))return p;const {s,ox,oy}=jetView();return {x:(p.x-ox)/s,y:(p.y-oy)/s}}}
 {const _cw=clampW;clampW=function(p){if(!((typeof JET!=='undefined'&&JET)||JETG))return _cw(p);const B=jetBounds();return {x:Math.max(B.x0,Math.min(B.x1,p.x)),y:Math.max(B.y0,Math.min(B.y1,p.y))}}}
 // leaving the shot-down card stops the game-over tune
 ['jtGo','jtDone','jtX','jtNew'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{try{dirgeStop(.4)}catch(e){}})});
@@ -5279,6 +5308,41 @@ addEventListener('blur',()=>{for(const k in G2K)G2K[k]=0;g2KeyVec()});
 // computer hint
 (function(){const h=document.querySelector('#gar2 .g2hint');if(!h)return;const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(pc)h.innerHTML='<b>Click</b> the floor to drive, or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <b>Click</b> furniture to use it, or press <kbd>E</kbd> next to it. <b>Click</b> your tank to check on it.'})();
+
+/* ================= PC: the mouse wheel scrolls rows that slide sideways (edit room tray, tabs, pickers) ================= */
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;let el=e.target;
+  while(el&&el!==document.body){const cs=getComputedStyle(el);
+    if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+2)return;
+    if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2){el.scrollLeft+=e.deltaY;e.preventDefault();return}
+    el=el.parentElement}},{passive:false});
+
+/* ---- co-op never overwrites your own progress ---- */
+{const _st2=startNet;startNet=async function(m,c){if(!NET.solo){const J=(typeof JET!=='undefined'&&JET)?JET.saved:null;NET.solo=J?{mission:J.mission,lives:J.lives,kills:{...(J.kills||{})},runOk,best:J.best!=null?J.best:best,endBest:J.endBest}:{mission,lives,kills:{...kills},runOk,best,endBest}}return _st2(m,c)}}
+{const _sv2=save;save=function(){if(coop||NET.mode)return;return _sv2()}}
+// "Keep playing solo" on the host's hold screen now just leaves co-op cleanly
+(function(){const b=$('hoSolo');if(b){const nb=b.cloneNode(true);nb.textContent='Leave co-op';b.replaceWith(nb);nb.addEventListener('click',()=>{A();leaveNet(true,'You left co-op. Your own progress is right where you left it.')})}})();
+/* ---- Apex co-op: the partner's shots leave from where their jet really is, pointed where it really points ---- */
+function p2Now(fn){return function(t,...a){const i=NET.inp;if(NET.mode==='host'&&t&&t===P2&&i&&i.x!=null&&i.wc===NET.wc){const sv={x:t.x,y:t.y,body:t.body,tur:t.tur,aimA:t.aimA};
+    const age=Math.min(.3,Math.max(0,(performance.now()-(NET.inpT||0))/1000+(NET.rtt||120)/2000));t.x=i.x+(i.vx||0)*age;t.y=i.y+(i.vy||0)*age;if(i.b!=null){t.body=i.b;t.tur=t.aimA=t.jet?i.b:(i.tu!=null?i.tu:t.tur)}
+    try{return fn.call(this,t,...a)}finally{Object.assign(t,sv)}}return fn.call(this,t,...a)}}
+jetGun=p2Now(jetGun);jetMissile=p2Now(jetMissile);jetBomb=p2Now(jetBomb);jetFlares=p2Now(jetFlares);
+{const _lp=linkPong;linkPong=function(p){_lp(p);if(LK&&LK.rtt!=null)NET.rtt=LK.rtt}}
+{const _ge3=gEvent;gEvent=function(v){if(v&&v.e==='lk'&&v.r!=null)NET.rtt=v.r;return _ge3(v)}}
+// partner's screen: your own gun rounds leave your nose the instant you fire (the host still decides the hits)
+const JLG=[];
+{const _gs3=guestStep;guestStep=function(dt){bullets=bullets.filter(b=>!b.lg);_gs3(dt);
+  const me=P&&P.role===2?P:null;
+  if(!JETG||!me){JLG.length=0;return}
+  bullets=bullets.filter(b=>!(b.gun&&b.owner===me));
+  me._lg=Math.max(0,(me._lg||0)-dt);
+  if(me.alive&&pad.main!==null&&(phase==='play'||phase==='won')&&!netPaused&&!me.over&&me._lg<=0){me._lg=.11;
+    const a=me.body+(Math.random()-.5)*.05,x=me.x+Math.cos(me.body)*16,y=me.y+Math.sin(me.body)*16;
+    JLG.push({x,y,vx:Math.cos(a)*560,vy:Math.sin(a)*560,b:0,owner:me,age:0,trail:0,air:1,gun:1,lg:1});parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0})}
+  for(let k=JLG.length-1;k>=0;k--){const b=JLG[k];b.age+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let hit=b.age>.6;
+    if(!hit)for(const t of tanks)if(t.alive&&!t.isP&&Math.hypot(t.x-b.x,t.y-b.y)<(t.s&&t.s.boss?23:17)){hit=true;for(let q=0;q<4;q++)parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.25,max:.25,r:1.8,c:'#ffd36e',g:0});break}
+    if(hit)JLG.splice(k,1)}
+  for(const b of JLG)bullets.push(b)}}
+
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
