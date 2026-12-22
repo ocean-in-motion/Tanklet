@@ -479,6 +479,7 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 /* ---------- Home: numbers, to-dos, sign-ups ---------- */
 const fmtAgo=t=>{if(!t)return '—';const m=(Date.now()-new Date(t))/6e4;return m<60?Math.max(1,Math.round(m))+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
 async function loadHome(){let S=null;try{S=await rpc('tk_admin_stats',{p_secret:KEY})}catch(e){$('tiles').innerHTML='<p class="msg bad">Couldn\'t load the numbers. Run admin.sql in Supabase if you haven\'t.</p>';return}
+  if(!S){$('tiles').innerHTML='<p class="msg">No numbers yet.</p>';return}
   const t=(v,l,c)=>`<div class="tile${c?' '+c:''}"><b>${v}</b><small>${l}</small></div>`;
   $('tiles').innerHTML=t(S.players,'Players')+t(S.new_today,'New today',S.new_today?'hot':'')+t(S.new_7d,'New this week')+t(S.active_1d,'Played today')+t(S.active_7d,'Played this week')+t(S.top_mission,'Furthest mission')+t(S.avg_mission,'Average mission')+t(S.beat_100,'Beat mission 100')+
     t(S.msgs_7d,'Messages this week')+t(S.reports_7d,'Reports this week',S.reports_7d?'warn':'')+t(S.ideas_7d+' / '+S.ideas,'Ideas new / total')+t(S.codes_used+' / '+S.codes,'Codes used / made')+t(S.chats_7d,'Friend chats this week')+t(S.friendships,'Friendships')+t(S.maps_sent,'Maps shared')+t(S.blocks,'Blocks');
@@ -547,9 +548,6 @@ async function loadSounds(){smsg('');try{const [m,o,bk]=await Promise.all([fetch
 function bakeBar(){const n=Object.keys(SOV).length,b=$('sndBake');b.hidden=!n;$('sndBakeN').textContent=n+' changed sound'+(n===1?'':'s')}
 $('sndStop').addEventListener('click',stopAll);
 document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='sounds')loadSounds();else stopAll()}));
-}
-}
-
 /* ---------- Reserved names (e.g. Apex) ---------- */
 async function loadReserved(){const ul=$('rnList');try{const rows=await rpc('tk_admin_reserved',{p_secret:KEY})||[];ul.innerHTML='';
   for(const r of rows){const li=document.createElement('li');li.textContent=`${r.display}: `+(r.claimed?`claimed by ${r.holder||'a player'}`:r.code?`code ${r.code} (not used yet)`:'no code yet, nobody can use it');ul.appendChild(li)}}catch(e){ul.innerHTML='';$('rnMsg').textContent='Could not load reserved names.'}}
@@ -559,6 +557,9 @@ $('rnGo').addEventListener('click',async()=>{const n=$('rnName').value.trim();co
     m.textContent='Code made. It works once. Making a new one cancels the old one if it was not used yet.';loadReserved()}catch(e){m.textContent=(e&&e.message)||'Could not make the code.'}});
 $('rnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rnCopy').dataset.msg);$('rnMsg').textContent='Copied! Paste it in a text to them.'}catch(e){$('rnMsg').textContent=$('rnCopy').dataset.msg}});
 document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='players')loadReserved()}));
+}
+}
+
 </script>
 </body>
 </html>
