@@ -2042,7 +2042,8 @@ function onNet(ev,p){
     if(ev==='hi'){if(!NET.peer){NET.peer=true;netFromHome=false;$('netov').classList.remove('show');coop=true;mission=0;lives=3;lives2=3;kills={};runOk=true;['ov','rep','lifeov','powov','home','mapov','setov'].forEach(id=>$(id).classList.remove('show'));homeAnim=false;paused=false;lifeDone=null;powDone=null;dirgeStop(.3);loadMission();toast('Your partner joined! Mission 1, together.');linkStart('host')}NET.tr.send('welcome',{v:2})}
     else if(ev==='i'){NET.inp=p;NET.inpT=performance.now();hBuf(p);if(p.ak!=null)NET.ackOK=1;if(p.ak>NET.ack){NET.ack=p.ak;NET.un=NET.un.filter(e=>e.q>p.ak)}}
     else if(ev==='po'){linkPong(p)}
-    else if(ev==='a'&&P2){if(p.a==='f'){if(p.ta!=null){P2.tur=P2.aimA=p.ta}else if(p.x!==null){const q=aimTarget({x:p.x,y:p.y});if(q){P2.aimA=Math.atan2(q.y-P2.y,q.x-P2.x);P2.tur=P2.aimA}}tryFire(false,P2)}else if(p.a==='b')tryBomb(P2);else if(p.a==='u')usePower(P2,p.id);else if(p.a==='rdy')nxGuestReady();else if(p.a==='pz')netPause(p.on,true)}
+    else if(ev==='a'&&P2){if(p.a==='crash'){if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0))jetCrash()}
+      else if(p.a==='f'){if(p.ta!=null){P2.tur=P2.aimA=p.ta}else if(p.x!==null){const q=aimTarget({x:p.x,y:p.y});if(q){P2.aimA=Math.atan2(q.y-P2.y,q.x-P2.x);P2.tur=P2.aimA}}tryFire(false,P2)}else if(p.a==='b')tryBomb(P2);else if(p.a==='u')usePower(P2,p.id);else if(p.a==='rdy')nxGuestReady();else if(p.a==='pz')netPause(p.on,true)}
     else if(ev==='bye'){partnerLeft()}
   }else if(NET.mode==='guest'){
     if(ev==='welcome'||ev==='s'){if(!NET.peer){NET.peer=true;netFromHome=false;coop=true;$('netov').classList.remove('show');['ov','rep','lifeov','powov','home','mapov','setov'].forEach(id=>$(id).classList.remove('show'));homeAnim=false;paused=false;toast("You're in! You're pink, your partner is cyan.");linkStart('guest')}}
@@ -4928,7 +4929,7 @@ function jetGun(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)re
 {const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||id==='flares'||id==='jmis'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){const fid=id==='flares'||id==='jmis'?id:'stealth';if(NET.mode==='guest'){netAct({a:'u',id:fid});return}if(t&&t.jet){if(fid==='flares')jetFlares(t);else if(fid==='jmis')jetMissile(t);else jetStealth(t)}return}return _u(t,id)}}
 {const _dt=drawTank;drawTank=function(t){if(t&&t.isP&&!t.decoyDraw&&(t.jet||JETG)){if(jetTop)drawJet(t);return}return _dt(t)}}
 {const _lf=layoutFor;layoutFor=function(m){if(JET)return genMap(m*11+JET.seed*97);return _lf(m)}}
-{const _cf=compFor;compFor=function(m){if(!JET)return _cf(m);const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
+{const _cf=compFor;compFor=function(m){if(!JET)return _cf(m);if(m<101){mission=Math.max(mission,100);m=101}const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
 {const _uc=useCrate;useCrate=function(){if(JET)return false;return _uc()}}
 {const _lm=loadMission;loadMission=function(keep){_lm(keep);JB.length=0;if(!JET)return;const c={x:W/2,y:H/2};
   for(const p of players()){p.jet=1;p.body=p.tur=p.aimA=ang(p,c)+(p===P2?.6:0);p.ncol=3;if(p.pw)p.pw.armor=false;p.stealth=0;p.stCd=0;p.flCd=0;p.bcd=0;p.cd=0;p.heat=0;p.over=0}JF.length=0}}
@@ -4941,12 +4942,12 @@ let jtNetT=0;
 function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classList.contains('show')||!NET.mode){el.hidden=true;clearInterval(jtNetT);jtNetT=0;return}
   el.hidden=false;const ok=NET.peer&&performance.now()-(NET.last||0)<4000;el.className='nxnet '+(ok?'on':'off');
   el.innerHTML=`<i></i>${ok?(NET.mode==='host'?'Your partner is connected':'Connected to your partner'):'Your partner looks disconnected…'}`;if(!jtNetT)jtNetT=setInterval(jtNetUI,500)}
-{const _ge2=gEvent;gEvent=function(v){if(v&&v.e==='jgo'){const L=Math.max(1,(v.m||100)-99);jetCard('over');$('jtSub').textContent=`Shot down on level ${L}. Waiting for your partner to pick…`;$('jtGo').hidden=true;$('jtDone').hidden=false;$('jtDone').textContent='Leave co-op';$('jtX').hidden=true;return}
+{const _ge2=gEvent;gEvent=function(v){if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}const L=Math.max(1,(v.m||100)-99);jetCard('over');$('jtSub').textContent=`Shot down on level ${L}. Waiting for your partner to pick…`;$('jtGo').hidden=true;$('jtDone').hidden=false;$('jtDone').textContent='Leave co-op';$('jtX').hidden=true;return}
   if(v&&v.e==='load'){$('jetov')&&$('jetov').classList.remove('show')}
   const r=_ge2(v);if(v&&v.e==='nx'&&JETG){$('nxT').textContent=`Apex Lightning · Level ${Math.max(1,v.m-100)} cleared!`;$('nxWait').textContent='Waiting for your partner to pick: next level or Mini Games…'}return r}}
 {const _st=step;step=function(dt){if(JET&&phase!=='intro'){for(const b of bullets)if(b.air){const B=jetBounds();if((b.gun&&b.age>.6)||b.age>3.2||b.x<B.x0-40||b.x>B.x1+40||b.y<B.y0-40||b.y>B.y1+40){if(!b.dead)puff(b.x,b.y,6,'#aab4b9');b.dead=1}}jetBombs(dt,true);jetFlaresStep(dt)}
   _st(dt);
-  if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0)&&dist(P,P2)<20){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw.t.shield=0}kill(j)}toast('Mid-air collision!')}}}
+  if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0)&&jetTouch())jetCrash();if(P){P._jx=P.x;P._jy=P.y}if(P2){P2._jx=P2.x;P2._jy=P2.y}}}
 {const _gs=guestStep;guestStep=function(dt){_gs(dt);if(JETG){jetBombs(dt,false);jetFlaresStep(dt)}}}
 {const _ge=gEvent;gEvent=function(v){if(v&&v.e==='jfl'){jetFlareBurst(v.x,v.y,v.a,false);return}if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}return _ge(v)}}
 {const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();jetSmoke();const s=jetSc(),ox=W*(1-s)/2,oy=H*(1-s)/2;
@@ -4992,8 +4993,8 @@ function jetCard(mode){const o=$('jetov'),over=mode==='over',L=Math.max(1,missio
   $('jtH').textContent=over?'Shot down!':'Apex Lightning';
   $('jtSub').textContent=over?`You made it to level ${L}.`+(jetBest?` Your best: level ${jetBest} cleared.`:''):jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?';
   const sv=!over&&!NET.mode?jetSaved():null;$('jtNew').hidden=!sv;if(sv)$('jtSub').textContent=`Run saved: level ${sv.L}, ${sv.l} ${sv.l===1?'life':'lives'} left.`+(jetBest?` Your best: level ${jetBest}`:'');
-  $('jtHelp').hidden=over;$('jtGo').textContent=over?'↺ Try again from level 1':sv?`▶ Continue · level ${sv.L}`:'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
-function jetOver(){jetDrop();jetBestUp(Math.max(0,mission-100));jetCard('over')}
+  $('jtHelp').hidden=over;{const h=document.querySelector('#jetov .jthonor');if(h)h.hidden=over}$('jtGo').textContent=over?'↺ Try again from level 1':sv?`▶ Continue · level ${sv.L}`:'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
+function jetOver(){jetDrop();try{dirgePlay()}catch(e){}jetBestUp(Math.max(0,mission-100));jetCard('over')}
 function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show'));subFrom='home';jetCard('start')}
 (function(){const o=document.createElement('div');o.className='ov';o.id='jetov';
   o.innerHTML=`<div class="card jetcard"><button class="xbtn" type="button" aria-label="Close" id="jtX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -5227,6 +5228,30 @@ try{if(!/[?&]play=1/.test(location.search)){history.pushState({tk:1},'');addEven
 // tapping the dark area around a card with a close button closes it
 document.addEventListener('click',e=>{const o=e.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;
   if(['ov','nextov','linkov','holdov','lostov','ageov','pinov','cfov','rep','lifeov','powov','adov'].includes(o.id))return;const x=o.querySelector('.xbtn');if(x&&x.offsetParent!==null)x.click()});
+
+/* ---- Apex co-op: mid-air collisions count if the jets touch on either screen ---- */
+const JET_HIT=24;
+function segDist(ax,ay,bx,by,cx,cy,dx,dy){const ux=bx-ax,uy=by-ay,vx=dx-cx,vy=dy-cy,wx=ax-cx,wy=ay-cy;let best=1e9;
+  for(let i=0;i<=6;i++){const t=i/6,px=ax+ux*t,py=ay+uy*t,qx=cx+vx*t,qy=cy+vy*t;best=Math.min(best,Math.hypot(px-qx,py-qy))}return best}
+function jetTouch(){if(dist(P,P2)<JET_HIT)return true;
+  if(P._jx!=null&&P2._jx!=null&&segDist(P._jx,P._jy,P.x,P.y,P2._jx,P2._jy,P2.x,P2.y)<JET_HIT)return true;
+  const inp=NET.inp||{};if(NET.mode==='host'&&inp.x!=null&&inp.wc===NET.wc){const age=Math.min(.25,(performance.now()-(NET.inpT||0))/1000+.05),ex=inp.x+(inp.vx||0)*age,ey=inp.y+(inp.vy||0)*age;if(Math.hypot(P.x-ex,P.y-ey)<JET_HIT)return true}
+  return false}
+function jetCrash(){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw.t.shield=0}kill(j)}toast('Mid-air collision!')}
+// partner's phone: if it looks like a hit there, tell the host
+{const _gs2=guestStep;guestStep=function(dt){_gs2(dt);if(!JETG||phase!=='play'||!P||!P2||!P.alive||!P2.alive||(P.ncol>0))return;
+  const d=Math.hypot(P.x-P2.x,P.y-P2.y),sw=P._gx!=null&&P2._gx!=null?segDist(P._gx,P._gy,P.x,P.y,P2._gx,P2._gy,P2.x,P2.y):1e9;P._gx=P.x;P._gy=P.y;P2._gx=P2.x;P2._gy=P2.y;
+  const now=performance.now();if((d<JET_HIT||sw<JET_HIT)&&now-(NET.crT||0)>800){NET.crT=now;netAct({a:'crash'})}}}
+/* ---- Apex keeps its own state while a cloud save arrives; your main progress is updated behind it ---- */
+{const _a2=applySave;applySave=function(d){if(typeof JET==='undefined'||!JET)return _a2(d);
+  const live={mission,lives,lives2,kills:{...kills},best,endBest,runOk};_a2(d);
+  Object.assign(JET.saved,{mission,lives,lives2,kills:{...kills},best,endBest});({mission,lives,lives2,best,endBest,runOk}=live);kills=live.kills}}
+
+/* ---- Apex: crosshair follows the mouse/finger everywhere, airspace included ---- */
+{const _tw=toWorld;toWorld=function(e){const p=_tw(e);if(!((typeof JET!=='undefined'&&JET)||JETG))return p;const s=jetSc(),ox=W*(1-s)/2,oy=H*(1-s)/2;return {x:(p.x-ox)/s,y:(p.y-oy)/s}}}
+{const _cw=clampW;clampW=function(p){if(!((typeof JET!=='undefined'&&JET)||JETG))return _cw(p);const B=jetBounds();return {x:Math.max(B.x0,Math.min(B.x1,p.x)),y:Math.max(B.y0,Math.min(B.y1,p.y))}}}
+// leaving the shot-down card stops the game-over tune
+['jtGo','jtDone','jtX','jtNew'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{try{dirgeStop(.4)}catch(e){}})});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
