@@ -317,6 +317,12 @@
           "where": "Galaxy shot sound"
         },
         {
+          "key": "apex",
+          "kind": "pack",
+          "name": "APEX missile",
+          "where": "APEX shot sound (code-only loadout)"
+        },
+        {
           "key": "trash",
           "kind": "pack",
           "name": "Trash",
