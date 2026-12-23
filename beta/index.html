@@ -5482,7 +5482,7 @@ function towAim(o){if(o===P)return aimPt;if(NET.mode==='guest'&&o===P2)return NE
   for(const b of bullets)if(b.tow&&!b.dead){tw.push(b);const o=b.owner;b.missile=0;
     if(b.wired){const gone=!o||!o.alive,far=Math.hypot(b.x-(b.lx??b.x),b.y-(b.ly??b.y))>TOW_RANGE;if(gone||far){b.wired=0;b.cut=0;if(far&&o===P&&o.alive)toast('Hellfire out of range')}}
     let sp0=Math.hypot(b.vx,b.vy);sp0+=Math.min(TOW_SPD-sp0,dt*300);let a=Math.atan2(b.vy,b.vx);
-    if(b.wired){const ap=towAim(o);if(ap)a=turn(a,Math.atan2(ap.y-b.y,ap.x-b.x),TOW_TURN,dt)}
+    if(b.wired){const ap=towAim(o);if(ap)a=turn(a,Math.atan2(ap.y-b.y,ap.x-b.x),TOW_TURN*Math.max(.32,1-b.age/2.4),dt)}
     else{b.cut=(b.cut||0)+dt;sp0*=Math.pow(.25,dt);if(b.cut>.45){b.dead=1;b._exp=1;puff(b.x,b.y,10,'#cfd6da');continue}}
     b.vx=Math.cos(a)*sp0;b.vy=Math.sin(a)*sp0;if(b.age>9){b.dead=1;b._exp=1;puff(b.x,b.y,10,'#cfd6da');continue}
     if(b.age>.12&&tanks.some(e=>e.alive&&!e.isP&&Math.hypot(e.x-b.x,e.y-b.y)<TOW_FUSE)){b.dead=1;b._exp=1;towBlast(b)}}
@@ -5561,7 +5561,7 @@ function drawAbramsAt(c,x,y,body,tur,acc,alpha,sc=1,trd=0){c.save();c.globalAlph
 function drawDart(b){const a=Math.atan2(b.vy,b.vx);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='rgba(255,210,120,.35)';ctx.fillRect(-14,-1,12,2);
   ctx.fillStyle='#e9eef0';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-5,-1.3);ctx.lineTo(-5,1.3);ctx.closePath();ctx.fill();ctx.fillStyle='#ff9f43';ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(-8.5,-2.6);ctx.lineTo(-7,0);ctx.lineTo(-8.5,2.6);ctx.closePath();ctx.fill();ctx.restore()}
 // who is the Abrams this run (host decides; the partner learns it from the snapshot)
-function apexCraft(p){if(!JET||!p)return null;if(p===P)return JET.craft||'jet';if(p===P2&&NET.mode==='host')return JET.craft2;return null}
+function apexCraft(p){if(!JET||!p)return null;if(p===P)return JET.craft||JRC||'jet';if(p===P2&&NET.mode==='host')return JET.craft2;return null}
 function abramsSync(){if(!JET)return;for(const p of[P,P2]){if(!p)continue;const c=apexCraft(p);if(c==='tank'){if(!p.gtk){p.gtk=1;p.heli=false}p.jet=0}else if(c&&p.gtk){p.gtk=0}}}
 {const _lm2=loadMission;loadMission=function(k){_lm2(k);abramsSync();for(const p of[P,P2])if(p&&p.gtk){p.stealth=0;p.stCd=0}}}
 {const _up2=updatePlayer;updatePlayer=function(t,inp,dt){if(t&&t.gtk&&(JET||JETG)){const j=JET;JET=null;try{t.jet=0;return _up2(t,inp,dt)}finally{JET=j}}return _up2(t,inp,dt)}}
@@ -5744,6 +5744,14 @@ function apexPic(){const c=$('jtJet');if(!c)return;const x=c.getContext('2d');x.
   const fg=x.createRadialGradient(124,56,0,124,56,12);fg.addColorStop(0,'rgba(255,240,170,.95)');fg.addColorStop(.45,'rgba(255,140,40,.85)');fg.addColorStop(1,'rgba(255,60,20,0)');x.fillStyle=fg;x.beginPath();x.arc(124,56,12,0,7);x.fill()}
 {const _jc4=jetCard;jetCard=function(mode){JOVER=mode==='over';if(JOVER)JLOST=(P&&P.gtk)?'tank':(P&&P.heli)?'heli':(JRC||JCRAFT);const r=_jc4(mode);
   if(JOVER){const t=$('jtH');if(t)t.textContent=JLOST==='tank'?'Knocked out!':'Shot down!'}apexPic();return r}}
+
+/* ---- the Hawk starts each level hovering in the safe airspace on the left ---- */
+{const _lm4=loadMission;loadMission=function(k){const r=_lm4(k);if(JET){const B=jetBounds(),hs=[P,P2].filter(p=>p&&apexCraft(p)==='heli');
+  for(const p of[P,P2])if(p)p._hsp=hs.includes(p)?1:0;hs.forEach(p=>heliSpawn(p))}return r}}
+function heliSpawn(p){const B=jetBounds();p.x=B.x0+24;p.y=Math.max(B.y0+30,Math.min(B.y1-30,p.y));p.body=0;p.tur=p.aimA=0;p.spd=0;p._hpx=null;p._hsp=1;
+  const o=p===P?P2:P;if(o&&o.heli!==false&&apexCraft(o)==='heli'&&Math.abs(o.x-p.x)<40&&Math.abs(o.y-p.y)<50)p.y=Math.max(B.y0+30,Math.min(B.y1-30,o.y+(o.y<H/2?60:-60)))}
+// the partner's choice arrives a moment after the level loads: place their Hawk as soon as we know
+{const _st7=step;step=function(dt){if(JET&&NET.mode==='host'&&P2&&P2.alive&&!P2._hsp&&apexCraft(P2)==='heli')heliSpawn(P2);return _st7(dt)}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
