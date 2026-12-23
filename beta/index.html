@@ -946,7 +946,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 18</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 19</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -3893,7 +3893,7 @@ function mmTools(){const T=$('mmTools');T.innerHTML='';const tools=[['#','Wall',
   for(const[k,n,col]of tools){const b=document.createElement('button');b.className='mmtool'+(MM.tool===k?' on':'');b.innerHTML=`<i style="background:${col}"></i>${n}`;b.addEventListener('click',()=>{A();MM.tool=k;mmTools()});T.appendChild(b)}
   const E=$('mmEnemies');E.hidden=MM.tool!=='e';E.innerHTML='';for(const t of MM_TYPES()){const b=document.createElement('button');b.className='mmen'+(MM.etype===t?' on':'');b.innerHTML=tankIcon(SPECS[t].color)+'<span></span>';b.lastChild.textContent=SPECS[t].name;b.addEventListener('click',()=>{A();MM.etype=t;mmTools()});E.appendChild(b)}
   $('mmCount').textContent=`${MM.edit.e.length}/10 enemies`}
-function mmGeo(){const cv=$('mmcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const s=Math.floor(Math.min((w-4)/COLS,(h-4)/ROWS));return {w,h,d,s,x0:Math.round((w-s*COLS)/2),y0:Math.round((h-s*ROWS)/2)}}
+function mmGeo(){const cv=$('mmcv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const s=Math.floor(Math.min((w-4)/COLS,(h-4)/ROWS));return {w,h,d,s,x0:Math.round((w-s*COLS)/2),y0:Math.round((h-s*ROWS)/2)}}
 function mmDraw(){const cv=$('mmcv');if(!$('mmed').classList.contains('show')){MM.raf=0;return}const g=mmGeo(),c=cv.getContext('2d'),s=g.s,mp=MM.edit;c.setTransform(g.d,0,0,g.d,0,0);c.clearRect(0,0,g.w,g.h);
   c.fillStyle='#16303a';c.fillRect(g.x0,g.y0,s*COLS,s*ROWS);c.strokeStyle='rgba(143,233,242,.12)';c.lineWidth=1;for(let k=0;k<=COLS;k++){c.beginPath();c.moveTo(g.x0+k*s,g.y0);c.lineTo(g.x0+k*s,g.y0+s*ROWS);c.stroke()}for(let r=0;r<=ROWS;r++){c.beginPath();c.moveTo(g.x0,g.y0+r*s);c.lineTo(g.x0+s*COLS,g.y0+r*s);c.stroke()}
   for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){const ch=mp.g[r][k],x=g.x0+k*s,y=g.y0+r*s;
@@ -4084,7 +4084,7 @@ function tbCoinC(c,x,y,r,sx=1){c.save();c.translate(x,y);c.scale(sx,1);const g=c
   c.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;c.lineTo(Math.cos(a)*r*.6,Math.sin(a)*r*.6)}c.closePath();c.fillStyle='#8f9ba2';c.fill();c.strokeStyle='#5f6b72';c.lineWidth=Math.max(1,r*.06);c.stroke();
   c.fillStyle='#f3f6f7';c.fillRect(-r*.3,-r*.28,r*.6,r*.16);c.fillRect(-r*.08,-r*.28,r*.16,r*.6);c.restore()}
 function coinDropSnd(){sp('coin',1)?0:(osc(2400,2600,.05,'square',.04),setTimeout(()=>osc(3100,3000,.09,'sine',.07),70),setTimeout(()=>osc(1500,1450,.08,'sine',.05),190),setTimeout(()=>play('thud',.25),300))}
-function gas2Layout(){const cv=$('gascv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+function gas2Layout(){const cv=$('gascv'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
   const u=Math.min(w/7.2,h/6.2),px=u*.25,py=h*.06;GS2.L={w,h,d,u,pump:{x:px,y:py,w:u*3.1,h:h*.88},screen:{x:px+u*.3,y:py+u*.66,w:u*2.5,h:u*1.54},disp:{x:px+u*.3,y:py+u*2.4},btn:{x:px+u*.3,y:py+u*3.35,w:u*1.15,h:u*.55},slot:{x:px+u*1.55,y:py+u*4.35},holster:{x:px+u*3.35,y:py+u*3.1},cap:{x:w-u*1.55,y:h*.54}}}
 function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('show')){GS2.raf=0;return}gas2Layout();const c=cv.getContext('2d'),L=GS2.L,u=L.u;c.setTransform(L.d,0,0,L.d,0,0);c.clearRect(0,0,L.w,L.h);
   // station floor + canopy light
@@ -5733,7 +5733,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.18';
+const BUILD='2026.12.23.19';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
