@@ -317,6 +317,12 @@
           "where": "Galaxy shot sound"
         },
         {
+          "key": "trash",
+          "kind": "pack",
+          "name": "Trash",
+          "where": "Trash Can shot sound"
+        },
+        {
           "key": "crunch",
           "kind": "pack",
           "name": "Crunch",
