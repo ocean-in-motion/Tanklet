@@ -5350,6 +5350,29 @@ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)retu
   while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2){D={el,x:e.clientX,sl:el.scrollLeft,moved:false};return}el=el.parentElement}},true);
 addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x;if(!D.moved&&Math.abs(dx)>6){D.moved=true;D.el.classList.add('dragscroll')}if(D.moved)D.el.scrollLeft=D.sl-dx},true);
 addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;d.el.classList.remove('dragscroll');if(d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),60)}},true);}
+
+/* ---- Garage: furniture can't land on the tank or box it in ---- */
+const g2Blocks=f=>f&&f.kind!=='rug'&&f.kind!=='bed'&&f.kind!=='wall';
+function g2TankTiles(){const t=g2.tank;if(!t||!t.x||!g2.T)return [];const r=g2.T*.32,o=new Set();for(const[a,b]of[[-r,-r],[r,-r],[-r,r],[r,r]]){const q=toTile(t.x+a,t.y+b);if(q.gx>=0&&q.gy>=0&&q.gx<G2.COLS&&q.gy<G2.ROWS)o.add(q.gx+','+q.gy)}return [...o].map(k=>k.split(',').map(Number))}
+function g2Reach(B,sx,sy){if(sx<0||sy<0||sx>=G2.COLS||sy>=G2.ROWS||B[sy][sx])return 0;const seen=new Set([sx+','+sy]),Q=[[sx,sy]];
+  while(Q.length){const[x,y]=Q.shift();for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx<0||ny<0||nx>=G2.COLS||ny>=G2.ROWS||B[ny][nx]||seen.has(k))continue;seen.add(k);Q.push([nx,ny])}}return seen.size}
+function g2FreeCount(B){let n=0;for(const r of B)for(const v of r)if(!v)n++;return n}
+{const _fits=fits;fits=function(it,x,y){g2.why='';if(!_fits(it,x,y)){g2.why='taken';return false}
+  if(typeof VISIT!=='undefined'&&VISIT)return true;
+  const f=FUR[it.id];if(!g2Blocks(f)||!g2.tank||!g2.tank.x||PET.sleep)return true;const {w,h}=fdim(it);
+  for(const[gx,gy]of g2TankTiles())if(gx>=x&&gx<x+w&&gy>=y&&gy<y+h){g2.why='tank';return false}
+  const B=blockedGrid(it);for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(B[yy])B[yy][xx]=1;
+  const q=g2TankTile(),free=g2FreeCount(B),got=g2Reach(B,q.gx,q.gy);
+  if(got<Math.min(free,Math.max(6,Math.ceil(free*.6)))){g2.why='trap';return false}return true}}
+// friendlier "can't put it there" messages
+{const _t=toast;toast=function(m,...a){if(m==='That spot is taken.'&&g2.why==='tank')m='Your tank is in the way. Move it first.';else if(m==='That spot is taken.'&&g2.why==='trap')m="That would trap your tank. Leave it a way out.";return _t.call(this,m,...a)}}
+// rescue: if the tank is ever stuck (old saves, sleeping in a boxed-in bed), drive it out to the biggest open area
+function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT!=='undefined'&&VISIT))return false;const B=blockedGrid(),q=g2TankTile(),free=g2FreeCount(B);
+  const here=g2Reach(B,q.gx,q.gy);if(here>=Math.min(free,Math.max(6,Math.ceil(free*.6))))return false;
+  let best=null;for(let y=0;y<G2.ROWS;y++)for(let x=0;x<G2.COLS;x++){if(B[y][x])continue;const n=g2Reach(B,x,y),d=Math.abs(x-q.gx)+Math.abs(y-q.gy);if(!best||n>best.n||(n===best.n&&d<best.d))best={x,y,n,d}}
+  if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
+{const _se=setEdit;setEdit=function(on){const r=_se(on);if(!on&&g2Rescue())toast('Your tank was boxed in, so it scooted out.');return r}}
+{const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
