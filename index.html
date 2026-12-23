@@ -2072,7 +2072,7 @@ function partnerLeft(){if(NET.mode!=='host')return;leaveNet(true,hadMsg('Your pa
 function hostLeft(){if(NET.mode!=='guest')return;leaveNet(true,'The host left the game.')}
 function hadMsg(m){return m}
 let toastT=0;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(8,24,28,.94);border:1px solid #2a5260;color:#fff;padding:10px 16px;border-radius:14px;font:600 15px Outfit,system-ui,sans-serif;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s';document.body.appendChild(el)}el.textContent=t;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,3200)}
-const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0);
+const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0)|(t.hurt?256:0);
 function netSendState(){
   if(!NET.tr||!NET.peer)return;const now=performance.now();
   for(const ev of NET.evq.splice(0)){ev.q=++NET.eq;NET.un.push(ev)}if(NET.un.length>400)NET.un.splice(0,NET.un.length-400);
@@ -2114,7 +2114,7 @@ function applySnap(s){
     const mine=role===2&&s.t!=null;
     if(mine){if(fresh||warp||(al&&!t.alive)){t.x=x;t.y=y;t.body=b;t.tur=tu;t.sx=x;t.sy=y}}else{t.tx=x;t.ty=y;t.tb=b;t.tt=tu}
     t.alive=al;t.reveal=rv;t.frozen=fr;t.fwd=fw;t.role=role;
-    if(role){t.pw.t={shield:fl&1?1:0,smoke:fl&8?1:0,radar:fl&16?1:0};t.pw.armor=!!(fl&2);t.inv=fl&4?1:0;t.stealth=fl&32?1:0;t.over=fl&64?1:0;t.heli=!!(fl&128)}
+    if(role){t.pw.t={shield:fl&1?1:0,smoke:fl&8?1:0,radar:fl&16?1:0};t.pw.armor=!!(fl&2);t.inv=fl&4?1:0;t.stealth=fl&32?1:0;t.over=fl&64?1:0;t.heli=!!(fl&128);t.hurt=fl&256?1:0}
     if(role===2)P=t;else if(role===1)P2=t;list.push(t)}
   tanks=list;
   if(s.p2&&P){P.pw.cd=s.p2.cd;P.pw.missiles=s.p2.ms;Object.assign(P.pw.t,s.p2.t);if(s.p2.tw!=null)P.tow=s.p2.tw;P.trl=s.p2.hv?1:0}
@@ -5381,7 +5381,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 
 /* ================= Apex: Hawk helicopter (pick Fighter or Hawk before you take off) ================= */
 let JCRAFT=LS.get('apexCraft','jet')==='heli'?'heli':'jet',JRC=JCRAFT;
-const HELI_SPD=92,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=112,TOW_TURN=1.15,TOW_MAX=4,TOW_RANGE=720,TOW_RLD=1.1;
+const HELI_SPD=92,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=112,TOW_TURN=1.15,TOW_MAX=4,TOW_RANGE=W*2/3,TOW_RLD=1.1;
 const heliSafe=(x,y)=>x<0||y<0||x>W||y>H; // the dark ring outside the battlefield
 // cartoon top-down utility helicopter (Black Hawk style), nose points +x
 function heliShape(c){c.beginPath();c.moveTo(16,0);c.quadraticCurveTo(15,-6.5,8,-7);c.lineTo(-8,-6.5);c.quadraticCurveTo(-12,-5,-13,-2.2);c.lineTo(-31,-1.6);c.lineTo(-31,1.6);c.lineTo(-13,2.2);c.quadraticCurveTo(-12,5,-8,6.5);c.lineTo(8,7);c.quadraticCurveTo(15,6.5,16,0);c.closePath()}
@@ -5420,7 +5420,8 @@ function drawTOW(b){const a=Math.atan2(b.vy,b.vx),o=b.owner;
 {const _jm=jetMove;jetMove=function(t,inp,dt){if(!t.heli)return _jm(t,inp,dt);
   const mx=inp.mx||0,my=inp.my||0,m=Math.hypot(mx,my);t.hold=!!inp.hold;if(t.spd==null)t.spd=HELI_SPD*.6;
   if(m>.2)t.body=turn(t.body,Math.atan2(my,mx),HELI_TURN,dt);
-  const want=m>.2?HELI_SPD*Math.min(1,m):heliSafe(t.x,t.y)?0:HELI_DRIFT;t.spd+=Math.max(-HELI_ACC*dt,Math.min(HELI_ACC*dt,want-t.spd));
+  if(t.hurt){t.dmgT=(t.dmgT==null?0:t.dmgT)+dt}else t.dmgT=null;const dm=t.dmgT==null?1:t.dmgT<.45?.45:t.dmgT<1.7?1.75:.72;
+  const want=(m>.2?HELI_SPD*Math.min(1,m):heliSafe(t.x,t.y)?0:HELI_DRIFT)*dm;const ac2=t.dmgT!=null&&t.dmgT<1.7?HELI_ACC*2.4:HELI_ACC;t.spd+=Math.max(-ac2*dt,Math.min(ac2*dt,want-t.spd));
   // remember the last real heading so the jet logic (bounces, shots) keeps working
   const sv=JET_SPD;try{t.x+=Math.cos(t.body)*t.spd*dt;t.y+=Math.sin(t.body)*t.spd*dt}finally{}
   const B=jetBounds();let hit=0;if(t.x<B.x0){t.x=B.x0;t.body=Math.PI-t.body;hit=1}else if(t.x>B.x1){t.x=B.x1;t.body=Math.PI-t.body;hit=1}if(t.y<B.y0){t.y=B.y0;t.body=-t.body;hit=1}else if(t.y>B.y1){t.y=B.y1;t.body=-t.body;hit=1}
@@ -5429,25 +5430,26 @@ function drawTOW(b){const a=Math.atan2(b.vy,b.vx),o=b.owner;
 // every frame for every helicopter (host side): rotor, dust, TOW reload while hovering in safe airspace
 function heliTick(t,dt){if(!t||!t.heli||!t.alive)return;if(t.tow==null)t.tow=TOW_MAX;t._rot=(t._rot||0)+dt*26;
   const v=t._hpx!=null?Math.hypot(t.x-t._hpx,t.y-t._hpy)/Math.max(dt,1e-3):99;t._hpx=t.x;t._hpy=t.y;
-  if(!heliSafe(t.x,t.y)&&Math.random()<dt*14)parts.push({x:t.x+(Math.random()-.5)*34,y:t.y+(Math.random()-.5)*34,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,life:.5,max:.5,r:3+Math.random()*3,c:'#b9ad8f',g:0,smoke:1});
+  
   if(heliSafe(t.x,t.y)&&v<14&&t.tow<TOW_MAX){t.hov=(t.hov||0)+dt;if(t.hov>.6){t.trl=1;t.rl=(t.rl||0)+dt;if(t.rl>=TOW_RLD){t.rl=0;t.tow++;if(t===P){play('pickup',.35);buzz(8)}}}}else{t.hov=0;t.rl=0;t.trl=0}}
 // TOW launch: alternate wings, one in the air at a time, 4 until you reload
 function towFire(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;if(t.tow==null)t.tow=TOW_MAX;
   if(t.tow<=0||bullets.some(b=>b.tow&&b.owner===t&&b.wired)){if(!quiet&&t===P){play('empty');if(t.tow<=0)toast('Out of TOWs. Hover in the dark safe airspace to reload.')}return}
   t.tow--;t.tside=-(t.tside||1);const h=t.body,sd=t.tside,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*13,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*13;
-  bullets.push({x,y,vx:Math.cos(h)*TOW_SPD*.6,vy:Math.sin(h)*TOW_SPD*.6,b:0,owner:t,age:0,trail:0,missile:1,air:1,tow:1,wired:1,side:sd});
+  bullets.push({x,y,lx:x,ly:y,vx:Math.cos(h)*TOW_SPD*.6,vy:Math.sin(h)*TOW_SPD*.6,b:0,owner:t,age:0,trail:0,missile:0,air:1,tow:1,wired:1,side:sd});
   puff(x,y,6,'#cfd6da');emit({e:'f',x:r1(x),y:r1(y),a:r2(h)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)}
 {const _jmi=jetMissile;jetMissile=p2Now(function(t,q){if(t&&t.heli)return towFire(t,q);return _jmi(t,q)})}
 // guidance: while wired the missile slowly turns toward where its pilot is aiming
 function towAim(o){if(o===P)return aimPt;if(NET.mode==='host'&&o===P2){const i=NET.inp;return i&&i.aim?i.aim:null}return null}
 {const _ub=updateBullets;updateBullets=function(dt){const tw=[];
-  for(const b of bullets)if(b.tow&&!b.dead){tw.push(b);const o=b.owner;
-    if(b.wired&&(!o||!o.alive||Math.hypot(b.x-o.x,b.y-o.y)>TOW_RANGE)){b.wired=0;if(o===P&&o.alive)toast('TOW wire snapped')}
+  for(const b of bullets)if(b.tow&&!b.dead){tw.push(b);const o=b.owner;b.missile=0;
+    if(b.wired){const gone=!o||!o.alive,far=Math.hypot(b.x-(b.lx??b.x),b.y-(b.ly??b.y))>TOW_RANGE;if(gone||far){b.wired=0;b.cut=0;if(far&&o===P&&o.alive)toast('TOW out of range')}}
     let sp0=Math.hypot(b.vx,b.vy);sp0+=Math.min(TOW_SPD-sp0,dt*70);let a=Math.atan2(b.vy,b.vx);
     if(b.wired){const ap=towAim(o);if(ap)a=turn(a,Math.atan2(ap.y-b.y,ap.x-b.x),TOW_TURN,dt)}
-    b.vx=Math.cos(a)*sp0;b.vy=Math.sin(a)*sp0;b.missile=0;if(b.age>9){b.dead=1;b._exp=1;puff(b.x,b.y,10,'#cfd6da')}}
+    else{b.cut=(b.cut||0)+dt;sp0*=Math.pow(.25,dt);if(b.cut>.45){b.dead=1;b._exp=1;puff(b.x,b.y,10,'#cfd6da');continue}}
+    b.vx=Math.cos(a)*sp0;b.vy=Math.sin(a)*sp0;if(b.age>9){b.dead=1;b._exp=1;puff(b.x,b.y,10,'#cfd6da')}}
   _ub(dt);
-  for(const b of tw){if(b.dead&&!b._exp){missileFx(b.x,b.y);emit({e:'mh',x:r1(b.x),y:r1(b.y)});try{sp('missile_hit',.9)}catch(e){}}else b.missile=1}}}
+  for(const b of tw){b.missile=0;if(b.dead&&!b._exp){missileFx(b.x,b.y);emit({e:'mh',x:r1(b.x),y:r1(b.y)});try{sp('missile_hit',.9)}catch(e){}}}}}
 // no bomb or stealth on the helicopter
 {const _tb2=tryBomb;tryBomb=function(t=P){if(NET.mode!=='guest'&&t&&t.heli)return;if(NET.mode==='guest'&&JETG&&P&&P.heli)return;return _tb2(t)}}
 {const _u2=usePower;usePower=function(t=P,id){const h=(t&&t.heli)||(NET.mode==='guest'&&JETG&&P&&P.heli);if(h&&id!=='flares'&&id!=='jmis'){if(id==='stealth'&&t===P)play('empty');return}return _u2(t,id)}}
@@ -5474,11 +5476,24 @@ function craftPaint(){document.querySelectorAll('.crpick .crb').forEach(b=>{cons
   if(!JET&&$('jetov')&&$('jetov').classList.contains('show')){jetBest=craftBest();const sub=$('jtSub');if(sub&&/^(Your best|Every level)/.test(sub.textContent))sub.textContent=jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?'}}
 function craftSet(c){if(JCRAFT===c)return;JCRAFT=c==='heli'?'heli':'jet';LS.set('apexCraft',JCRAFT);sfx.tick();craftPaint()}
 (function(){const go=$('jtGo');if(go){const w=document.createElement('div');w.innerHTML=craftPickHTML();const hp=$('jtHelp');hp.parentNode.insertBefore(w.firstChild,hp)}
-  const hj=$('jtHelp');if(hj){const ul=document.createElement('ul');ul.className='jthelp';ul.id='jtHelpH';ul.hidden=true;ul.innerHTML='<li><b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.</li><li><b>TOW</b> fires a wire-guided missile from a wing. It\'s slow. Keep your finger or mouse on the tank and it follows. One in the air at a time, and the wires snap if you\'re shot down or it flies too far.</li><li><b>4 TOWs.</b> Hover in the safe airspace to reload them.</li><li><b>Flares</b> pop hot decoys behind you.</li><li>One hit takes you down, just like the jet. In co-op, don\'t fly into your partner!</li>';hj.after(ul)}
+  const hj=$('jtHelp');if(hj){const ul=document.createElement('ul');ul.className='jthelp';ul.id='jtHelpH';ul.hidden=true;ul.innerHTML='<li><b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.</li><li><b>TOW</b> fires a wire-guided missile from a wing. It\'s slow. Keep your finger or mouse on the tank and it follows. One in the air at a time, and the wires snap if you\'re shot down or it flies too far.</li><li><b>4 TOWs.</b> Hover in the safe airspace to reload them.</li><li><b>Flares</b> pop hot decoys behind you.</li><li><b>Takes 2 hits.</b> The first hit damages it: it stalls, bursts away, then flies a little slower. In co-op, don\'t fly into your partner!</li>';hj.after(ul)}
   const nh=$('netHome');if(nh){const w=document.createElement('div');w.className='crnet';w.innerHTML='<p class="crlab">Your aircraft for Apex Lightning</p>'+craftPickHTML();nh.insertBefore(w,nh.firstChild)}
   document.querySelectorAll('.crpick .crb').forEach(b=>b.addEventListener('click',()=>{A();craftSet(b.dataset.c)}));craftPaint()})();
 {const _jc=jetCard;jetCard=function(...a){const r=_jc(...a);const hj=$('jtHelp'),hh=$('jtHelpH');if(hh)hh.hidden=hj.hidden||JCRAFT!=='heli';if(hj&&!hj.hidden&&JCRAFT==='heli')hj.hidden=true;
   const pk=document.querySelector('#jetov .crpick');if(pk)pk.hidden=!!NET.mode&&NET.mode==='guest';craftPaint();return r}}
+
+/* ---- Hawk takes 2 hits: the first one damages it ---- */
+let JCRASH=0;
+{const _jc2=jetCrash;jetCrash=function(){JCRASH=1;try{return _jc2()}finally{JCRASH=0}}}
+{const _k=kill;kill=function(t){
+  if(t&&t.heli&&t.isP&&t.alive&&!t.hurt&&!JCRASH&&phase!=='won'&&!(t.inv>0)&&!(t.pw&&pon('shield',t))){
+    t.hurt=1;t.dmgT=0;t.inv=1.1;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});puff(t.x,t.y,8,'#8a8f8a');
+    if(t===P){play('wallhit',.8);buzz([30,40,30]);toast('Hawk damaged! One more hit and it goes down.')}return}
+  const r=_k(t);if(t&&!t.alive){t.hurt=0;t.dmgT=null}return r}}
+// light rotor dust over the battlefield, and a thin wisp of smoke once damaged (drawn on both screens)
+{const _dj2=drawJet;drawJet=function(t){_dj2(t);if(!t||!t.heli||!t.alive||paused)return;
+  if(!heliSafe(t.x,t.y)&&Math.random()<.08)parts.push({x:t.x+(Math.random()-.5)*30,y:t.y+(Math.random()-.5)*30,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,life:.35,max:.35,r:2+Math.random()*2,c:'rgba(185,173,143,.55)',g:0,smoke:1});
+  if(t.hurt&&Math.random()<.18){const h=t.body;parts.push({x:t.x-Math.cos(h)*12,y:t.y-Math.sin(h)*12,vx:-Math.cos(h)*20,vy:-Math.sin(h)*20,life:.7,max:.7,r:2.5+Math.random()*2,c:'#5d6266',g:0,smoke:1})}}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
