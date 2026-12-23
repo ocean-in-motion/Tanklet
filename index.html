@@ -122,11 +122,11 @@ h1,.logo,.card h2,.big,.mapTitle b,#lifeov .ltitle,#pwName{font-family:var(--px)
 .hfrost{display:flex;align-items:center;gap:10px;width:min(100%,340px);margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid #2d6684;background:linear-gradient(90deg,rgba(111,191,230,.22),rgba(111,191,230,.05));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .hfrost .flake{font-size:20px;color:#d8f2ff;animation:spinFlake 6s linear infinite}.hfrost span:nth-child(2){flex:1;display:flex;flex-direction:column}.hfrost b{font-family:var(--px);font-size:14px;letter-spacing:.04em;color:#d8f2ff}.hfrost small{font-size:12px;color:var(--muted)}.hfrost em{font-style:normal;font-size:22px;color:#9fe3ff}
 .hfrost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-@keyframes spinFlake{to{transform:rotate(360deg)}}.crpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.crb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px 9px;border-radius:16px;border:2px solid #24414b;background:#0b1a1f;color:#eaf6f8;cursor:pointer;font:inherit}
+@keyframes spinFlake{to{transform:rotate(360deg)}}.crpick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0 4px}.crb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px 9px;border-radius:16px;border:2px solid #24414b;background:#0b1a1f;color:#eaf6f8;cursor:pointer;font:inherit}
 .crb canvas{width:100%;max-width:150px;height:auto;aspect-ratio:150/84}.crb b{font-family:Silkscreen,monospace;font-size:13px;letter-spacing:.04em}.crb small{font-size:11px;opacity:.75;text-align:center;line-height:1.2}
 .crb.on{border-color:#ff2d95;background:linear-gradient(#2a0f1e,#0b1a1f);box-shadow:0 0 0 3px rgba(255,45,149,.18)}.crb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .crnet{margin-bottom:12px}.crlab{margin:0 0 2px;font-weight:700;font-size:13px;opacity:.85;text-align:center}
-body.jetmode.heli #jst,body.jetmode.heli #jbo{display:none!important}#jmi.empty{opacity:.55}@media (max-height:560px){#jetov #jtJet{display:none}.crpick{margin:6px 0 2px;gap:8px}.crb{flex-direction:row;justify-content:center;gap:8px;padding:4px 8px}.crb canvas{max-width:54px}.crb b{font-size:11px}.crb small{display:none}.crnet{margin-bottom:8px}.crlab{font-size:12px}#netov .card,#jetov .card{max-height:96vh;overflow-y:auto}}@media (hover:hover) and (pointer:fine){.g2tray{scrollbar-width:thin;scrollbar-color:#3d6b78 transparent;padding-bottom:8px;cursor:grab}.g2tray::-webkit-scrollbar{display:block;height:8px}.g2tray::-webkit-scrollbar-thumb{background:#3d6b78;border-radius:8px}.g2tray.dragscroll{cursor:grabbing}.g2tray.dragscroll *{pointer-events:none}}
+body.jetmode.heli #jst,body.jetmode.heli #jbo,body.jetmode.gtk #jmi,body.jetmode.gtk #jfl{display:none!important}#jir{display:none}#jmi.empty{opacity:.55}@media (max-height:560px){#jetov #jtJet{display:none}.crpick{margin:6px 0 2px;gap:8px}.crb{flex-direction:row;justify-content:center;gap:8px;padding:4px 8px}.crb canvas{max-width:54px}.crb b{font-size:11px}.crb small{display:none}.crnet{margin-bottom:8px}.crlab{font-size:12px}#netov .card,#jetov .card{max-height:96vh;overflow-y:auto}}@media (hover:hover) and (pointer:fine){.g2tray{scrollbar-width:thin;scrollbar-color:#3d6b78 transparent;padding-bottom:8px;cursor:grab}.g2tray::-webkit-scrollbar{display:block;height:8px}.g2tray::-webkit-scrollbar-thumb{background:#3d6b78;border-radius:8px}.g2tray.dragscroll{cursor:grabbing}.g2tray.dragscroll *{pointer-events:none}}
 @media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:700px){.card{width:min(88vw,420px)}#skinov .card{width:min(92vw,540px)}.ov .card{font-size:1.04em}}
 @media (hover:hover) and (pointer:fine) and (min-width:1400px) and (min-height:900px){.card{width:min(88vw,460px)}#skinov .card{width:min(92vw,580px)}}
 @media (hover:hover) and (pointer:fine){#g2joy{display:none}#gar2 .g2bot{padding-top:4px;padding-bottom:10px}}
@@ -156,7 +156,8 @@ body.jetmode.heli #jst,body.jetmode.heli #jbo{display:none!important}#jmi.empty{
 
 body.jetmode #pgrid .pt,body.jetmode #prow,body.jetmode #plabel,body.jetmode #bomb{display:none!important}
 #jst,#jfl,#jmi,#jbo{display:none}
-body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo{--js:max(calc(var(--ps,64px)*1.05),68px);--jd:max(calc(var(--R,80px)*.8),56px);display:grid;place-items:center;align-content:center;position:absolute;width:var(--js);height:var(--js);border-radius:50%;cursor:pointer;touch-action:none;box-shadow:0 5px 0 #071114;overflow:hidden;padding:0;left:calc(50% - var(--js)/2);top:calc(50% - var(--js)/2)}
+body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jetmode.gtk #jir{--js:max(calc(var(--ps,64px)*1.05),68px);--jd:max(calc(var(--R,80px)*.8),56px);display:grid;place-items:center;align-content:center;position:absolute;width:var(--js);height:var(--js);border-radius:50%;cursor:pointer;touch-action:none;box-shadow:0 5px 0 #071114;overflow:hidden;padding:0;left:calc(50% - var(--js)/2);top:calc(50% - var(--js)/2)}
+body.jetmode.gtk #jir{top:calc(50% - var(--jd) - var(--js)/2);left:calc(50% - var(--js)/2);border:2px solid #7a3a34;background:radial-gradient(circle at 35% 30%,#5a2a26,#1c0d0c);color:#ffd6d0}
 body.jetmode #jmi{top:calc(50% - var(--jd) - var(--js)/2);border:2px solid #4b5a61;background:radial-gradient(circle at 35% 30%,#3a4a52,#121c20);color:#eaf6f8}
 body.jetmode #jst{left:calc(50% + var(--jd) - var(--js)/2);border:2px solid #2a5260;background:radial-gradient(circle at 35% 30%,#2a4a55,#0c1a1f);color:#c4f7fd}
 body.jetmode #jbo{top:calc(50% + var(--jd) - var(--js)/2);border:none;background:radial-gradient(circle at 35% 30%,#ffd796,var(--bomb,#f2a93b) 55%,#b8741a);color:#3a2203;box-shadow:0 5px 0 #8a560f}
@@ -1573,7 +1574,7 @@ function explodeFx(x,y){const R=80;NOEMIT++;play('mine');NOEMIT--;shake=11;buzz(
 function crateFx(r,c){grid[r][c]='.';for(let k=0;k<12;k++){const a=Math.random()*6.28,s=40+Math.random()*120;parts.push({x:c*T+T/2,y:r*T+T/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.8,max:.8,r:3+Math.random()*3,c:'#d89b5b',g:0,sq:1})}}
 function explode(m){
   if(m.dead)return;m.dead=1;const R=80;explodeFx(m.x,m.y);emit({e:'x',x:r1(m.x),y:r1(m.y)});
-  for(const t of tanks)if(t.alive&&!t.jet&&Math.hypot(t.x-m.x,t.y-m.y)<R+8){KILLCTX={owner:m.owner,mine:1};kill(t);KILLCTX=null}
+  for(const t of tanks)if(t.alive&&!t.jet&&!(t.gtk&&m.owner&&m.owner.jet)&&Math.hypot(t.x-m.x,t.y-m.y)<R+8){KILLCTX={owner:m.owner,mine:1};kill(t);KILLCTX=null}
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(grid[r][c]==='c'&&Math.hypot(c*T+T/2-m.x,r*T+T/2-m.y)<R+6){crateFx(r,c);emit({e:'cr',r,c})}
   bullets=bullets.filter(b=>Math.hypot(b.x-m.x,b.y-m.y)>R);
   for(const o of mines)if(!o.dead&&Math.hypot(o.x-m.x,o.y-m.y)<R)explode(o);
@@ -1748,7 +1749,7 @@ function updateBullets(dt){
           bullets.push({x:b.x,y:b.y,vx:Math.cos(a0+.32)*sp2,vy:Math.sin(a0+.32)*sp2,b:b.b,owner:b.owner,age:b.age,trail:0,tri:b.tri});puff(b.x,b.y,7,b.owner.s.color)}}
       else{b.x=nx;b.y=ny}
       if(decoy&&decoy.t>0&&!b.owner.isP&&Math.hypot(decoy.x-b.x,decoy.y-b.y)<17){b.dead=1;puff(decoy.x,decoy.y,16,'#ffc4de');play('wallhit',.7);decoy=null;break}
-      for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;if(b.air&&t.isP)continue;if(t.jet&&(b.owner.isP||t.stealth>0))continue;
+      for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;if(b.air&&t.isP)continue;if((t.jet||t.gtk)&&(b.owner.isP||t.stealth>0))continue;
         if(t.isP&&pon('shield',t)&&Math.hypot(t.x-b.x,t.y-b.y)<28){const d=Math.hypot(b.x-t.x,b.y-t.y)||1,sp1=Math.hypot(b.vx,b.vy);b.vx=(b.x-t.x)/d*sp1;b.vy=(b.y-t.y)/d*sp1;b.owner=t;b.tri=1;b.age=0;play('bounce');puff(b.x,b.y,6,'#8fe9ff');break}
         if(Math.hypot(t.x-b.x,t.y-b.y)<(t.jet?11:t.s.boss?23:17)){b.dead=1;if(b.gun&&!t.isP){t.gunHits=(t.gunHits||0)+1;if(t.gunHits<3){for(let i=0;i<4;i++)parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.25,max:.25,r:1.8,c:'#ffd38a',g:0});play('wallhit',.35);break}}if(b.missile){missileFx(b.x,b.y);emit({e:'mh',x:r1(b.x),y:r1(b.y)})}KILLCTX={owner:b.owner,bank:b.bn||0,missile:!!b.missile};kill(t);KILLCTX=null;break}}
       for(const m of mines)if(!b.air&&!m.dead&&Math.hypot(m.x-b.x,m.y-b.y)<12){b.dead=1;explode(m)}
@@ -1857,7 +1858,7 @@ function draw(){
       if(pon('shield',t)){const k=t.pw.t.shield,bl=k<.8?(Math.sin(clock*30)>0?1:.3):1;ctx.save();ctx.globalAlpha=bl;const g=ctx.createRadialGradient(t.x,t.y,10,t.x,t.y,28);g.addColorStop(0,'rgba(143,233,255,0)');g.addColorStop(1,'rgba(143,233,255,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(t.x,t.y,28,0,7);ctx.fill();ctx.strokeStyle='rgba(200,245,255,.9)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
       if(t.inv>0&&!pon('shield',t)){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,26,0,7);ctx.stroke();ctx.restore()}}}
   for(const rp of players())if(pon('radar',rp)){ctx.save();const k=(clock*1.2)%1;ctx.strokeStyle=`rgba(143,233,242,${.6*(1-k)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(rp.x,rp.y,30+k*420,0,7);ctx.stroke();ctx.restore()}
-  for(const b of bullets){const a=Math.atan2(b.vy,b.vx);if(b.gun){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='rgba(255,214,110,.35)';rr(-9,-1.6,12,3.2,1.6);ctx.fill();ctx.fillStyle='#fff3c4';rr(-3,-1.1,6,2.2,1.1);ctx.fill();ctx.restore();continue}if(b.tow){drawTOW(b);continue}if(b.missile&&b.air){drawAGM65(b.x,b.y,a);continue}if(b.missile){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='#ffd38a';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-15-Math.random()*5,-3);ctx.lineTo(-15-Math.random()*5,3);ctx.fill();ctx.fillStyle=b.air?'#a9b3b8':'#ff2d95';rr(-9,-3.5,16,7,3.5);ctx.fill();ctx.strokeStyle=b.air?'#3c464b':'#6b1240';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(4,0,1.6,0,7);ctx.fill();ctx.restore();continue}const st=shotStyle(b);if(st){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);drawShot(ctx,st.id,b.age||clock,st.id==='gumball'?(b.gc||(b.gc=GUM[Math.random()*GUM.length|0])):mySkin().body);ctx.restore();continue}ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle=b.fast?'#ffcf7a':'#ffffff';rr(-6,-3,12,6,3);ctx.fill();ctx.fillStyle=b.owner.s.color;ctx.fillRect(-6,-3,4,6);ctx.restore()}
+  for(const b of bullets){const a=Math.atan2(b.vy,b.vx);if(b.gun){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='rgba(255,214,110,.35)';rr(-9,-1.6,12,3.2,1.6);ctx.fill();ctx.fillStyle='#fff3c4';rr(-3,-1.1,6,2.2,1.1);ctx.fill();ctx.restore();continue}if(b.tow){drawTOW(b);continue}if(b.dart){drawDart(b);continue}if(b.missile&&b.air){drawAGM65(b.x,b.y,a);continue}if(b.missile){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='#ffd38a';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-15-Math.random()*5,-3);ctx.lineTo(-15-Math.random()*5,3);ctx.fill();ctx.fillStyle=b.air?'#a9b3b8':'#ff2d95';rr(-9,-3.5,16,7,3.5);ctx.fill();ctx.strokeStyle=b.air?'#3c464b':'#6b1240';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(4,0,1.6,0,7);ctx.fill();ctx.restore();continue}const st=shotStyle(b);if(st){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);drawShot(ctx,st.id,b.age||clock,st.id==='gumball'?(b.gc||(b.gc=GUM[Math.random()*GUM.length|0])):mySkin().body);ctx.restore();continue}ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle=b.fast?'#ffcf7a':'#ffffff';rr(-6,-3,12,6,3);ctx.fill();ctx.fillStyle=b.owner.s.color;ctx.fillRect(-6,-3,4,6);ctx.restore()}
   for(const p of parts){const k=p.life/p.max;ctx.globalAlpha=Math.max(0,p.smoke?k*.5:k);
     if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=3*k+1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1-k*.7),0,7);ctx.stroke()}
     else if(p.sh){ctx.fillStyle=p.c;partShape(ctx,p.sh,p.x,p.y,p.r*(.5+k*.5),p.rot||0)}
@@ -1871,7 +1872,7 @@ function draw(){
     const intro=phase==='intro';
     const wst=!intro&&typeof winStars!=='undefined'&&winStars;ctx.fillStyle='rgba(4,14,17,.62)';ctx.fillRect(0,H/2-70,W,intro||wst?176:124);
     ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='700 '+Math.min(40,W/13)+'px "Silkscreen",Outfit,system-ui,sans-serif';
-    const t=intro?(chal?(chal.custom?chal.name:'Weekly Challenge'):((JET||JETG)?`Apex Lightning · ${mission-99}`:typeof isBossM==='function'&&isBossM()?`Boss · Mission ${mission+1}`:`Mission ${mission+1}`)):chal?(posthumous?'So close!':'Cleared in '+fmtT(chal.t*1000)):posthumous?'Posthumous win!':'Mission cleared!';
+    const t=intro?(chal?(chal.custom?chal.name:'Weekly Challenge'):((JET||JETG)?`Operation Apex · ${mission-99}`:typeof isBossM==='function'&&isBossM()?`Boss · Mission ${mission+1}`:`Mission ${mission+1}`)):chal?(posthumous?'So close!':'Cleared in '+fmtT(chal.t*1000)):posthumous?'Posthumous win!':'Mission cleared!';
     ctx.fillStyle='#071114';ctx.fillText(t,W/2,H/2-2);ctx.fillStyle='#ffffff';ctx.fillText(t,W/2,H/2-6);ctx.font='600 20px Outfit,system-ui,sans-serif';ctx.fillStyle='#8fe9f2';
     const n=enemies().length,bonus=(mission+1)%5===0;
     ctx.fillText(intro?`${n} enemy tank${n===1?'':'s'}`:phase==='won'?(bonus&&lives<LIVES_MAX?'Bonus life! Next mission coming up':bonus?'Lives full! Next mission coming up':'Next mission coming up'):`${Math.max(0,lives-1)} ${lives-1===1?'life':'lives'} left`,W/2,H/2+26);
@@ -2072,14 +2073,14 @@ function partnerLeft(){if(NET.mode!=='host')return;leaveNet(true,hadMsg('Your pa
 function hostLeft(){if(NET.mode!=='guest')return;leaveNet(true,'The host left the game.')}
 function hadMsg(m){return m}
 let toastT=0;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(8,24,28,.94);border:1px solid #2a5260;color:#fff;padding:10px 16px;border-radius:14px;font:600 15px Outfit,system-ui,sans-serif;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s';document.body.appendChild(el)}el.textContent=t;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,3200)}
-const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0)|(t.hurt?256:0);
+const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0)|(t.hurt?256:0)|(t.gtk?512:0);
 function netSendState(){
   if(!NET.tr||!NET.peer)return;const now=performance.now();
   for(const ev of NET.evq.splice(0)){ev.q=++NET.eq;NET.un.push(ev)}if(NET.un.length>400)NET.un.splice(0,NET.un.length-400);
   if(P2&&!P2.alive)P2._al=0;
   NET.tr.send('s',{t:Math.round(now),wc:NET.wc||0,ho:typeof HOLD!=='undefined'&&HOLD?1:0,ph:phase,jt:JET?1:0,pt:r2(phaseT),m:mission,l:[lives,lives2],pa:paused&&$('ov').classList.contains('show')&&ovMode==='pause'?1:0,ps:posthumous?1:0,
     tk:tanks.map(t=>[t.id,t.type,t.p2?2:t.isP?1:0,r1(t.x),r1(t.y),r2(t.body),r2(t.tur),t.alive?1:0,r2(t.reveal||0),r1(t.frozen||0),t.isP?flags(t):0,t.fwd||1,t.hp||0]),
-    bl:bullets.map(b=>{if(!b.nid)b.nid=++NET.bid;return [r1(b.x),r1(b.y),r1(b.vx),r1(b.vy),b.tow?(b.wired?(b.side<0?7:5):6):b.gun?4:b.air?3:b.missile?2:b.fast?1:0,b.owner.isP?(b.owner.p2?'G':'H'):b.owner.type,b.nid]}),
+    bl:bullets.map(b=>{if(!b.nid)b.nid=++NET.bid;return [r1(b.x),r1(b.y),r1(b.vx),r1(b.vy),b.dart?8:b.tow?(b.wired?(b.side<0?7:5):6):b.gun?4:b.air?3:b.missile?2:b.fast?1:0,b.owner.isP?(b.owner.p2?'G':'H'):b.owner.type,b.nid]}),
     mn:mines.map(m=>[r1(m.x),r1(m.y),r1(m.fuse)]),
     dc:decoy?[r1(decoy.x),r1(decoy.y),r2(decoy.body),r2(decoy.tur)]:0,
     p2:P2&&P2.pw?{t:P2.pw.t,cd:P2.pw.cd,ms:P2.pw.missiles,tw:P2.tow,hv:P2.trl?1:0}:0,ev:NET.un.slice()});
@@ -2093,7 +2094,7 @@ function netTick(now){
   if(NET.mode==='guest'){
     if(!NET.peer){if(now-NET.hiT>700){NET.hiT=now;NET.tr.send('hi',{v:2})}return}
     if(now-NET.inT>33){const dtS=Math.max(.001,(now-NET.inT)/1000);NET.inT=now;let mx=joy.x,my=joy.y;if(joy.id===null){mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}
-      const me=P&&P.role===2&&P.alive?P:null,o={t:Math.round(now),mx:r2(mx),my:r2(my),aim:aimPt?{x:r1(aimPt.x),y:r1(aimPt.y)}:null,hold:pad.main!==null,ak:NET.gq,wc:NET.wcSeen,cr:typeof JCRAFT!=='undefined'&&JCRAFT==='heli'?1:0};
+      const me=P&&P.role===2&&P.alive?P:null,o={t:Math.round(now),mx:r2(mx),my:r2(my),aim:aimPt?{x:r1(aimPt.x),y:r1(aimPt.y)}:null,hold:pad.main!==null,ak:NET.gq,wc:NET.wcSeen,cr:typeof JCRAFT!=='undefined'?(JCRAFT==='heli'?1:JCRAFT==='tank'?2:0):0};
       if(me){o.x=r1(me.x);o.y=r1(me.y);o.b=r2(me.body);o.tu=r2(me.tur);o.vx=r1(NET.px==null?0:(me.x-NET.px)/dtS);o.vy=r1(NET.py==null?0:(me.y-NET.py)/dtS);NET.px=me.x;NET.py=me.y}else{NET.px=NET.py=null}
       NET.tr.send('i',o)}
     if(now-NET.last>45000)hostLeft()}
@@ -2114,12 +2115,12 @@ function applySnap(s){
     const mine=role===2&&s.t!=null;
     if(mine){if(fresh||warp||(al&&!t.alive)){t.x=x;t.y=y;t.body=b;t.tur=tu;t.sx=x;t.sy=y}}else{t.tx=x;t.ty=y;t.tb=b;t.tt=tu}
     t.alive=al;t.reveal=rv;t.frozen=fr;t.fwd=fw;t.role=role;
-    if(role){t.pw.t={shield:fl&1?1:0,smoke:fl&8?1:0,radar:fl&16?1:0};t.pw.armor=!!(fl&2);t.inv=fl&4?1:0;t.stealth=fl&32?1:0;t.over=fl&64?1:0;t.heli=!!(fl&128);t.hurt=fl&256?1:0}
+    if(role){t.pw.t={shield:fl&1?1:0,smoke:fl&8?1:0,radar:fl&16?1:0};t.pw.armor=!!(fl&2);t.inv=fl&4?1:0;t.stealth=fl&32?1:0;t.over=fl&64?1:0;t.heli=!!(fl&128);t.hurt=fl&256?1:0;t.gtk=fl&512?1:0}
     if(role===2)P=t;else if(role===1)P2=t;list.push(t)}
   tanks=list;
   if(s.p2&&P){P.pw.cd=s.p2.cd;P.pw.missiles=s.p2.ms;Object.assign(P.pw.t,s.p2.t);if(s.p2.tw!=null)P.tow=s.p2.tw;P.trl=s.p2.hv?1:0}
   const old={};for(const b of bullets)if(b.nid)old[b.nid]=b;
-  bullets=s.bl.map(([x,y,vx,vy,k,o,id])=>{const b=(id&&old[id])||{trail:0};Object.assign(b,{nid:id,x,y,vx,vy,missile:k===2||k===3||k>=5,air:k>=3,gun:k===4,tow:k>=5,wired:k===5||k===7,side:k===7?-1:1,fast:k===1,b:1,owner:o==='G'?P:o==='H'?P2:{s:SPECS[o]||SPECS.b,isP:false}});return b});
+  bullets=s.bl.map(([x,y,vx,vy,k,o,id])=>{const b=(id&&old[id])||{trail:0};Object.assign(b,{nid:id,x,y,vx,vy,missile:k===2||k===3||(k>=5&&k<=7),air:k>=3&&k<=7,gun:k===4,tow:k>=5&&k<=7,wired:k===5||k===7,side:k===7?-1:1,dart:k===8,fast:k===1||k===8,b:1,owner:o==='G'?P:o==='H'?P2:{s:SPECS[o]||SPECS.b,isP:false}});return b});
   mines=s.mn.map(([x,y,f])=>{const m={x,y,fuse:f,owner:null};m.bl=f<2?((clock*8)%1<.5?0:1):((clock*2)%1<.5?0:1);return m});
   decoy=s.dc?{x:s.dc[0],y:s.dc[1],body:s.dc[2],tur:s.dc[3],t:1,decoy:1}:null;
 }
@@ -2163,7 +2164,7 @@ function guestStep(dt){
   // your own tank: moves on this phone right away
   const me=P&&P.role===2&&NET.cur&&NET.cur.t!=null?P:null;
   if(me&&me.alive&&NET.cur&&NET.cur.t!=null&&(phase==='play'||phase==='won')&&!netPaused&&!$('ov').classList.contains('show')&&!$('lostov')?.classList.contains('show')){
-    if(JETG&&!me.jet){me.jet=1;me.ncol=3;me.heat=0}if(!JETG&&me.jet)me.jet=0;const inp=localInput();updatePlayer(me,{mx:inp.mx,my:inp.my,aim:inp.aim,hold:false},dt)}
+    if(JETG&&!me.jet&&!me.gtk){me.jet=1;me.ncol=3;me.heat=0}if((!JETG||me.gtk)&&me.jet)me.jet=0;const inp=localInput();updatePlayer(me,{mx:inp.mx,my:inp.my,aim:inp.aim,hold:false},dt)}
   for(const t of tanks){if(t===me)continue;const ox=t.x,oy=t.y;
     const ea=a&&a.tkm&&a.tkm[t.id],eb=b&&b.tkm&&b.tkm[t.id];
     if(ea&&eb&&ea[7]&&eb[7]&&Math.hypot(eb[3]-ea[3],eb[4]-ea[4])<60){t.x=ea[3]+(eb[3]-ea[3])*k;t.y=ea[4]+(eb[4]-ea[4])*k;t.body=lerpA(ea[5],eb[5],k);t.tur=lerpA(ea[6],eb[6],k)}
@@ -4841,7 +4842,7 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
   if(!acct.user){m.className='note bad';m.textContent='Sign in first, then use your name code.';return}
   m.textContent='Checking…';try{const n=await rpcSB('tk_claim_name',{p_code:raw});if(me)me.name=n;$('skIn').value='';m.className='note good';m.textContent=`The name ${n} is yours! Your friends will see it.`;try{play('win')}catch(e){}profBtn()}catch(e){m.className='note bad';m.textContent=errText(e)}}}
 
-/* ================= Apex Lightning: jet mini game (in honor of Alexander) ================= */
+/* ================= Operation Apex: jet mini game (in honor of Alexander) ================= */
 var JET=null,JETG=false;const JB=[];
 const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
 let jetTop=0;// jets are drawn last, above tanks, walls and shots
@@ -4924,7 +4925,7 @@ function drawJet(t){const own=t===P,acc=own?'#ff2d95':'#22d3ee';const a=t.stealt
 // jet engine sound: loops while flying; Admin can replace it (key jet_engine)
 const JEN={};
 function jetEngine(){const a=ac;if(!a||!master)return;const live=jetOn()&&sound&&!paused&&(phase==='play'||phase==='won')&&P&&P.alive&&a.state==='running';
-  const ek=P&&P.heli?'heli_rotor':'jet_engine',ob=SND_OVB[ek]&&SND_OVB[ek].buf,vol=sndOvVol(ek),want=live&&vol>0?(ob?'file':ek==='heli_rotor'?'':'synth'):'';
+  const ek=P&&P.heli?'heli_rotor':'jet_engine',ob=SND_OVB[ek]&&SND_OVB[ek].buf,vol=sndOvVol(ek),want=live&&vol>0&&!(P&&P.gtk)?(ob?'file':ek==='heli_rotor'?'':'synth'):'';
   if(JEN.mode!==want||(want==='file'&&JEN.buf!==ob)){if(JEN.nodes)for(const n of JEN.nodes)try{n.stop()}catch(e){}JEN.nodes=null;JEN.mode=want;JEN.buf=ob;if(!want)return;
     const g=a.createGain();g.gain.value=0;g.connect(master);JEN.g=g;
     if(want==='file'){const s=a.createBufferSource();s.buffer=ob;s.loop=true;s.connect(g);s.start();JEN.nodes=[s];JEN.base=.6}
@@ -4974,7 +4975,7 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
   el.innerHTML=`<i></i>${ok?(NET.mode==='host'?'Your partner is connected':'Connected to your partner'):'Your partner looks disconnected…'}`;if(!jtNetT)jtNetT=setInterval(jtNetUI,500)}
 {const _ge2=gEvent;gEvent=function(v){if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}const L=Math.max(1,(v.m||100)-99);jetCard('over');$('jtSub').textContent=`Shot down on level ${L}. Waiting for your partner to pick…`;$('jtGo').hidden=true;$('jtDone').hidden=false;$('jtDone').textContent='Leave co-op';$('jtX').hidden=true;return}
   if(v&&v.e==='load'){$('jetov')&&$('jetov').classList.remove('show')}
-  const r=_ge2(v);if(v&&v.e==='nx'&&JETG){$('nxT').textContent=`Apex Lightning · Level ${Math.max(1,v.m-100)} cleared!`;$('nxWait').textContent='Waiting for your partner to pick: next level or Mini Games…'}return r}}
+  const r=_ge2(v);if(v&&v.e==='nx'&&JETG){$('nxT').textContent=`Operation Apex · Level ${Math.max(1,v.m-100)} cleared!`;$('nxWait').textContent='Waiting for your partner to pick: next level or Mini Games…'}return r}}
 {const _st=step;step=function(dt){if(JET&&phase!=='intro'){for(const b of bullets)if(b.air){const B=jetBounds();if((b.gun&&b.age>.6)||(!b.tow&&b.age>3.2)||b.x<B.x0-40||b.x>B.x1+40||b.y<B.y0-40||b.y>B.y1+40){if(!b.dead)puff(b.x,b.y,6,'#aab4b9');b.dead=1}}jetBombs(dt,true);jetFlaresStep(dt)}
   _st(dt);
   if(JET&&phase==='play'&&P&&P2&&P.alive&&P2.alive&&P.jet&&P2.jet&&!(P.ncol>0)&&!(P2.ncol>0)&&jetTouch())jetCrash();if(P){P._jx=P.x;P._jy=P.y}if(P2){P2._jx=P2.x;P2._jy=P2.y}}}
@@ -5010,7 +5011,7 @@ const TIP0=$('tipT')?$('tipT').textContent:'';
 function jetUI(){const on=jetOn();if(on!==jetUIon){jetUIon=on;document.body.classList.toggle('jetmode',on);const tp=$('tipT');if(tp)tp.textContent=on?'Tap or hold the arena to fire the gun · steer with the stick':TIP0}
   if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0));const f=$('jfl');if(f)f.style.setProperty('--cdk',((P.flCd||0)/JET_FL_CD).toFixed(3));const mi=$('jmi');if(mi)mi.style.setProperty('--cdk',(Math.max(0,P.cd||0)/JET_MIS_CD).toFixed(3));const bo=$('jbo');if(bo)bo.style.setProperty('--cdk',((P.bcd||0)/JET_BOMB_CD).toFixed(3))}
 // --- run flow: start, next / replay menu like the endless levels, game over, leave ---
-function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Apex Lightning');return}if(chal)chalQuit();
+function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Operation Apex');return}if(chal)chalQuit();
   if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest,best}};JET.seed=1+(Math.random()*1e6|0);
   mission=99+Math.max(1,L|0);lives=3;lives2=3;hideScr();['jetov','mgov','ov','nextov','rep'].forEach(id=>$(id)&&$(id).classList.remove('show'));
   paused=false;loadMission();hud(true);last=performance.now()}
@@ -5021,12 +5022,12 @@ function jetEnd(){if(!JET)return;if(!NET.mode){if(lives>0&&mission>=100)try{loca
 function jetBestUp(L){if(L>jetBest){jetBest=L;LS.set('jetBest',String(jetBest))}}
 const NXMAP_TXT=$('nxMap').textContent;
 {const _nc=nextChoice;nextChoice=function(){_nc();if(!JET){$('nxMap').textContent=mission>100?'Mission map · run saved':NXMAP_TXT;return}const L=mission-100;jetBestUp(L);
-  $('nxT').textContent=`Apex Lightning · Level ${L} cleared!`;$('nxGo').textContent=`▶ Next level (${L+1})`;$('nxRe').textContent='↺ Replay this level';$('nxMap').hidden=false;$('nxMap').textContent='✕ Back to Mini Games'}}
+  $('nxT').textContent=`Operation Apex · Level ${L} cleared!`;$('nxGo').textContent=`▶ Next level (${L+1})`;$('nxRe').textContent='↺ Replay this level';$('nxMap').hidden=false;$('nxMap').textContent='✕ Back to Mini Games'}}
 $('nxMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagation();A();$('nextov').classList.remove('show');jetEnd();openMini()},true);
 {const _sh=showHome;showHome=function(){if(JET)jetEnd();$('jetov')&&$('jetov').classList.remove('show');return _sh.apply(this,arguments)}}
 {const _sm=showMap;showMap=function(){if(JET)jetEnd();return _sm.apply(this,arguments)}}
 function jetCard(mode){const o=$('jetov'),over=mode==='over',L=Math.max(1,mission-99);paused=true;
-  $('jtH').textContent=over?'Shot down!':'Apex Lightning';
+  $('jtH').textContent=over?'Shot down!':'Operation Apex';
   $('jtSub').textContent=over?`You made it to level ${L}.`+(jetBest?` Your best: level ${jetBest} cleared.`:''):jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?';
   const sv=!over&&!NET.mode?jetSaved():null;$('jtNew').hidden=!sv;if(sv)$('jtSub').textContent=`Run saved: level ${sv.L}, ${sv.l} ${sv.l===1?'life':'lives'} left.`+(jetBest?` Your best: level ${jetBest}`:'');
   $('jtHelp').hidden=over;{const h=document.querySelector('#jetov .jthonor');if(h)h.hidden=over}$('jtGo').textContent=over?'↺ Try again from level 1':sv?`▶ Continue · level ${sv.L}`:'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
@@ -5034,7 +5035,7 @@ function jetOver(){jetDrop();try{dirgePlay()}catch(e){}jetBestUp(Math.max(0,miss
 function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show'));subFrom='home';jetCard('start')}
 (function(){const o=document.createElement('div');o.className='ov';o.id='jetov';
   o.innerHTML=`<div class="card jetcard"><button class="xbtn" type="button" aria-label="Close" id="jtX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <canvas id="jtJet" width="240" height="120" aria-hidden="true"></canvas><h2 id="jtH">Apex Lightning</h2><p class="jthonor">In honor of Alexander</p><p class="note" id="jtSub"></p>
+    <canvas id="jtJet" width="240" height="120" aria-hidden="true"></canvas><h2 id="jtH">Operation Apex</h2><p class="jthonor">In honor of Alexander</p><p class="note" id="jtSub"></p>
     <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead. It takes 3 hits to stop a tank, and it overheats if you hold it too long.</li><li><b>AGM-65D</b> fires an IR-guided Maverick missile at the nearest tank.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li><b>Flares</b> pop hot decoys behind you. Tanks lock onto them, and their shots burn up in them.</li><li>In co-op, don't fly into your partner!</li></ul>
     <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtNew" type="button" hidden>Start over from level 1</button><button class="cta alt shbtn" id="jtShare" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Share my level</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
   document.body.appendChild(o);
@@ -5045,7 +5046,7 @@ function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show')
   new MutationObserver(()=>{if(o.classList.contains('show'))pv()}).observe(o,{attributes:true,attributeFilter:['class']});
   // Mini Games tile
   const t=document.createElement('button');t.className='hchal hapex';t.id='hApex';
-  t.innerHTML='<svg viewBox="-22 -16 44 32" width="26" height="22"><g transform="rotate(-90)"><path d="M15 0L9 -2L5 -3.3L-1 -3.9L-5.4 -11.4L-10.5 -11.7L-12.9 -5.2L-16.5 -8.6L-19 -8.6L-17.6 -3L-18 0L-17.6 3L-19 8.6L-16.5 8.6L-12.9 5.2L-10.5 11.7L-5.4 11.4L-1 3.9L5 3.3L9 2Z" fill="#9aa6ad" stroke="#ffd34d" stroke-width="1.4" stroke-linejoin="round"/></g></svg><span><b>Apex Lightning</b><small>In honor of Alexander</small></span>';
+  t.innerHTML='<svg viewBox="-22 -16 44 32" width="26" height="22"><g transform="rotate(-90)"><path d="M15 0L9 -2L5 -3.3L-1 -3.9L-5.4 -11.4L-10.5 -11.7L-12.9 -5.2L-16.5 -8.6L-19 -8.6L-17.6 -3L-18 0L-17.6 3L-19 8.6L-16.5 8.6L-12.9 5.2L-10.5 11.7L-5.4 11.4L-1 3.9L5 3.3L9 2Z" fill="#9aa6ad" stroke="#ffd34d" stroke-width="1.4" stroke-linejoin="round"/></g></svg><span><b>Operation Apex</b><small>In honor of Alexander</small></span>';
   t.addEventListener('click',()=>{A();openJet()});const L=$('mgList');if(L)L.insertBefore(t,L.firstChild)})();
 
 /* ================= Gift opened popup ================= */
@@ -5212,7 +5213,7 @@ async function netRebuild(){if(!NET.mode||NET.rb)return;NET.rb=1;const mode=NET.
 setInterval(()=>{if(!NET.mode||!NET.peer||NET.rb)return;const now=performance.now(),q=now-(NET.last||0);if(q>4000&&now-(NET.rbT||0)>5000){NET.rbT=now;netRebuild()}},1000);
 {const _st=startNet;startNet=async function(m,c){NET.sbuf=[];NET.offs=[];NET.off=null;NET.cur=null;NET.gq=0;NET.eq=0;NET.un=[];NET.ack=0;NET.wc=0;NET.wcSeen=-1;NET.loadQ=0;NET.ackOK=0;NET.inp={};NET.ibuf=[];NET.hoffs=[];NET.hoff=null;return _st(m,c)}}
 
-/* ---- repair: Apex Lightning used to raise "best mission" past 100 without beating mission 100 ---- */
+/* ---- repair: Operation Apex used to raise "best mission" past 100 without beating mission 100 ---- */
 function bestRepair(){if(typeof JET!=='undefined'&&JET)return false;if(best<100||((STARS[100]||0)&1))return false;
   let m=0;for(const k in STARS)if((STARS[k]&1)&&+k<=100)m=Math.max(m,+k);if(m>=best)return false;
   best=m;if(mission>best)mission=best;lives=Math.max(1,lives||3);try{localStorage.removeItem('treads.endRun')}catch(e){}save();if(typeof tkSyncSoon==='function')tkSyncSoon();return true}
@@ -5220,7 +5221,7 @@ function bestRepair(){if(typeof JET!=='undefined'&&JET)return false;if(best<100|
 setTimeout(()=>{try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}},1500);
 
 /* ================= Share your Apex / Endless level ================= */
-function lvCard(m,L){return m==='apex'?{k:'lvl',m,L,ic:'✈️',t:'Look how far I flew!',s:`Apex Lightning · level ${L}`}:{k:'lvl',m,L,ic:'♾️',t:'Look how far I got!',s:`Endless mode · level ${L}`}}
+function lvCard(m,L){return m==='apex'?{k:'lvl',m,L,ic:'✈️',t:'Look how far I flew!',s:`Operation Apex · level ${L}`}:{k:'lvl',m,L,ic:'♾️',t:'Look how far I got!',s:`Endless mode · level ${L}`}}
 function lvNow(){if(typeof JET!=='undefined'&&JET){const L=phase==='won'||$('nextov').classList.contains('show')?mission-100:mission-99;return {m:'apex',L:Math.max(1,L)}}
   if(mission>=100){const L=$('nextov').classList.contains('show')?mission:mission+1;return {m:'endless',L}}return null}
 function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{mapPick(101)}catch(e){}}else toast(`Endless unlocks after mission 100. You're on mission ${Math.min(100,best+1)}.`)}
@@ -5231,7 +5232,7 @@ function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{ma
   const close=()=>{A();o.classList.remove('show')};$('lvX').addEventListener('click',close);$('lvDone').addEventListener('click',close);o.addEventListener('click',e=>{if(e.target===o)close()});
   $('lvFr').addEventListener('click',()=>{A();const c=o._c;if(!c)return;if(!acct.user){o.classList.remove('show');openProfile('home','home','Sign in or create an account first, then you can send your level to friends.');return}shareToFriends(c,'Send my level to…')});
   $('lvOut').addEventListener('click',async()=>{A();const c=o._c;if(!c)return;const link=typeof inviteLink==='function'?inviteLink():'https://ocean-in-motion.github.io/Tanklet/';
-    const t=c.m==='apex'?`I made it to level ${c.L} in Apex Lightning on Tanklet! Can you fly further? ${link}`:`I made it to Endless level ${c.L} on Tanklet! Can you beat it? ${link}`;
+    const t=c.m==='apex'?`I made it to level ${c.L} in Operation Apex on Tanklet! Can you fly further? ${link}`:`I made it to Endless level ${c.L} on Tanklet! Can you beat it? ${link}`;
     try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Copied! Paste it anywhere.')}catch(e){if(e&&e.name==='AbortError')return;toast('Could not open sharing here.')}})})();
 function lvShare(){const n=lvNow();if(!n)return;const c=lvCard(n.m,n.L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=n.m==='apex'?`Apex level ${n.L}`:`Endless level ${n.L}`;
   $('lvS').textContent=n.m==='apex'?'Show your friends how far you flew.':'Show your friends how far you made it.';$('lvFr').textContent=acct.user?'Send to a friend':'Sign in to send to friends';o.classList.add('show')}
@@ -5275,7 +5276,7 @@ function jetTouch(){if(dist(P,P2)<JET_HIT)return true;
   return false}
 function jetCrash(){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw.t.shield=0}kill(j)}toast('Mid-air collision!')}
 // partner's phone: if it looks like a hit there, tell the host
-{const _gs2=guestStep;guestStep=function(dt){_gs2(dt);if(!JETG||phase!=='play'||!P||!P2||!P.alive||!P2.alive||(P.ncol>0))return;
+{const _gs2=guestStep;guestStep=function(dt){_gs2(dt);if(!JETG||phase!=='play'||!P||!P2||!P.alive||!P2.alive||(P.ncol>0)||P.gtk||P2.gtk)return;
   const d=Math.hypot(P.x-P2.x,P.y-P2.y),sw=P._gx!=null&&P2._gx!=null?segDist(P._gx,P._gy,P.x,P.y,P2._gx,P2._gy,P2.x,P2.y):1e9;P._gx=P.x;P._gy=P.y;P2._gx=P2.x;P2._gy=P2.y;
   const now=performance.now();if((d<JET_HIT||sw<JET_HIT)&&now-(NET.crT||0)>800){NET.crT=now;netAct({a:'crash'})}}}
 /* ---- Apex keeps its own state while a cloud save arrives; your main progress is updated behind it ---- */
@@ -5380,7 +5381,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Apex: Hawk helicopter (pick Fighter or Hawk before you take off) ================= */
-let JCRAFT=LS.get('apexCraft','jet')==='heli'?'heli':'jet',JRC=JCRAFT;
+let JCRAFT=['jet','heli','tank'].includes(LS.get('apexCraft','jet'))?LS.get('apexCraft','jet'):'jet',JRC=JCRAFT;
 const HELI_SPD=92,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=112,TOW_TURN=1.15,TOW_MAX=4,TOW_RANGE=W*2/3,TOW_RLD=1.6,TOW_FUSE=30,TOW_BLAST=56;
 const heliSafe=(x,y)=>x<0||y<0||x>W||y>H; // the dark ring outside the battlefield
 // cartoon top-down utility helicopter (Black Hawk style), nose points +x
@@ -5461,7 +5462,7 @@ function towBlast(b,already){missileFx(b.x,b.y);missileFx(b.x,b.y);for(let k=0;k
 // who flies what: set once per tank when the run starts (new tanks each level reload to 4 TOWs)
 {const _jr=jetRun;jetRun=function(L){JRC=JCRAFT;const r=_jr(L);if(JET){JET.craft=JCRAFT;JET.craft2=null}return r}}
 {const _st4=step;step=function(dt){if(JET){if(P&&P.heli==null&&P.isP)P.heli=JET.craft==='heli';
-    if(P2&&NET.mode==='host'){const i=NET.inp;if(JET.craft2==null&&i&&i.cr!=null)JET.craft2=i.cr?'heli':'jet';if(JET.craft2!=null&&P2.heli==null)P2.heli=JET.craft2==='heli'}
+    if(P2&&NET.mode==='host'){const i=NET.inp;if(JET.craft2==null&&i&&i.cr!=null)JET.craft2=['jet','heli','tank'][i.cr]||'jet';if(JET.craft2!=null&&P2.heli==null)P2.heli=JET.craft2==='heli'}
     if(phase==='play'||phase==='won')for(const t of[P,P2])heliTick(t,dt)}else{if(P&&P.heli)P.heli=null;if(P2&&P2.heli&&!JETG)P2.heli=null}
   return _st4(dt)}}
 // buttons: TOW count on the missile button, hide bomb and stealth for the helicopter
@@ -5470,19 +5471,19 @@ function towBlast(b,already){missileFx(b.x,b.y);missileFx(b.x,b.y);for(let k=0;k
   else if(sm&&sm.textContent!=='AGM-65D'){sm.textContent='AGM-65D';mi.classList.remove('empty')}}}
 // best level is kept separately for each aircraft
 let heliBest=+LS.get('heliBest','0')||0;
-function craftBest(){return JCRAFT==='heli'?heliBest:+LS.get('jetBest','0')||0}
-{const _bu=jetBestUp;jetBestUp=function(L){if(JRC==='heli'){if(L>heliBest){heliBest=L;LS.set('heliBest',String(heliBest))}jetBest=heliBest;return}jetBest=+LS.get('jetBest','0')||0;return _bu(L)}}
+function craftBest(){return JCRAFT==='heli'?heliBest:JCRAFT==='tank'?(+LS.get('tankBest','0')||0):+LS.get('jetBest','0')||0}
+{const _bu=jetBestUp;jetBestUp=function(L){if(JRC==='tank'){const tb=+LS.get('tankBest','0')||0;if(L>tb)LS.set('tankBest',String(L));jetBest=Math.max(tb,L);return}if(JRC==='heli'){if(L>heliBest){heliBest=L;LS.set('heliBest',String(heliBest))}jetBest=heliBest;return}jetBest=+LS.get('jetBest','0')||0;return _bu(L)}}
 /* ---- the picker: on the Apex card, and on the Co-op screen before you host or type a code ---- */
-function craftPickHTML(){return `<div class="crpick" role="radiogroup" aria-label="Pick your aircraft"><button type="button" class="crb" data-c="jet" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Fighter</b><small>Fast · missiles · bomb · stealth</small></button><button type="button" class="crb" data-c="heli" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Hawk</b><small>Slow · hovers · 4 guided TOWs</small></button></div>`}
+function craftPickHTML(){return `<div class="crpick" role="radiogroup" aria-label="Pick your vehicle"><button type="button" class="crb" data-c="jet" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Fighter</b><small>Fast · missiles · bomb · stealth</small></button><button type="button" class="crb" data-c="heli" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Hawk</b><small>Slow · hovers · 4 guided TOWs</small></button><button type="button" class="crb" data-c="tank" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Abrams</b><small>Ground · darts · bomb · infrared</small></button></div>`}
 function craftPaint(){document.querySelectorAll('.crpick .crb').forEach(b=>{const on=b.dataset.c===JCRAFT;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');const c=b.querySelector('canvas'),x=c.getContext('2d');x.clearRect(0,0,150,84);
-    if(b.dataset.c==='jet')drawJetAt(x,75,42,-Math.PI/2,'#ff2d95',1,1.55);else drawHeliAt(x,75,44,-Math.PI/2,'#ff2d95',1,1.45,{_rot:.35,tow:4})});
-  const pc=$('jtJet');if(pc){const x=pc.getContext('2d');x.clearRect(0,0,240,120);if(JCRAFT==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',1,2.2,{_rot:.35,tow:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',1,2.6)}
+    if(b.dataset.c==='tank')drawAbramsAt(x,75,44,-Math.PI/2,-Math.PI/2,'#ff2d95',1,1.4,0);else if(b.dataset.c==='jet')drawJetAt(x,75,42,-Math.PI/2,'#ff2d95',1,1.55);else drawHeliAt(x,75,44,-Math.PI/2,'#ff2d95',1,1.45,{_rot:.35,tow:4})});
+  const pc=$('jtJet');if(pc){const x=pc.getContext('2d');x.clearRect(0,0,240,120);if(JCRAFT==='tank')drawAbramsAt(x,120,62,-Math.PI/2,-Math.PI/2,'#ff2d95',1,2.1,0);else if(JCRAFT==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',1,2.2,{_rot:.35,tow:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',1,2.6)}
   const hj=$('jtHelp'),hh=$('jtHelpH');if(hj&&hh&&!(hj.hidden&&hh.hidden)){hj.hidden=JCRAFT==='heli';hh.hidden=JCRAFT!=='heli'}
   if(!JET&&$('jetov')&&$('jetov').classList.contains('show')){jetBest=craftBest();const sub=$('jtSub');if(sub&&/^(Your best|Every level)/.test(sub.textContent))sub.textContent=jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?'}}
-function craftSet(c){if(JCRAFT===c)return;JCRAFT=c==='heli'?'heli':'jet';LS.set('apexCraft',JCRAFT);sfx.tick();craftPaint()}
+function craftSet(c){if(JCRAFT===c)return;JCRAFT=['heli','tank'].includes(c)?c:'jet';LS.set('apexCraft',JCRAFT);sfx.tick();craftPaint()}
 (function(){const go=$('jtGo');if(go){const w=document.createElement('div');w.innerHTML=craftPickHTML();const hp=$('jtHelp');hp.parentNode.insertBefore(w.firstChild,hp)}
   const hj=$('jtHelp');if(hj){const ul=document.createElement('ul');ul.className='jthelp';ul.id='jtHelpH';ul.hidden=true;ul.innerHTML='<li><b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.</li><li><b>TOW</b> fires a wire-guided missile from a wing. It\'s slow, but it blows up near a tank and hits a wide area. Keep your finger or mouse on the tank and it follows. One in the air at a time, and the wires snap if you\'re shot down or it flies too far.</li><li><b>4 TOWs.</b> Hover in the safe airspace to reload them, one at a time.</li><li><b>Flares</b> pop hot decoys behind you.</li><li><b>Takes 2 hits.</b> The first hit damages it: it stalls, bursts away, then flies a little slower. In co-op, don\'t fly into your partner!</li>';hj.after(ul)}
-  const nh=$('netHome');if(nh){const w=document.createElement('div');w.className='crnet';w.innerHTML='<p class="crlab">Your aircraft for Apex Lightning</p>'+craftPickHTML();nh.insertBefore(w,nh.firstChild)}
+  const nh=$('netHome');if(nh){const w=document.createElement('div');w.className='crnet';w.innerHTML='<p class="crlab">Your vehicle for Operation Apex</p>'+craftPickHTML();nh.insertBefore(w,nh.firstChild)}
   document.querySelectorAll('.crpick .crb').forEach(b=>b.addEventListener('click',()=>{A();craftSet(b.dataset.c)}));craftPaint()})();
 {const _jc=jetCard;jetCard=function(...a){const r=_jc(...a);const hj=$('jtHelp'),hh=$('jtHelpH');if(hh)hh.hidden=hj.hidden||JCRAFT!=='heli';if(hj&&!hj.hidden&&JCRAFT==='heli')hj.hidden=true;
   const pk=document.querySelector('#jetov .crpick');if(pk)pk.hidden=!!NET.mode&&NET.mode==='guest';craftPaint();return r}}
@@ -5499,6 +5500,77 @@ let JCRASH=0;
 {const _dj2=drawJet;drawJet=function(t){_dj2(t);if(!t||!t.heli||!t.alive||paused)return;
   if(!heliSafe(t.x,t.y)&&Math.random()<.08)parts.push({x:t.x+(Math.random()-.5)*30,y:t.y+(Math.random()-.5)*30,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,life:.35,max:.35,r:2+Math.random()*2,c:'rgba(185,173,143,.55)',g:0,smoke:1});
   if(t.hurt&&Math.random()<.18){const h=t.body;parts.push({x:t.x-Math.cos(h)*12,y:t.y-Math.sin(h)*12,vx:-Math.cos(h)*20,vy:-Math.sin(h)*20,life:.7,max:.7,r:2.5+Math.random()*2,c:'#5d6266',g:0,smoke:1})}}}
+
+/* ================= Operation Apex: M1 Abrams (ground tank, regular Tanklet speed) ================= */
+const TK_ST_DUR=6,TK_ST_CD=12,TK_IR_DUR=5,TK_IR_CD=10;
+// cartoon top-down M1 Abrams: long hull, wide flat turret, long gun
+function drawAbramsAt(c,x,y,body,tur,acc,alpha,sc=1,trd=0){c.save();c.globalAlpha=alpha;c.translate(x,y);c.scale(sc,sc);
+  c.save();c.rotate(body);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(2,2,21,14,0,0,7);c.fill();
+  // tracks
+  c.fillStyle='#22282b';c.beginPath();c.roundRect?c.roundRect(-19,-14,38,7,3):c.rect(-19,-14,38,7);c.fill();c.beginPath();c.roundRect?c.roundRect(-19,7,38,7,3):c.rect(-19,7,38,7);c.fill();
+  c.fillStyle='#4a5357';const off=((trd||0)%5+5)%5;for(let k=-18+off;k<18;k+=5){c.fillRect(k,-14,1.8,7);c.fillRect(k,7,1.8,7)}
+  // hull with side skirts
+  const g=c.createLinearGradient(0,-9,0,9);g.addColorStop(0,'#a8925e');g.addColorStop(.5,'#cdb57e');g.addColorStop(1,'#a08a58');c.fillStyle=g;c.strokeStyle='#4a3e24';c.lineWidth=1;
+  c.beginPath();c.moveTo(-17,-9);c.lineTo(15,-9);c.lineTo(19,-5);c.lineTo(19,5);c.lineTo(15,9);c.lineTo(-17,9);c.closePath();c.fill();c.stroke();
+  c.fillStyle='rgba(0,0,0,.18)';c.fillRect(-16,-9,30,1.6);c.fillRect(-16,7.4,30,1.6);c.fillStyle='#8c784a';c.fillRect(-17,-5,3,10);
+  c.restore();
+  // turret (turns on its own)
+  c.save();c.rotate(tur);
+  c.fillStyle='#8f7b4c';c.fillRect(8,-1.8,25,3.6);c.fillStyle='#7a6840';c.fillRect(17,-2.6,5,5.2);c.fillStyle='#2b2418';c.fillRect(32,-1.4,2.2,2.8);
+  const tg=c.createLinearGradient(0,-8,0,8);tg.addColorStop(0,'#b59d66');tg.addColorStop(.5,'#d8c18a');tg.addColorStop(1,'#ab9460');c.fillStyle=tg;c.strokeStyle='#4a3e24';c.lineWidth=1;
+  c.beginPath();c.moveTo(-10,-8);c.lineTo(5,-8.5);c.lineTo(11,-4);c.lineTo(11,4);c.lineTo(5,8.5);c.lineTo(-10,8);c.lineTo(-12,5);c.lineTo(-12,-5);c.closePath();c.fill();c.stroke();
+  c.fillStyle=acc;c.fillRect(-12,-5,2.4,10);c.fillStyle='#7d6b42';c.beginPath();c.arc(-3,-3.6,2.6,0,7);c.fill();c.stroke();c.beginPath();c.arc(-3,4,2,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-8,-6.5,12,2);c.restore();
+  c.restore()}
+function drawDart(b){const a=Math.atan2(b.vy,b.vx);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='rgba(255,210,120,.35)';ctx.fillRect(-14,-1,12,2);
+  ctx.fillStyle='#e9eef0';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-5,-1.3);ctx.lineTo(-5,1.3);ctx.closePath();ctx.fill();ctx.fillStyle='#ff9f43';ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(-8.5,-2.6);ctx.lineTo(-7,0);ctx.lineTo(-8.5,2.6);ctx.closePath();ctx.fill();ctx.restore()}
+// who is the Abrams this run (host decides; the partner learns it from the snapshot)
+function apexCraft(p){if(!JET||!p)return null;if(p===P)return JET.craft||'jet';if(p===P2&&NET.mode==='host')return JET.craft2;return null}
+function abramsSync(){if(!JET)return;for(const p of[P,P2]){if(!p)continue;const c=apexCraft(p);if(c==='tank'){if(!p.gtk){p.gtk=1;p.heli=false}p.jet=0}else if(c&&p.gtk){p.gtk=0}}}
+{const _lm2=loadMission;loadMission=function(k){_lm2(k);abramsSync();for(const p of[P,P2])if(p&&p.gtk){p.stealth=0;p.stCd=0}}}
+{const _up2=updatePlayer;updatePlayer=function(t,inp,dt){if(t&&t.gtk&&(JET||JETG)){const j=JET;JET=null;try{t.jet=0;return _up2(t,inp,dt)}finally{JET=j}}return _up2(t,inp,dt)}}
+{const _st5=step;step=function(dt){abramsSync();if(JET)for(const t of[P,P2])if(t&&t.gtk){t.stealth=Math.max(0,(t.stealth||0)-dt);t.stCd=Math.max(0,(t.stCd||0)-dt)}const r=_st5(dt);abramsSync();return r}}
+{const _jt=jetTouch;jetTouch=function(){if(!P||!P2||P.gtk||P2.gtk)return false;return _jt()}}
+// darts: fast, straight, no bounce
+{const _tf2=tryFire;tryFire=function(q,t=P){if(t&&t.gtk&&(JET||JETG)&&NET.mode!=='guest'){const n=bullets.length;const r=_tf2(q,t);for(let i=n;i<bullets.length;i++){const b=bullets[i];if(b.owner===t){b.b=0;b.dart=1;b.fast=1;b.vx*=1.45;b.vy*=1.45}}return r}return _tf2(q,t)}}
+// powers: Stealth (6s, enemies lose you) and Infrared Vision (red screen, see ghosts and stealthed planes)
+function tankStealth(t){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;if((t.stCd||0)>0){if(t===P)play('empty');return}t.stealth=TK_ST_DUR;t.stCd=TK_ST_CD;puff(t.x,t.y,12,'#8a969c');
+  ovPlay('jet_stealth',()=>{if(!sp('smoke',t===P?.8:.5))osc(900,300,.3,'sine',.05)},t===P?1:.6);if(t===P)buzz(20)}
+const TIR={on:0,cd:0,stCdL:0,last:0};
+function tankIR(){if((phase!=='play'&&phase!=='won')||paused||!P||!P.alive)return;if(TIR.cd>0||TIR.on>0){play('empty');return}TIR.on=TK_IR_DUR;TIR.cd=TK_IR_CD;osc(220,880,.25,'sine',.05);buzz(12)}
+{const _u3=usePower;usePower=function(t=P,id){const g=t&&t.gtk&&(JET||JETG);if(!g)return _u3(t,id);
+  if(id==='ir'){if(t===P)tankIR();return}
+  if(id==='stealth'||id==='jmis'){if(NET.mode==='guest'){if(TIR.stCdL>0){play('empty');return}TIR.stCdL=TK_ST_CD;netAct({a:'u',id:'stealth'});return}tankStealth(t);return}
+  return}}
+// the Infrared button sits where the missile button is
+(function(){const G=$('pgrid');if(!G)return;const b=document.createElement('button');b.id='jir';b.type='button';b.setAttribute('aria-label','Infrared vision');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ff8a7a" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#ff5a4a" stroke="none"/></svg><small>Infrared</small><i></i>';
+  G.appendChild(b);press(b,()=>usePower(P,'ir'))})();
+{const _ju2=jetUI;jetUI=function(){_ju2();const on=jetOn()&&P&&P.gtk;document.body.classList.toggle('gtk',!!on);if(!on)return;
+  const now=performance.now(),dt=Math.min(.1,(now-(TIR.last||now))/1000);TIR.last=now;TIR.on=Math.max(0,TIR.on-dt);TIR.cd=Math.max(0,TIR.cd-dt);TIR.stCdL=Math.max(0,TIR.stCdL-dt);
+  const st=$('jst');if(st){const cd=NET.mode==='guest'?TIR.stCdL:(P.stCd||0);st.style.setProperty('--cdk',(cd/TK_ST_CD).toFixed(3));st.classList.toggle('live',P.stealth>0);st.classList.toggle('wait',cd>0&&!(P.stealth>0))}
+  const ir=$('jir');if(ir){ir.style.setProperty('--cdk',(TIR.on>0?0:TIR.cd/TK_IR_CD).toFixed(3));ir.classList.toggle('live',TIR.on>0);ir.classList.toggle('wait',TIR.cd>0&&!(TIR.on>0))}}}
+// draw the Abrams on the ground (planes fly over it), faded while in stealth
+{const _dt2=drawTank;drawTank=function(t){if(t&&t.isP&&t.gtk&&(JET||JETG)&&!t.decoyDraw){if(jetTop)return;const own=t===P,a=t.stealth>0?(own?.35:.2):1;
+    drawAbramsAt(ctx,t.x,t.y,t.body||0,t.tur||0,own?'#ff2d95':'#22d3ee',a,1,t.trd||0);return}return _dt2(t)}}
+// Infrared Vision: everything goes red, and anything hiding glows
+{const _dw4=draw;draw=function(){const irOn=jetOn()&&P&&P.gtk&&TIR.on>0;let sv=null;
+  if(irOn){sv=tanks.map(t=>[t,t.reveal,t.stealth]);for(const t of tanks){if(!t.isP)t.reveal=Math.max(t.reveal||0,1);else if(t!==P&&t.stealth>0)t.stealth=0}}
+  try{_dw4()}finally{if(sv)for(const[t,r,st]of sv){t.reveal=r;t.stealth=st}}
+  if(!irOn)return;const {s,ox,oy}=jetView();ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgb(255,70,60)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='screen';
+  for(const t of tanks){if(!t.alive)continue;const x=t.x*s+ox,y=t.y*s+oy,r=(t.isP&&t.jet?16:20)*s+6,hid=(t.s&&t.s.invis)||(sv&&sv.find(q=>q[0]===t)[2]>0&&t!==P);
+    const gr=ctx.createRadialGradient(x,y,0,x,y,r*1.6);gr.addColorStop(0,hid?'rgba(255,255,220,.95)':'rgba(255,230,180,.7)');gr.addColorStop(.45,'rgba(255,150,60,.45)');gr.addColorStop(1,'rgba(255,60,20,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r*1.6,0,7);ctx.fill()}
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(255,220,210,.85)';ctx.font='800 12px Outfit,system-ui,sans-serif';ctx.textAlign='right';ctx.fillText('INFRARED '+Math.ceil(TIR.on)+'s',W-16,24);
+  ctx.globalAlpha=.08;ctx.fillStyle='#000';for(let yy=0;yy<H;yy+=4)ctx.fillRect(0,yy,W,1);ctx.restore()}}
+// help card for the Abrams, and keep the three help lists in step with the picker
+(function(){const hj=$('jtHelp');if(!hj)return;const ul=document.createElement('ul');ul.className='jthelp';ul.id='jtHelpT';ul.hidden=true;
+  ul.innerHTML='<li><b>M1 Abrams.</b> Drive with the stick at regular Tanklet speed. It stays on the battlefield, and planes fly over it.</li><li><b>Tap the battlefield</b> to fire darts: fast shots that fly straight and don\'t bounce.</li><li><b>Bomb</b> lays the regular Tanklet bomb.</li><li><b>Stealth</b> hides you for 6 seconds. Tanks lose track of you and their shots pass through.</li><li><b>Infrared</b> turns everything red for 5 seconds so you can spot ghost tanks and planes in stealth.</li><li>One hit takes you down.</li>';
+  ($('jtHelpH')||hj).after(ul)})();
+function apexHelpSync(){const hj=$('jtHelp'),hh=$('jtHelpH'),ht=$('jtHelpT'),go=$('jtGo');if(!hj||!hh||!ht)return;const over=go&&go.textContent.startsWith('↺')&&$('jtHelp').dataset.over==='1';
+  const card=$('jetov')&&$('jetov').classList.contains('show');const showAny=!(go&&/Try again/.test(go.textContent));
+  hj.hidden=!(showAny&&JCRAFT==='jet');hh.hidden=!(showAny&&JCRAFT==='heli');ht.hidden=!(showAny&&JCRAFT==='tank')}
+{const _cp=craftPaint;craftPaint=function(){_cp();apexHelpSync()}}
+{const _jc3=jetCard;jetCard=function(...a){const r=_jc3(...a);apexHelpSync();return r}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
