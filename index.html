@@ -940,7 +940,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 4</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 5</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -4948,7 +4948,7 @@ function drawJetAt(c,x,y,h,acc,alpha,sc=1){c.save();c.globalAlpha=alpha*.3;c.tra
   c.fillStyle=acc;for(const sg of[-1,1]){c.beginPath();c.moveTo(-16.3,sg*10.6);c.lineTo(-19.1,sg*10.6);c.lineTo(-19.1,sg*9);c.lineTo(-15,sg*9);c.closePath();c.fill()}c.fillStyle='rgba(38,46,51,.55)';c.strokeStyle='#262e33';c.lineWidth=.6;for(const sg of[-1,1]){c.beginPath();c.moveTo(-9.6,sg*4.3);c.lineTo(-10.8,sg*4.1);c.lineTo(-16.6,sg*6.9);c.lineTo(-15.3,sg*7.3);c.closePath();c.fill();c.stroke()}c.fillStyle='#3a4247';c.beginPath();c.ellipse(-19.8,0,1.3,2.4,0,0,7);c.fill();
   c.fillStyle=acc;c.fillRect(-10.1,-12.2,1.6,3);c.fillRect(-10.1,9.2,1.6,3);for(const sg of[-1,1]){c.fillStyle='#10161a';c.beginPath();c.moveTo(7.75,sg*2.4);c.lineTo(8.8,sg*3.7);c.lineTo(8.05,sg*3.95);c.lineTo(7.05,sg*2.75);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(8.8,sg*3.8);c.lineTo(7.3,sg*5.25);c.lineTo(1.5,sg*5.35);c.lineTo(6.8,sg*3.2);c.closePath();c.fill();}c.fillStyle='#c8cfd3';c.strokeStyle='rgba(120,130,136,.55)';c.lineWidth=.35;c.beginPath();{const h=3,n=4,cx=-5.6;const C=[[h,-h],[h,h],[-h,h],[-h,-h]];for(let k=0;k<4;k++){const A=C[k],B=C[(k+1)%4],nx=(A[0]+B[0])/2/h,ny=(A[1]+B[1])/2/h;for(let i=0;i<n*2;i++){const f=i/(n*2),o=i%2?.95:-.15;c.lineTo(cx+A[0]+(B[0]-A[0])*f+nx*o,A[1]+(B[1]-A[1])*f+ny*o)}}}c.closePath();c.fill();c.stroke();
   const cg=c.createLinearGradient(5.6,0,12.2,0);cg.addColorStop(0,'#7a5a1f');cg.addColorStop(1,'#e6c36a');c.fillStyle=cg;c.beginPath();c.ellipse(8.9,0,3.3,1.55,0,0,7);c.fill();
-  c.fillStyle=`rgba(255,${150+Math.random()*80|0},60,.9)`;c.beginPath();c.ellipse(-21.4,0,2.2+Math.random()*1.4,1.5,0,0,7);c.fill();c.restore()}
+  c.fillStyle=`rgba(${40+Math.random()*70|0},${205+Math.random()*40|0},238,.9)`;c.beginPath();c.ellipse(-21.4,0,2.2+Math.random()*1.4,1.5,0,0,7);c.fill();c.restore()}
 function drawJet(t){const own=t===P,acc=own?'#ff2d95':'#22d3ee';const a=t.stealth>0?(own?.28:.18):1;
   drawJetAt(ctx,t.x,t.y,t.body,acc,a);if(own&&((t.heat||0)>.02||t.over)){const h=t.over?1:t.heat,w=28;ctx.save();ctx.fillStyle='rgba(4,12,15,.7)';rr(t.x-w/2-1,t.y+21,w+2,5,2.5);ctx.fill();ctx.fillStyle=t.over?(Math.sin(clock*18)>0?'#ff3b3b':'#ff8a3b'):h>.7?'#ff8a3b':'#ffd34d';rr(t.x-w/2,t.y+22,w*h,3,1.5);ctx.fill();if(t.over){ctx.fillStyle='#ff6b6b';ctx.font='800 9px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('HOT',t.x,t.y+35)}ctx.restore()}if(t.stealth>0&&own){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#c4f7fd';ctx.setLineDash([3,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(t.x,t.y,20,0,7);ctx.stroke();ctx.restore()}}
 // jet engine sound: loops while flying; Admin can replace it (key jet_engine)
@@ -5656,7 +5656,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.4';
+const BUILD='2026.12.23.5';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
