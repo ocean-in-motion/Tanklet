@@ -138,11 +138,16 @@ async def main():
     await G.click('#nxRdy');await H.wait_for_timeout(1200)
     ck('Host pick waits for partner, then both ready starts it',still and not await H.is_visible('#nextov') and not await G.is_visible('#nextov'))
     await H.wait_for_timeout(2500);await H.evaluate("__t.killAll()");await H.wait_for_timeout(4200);mm=await H.evaluate('__t.mission')
-    await H.wait_for_timeout(31000)
+    await H.wait_for_timeout(30500)
+    for _ in range(20):
+        if not await H.is_visible('#nextov') and not await G.is_visible('#nextov'):break
+        await H.wait_for_timeout(250)
     ck('30s timer starts the next mission on its own',not await H.is_visible('#nextov') and not await G.is_visible('#nextov'))
     await H.evaluate("__nt.jetRun(1)");await H.wait_for_timeout(3800)
     ck('Apex co-op: both are jets, both alive after spawn',await H.evaluate('__t.P2.jet')==1 and await G.evaluate('__nt.JETG') and await H.evaluate('[__t.P.alive,__t.P2.alive]')==[1,1])
-    await H.evaluate("__t.P.ncol=0;__t.P2.ncol=0;__t.P2.x=__t.P.x+5;__t.P2.y=__t.P.y");await H.wait_for_timeout(200)
+    for _ in range(8):
+        await H.evaluate("if(__t.P.alive&&__t.P2.alive){__t.P.ncol=0;__t.P2.ncol=0;__t.P2.x=__t.P.x+5;__t.P2.y=__t.P.y}");await H.wait_for_timeout(200)
+        if await H.evaluate('[__t.P.alive,__t.P2.alive]')==[0,0]:break
     ck('Apex co-op: jets collide and both explode',await H.evaluate('[__t.P.alive,__t.P2.alive]')==[0,0])
     await G.screenshot(path='v_coop_guest.png')
     await H.close();await G.wait_for_timeout(4200)

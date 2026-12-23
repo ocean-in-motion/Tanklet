@@ -940,7 +940,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 10</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 11</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -4981,7 +4981,7 @@ function drawJetBombs(){for(const b of JB){const k=Math.max(0,b.t/b.T);
 // --- hook the jet into the engine ---
 {const _up=updatePlayer;updatePlayer=function(t,inp,dt){if(JET&&t&&t.isP&&!t.jet){t.jet=1;t.ncol=3;t.body=t.tur;t.heat=0;t.over=0;if(t.pw)t.pw.armor=false}if(t&&t.jet)return jetMove(t,inp,dt);return _up(t,inp,dt)}}
 // machine gun: tap (or hold) the battlefield; rounds fly straight from the nose, over walls
-function jetGun(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;if((t.gcd||0)>0)return;if(t.over){if(!quiet&&t===P)play('empty');return}t.gcd=t.heli?.17:.075;t.heat=(t.heat||0)+(t.heli?.1:.07);if(t.heat>=1){t.heat=1;t.over=1;puff(t.x,t.y,8,'#9aa4aa');if(t===P){play('empty');if(!window.__hotTold){window.__hotTold=1;toast('Gun overheated! Let it cool.')}}}
+function jetGun(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;if((t.gcd||0)>0)return;if(t.over){if(!quiet&&t===P)play('empty');return}t.gcd=t.heli?.17:.075;t.heat=(t.heat||0)+(t.heli?.094:.07);if(t.heat>=1){t.heat=1;t.over=1;puff(t.x,t.y,8,'#9aa4aa');if(t===P){play('empty');if(!window.__hotTold){window.__hotTold=1;toast('Gun overheated! Let it cool.')}}}
   const a=t.body+(Math.random()-.5)*.05,x=t.x+Math.cos(t.body)*16,y=t.y+Math.sin(t.body)*16;
   bullets.push({x,y,vx:Math.cos(a)*560,vy:Math.sin(a)*560,b:0,owner:t,age:0,trail:0,air:1,gun:1});
   parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0});ovPlay('jet_gun',()=>play('shot',t===P?.45:.25),t===P?.8:.5);if(t===P)buzz(4)}
@@ -5657,7 +5657,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.10';
+const BUILD='2026.12.23.11';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
