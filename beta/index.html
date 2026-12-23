@@ -945,7 +945,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 6</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 7</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -4944,16 +4944,16 @@ function jetBombs(dt,real){for(const b of JB){b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
     if(b.t<=0){b.done=1;if(real)explode({x:b.x,y:b.y,owner:b.owner,fuse:0,age:9})}}
   for(let i=JB.length-1;i>=0;i--)if(JB[i].done)JB.splice(i,1)}
 // top-down fighter jet (F-35 style), smaller than a tank because it's up high
-const JET_HALF=[[15.5,0],[12.5,-1.15],[9.4,-1.95],[7.7,-2.35],[8.9,-3.75],[7.3,-5.3],[-1.2,-5.5],[-6.4,-12.2],[-10.1,-12.2],[-11.1,-6.2],[-12.4,-5.7],[-16.3,-10.6],[-19.1,-10.6],[-19.2,-6.4],[-19.4,-3],[-20.4,-2.4],[-20.8,0]];
+const JET_HALF=[[15.5,0],[13.4,-0.65],[11.2,-1.4],[8,-2.1],[5.2,-2.55],[5.2,-4],[2.6,-4.15],[-3.6,-4.15],[-9,-12.5],[-11.2,-12.5],[-13.5,-5.1],[-14.2,-4.5],[-17.6,-8],[-20.2,-8],[-20.6,-2.6],[-17.9,-1.7],[-18.4,0]];
 function jetPath(c){c.beginPath();JET_HALF.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));for(let i=JET_HALF.length-1;i>=0;i--){const[x,y]=JET_HALF[i];c.lineTo(x,-y)}c.closePath()}
 function drawJetAt(c,x,y,h,acc,alpha,sc=1){c.save();c.globalAlpha=alpha*.3;c.translate(x+9,y+13);c.rotate(h);c.scale(.82*sc,.82*sc);c.fillStyle='#000';jetPath(c);c.fill();c.restore();
   c.save();c.globalAlpha=alpha;c.translate(x,y);c.rotate(h);c.scale(sc,sc);
   const g=c.createLinearGradient(0,-13,0,13);g.addColorStop(0,'#58646b');g.addColorStop(.5,'#8e9aa1');g.addColorStop(1,'#58646b');c.fillStyle=g;jetPath(c);c.fill();
   c.strokeStyle='#262e33';c.lineWidth=1.1;c.lineJoin='round';c.stroke();
-  c.fillStyle=acc;for(const sg of[-1,1]){c.beginPath();c.moveTo(-16.3,sg*10.6);c.lineTo(-19.1,sg*10.6);c.lineTo(-19.1,sg*9);c.lineTo(-15,sg*9);c.closePath();c.fill()}c.fillStyle='rgba(38,46,51,.55)';c.strokeStyle='#262e33';c.lineWidth=.6;for(const sg of[-1,1]){c.beginPath();c.moveTo(-9.6,sg*4.3);c.lineTo(-10.8,sg*4.1);c.lineTo(-16.6,sg*6.9);c.lineTo(-15.3,sg*7.3);c.closePath();c.fill();c.stroke()}c.fillStyle='#3a4247';c.beginPath();c.ellipse(-19.8,0,1.3,2.4,0,0,7);c.fill();
-  c.fillStyle=acc;c.fillRect(-10.1,-12.2,1.6,3);c.fillRect(-10.1,9.2,1.6,3);for(const sg of[-1,1]){c.fillStyle='#10161a';c.beginPath();c.moveTo(7.75,sg*2.4);c.lineTo(8.8,sg*3.7);c.lineTo(8.05,sg*3.95);c.lineTo(7.05,sg*2.75);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(8.8,sg*3.8);c.lineTo(7.3,sg*5.25);c.lineTo(1.5,sg*5.35);c.lineTo(6.8,sg*3.2);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=.6;c.beginPath();c.moveTo(6.9,sg*2.75);c.lineTo(-7,sg*3.1);c.stroke()}
-  const cg=c.createLinearGradient(5.6,0,12.2,0);cg.addColorStop(0,'#7a5a1f');cg.addColorStop(1,'#e6c36a');c.fillStyle=cg;c.beginPath();c.ellipse(8.9,0,3.3,1.55,0,0,7);c.fill();
-  c.fillStyle=`rgba(${40+Math.random()*70|0},${205+Math.random()*40|0},238,.9)`;c.beginPath();c.ellipse(-21.4,0,2.2+Math.random()*1.4,1.5,0,0,7);c.fill();c.restore()}
+  c.fillStyle=acc;for(const sg of[-1,1]){c.beginPath();c.moveTo(-17.6,sg*8);c.lineTo(-20.2,sg*8);c.lineTo(-20.3,sg*6.6);c.lineTo(-16.2,sg*6.6);c.closePath();c.fill();c.beginPath();c.moveTo(-9,sg*12.5);c.lineTo(-11.2,sg*12.5);c.lineTo(-11.6,sg*10.9);c.lineTo(-8,sg*10.9);c.closePath();c.fill()}c.fillStyle='rgba(38,46,51,.55)';c.strokeStyle='#262e33';c.lineWidth=.6;for(const sg of[-1,1]){c.beginPath();c.moveTo(-11.6,sg*3.3);c.lineTo(-12.7,sg*3);c.lineTo(-19.6,sg*5.2);c.lineTo(-18.7,sg*5.7);c.closePath();c.fill();c.stroke()}c.fillStyle='#3a4247';c.beginPath();c.ellipse(-18.2,0,1.1,1.8,0,0,7);c.fill();
+  for(const sg of[-1,1]){c.fillStyle='#10161a';c.beginPath();c.moveTo(5.3,sg*2.6);c.lineTo(5.3,sg*3.95);c.lineTo(4.5,sg*3.9);c.lineTo(4.5,sg*2.75);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=.6;c.beginPath();c.moveTo(4.4,sg*2.7);c.lineTo(-11,sg*3);c.stroke()}
+  const cg=c.createLinearGradient(4.8,0,11.8,0);cg.addColorStop(0,'#7a5a1f');cg.addColorStop(1,'#e6c36a');c.fillStyle=cg;c.beginPath();c.ellipse(8.3,0,3.5,1.3,0,0,7);c.fill();
+  c.fillStyle=`rgba(${40+Math.random()*70|0},${205+Math.random()*40|0},238,.9)`;c.beginPath();c.ellipse(-20.2,0,2.2+Math.random()*1.4,1.5,0,0,7);c.fill();c.restore()}
 function drawJet(t){const own=t===P,acc=own?'#ff2d95':'#22d3ee';const a=t.stealth>0?(own?.28:.18):1;
   drawJetAt(ctx,t.x,t.y,t.body,acc,a);if(own&&((t.heat||0)>.02||t.over)){const h=t.over?1:t.heat,w=28;ctx.save();ctx.fillStyle='rgba(4,12,15,.7)';rr(t.x-w/2-1,t.y+21,w+2,5,2.5);ctx.fill();ctx.fillStyle=t.over?(Math.sin(clock*18)>0?'#ff3b3b':'#ff8a3b'):h>.7?'#ff8a3b':'#ffd34d';rr(t.x-w/2,t.y+22,w*h,3,1.5);ctx.fill();if(t.over){ctx.fillStyle='#ff6b6b';ctx.font='800 9px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('HOT',t.x,t.y+35)}ctx.restore()}if(t.stealth>0&&own){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#c4f7fd';ctx.setLineDash([3,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(t.x,t.y,20,0,7);ctx.stroke();ctx.restore()}}
 // jet engine sound: loops while flying; Admin can replace it (key jet_engine)
@@ -5661,7 +5661,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.6';
+const BUILD='2026.12.23.7';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
