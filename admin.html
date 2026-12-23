@@ -571,7 +571,7 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 /* Errors tab: silent error reports from players' games */
 async function loadErrs(){const ul=$('errs');let rows=[];try{rows=await rpc('tk_admin_errors',{p_secret:KEY})||[]}catch(e){ul.innerHTML='';const li=document.createElement('li');li.textContent="Couldn't load errors. Run errors.sql in Supabase if you haven't.";ul.appendChild(li);return}
   ul.innerHTML='';if(!rows.length){const li=document.createElement('li');li.textContent='No errors. 🎉';ul.appendChild(li);const n=$('errN');if(n)n.hidden=true;return}
-  for(const r of rows){const li=document.createElement('li');const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=(r.n>1?'×'+r.n+'  ':'')+r.msg;
+  for(const r of rows){const li=document.createElement('li');const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=(r.kind==='report'?'🐞 Player report: ':'')+(r.n>1?'×'+r.n+'  ':'')+r.msg;
     const c=r.ctx||{};const sm=document.createElement('small');sm.textContent=[new Date(r.last_at).toLocaleString(),'v'+(r.v||'?'),c.plat,c.size,c.where,c.coop?'co-op '+c.coop:''].filter(Boolean).join(' · ');
     const det=document.createElement('details');const su=document.createElement('summary');su.textContent='Details';const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.fontSize='12px';
     pre.textContent='Where in the code: '+(r.src||'?')+'\nLast taps: '+((c.acts||[]).join(' → ')||'?')+'\nFirst seen: '+new Date(r.created_at).toLocaleString()+'\n'+(c.ua||'');det.append(su,pre);
