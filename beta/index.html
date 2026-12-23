@@ -5707,7 +5707,7 @@ const APEXKEYS={jet:[['jmi','Missile',()=>usePower(P,'jmis')],['jst','Stealth',(
   heli:[['jmi','Hellfire',()=>usePower(P,'jmis')],['jst','Rockets',()=>usePower(P,'hrk')],['jfl','Flares',()=>usePower(P,'flares')],['jbo','Volcano',()=>usePower(P,'hvm')]],
   tank:[['jdt','Darts',()=>usePower(P,'dart')],['jst','Stealth',()=>usePower(P,'stealth')],['jir','Infrared',()=>usePower(P,'ir')],['jbo','Bomb',()=>tryBomb()]]};
 function apexKind(){return P&&P.gtk?'tank':P&&P.heli?'heli':'jet'}
-addEventListener('keydown',e=>{if(!jetOn()||typingIn(e)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(document.querySelector('.ov.show,.scr.show'))return;const n='1234'.indexOf(e.key);if(n<0)return;
+addEventListener('keydown',e=>{if(!jetOn()||typingIn(e)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(document.querySelector('.ov.show,.scr.show'))return;const mc=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||'');const n=mc?+mc[1]-1:'1234'.indexOf(e.key);if(n<0)return;
   e.stopImmediatePropagation();e.preventDefault();const k=APEXKEYS[apexKind()][n];if(k)k[2]()},true);
 const KB_FINE=matchMedia('(hover:hover) and (pointer:fine)');
 {const _ju5=jetUI;jetUI=function(){_ju5();if(!jetOn())return;const kind=apexKind();if(jetUI._k===kind)return;jetUI._k=kind;
