@@ -358,6 +358,12 @@
           "where": "Loops while your jet is flying (quieter during Stealth)"
         },
         {
+          "key": "heli_rotor",
+          "kind": "code",
+          "name": "Helicopter rotor",
+          "where": "Loops while your Hawk helicopter is flying. Silent until you upload a sound (a seamless loop works best)"
+        },
+        {
           "key": "jet_gun",
           "kind": "code",
           "name": "Machine gun",
