@@ -70,7 +70,7 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
 </section>
 
 <div id="tools" hidden>
-<nav class="atabs" id="atabs"><button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-t="msgs"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages <i id="inN" hidden></i></button><button data-t="players"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.6 5.5 5"/></svg>Players</button><button data-t="codes"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M12 11v4"/></svg>Codes</button><button data-t="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</button><button data-t="votes"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Votes</button><button data-t="sounds"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sounds</button></nav>
+<nav class="atabs" id="atabs"><button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-t="msgs"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages <i id="inN" hidden></i></button><button data-t="players"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.6 5.5 5"/></svg>Players</button><button data-t="codes"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M12 11v4"/></svg>Codes</button><button data-t="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</button><button data-t="errors"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Errors <i id="errN" hidden></i></button><button data-t="votes"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Votes</button><button data-t="sounds"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sounds</button></nav>
 <section data-tab="home" id="homeSec">
   <div class="hrow"><h2>Today at a glance</h2><button class="mini" id="homeRef" type="button">Refresh</button></div>
   <div class="todo" id="todo"></div>
@@ -143,6 +143,12 @@ textarea#bcIn,.rep textarea{width:100%;box-sizing:border-box;border-radius:12px;
   <h2>Loadout ideas from players</h2>
   <ul class="hist" id="ideas"></ul>
   <button class="btn alt" id="ideasRef">Refresh ideas</button>
+</section>
+<section data-tab="errors" hidden>
+  <div class="hrow"><h2>Errors from players' games</h2><button class="mini" id="errRef" type="button">Refresh</button></div>
+  <p class="note" style="margin:0 0 10px">The game sends these by itself when something breaks. The same error is one row with a count. Bug reports players type go to Messages instead.</p>
+  <ul class="hist" id="errs"></ul>
+  <button class="btn alt" id="errClearAll" type="button">Clear all</button>
 </section>
 <section data-tab="msgs" hidden>
   <h2>Message everyone</h2>
@@ -560,6 +566,22 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 }
 }
 
+</script>
+<script>
+/* Errors tab: silent error reports from players' games */
+async function loadErrs(){const ul=$('errs');let rows=[];try{rows=await rpc('tk_admin_errors',{p_secret:KEY})||[]}catch(e){ul.innerHTML='';const li=document.createElement('li');li.textContent="Couldn't load errors. Run errors.sql in Supabase if you haven't.";ul.appendChild(li);return}
+  ul.innerHTML='';if(!rows.length){const li=document.createElement('li');li.textContent='No errors. 🎉';ul.appendChild(li);const n=$('errN');if(n)n.hidden=true;return}
+  for(const r of rows){const li=document.createElement('li');const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=(r.n>1?'×'+r.n+'  ':'')+r.msg;
+    const c=r.ctx||{};const sm=document.createElement('small');sm.textContent=[new Date(r.last_at).toLocaleString(),'v'+(r.v||'?'),c.plat,c.size,c.where,c.coop?'co-op '+c.coop:''].filter(Boolean).join(' · ');
+    const det=document.createElement('details');const su=document.createElement('summary');su.textContent='Details';const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.fontSize='12px';
+    pre.textContent='Where in the code: '+(r.src||'?')+'\nLast taps: '+((c.acts||[]).join(' → ')||'?')+'\nFirst seen: '+new Date(r.created_at).toLocaleString()+'\n'+(c.ua||'');det.append(su,pre);
+    const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini';del.textContent='Fixed';del.setAttribute('aria-label','Mark this error fixed and remove it');
+    del.addEventListener('click',async()=>{try{await rpc('tk_admin_error_clear',{p_secret:KEY,p_id:r.id});li.remove()}catch(e){alert('Could not remove it.')}});st.append(del);li.append(b,sm,det,st);ul.appendChild(li)}
+  const n=$('errN');if(n){n.textContent=rows.length;n.hidden=!rows.length}}
+$('errRef').addEventListener('click',loadErrs);
+$('errClearAll').addEventListener('click',async()=>{if(!confirm('Remove every error from the list?'))return;try{await rpc('tk_admin_error_clear',{p_secret:KEY,p_id:null});loadErrs()}catch(e){alert('Could not clear.')}});
+document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='errors')loadErrs()}));
+setInterval(()=>{if(KEY&&!window.__errPeek){window.__errPeek=1;rpc('tk_admin_errors',{p_secret:KEY}).then(r=>{const n=$('errN');if(n&&r&&r.length){n.textContent=r.length;n.hidden=false}}).catch(()=>{})}},3000);
 </script>
 </body>
 </html>

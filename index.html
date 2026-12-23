@@ -893,7 +893,7 @@ body.lefty .pad{flex-direction:row-reverse}
 <div class="scr" id="chatS"><div class="g2top"><button class="g2b" id="chBack" aria-label="Back to messages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span id="chAv"></span><h2 id="chName" class="chnm"></h2><button class="g2b chmore" id="chMore" aria-label="Report or block">⋯</button></div>
   <div class="chmsgs" id="chMsgs"></div>
   <div class="chbar"><div class="chquick" id="chQuick"></div>
-    <div class="chrow2"><button class="chsh" id="chShare" aria-label="Share something">＋</button><input id="chIn" maxlength="200" placeholder="Message" autocomplete="off" enterkeyhint="send"><p class="note" id="chOffNote" hidden>Free chat is off. Quick messages and ＋ cards still work.</p><button class="cta" id="chSend">Send</button></div></div></div>
+    <div class="chrow2"><button class="chsh" id="chShare" aria-label="Share something">＋</button><p class="note" id="bugNote" hidden>Tell Ocean what went wrong. Your version and device are added for you.</p><input id="chIn" maxlength="200" placeholder="Message" autocomplete="off" enterkeyhint="send"><p class="note" id="chOffNote" hidden>Free chat is off. Quick messages and ＋ cards still work.</p><button class="cta" id="chSend">Send</button></div></div></div>
 <div class="ov" id="shov"><div class="card"><button class="xbtn" type="button" aria-label="Close" id="shX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="shT">Share</h2><div class="shlist" id="shList"></div></div></div>
 <div class="ov" id="ageov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="agNo"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -940,6 +940,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 1</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -1022,6 +1023,33 @@ body.lefty .pad{flex-direction:row-reverse}
 
 
 
+<style id="fix23">
+/* Apex buttons: Abrams Darts on the left spot, labels and cooldown rings for the new buttons */
+body.jetmode.gtk #jdt{left:calc(50% - var(--jd) - var(--js)/2);top:calc(50% - var(--js)/2)}
+#jir small,#jdt small{font:800 10px Outfit,system-ui,sans-serif;letter-spacing:.02em;margin-top:-2px}
+#jir i,#jdt i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(4,12,15,.72) calc(var(--cdk,0)*360deg),transparent 0);pointer-events:none}
+#jir.live{border-color:#ffb3a8;box-shadow:0 0 18px rgba(255,120,100,.6),0 5px 0 #071114}
+/* a little more room between the four buttons, smaller buttons on short or narrow screens */
+body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jetmode.gtk #jir,body.jetmode.gtk #jdt{--jd:max(calc(var(--R,80px)*.8),calc(var(--js)*.8 + 8px))}
+@media (max-height:440px),(max-width:380px){body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jetmode.gtk #jir,body.jetmode.gtk #jdt{--js:58px}#jst small,#jfl small,#jmi small,#jbo small,#jir small,#jdt small{font-size:9px}#jst svg,#jfl svg,#jmi svg,#jbo svg,#jir svg,#jdt svg{width:22px;height:22px}}
+/* PC: key numbers on the Apex buttons */
+@media (hover:hover) and (pointer:fine){body.jetmode [data-k]::after{content:attr(data-k);position:absolute;top:5px;right:9px;font:800 10px Outfit,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:0 4px;line-height:15px}}
+/* big monitors: bigger Apex buttons and top bar */
+@media (hover:hover) and (pointer:fine) and (min-width:1500px) and (min-height:850px){body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jetmode.gtk #jir,body.jetmode.gtk #jdt{--js:86px}#jst small,#jfl small,#jmi small,#jbo small,#jir small,#jdt small{font-size:12px}.app>header{zoom:1.35}}
+/* desktop: wider menu cards */
+@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:560px){.ov>.card{width:min(88vw,440px)}#skinov>.card{width:min(92vw,560px)}.ov>.card{font-size:1.04em}}
+@media (hover:hover) and (pointer:fine) and (min-width:1400px) and (min-height:860px){.ov>.card{width:min(88vw,480px)}#skinov>.card{width:min(92vw,600px)}}
+/* Idea Box button never gets cut off */
+.ideaRow{flex-wrap:wrap;gap:6px}#idGo{white-space:normal;max-width:100%}
+/* garage item menu: fade on the right edge while there is more to scroll */
+.g2tray.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+/* update bar and bug report */
+#updBar{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:#10303a;border:1px solid #3DBCCA;color:#eaf6f8;font:600 14px Outfit,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:94vw}
+#updBar button{border:none;border-radius:10px;padding:8px 12px;background:#3DBCCA;color:#041417;font:800 13px Outfit,system-ui,sans-serif;cursor:pointer}#updBar .x{background:transparent;color:#9fc7cf;padding:6px}
+.verRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #24414c}.verRow small{color:var(--muted);font-size:12px}
+#bugBtn{border:1px solid #3d5a63;background:#0b1a1f;color:#eaf6f8;border-radius:12px;padding:9px 12px;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer}
+#bugNote{margin:4px 10px 0;font-size:12px;color:#ffd34d}
+</style>
 <script>
 {
 const T=40,COLS=15,ROWS=13,W=COLS*T,H=ROWS*T;
@@ -2081,7 +2109,7 @@ function netSendState(){
   NET.tr.send('s',{t:Math.round(now),wc:NET.wc||0,ho:typeof HOLD!=='undefined'&&HOLD?1:0,ph:phase,jt:JET?1:0,pt:r2(phaseT),m:mission,l:[lives,lives2],pa:paused&&$('ov').classList.contains('show')&&ovMode==='pause'?1:0,ps:posthumous?1:0,
     tk:tanks.map(t=>[t.id,t.type,t.p2?2:t.isP?1:0,r1(t.x),r1(t.y),r2(t.body),r2(t.tur),t.alive?1:0,r2(t.reveal||0),r1(t.frozen||0),t.isP?flags(t):0,t.fwd||1,t.hp||0]),
     bl:bullets.map(b=>{if(!b.nid)b.nid=++NET.bid;return [r1(b.x),r1(b.y),r1(b.vx),r1(b.vy),b.rkt?9:b.dart?8:b.tow?(b.wired?(b.side<0?7:5):6):b.gun?4:b.air?3:b.missile?2:b.fast?1:0,b.owner.isP?(b.owner.p2?'G':'H'):b.owner.type,b.nid]}),
-    mn:mines.map(m=>[r1(m.x),r1(m.y),r1(m.fuse)]),vm:typeof VM!=='undefined'?VM.map(m=>[r1(m.x),r1(m.y),m.arm>0?0:1,m.own===P2?1:0]):0,
+    mn:mines.map(m=>[r1(m.x),r1(m.y),r1(m.fuse)]),la:(typeof aimPt!=='undefined'&&aimPt&&bullets.some(b=>b.tow&&b.wired&&b.owner===P))?[r1(aimPt.x),r1(aimPt.y)]:0,vm:typeof VM!=='undefined'?VM.map(m=>[r1(m.x),r1(m.y),m.arm>0?0:1,m.own===P2?1:0]):0,
     dc:decoy?[r1(decoy.x),r1(decoy.y),r2(decoy.body),r2(decoy.tur)]:0,
     p2:P2&&P2.pw?{t:P2.pw.t,cd:P2.pw.cd,ms:P2.pw.missiles,tw:P2.tow,hv:P2.trl?1:0}:0,ev:NET.un.slice()});
   if(!NET.ackOK&&performance.now()-(NET.peerT||0)>4000)NET.un=[];
@@ -2121,7 +2149,7 @@ function applySnap(s){
   if(s.p2&&P){P.pw.cd=s.p2.cd;P.pw.missiles=s.p2.ms;Object.assign(P.pw.t,s.p2.t);if(s.p2.tw!=null)P.tow=s.p2.tw;P.trl=s.p2.hv?1:0}
   const old={};for(const b of bullets)if(b.nid)old[b.nid]=b;
   bullets=s.bl.map(([x,y,vx,vy,k,o,id])=>{const b=(id&&old[id])||{trail:0};Object.assign(b,{nid:id,x,y,vx,vy,missile:k===2||k===3||(k>=5&&k<=7),air:(k>=3&&k<=7)||k===9,gun:k===4,tow:k>=5&&k<=7,wired:k===5||k===7,side:k===7?-1:1,dart:k===8,rkt:k===9,fast:k===1||k===8,b:1,owner:o==='G'?P:o==='H'?P2:{s:SPECS[o]||SPECS.b,isP:false}});return b});
-  if(s.vm&&typeof VM!=='undefined'){VM.length=0;for(const[x,y,a,o]of s.vm)VM.push({x,y,arm:a?0:1,own:o?P:P2,t:0,syn:1})}else if(typeof VM!=='undefined'&&JETG)VM.length=0;
+  NET.hostAim=s.la?{x:s.la[0],y:s.la[1]}:null;if(s.vm&&typeof VM!=='undefined'){VM.length=0;for(const[x,y,a,o]of s.vm)VM.push({x,y,arm:a?0:1,own:o?P:P2,t:0,syn:1})}else if(typeof VM!=='undefined'&&JETG)VM.length=0;
   mines=s.mn.map(([x,y,f])=>{const m={x,y,fuse:f,owner:null};m.bl=f<2?((clock*8)%1<.5?0:1):((clock*2)%1<.5?0:1);return m});
   decoy=s.dc?{x:s.dc[0],y:s.dc[1],body:s.dc[2],tur:s.dc[3],t:1,decoy:1}:null;
 }
@@ -5029,7 +5057,7 @@ $('nxMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagatio
 {const _sm=showMap;showMap=function(){if(JET)jetEnd();return _sm.apply(this,arguments)}}
 function jetCard(mode){const o=$('jetov'),over=mode==='over',L=Math.max(1,mission-99);paused=true;
   $('jtH').textContent=over?'Shot down!':'Operation Apex';
-  $('jtSub').textContent=over?`You made it to level ${L}.`+(jetBest?` Your best: level ${jetBest} cleared.`:''):jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?';
+  $('jtSub').textContent=over?`You made it to level ${L}.`+(jetBest?` Your best: level ${jetBest} cleared.`:''):jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you go?';
   const sv=!over&&!NET.mode?jetSaved():null;$('jtNew').hidden=!sv;if(sv)$('jtSub').textContent=`Run saved: level ${sv.L}, ${sv.l} ${sv.l===1?'life':'lives'} left.`+(jetBest?` Your best: level ${jetBest}`:'');
   $('jtHelp').hidden=over;{const h=document.querySelector('#jetov .jthonor');if(h)h.hidden=over}$('jtGo').textContent=over?'↺ Try again from level 1':sv?`▶ Continue · level ${sv.L}`:'▶ Take off';$('jtGo').hidden=false;$('jtDone').hidden=false;$('jtDone').textContent='Back to Mini Games';$('jtX').hidden=false;o.classList.add('show');jtNetUI()}
 function jetOver(){jetDrop();try{dirgePlay()}catch(e){}jetBestUp(Math.max(0,mission-100));jetCard('over')}
@@ -5222,7 +5250,7 @@ function bestRepair(){if(typeof JET!=='undefined'&&JET)return false;if(best<100|
 setTimeout(()=>{try{if(bestRepair()&&typeof cloudPush==='function')cloudPush()}catch(e){}},1500);
 
 /* ================= Share your Apex / Endless level ================= */
-function lvCard(m,L){return m==='apex'?{k:'lvl',m,L,ic:'✈️',t:'Look how far I flew!',s:`Operation Apex · level ${L}`}:{k:'lvl',m,L,ic:'♾️',t:'Look how far I got!',s:`Endless mode · level ${L}`}}
+function lvCard(m,L){return m==='apex'?{k:'lvl',m,L,ic:'✈️',t:'Look how far I got!',s:`Operation Apex · level ${L}`}:{k:'lvl',m,L,ic:'♾️',t:'Look how far I got!',s:`Endless mode · level ${L}`}}
 function lvNow(){if(typeof JET!=='undefined'&&JET){const L=phase==='won'||$('nextov').classList.contains('show')?mission-100:mission-99;return {m:'apex',L:Math.max(1,L)}}
   if(mission>=100){const L=$('nextov').classList.contains('show')?mission:mission+1;return {m:'endless',L}}return null}
 function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{mapPick(101)}catch(e){}}else toast(`Endless unlocks after mission 100. You're on mission ${Math.min(100,best+1)}.`)}
@@ -5414,7 +5442,7 @@ let HDRAW=null;
   if(t===P){const ctxt=t.trl?'Reloading Hellfire…':heliSafe(t.x,t.y)&&(t.tow||0)<TOW_MAX?'Hover here to reload':'';if(ctxt){ctx.save();ctx.font='800 9px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(4,12,15,.7)';const w=ctx.measureText(ctxt).width+10;rr(t.x-w/2,t.y-36,w,13,6);ctx.fill();ctx.fillStyle='#c4f7fd';ctx.fillText(ctxt,t.x,t.y-26.5);ctx.restore()}}}}
 // AGM-114 Hellfire: laser-guided; the Hawk keeps a laser spot on the target and the missile homes on it
 function drawTOW(b){const a=Math.atan2(b.vy,b.vx),o=b.owner;
-  if(b.wired&&o===P&&o.alive){const ap=towAim(o);if(ap){ctx.save();ctx.strokeStyle='rgba(255,60,60,.35)';ctx.lineWidth=.8;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(ap.x,ap.y);ctx.stroke();ctx.setLineDash([]);
+  if(b.wired&&o&&o.alive){const ap=towAim(o);if(ap){ctx.save();if(o!==P)ctx.globalAlpha=.55;ctx.strokeStyle='rgba(255,60,60,.35)';ctx.lineWidth=.8;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(ap.x,ap.y);ctx.stroke();ctx.setLineDash([]);
     const pl=.6+.4*Math.sin(clock*20);const g=ctx.createRadialGradient(ap.x,ap.y,0,ap.x,ap.y,9);g.addColorStop(0,`rgba(255,80,80,${.9*pl})`);g.addColorStop(1,'rgba(255,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ap.x,ap.y,9,0,7);ctx.fill();ctx.fillStyle='#ff4040';ctx.beginPath();ctx.arc(ap.x,ap.y,1.8,0,7);ctx.fill();ctx.restore()}}
   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);const fl=6+Math.random()*6;ctx.fillStyle='rgba(255,180,70,.9)';ctx.beginPath();ctx.moveTo(-9,-1.7);ctx.lineTo(-9-fl,0);ctx.lineTo(-9,1.7);ctx.fill();
   ctx.fillStyle='#4f5a44';for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(-8,sg*2.2);ctx.lineTo(-4.5,sg*2.2);ctx.lineTo(-6.5,sg*5.2);ctx.lineTo(-8.5,sg*5.2);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(2,sg*2.2);ctx.lineTo(4,sg*2.2);ctx.lineTo(3,sg*3.8);ctx.lineTo(2,sg*3.8);ctx.closePath();ctx.fill()}
@@ -5444,7 +5472,7 @@ function towFire(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)r
   puff(x,y,6,'#cfd6da');emit({e:'f',x:r1(x),y:r1(y),a:r2(h)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)}
 {const _jmi=jetMissile;jetMissile=p2Now(function(t,q){if(t&&t.heli)return towFire(t,q);return _jmi(t,q)})}
 // guidance: while wired the missile slowly turns toward where its pilot is aiming
-function towAim(o){if(o===P)return aimPt;if(NET.mode==='host'&&o===P2){const i=NET.inp;return i&&i.aim?i.aim:null}return null}
+function towAim(o){if(o===P)return aimPt;if(NET.mode==='guest'&&o===P2)return NET.hostAim||null;if(NET.mode==='host'&&o===P2){const i=NET.inp;return i&&i.aim?i.aim:null}return null}
 {const _ub=updateBullets;updateBullets=function(dt){const tw=[];
   for(const b of bullets)if(b.tow&&!b.dead){tw.push(b);const o=b.owner;b.missile=0;
     if(b.wired){const gone=!o||!o.alive,far=Math.hypot(b.x-(b.lx??b.x),b.y-(b.ly??b.y))>TOW_RANGE;if(gone||far){b.wired=0;b.cut=0;if(far&&o===P&&o.alive)toast('Hellfire out of range')}}
@@ -5482,7 +5510,7 @@ function craftPaint(){document.querySelectorAll('.crpick .crb').forEach(b=>{cons
     if(b.dataset.c==='tank')drawAbramsAt(x,75,44,-Math.PI/2,-Math.PI/2,'#ff2d95',1,1.4,0);else if(b.dataset.c==='jet')drawJetAt(x,75,42,-Math.PI/2,'#ff2d95',1,1.55);else drawHeliAt(x,75,44,-Math.PI/2,'#ff2d95',1,1.45,{_rot:.35,tow:4})});
   const pc=$('jtJet');if(pc){const x=pc.getContext('2d');x.clearRect(0,0,240,120);if(JCRAFT==='tank')drawAbramsAt(x,120,62,-Math.PI/2,-Math.PI/2,'#ff2d95',1,2.1,0);else if(JCRAFT==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',1,2.2,{_rot:.35,tow:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',1,2.6)}
   const hj=$('jtHelp'),hh=$('jtHelpH');if(hj&&hh&&!(hj.hidden&&hh.hidden)){hj.hidden=JCRAFT==='heli';hh.hidden=JCRAFT!=='heli'}
-  if(!JET&&$('jetov')&&$('jetov').classList.contains('show')){jetBest=craftBest();const sub=$('jtSub');if(sub&&/^(Your best|Every level)/.test(sub.textContent))sub.textContent=jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you fly?'}}
+  if(!JET&&$('jetov')&&$('jetov').classList.contains('show')){jetBest=craftBest();const sub=$('jtSub');if(sub&&/^(Your best|Every level)/.test(sub.textContent))sub.textContent=jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you go?'}}
 function craftSet(c){if(JCRAFT===c)return;JCRAFT=['heli','tank'].includes(c)?c:'jet';LS.set('apexCraft',JCRAFT);sfx.tick();craftPaint()}
 (function(){const go=$('jtGo');if(go){const w=document.createElement('div');w.innerHTML=craftPickHTML();const hp=$('jtHelp');hp.parentNode.insertBefore(w.firstChild,hp)}
   const hj=$('jtHelp');if(hj){const ul=document.createElement('ul');ul.className='jthelp';ul.id='jtHelpH';ul.hidden=true;ul.innerHTML='<li><b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.</li><li><b>Hellfire</b> is laser guided. Keep your finger or mouse on a tank and the red laser dot leads the missile in. It blows up near a tank and hits a wide area. One in the air at a time.</li><li><b>4 Hellfires.</b> Hover in the safe airspace to reload them, one at a time.</li><li><b>Rockets</b> fire a salvo of 4 unguided rockets straight ahead.</li><li><b>Volcano</b> scatters 6 anti-tank mines around you. They arm in a second, only hurt enemy tanks, and self-destruct after 20 seconds.</li><li><b>Flares</b> pop hot decoys behind you.</li><li><b>Takes 2 hits.</b> The first hit damages it: it stalls, bursts away, then flies a little slower. In co-op, don\'t fly into your partner!</li>';hj.after(ul)}
@@ -5626,6 +5654,79 @@ const HB_ICONS={};
     else{st.innerHTML=HB_ICONS.st;bo.innerHTML=HB_ICONS.bo}}
   if(on&&NET.mode==='guest'){const now=performance.now(),dt=Math.min(.1,(now-(HB_ICONS.t||now))/1000);HB_ICONS.t=now;P.rkCd=Math.max(0,(P.rkCd||0)-dt);P.vmCd=Math.max(0,(P.vmCd||0)-dt)}
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
+
+/* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
+const BUILD='2026.12.23.1';
+const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
+  const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
+// what the player was doing (for bug reports and errors)
+const ACTS=[];addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('button,[role=button],canvas,input,a')||e.target;let d=t.id||'';if(!d){d=(t.getAttribute&&t.getAttribute('aria-label'))||(t.textContent||'').trim().slice(0,18)||t.tagName}ACTS.push(d.slice(0,22));if(ACTS.length>10)ACTS.shift()},true);
+addEventListener('keydown',e=>{if(e.repeat)return;ACTS.push('key '+e.key);if(ACTS.length>10)ACTS.shift()},true);
+function whereNow(){const o=[...document.querySelectorAll('.ov.show,.scr.show')].map(e=>e.id).pop();if(o)return o;if(JET||JETG){const c=(P&&P.gtk)?'Abrams':(P&&P.heli)?'Hawk':'Fighter';return 'Operation Apex '+c+' L'+Math.max(1,mission-99)}return chal?'Map Maker map':mission>=100?'Endless '+(mission+1):'Mission '+(mission+1)}
+/* ---- silent error logging ---- */
+const ERR={sent:0,seen:new Set(),last:''};
+function errCtx(){let ph='';try{ph=phase}catch(e){}return {beta:!!window.TANKLET_BETA,plat:PLAT,size:innerWidth+'x'+innerHeight,dpr:devicePixelRatio,touch:matchMedia('(pointer:coarse)').matches,where:whereNow(),phase:ph,coop:NET.mode||'',acts:ACTS.slice(-8),ua:navigator.userAgent.slice(0,160)}}
+function errQueue(x){try{const q=LS.json('errQ',[]);q.push(x);LS.put('errQ',q.slice(-10))}catch(e){}}
+async function errSend(x){try{await rpcSB('tk_log_error',{p_v:BUILD,p_kind:x.kind,p_msg:x.msg,p_src:x.src,p_ctx:x.ctx});return true}catch(e){errQueue(x);return false}}
+function logErr(kind,msg,src){msg=String(msg||'').slice(0,500);if(!msg||/^Script error\.?$/.test(msg)||/extension:\/\//.test(src||''))return;const k=kind+msg+src;ERR.last=msg.slice(0,140);if(ERR.seen.has(k)||ERR.sent>=8)return;ERR.seen.add(k);ERR.sent++;
+  errSend({kind,msg,src:String(src||'').slice(0,400),ctx:errCtx()})}
+addEventListener('error',e=>{if(e.target&&e.target!==window&&!e.message)return;logErr('error',e.message,(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+(e.error&&e.error.stack?' | '+String(e.error.stack).split('\n').slice(1,4).join(' ').replace(/\s+/g,' ').slice(0,300):''))});
+addEventListener('unhandledrejection',e=>{const r=e.reason;const m=r&&(r.message||r.error_description)||String(r);if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return;logErr('promise',m,r&&r.stack?String(r.stack).split('\n').slice(0,3).join(' ').slice(0,300):'')});
+setTimeout(async()=>{try{const q=LS.json('errQ',[]);if(!q.length)return;LS.put('errQ',[]);for(const x of q)await errSend(x)}catch(e){}},8000);
+/* ---- version check: "update ready" bar ---- */
+function verNewer(a,b){const pa=String(a).split('.').map(Number),pb=String(b).split('.').map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x>y}return false}
+function updShow(txt){if($('updBar'))return;const d=document.createElement('div');d.id='updBar';d.setAttribute('role','status');d.innerHTML='<span></span><button type="button">Refresh</button><button type="button" class="x" aria-label="Later">✕</button>';d.firstChild.textContent=txt||'A new version of Tanklet is ready.';
+  d.children[1].addEventListener('click',()=>{try{save()}catch(e){}location.reload()});d.children[2].addEventListener('click',()=>{d.remove();UPD.snooze=Date.now()});document.body.appendChild(d)}
+const UPD={snooze:0,newest:''};
+async function updCheck(){if(Date.now()-UPD.snooze<20*60e3)return;try{const r=await fetch(new URL('version.json?t='+Date.now(),location.href),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&verNewer(j.v,BUILD)){UPD.newest=j.v;const inGame=(phase==='play'&&!paused);if(inGame&&!NET.mode)return;updShow()}}catch(e){}}
+setTimeout(updCheck,4000);setInterval(updCheck,10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+{const _sh2=showHome;showHome=function(){const r=_sh2.apply(this,arguments);if(UPD.newest)setTimeout(()=>updShow(),300);return r}}
+/* ---- co-op: both players say which version they run ---- */
+{const _on=onNet;onNet=function(ev,p){if(ev==='ver'){NET.pv=p&&p.b||'';if(p&&p.b&&verNewer(p.b,BUILD))updShow('Your partner has a newer version of Tanklet. Refresh to match them.');else if(p&&p.b&&verNewer(BUILD,p.b))toast('Your partner is on an older version. Ask them to refresh the game.');return}return _on(ev,p)}}
+setInterval(()=>{if(!NET.mode||!NET.peer||!NET.tr){NET._vs=0;NET._vt=0;NET.pv=null;return}if(!NET._vs){NET._vs=1;NET._vt=Date.now();try{NET.tr.send('ver',{b:BUILD})}catch(e){}}
+  else if(NET.pv==null&&NET._vt&&Date.now()-NET._vt>6000){NET.pv='';toast('Your partner may be on an older version. If anything looks off, ask them to refresh.')}},1000);
+/* ---- Report a bug: opens the chat with Ocean, details added automatically ---- */
+let BUGREP=0;
+const VLABEL=(()=>{const p=BUILD.split('.');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+(+p[2])+' build '+(p[3]||1)})();
+const UTIL_SCR=new Set(['setov','chatS','chatL','frov','acctov','notov','shov','pinov']);
+function placeNow(){const o=[...document.querySelectorAll('.ov.show,.scr.show')].map(e=>e.id).filter(i=>!UTIL_SCR.has(i)).pop();if(o&&o!=='ov')return o.replace(/ov$/,'');if(JET||JETG){const c=(P&&P.gtk)?'Abrams':(P&&P.heli)?'Hawk':'Fighter';return 'Operation Apex '+c+' level '+Math.max(1,mission-99)+(NET.mode?' co-op':'')}if(chal)return 'Map Maker map';return (mission>=100?'Endless ':'Mission ')+(mission+1)+(NET.mode?' co-op':'')}
+let BUGWHERE='';
+function bugDiag(){return '🐞 details: '+(window.TANKLET_BETA?'BETA · ':'')+VLABEL+' · '+PLAT+' · '+innerWidth+'×'+innerHeight+' · '+BUGWHERE+(ERR.last?' · error: '+ERR.last.replace(/^Uncaught /,'').slice(0,80):'')}
+$('bugBtn').addEventListener('click',()=>{A();if(!acct.user){toast('Sign in to send Ocean a bug report.');$('setov').classList.remove('show');acMsg('');acctView();$('acctov').classList.add('show');return}
+  if(chatOff()){toast('Chat is turned off in Settings, so bug reports can\'t be sent.');return}
+  BUGWHERE=placeNow();$('setov').classList.remove('show');BUGREP=1;openOcean();setTimeout(()=>{const n=$('bugNote');if(n)n.hidden=false;const i=$('chIn');if(i){i.placeholder='What went wrong?';i.focus()}},400)});
+{const _sc3=sendChat;sendChat=async function(kind,body,card,to){const f=to||CH.f;if(BUGREP&&f&&f.ocean&&kind==='text'&&body&&body.trim()){const ok=await _sc3(kind,('🐞 BUG: '+body.trim()).slice(0,200),card,to);if(ok){await _sc3(kind,bugDiag().slice(0,200),card,to);BUGREP=0;const n=$('bugNote');if(n)n.hidden=true;$('chIn').placeholder='Message';toast('Thanks! Ocean got your bug report.')}return ok}return _sc3(kind,body,card,to)}}
+$('chBack').addEventListener('click',()=>{BUGREP=0;const n=$('bugNote');if(n)n.hidden=true;$('chIn').placeholder='Message'},true);
+/* ---- Operation Apex: PC keys 1-4, per-vehicle tips, pause wording ---- */
+const APEXKEYS={jet:[['jmi','Missile',()=>usePower(P,'jmis')],['jst','Stealth',()=>usePower(P,'stealth')],['jfl','Flares',()=>usePower(P,'flares')],['jbo','Bomb',()=>tryBomb()]],
+  heli:[['jmi','Hellfire',()=>usePower(P,'jmis')],['jst','Rockets',()=>usePower(P,'hrk')],['jfl','Flares',()=>usePower(P,'flares')],['jbo','Volcano',()=>usePower(P,'hvm')]],
+  tank:[['jdt','Darts',()=>usePower(P,'dart')],['jst','Stealth',()=>usePower(P,'stealth')],['jir','Infrared',()=>usePower(P,'ir')],['jbo','Bomb',()=>tryBomb()]]};
+function apexKind(){return P&&P.gtk?'tank':P&&P.heli?'heli':'jet'}
+addEventListener('keydown',e=>{if(!jetOn()||typingIn(e)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(document.querySelector('.ov.show,.scr.show'))return;const n='1234'.indexOf(e.key);if(n<0)return;
+  e.stopImmediatePropagation();e.preventDefault();const k=APEXKEYS[apexKind()][n];if(k)k[2]()},true);
+const KB_FINE=matchMedia('(hover:hover) and (pointer:fine)');
+{const _ju5=jetUI;jetUI=function(){_ju5();if(!jetOn())return;const kind=apexKind();if(jetUI._k===kind)return;jetUI._k=kind;
+  for(const id of['jmi','jst','jfl','jbo','jir','jdt']){const el=$(id);if(el)el.removeAttribute('data-k')}APEXKEYS[kind].forEach((k,i)=>{const el=$(k[0]);if(el)el.setAttribute('data-k',String(i+1))});
+  const tp=$('tipT');if(tp){const pc=KB_FINE.matches;tp.textContent=kind==='tank'?(pc?'Click to fire · WASD to drive · 1–4 for Darts, Stealth, Infrared, Bomb':'Tap to fire · drive with the stick'):kind==='heli'?(pc?'Click or hold to fire · WASD to fly · let go over the dark airspace to hover · 1–4 for weapons':'Tap or hold to fire · let go of the stick over the dark airspace to hover'):(pc?'Click or hold to fire · WASD to fly · 1–4 for Missile, Stealth, Flares, Bomb':'Tap or hold to fire the gun · steer with the stick')}}}
+{const _jcu=jetUI;jetUI=function(){const was=jetOn();_jcu();if(!was)jetUI._k=null}}
+{const _so2=showOv;showOv=function(mode){_so2(mode);if(JET&&mode==='pause'){$('ovRetry').textContent='Retry level';$('ovMap').textContent='Back to Mini Games'}}}
+$('ovMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagation();A();ovOverFix&&ovOverFix();$('ov').classList.remove('show');jetEnd();openMini()},true);
+/* ---- garage item menu: fade the right edge while there's more to scroll ---- */
+(function(){const t=$('g2tray');if(!t)return;const upd=()=>t.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>8);t.addEventListener('scroll',upd,{passive:true});new MutationObserver(()=>requestAnimationFrame(upd)).observe(t,{childList:true});addEventListener('resize',upd);setInterval(()=>{if(t.offsetParent)upd()},1500)})();
+/* ---- co-op: partner's own rockets and darts show instantly on their screen ---- */
+const JLR=[];
+function lrPush(o){o.lg=1;o.lr=1;JLR.push(o)}
+{const _u6=usePower;usePower=function(t=P,id){const g=NET.mode==='guest'&&JETG&&t===P&&P&&P.alive;
+  const before={rk:P&&P.rkCd,dn:P&&P.dartN,dc:P&&P.dcd};const r=_u6(t,id);
+  if(g&&P.heli&&(id==='hrk'||id==='stealth')&&P.rkCd>0&&before.rk<=0){for(let i=0;i<4;i++)setTimeout(()=>{if(!P||!P.alive)return;const sd=i%2?1:-1,h=P.body,x=P.x+Math.cos(h)*4-Math.sin(h)*sd*7.5,y=P.y+Math.sin(h)*4+Math.cos(h)*sd*7.5;lrPush({x,y,vx:Math.cos(h)*RKT_SPD,vy:Math.sin(h)*RKT_SPD,b:0,owner:P,age:0,trail:0,air:1,rkt:1})},i*90)}
+  if(g&&P.gtk&&id==='dart'&&(P.dartN!==before.dn||P.dcd!==before.dc)){const a=P.tur||0;lrPush({x:P.x+Math.cos(a)*20,y:P.y+Math.sin(a)*20,vx:Math.cos(a)*DART_SPD,vy:Math.sin(a)*DART_SPD,b:0,owner:P,age:0,trail:0,dart:1,fast:1})}
+  return r}}
+{const _gs5=guestStep;guestStep=function(dt){bullets=bullets.filter(b=>!b.lr);_gs5(dt);if(!JETG||!P){JLR.length=0;return}
+  if(JLR.length||P.heli||P.gtk)bullets=bullets.filter(b=>!(b.owner===P&&(b.rkt||b.dart)));
+  for(let k=JLR.length-1;k>=0;k--){const b=JLR[k];b.age+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let hit=b.rkt?b.age>RKT_LIFE:b.age>2.5;
+    if(!hit&&b.dart&&solid(b.x,b.y))hit=true;if(!hit)for(const t of tanks)if(t.alive&&!t.isP&&Math.hypot(t.x-b.x,t.y-b.y)<17){hit=true;break}
+    if(hit){JLR.splice(k,1);puff(b.x,b.y,b.rkt?6:3,'#cfd6da')}}
+  for(const b of JLR)bullets.push(b)}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
