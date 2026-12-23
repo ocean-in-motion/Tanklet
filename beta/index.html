@@ -945,7 +945,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 7</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 23 build 8</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -4878,6 +4878,7 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
 
 /* ================= Operation Apex: jet mini game (in honor of Alexander) ================= */
 var JET=null,JETG=false;const JB=[];
+const JET_PAIR_GAP=.35,JET_PAIR_RL=3.5;var JMR={n:0,until:0,mx:1};
 const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
 let jetTop=0;// jets are drawn last, above tanks, walls and shots
 // one airspace size for everyone (PC, phone, co-op cross-play); small screens zoom in and the camera follows your jet
@@ -4916,7 +4917,7 @@ function drawAGM65(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(
 // AGM-65D Maverick, IR guided: homes on the nearest enemy tank, flies over walls
 function jetMissile(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)return;
   if(t.cd>0||bullets.filter(b=>b.owner===t&&b.air&&!b.gun).length>=JET_MIS_MAX){if(!quiet&&t===P)play('empty');return}
-  t.cd=JET_MIS_CD;const a=t.body,x=t.x+Math.cos(a)*14,y=t.y+Math.sin(a)*14;
+  if((t.cd||0)<-(JET_PAIR_RL-JET_PAIR_GAP))t.msN=0;t.msN=(t.msN||0)+1;if(t.msN>=2){t.msN=0;t.cd=t.cdMx=JET_PAIR_RL}else t.cd=t.cdMx=JET_PAIR_GAP;const a=t.body,x=t.x+Math.cos(a)*14,y=t.y+Math.sin(a)*14;
   bullets.push({x,y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,b:0,owner:t,age:0,trail:0,missile:1,air:1});
   muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)}
 // GBU-49 Paveway II: falls for a moment, glides forward, then a big blast on the ground
@@ -4991,7 +4992,7 @@ function jetGun(t,quiet){if((phase!=='play'&&phase!=='won')||paused||!t.alive)re
   parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0});ovPlay('jet_gun',()=>play('shot',t===P?.45:.25),t===P?.8:.5);if(t===P)buzz(4)}
 {const _tf=tryFire;tryFire=function(quiet,t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetGun(t,quiet);return _tf(quiet,t)}}
 {const _tb=tryBomb;tryBomb=function(t=P){if(NET.mode!=='guest'&&t&&t.jet)return jetBomb(t);return _tb(t)}}
-{const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||id==='flares'||id==='jmis'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){const fid=id==='flares'||id==='jmis'?id:'stealth';if(NET.mode==='guest'){netAct({a:'u',id:fid});return}if(t&&t.jet){if(fid==='flares')jetFlares(t);else if(fid==='jmis')jetMissile(t);else jetStealth(t)}return}return _u(t,id)}}
+{const _u=usePower;usePower=function(t=P,id){if(id==='stealth'||id==='flares'||id==='jmis'||(t&&t.jet)||(NET.mode==='guest'&&JETG)){const fid=id==='flares'||id==='jmis'?id:'stealth';if(NET.mode==='guest'){if(fid==='jmis'&&P&&!P.heli&&!P.gtk){const now=performance.now();if(now<JMR.until){play('empty');return}if(now-JMR.until>(JET_PAIR_RL-JET_PAIR_GAP)*1000)JMR.n=0;JMR.n++;JMR.mx=JMR.n>=2?JET_PAIR_RL:JET_PAIR_GAP;if(JMR.n>=2)JMR.n=0;JMR.until=now+JMR.mx*1000}netAct({a:'u',id:fid});return}if(t&&t.jet){if(fid==='flares')jetFlares(t);else if(fid==='jmis')jetMissile(t);else jetStealth(t)}return}return _u(t,id)}}
 {const _dt=drawTank;drawTank=function(t){if(t&&t.isP&&!t.decoyDraw&&(t.jet||JETG)){if(jetTop)drawJet(t);return}return _dt(t)}}
 {const _lf=layoutFor;layoutFor=function(m){if(JET)return genMap(m*11+JET.seed*97);return _lf(m)}}
 {const _cf=compFor;compFor=function(m){if(!JET)return _cf(m);if(m<101){mission=Math.max(mission,100);m=101}const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
@@ -5043,7 +5044,7 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
 let jetUIon=null;
 const TIP0=$('tipT')?$('tipT').textContent:'';
 function jetUI(){const on=jetOn();if(on!==jetUIon){jetUIon=on;document.body.classList.toggle('jetmode',on);const tp=$('tipT');if(tp)tp.textContent=on?'Tap or hold the arena to fire the gun · steer with the stick':TIP0}
-  if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0));const f=$('jfl');if(f)f.style.setProperty('--cdk',((P.flCd||0)/JET_FL_CD).toFixed(3));const mi=$('jmi');if(mi)mi.style.setProperty('--cdk',(Math.max(0,P.cd||0)/JET_MIS_CD).toFixed(3));const bo=$('jbo');if(bo)bo.style.setProperty('--cdk',((P.bcd||0)/JET_BOMB_CD).toFixed(3))}
+  if(!on)return;const b=$('jst');if(!b||!P)return;const cd=P.stCd||0;b.style.setProperty('--cdk',(cd/JET_ST_CD).toFixed(3));b.classList.toggle('live',P.stealth>0);b.classList.toggle('wait',cd>0&&!(P.stealth>0));const f=$('jfl');if(f)f.style.setProperty('--cdk',((P.flCd||0)/JET_FL_CD).toFixed(3));const mi=$('jmi');if(mi&&!P.heli&&!P.gtk){const k=NET.mode==='guest'?Math.max(0,(JMR.until-performance.now())/1000)/JMR.mx:Math.max(0,P.cd||0)/(P.cdMx||1);mi.style.setProperty('--cdk',Math.min(1,k).toFixed(3))}const bo=$('jbo');if(bo)bo.style.setProperty('--cdk',((P.bcd||0)/JET_BOMB_CD).toFixed(3))}
 // --- run flow: start, next / replay menu like the endless levels, game over, leave ---
 function jetRun(L){if(NET.mode==='guest'){toast('Only the host can start Operation Apex');return}if(chal)chalQuit();
   if(!JET)JET={saved:{mission,lives,lives2,kills:{...kills},endBest,best}};JET.seed=1+(Math.random()*1e6|0);
@@ -5661,7 +5662,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.7';
+const BUILD='2026.12.23.8';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
