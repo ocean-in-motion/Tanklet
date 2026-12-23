@@ -1782,7 +1782,7 @@ function updateBullets(dt){
           bullets.push({x:b.x,y:b.y,vx:Math.cos(a0+.32)*sp2,vy:Math.sin(a0+.32)*sp2,b:b.b,owner:b.owner,age:b.age,trail:0,tri:b.tri});puff(b.x,b.y,7,b.owner.s.color)}}
       else{b.x=nx;b.y=ny}
       if(decoy&&decoy.t>0&&!b.owner.isP&&Math.hypot(decoy.x-b.x,decoy.y-b.y)<17){b.dead=1;puff(decoy.x,decoy.y,16,'#ffc4de');play('wallhit',.7);decoy=null;break}
-      for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;if(b.air&&t.isP)continue;if((t.jet||t.gtk)&&(b.owner.isP||t.stealth>0))continue;
+      for(const t of tanks){if(!t.alive||(t===b.owner&&(b.age<.15||b.tri||b.missile)))continue;if(b.air&&t.isP)continue;if(t.jet&&(b.owner.isP||t.stealth>0))continue;if(t.gtk&&(t.stealth>0||(b.owner.isP&&b.owner.jet)))continue;
         if(t.isP&&pon('shield',t)&&Math.hypot(t.x-b.x,t.y-b.y)<28){const d=Math.hypot(b.x-t.x,b.y-t.y)||1,sp1=Math.hypot(b.vx,b.vy);b.vx=(b.x-t.x)/d*sp1;b.vy=(b.y-t.y)/d*sp1;b.owner=t;b.tri=1;b.age=0;play('bounce');puff(b.x,b.y,6,'#8fe9ff');break}
         if(Math.hypot(t.x-b.x,t.y-b.y)<(t.jet?11:t.s.boss?23:17)){b.dead=1;if(b.gun&&!t.isP){t.gunHits=(t.gunHits||0)+1;if(t.gunHits<3){for(let i=0;i<4;i++)parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.25,max:.25,r:1.8,c:'#ffd38a',g:0});play('wallhit',.35);break}}if(b.missile){missileFx(b.x,b.y);emit({e:'mh',x:r1(b.x),y:r1(b.y)})}KILLCTX={owner:b.owner,bank:b.bn||0,missile:!!b.missile};kill(t);KILLCTX=null;break}}
       for(const m of mines)if(!b.air&&!m.dead&&Math.hypot(m.x-b.x,m.y-b.y)<12){b.dead=1;explode(m)}
@@ -5007,7 +5007,7 @@ let jtNetT=0;
 function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classList.contains('show')||!NET.mode){el.hidden=true;clearInterval(jtNetT);jtNetT=0;return}
   el.hidden=false;const ok=NET.peer&&performance.now()-(NET.last||0)<4000;el.className='nxnet '+(ok?'on':'off');
   el.innerHTML=`<i></i>${ok?(NET.mode==='host'?'Your partner is connected':'Connected to your partner'):'Your partner looks disconnected…'}`;if(!jtNetT)jtNetT=setInterval(jtNetUI,500)}
-{const _ge2=gEvent;gEvent=function(v){if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}const L=Math.max(1,(v.m||100)-99);jetCard('over');$('jtSub').textContent=`Shot down on level ${L}. Waiting for your partner to pick…`;$('jtGo').hidden=true;$('jtDone').hidden=false;$('jtDone').textContent='Leave co-op';$('jtX').hidden=true;return}
+{const _ge2=gEvent;gEvent=function(v){if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}const L=Math.max(1,(v.m||100)-99);jetCard('over');$('jtSub').textContent=`${P&&P.gtk?'Knocked out':'Shot down'} on level ${L}. Waiting for your partner to pick…`;$('jtGo').hidden=true;$('jtDone').hidden=false;$('jtDone').textContent='Leave co-op';$('jtX').hidden=true;return}
   if(v&&v.e==='load'){$('jetov')&&$('jetov').classList.remove('show')}
   const r=_ge2(v);if(v&&v.e==='nx'&&JETG){$('nxT').textContent=`Operation Apex · Level ${Math.max(1,v.m-100)} cleared!`;$('nxWait').textContent='Waiting for your partner to pick: next level or Mini Games…'}return r}}
 {const _st=step;step=function(dt){if(JET&&phase!=='intro'){for(const b of bullets)if(b.air){const B=jetBounds();if((b.gun&&b.age>.6)||(!b.tow&&b.age>3.2)||b.x<B.x0-40||b.x>B.x1+40||b.y<B.y0-40||b.y>B.y1+40){if(!b.dead)puff(b.x,b.y,6,'#aab4b9');b.dead=1}}jetBombs(dt,true);jetFlaresStep(dt)}
@@ -5073,7 +5073,7 @@ function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show')
     <ul class="jthelp" id="jtHelp"><li><b>Always flying.</b> Steer with the stick. It turns slowly, and bounces off the airspace edge if you don't turn in time.</li><li><b>Tap or hold the battlefield</b> to fire the machine gun straight ahead. It takes 3 hits to stop a tank, and it overheats if you hold it too long.</li><li><b>AGM-65D</b> fires an IR-guided Maverick missile at the nearest tank.</li><li><b>Bomb</b> drops a GBU-49 Paveway II.</li><li><b>Stealth</b> makes you invisible for a few seconds.</li><li><b>Flares</b> pop hot decoys behind you. Tanks lock onto them, and their shots burn up in them.</li><li>In co-op, don't fly into your partner!</li></ul>
     <div class="nxnet" id="jtNet" hidden></div><button class="cta" id="jtGo" type="button">▶ Take off</button><button class="cta alt" id="jtNew" type="button" hidden>Start over from level 1</button><button class="cta alt shbtn" id="jtShare" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Share my level</button><button class="cta alt" id="jtDone" type="button">Back to Mini Games</button></div>`;
   document.body.appendChild(o);
-  const pv=()=>{const c=$('jtJet'),x=c.getContext('2d');x.clearRect(0,0,240,120);x.save();drawJetAt(x,120,58,-Math.PI/2+.0,'#ff2d95',1,2.6);x.restore()};
+  const pv=()=>{if(typeof apexPic==='function')return apexPic();const c=$('jtJet'),x=c.getContext('2d');x.clearRect(0,0,240,120);x.save();drawJetAt(x,120,58,-Math.PI/2+.0,'#ff2d95',1,2.6);x.restore()};
   $('jtGo').addEventListener('click',()=>{A();const sv=$('jtGo').textContent.startsWith('▶ Continue')?jetSaved():null;jetDrop();if(sv){jetRun(sv.L);lives=sv.l;hud(true)}else jetRun(1)});
   $('jtNew').addEventListener('click',()=>{A();jetDrop();jetRun(1)});
   const back=()=>{A();o.classList.remove('show');if(JET)jetEnd();openMini()};$('jtDone').addEventListener('click',back);$('jtX').addEventListener('click',back);
@@ -5513,7 +5513,7 @@ function craftBest(){return JCRAFT==='heli'?heliBest:JCRAFT==='tank'?(+LS.get('t
 function craftPickHTML(){return `<div class="crpick" role="radiogroup" aria-label="Pick your vehicle"><button type="button" class="crb" data-c="jet" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Fighter</b><small>Fast · missiles · bomb · stealth</small></button><button type="button" class="crb" data-c="heli" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Hawk</b><small>Slow · hovers · Hellfires · rockets · mines</small></button><button type="button" class="crb" data-c="tank" role="radio"><canvas width="150" height="84" aria-hidden="true"></canvas><b>Abrams</b><small>Ground · shots · darts · bomb · infrared</small></button></div>`}
 function craftPaint(){document.querySelectorAll('.crpick .crb').forEach(b=>{const on=b.dataset.c===JCRAFT;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');const c=b.querySelector('canvas'),x=c.getContext('2d');x.clearRect(0,0,150,84);
     if(b.dataset.c==='tank')drawAbramsAt(x,75,44,-Math.PI/2,-Math.PI/2,'#ff2d95',1,1.4,0);else if(b.dataset.c==='jet')drawJetAt(x,75,42,-Math.PI/2,'#ff2d95',1,1.55);else drawHeliAt(x,75,44,-Math.PI/2,'#ff2d95',1,1.45,{_rot:.35,tow:4})});
-  const pc=$('jtJet');if(pc){const x=pc.getContext('2d');x.clearRect(0,0,240,120);if(JCRAFT==='tank')drawAbramsAt(x,120,62,-Math.PI/2,-Math.PI/2,'#ff2d95',1,2.1,0);else if(JCRAFT==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',1,2.2,{_rot:.35,tow:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',1,2.6)}
+  const pc=$('jtJet');if(pc&&typeof apexPic==='function')apexPic();else if(pc){const x=pc.getContext('2d');x.clearRect(0,0,240,120);if(JCRAFT==='tank')drawAbramsAt(x,120,62,-Math.PI/2,-Math.PI/2,'#ff2d95',1,2.1,0);else if(JCRAFT==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',1,2.2,{_rot:.35,tow:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',1,2.6)}
   const hj=$('jtHelp'),hh=$('jtHelpH');if(hj&&hh&&!(hj.hidden&&hh.hidden)){hj.hidden=JCRAFT==='heli';hh.hidden=JCRAFT!=='heli'}
   if(!JET&&$('jetov')&&$('jetov').classList.contains('show')){jetBest=craftBest();const sub=$('jtSub');if(sub&&/^(Your best|Every level)/.test(sub.textContent))sub.textContent=jetBest?`Your best: level ${jetBest}`:'Every level is new and very hard. How far can you go?'}}
 function craftSet(c){if(JCRAFT===c)return;JCRAFT=['heli','tank'].includes(c)?c:'jet';LS.set('apexCraft',JCRAFT);sfx.tick();craftPaint()}
@@ -5732,6 +5732,18 @@ function lrPush(o){o.lg=1;o.lr=1;JLR.push(o)}
     if(!hit&&b.dart&&solid(b.x,b.y))hit=true;if(!hit)for(const t of tanks)if(t.alive&&!t.isP&&Math.hypot(t.x-b.x,t.y-b.y)<17){hit=true;break}
     if(hit){JLR.splice(k,1);puff(b.x,b.y,b.rkt?6:3,'#cfd6da')}}
   for(const b of JLR)bullets.push(b)}}
+
+/* ---- Operation Apex card picture and title match the vehicle (and show damage when you go down) ---- */
+var JOVER=false,JLOST=null;
+function apexPic(){const c=$('jtJet');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,240,120);const k=JOVER?(JLOST||JCRAFT):JCRAFT;
+  x.save();if(JOVER){x.translate(120,60);x.rotate(k==='tank'?.12:.35);x.translate(-120,-60)}
+  if(k==='tank')drawAbramsAt(x,120,62,-Math.PI/2,JOVER?-Math.PI/2+.7:-Math.PI/2,'#ff2d95',JOVER?.85:1,2.1,0);else if(k==='heli')drawHeliAt(x,120,60,-Math.PI/2,'#ff2d95',JOVER?.85:1,2.2,{_rot:JOVER?.9:.35,tow:JOVER?1:4});else drawJetAt(x,120,58,-Math.PI/2,'#ff2d95',JOVER?.85:1,2.6);
+  x.restore();if(!JOVER)return;
+  // smoke and a little fire
+  const puffs=[[132,40,15],[146,26,12],[160,14,9],[118,48,11],[108,34,8]];for(const[px,py,r]of puffs){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(90,96,100,.85)');g.addColorStop(1,'rgba(60,64,68,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+  const fg=x.createRadialGradient(124,56,0,124,56,12);fg.addColorStop(0,'rgba(255,240,170,.95)');fg.addColorStop(.45,'rgba(255,140,40,.85)');fg.addColorStop(1,'rgba(255,60,20,0)');x.fillStyle=fg;x.beginPath();x.arc(124,56,12,0,7);x.fill()}
+{const _jc4=jetCard;jetCard=function(mode){JOVER=mode==='over';if(JOVER)JLOST=(P&&P.gtk)?'tank':(P&&P.heli)?'heli':(JRC||JCRAFT);const r=_jc4(mode);
+  if(JOVER){const t=$('jtH');if(t)t.textContent=JLOST==='tank'?'Knocked out!':'Shot down!'}apexPic();return r}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

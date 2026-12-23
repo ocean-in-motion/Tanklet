@@ -3,6 +3,8 @@
 # Used by GitHub Actions on every push (see .github/workflows/tests.yml). Exits non-zero if any check fails.
 set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+# test the newest build: the beta if there is one (this only changes the copy on the test machine)
+if [ -f "$REPO/beta/index.html" ]; then (cd "$REPO" && python3 tools/release.py); fi
 # the tests expect the game at /home/claude/tankie and work in /tmp/shots
 sudo mkdir -p /home/claude && sudo ln -sfn "$REPO" /home/claude/tankie
 mkdir -p /tmp/shots/srv2 && cp "$REPO"/tests/*.py /tmp/shots/ && cp -r "$REPO"/. /tmp/shots/srv2/
