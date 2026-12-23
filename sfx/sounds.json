@@ -373,7 +373,7 @@
           "key": "jet_missile",
           "kind": "code",
           "name": "AGM-65D Maverick missile",
-          "where": "You tap the Missiles button (IR-guided AGM-65D)"
+          "where": "You tap the Missiles button (IR-guided AGM-65D); also the Hawk's Hellfire"
         },
         {
           "key": "jet_bomb",
@@ -392,6 +392,18 @@
           "kind": "code",
           "name": "Flares",
           "where": "You tap Flares"
+        },
+        {
+          "key": "heli_rockets",
+          "kind": "code",
+          "name": "Hawk rockets",
+          "where": "Each rocket in the Hawk's 4-rocket salvo (keep it short). Uses the shot sound until you upload one"
+        },
+        {
+          "key": "heli_volcano",
+          "kind": "code",
+          "name": "Volcano mines",
+          "where": "The Hawk scatters its 6 Volcano mines. Uses the bomb drop sound until you upload one"
         }
       ]
     }
