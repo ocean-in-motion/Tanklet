@@ -147,7 +147,12 @@ async def main():
         if not await H.is_visible('#nextov') and not await G.is_visible('#nextov'):break
         await H.wait_for_timeout(250)
     ck('30s timer starts the next mission on its own',not await H.is_visible('#nextov') and not await G.is_visible('#nextov'))
-    await H.evaluate("__nt.jetRun(1)");await H.wait_for_timeout(3800)
+    await H.evaluate("__nt.jetRun(1)")
+    for _ in range(30):
+        if await G.is_visible('#crov'):break
+        await G.wait_for_timeout(200)
+    ck('Apex co-op: partner picks a vehicle after the host starts',await G.is_visible('#crov'))
+    await G.click('#crov .crb[data-c=jet]');await G.click('#crGo');await H.wait_for_timeout(3800)
     ck('Apex co-op: both are jets, both alive after spawn',await H.evaluate('__t.P2.jet')==1 and await G.evaluate('__nt.JETG') and await H.evaluate('[__t.P.alive,__t.P2.alive]')==[1,1])
     for _ in range(8):
         await H.evaluate("if(__t.P.alive&&__t.P2.alive){__t.P.ncol=0;__t.P2.ncol=0;__t.P2.x=__t.P.x+5;__t.P2.y=__t.P.y}");await H.wait_for_timeout(200)
