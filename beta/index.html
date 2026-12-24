@@ -946,7 +946,7 @@ body.lefty .pad{flex-direction:row-reverse}
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
-  <div class="verRow"><small id="verTxt">Version Dec 23 build 20</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
+  <div class="verRow"><small id="verTxt">Version Dec 24 build 1</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
@@ -1268,7 +1268,8 @@ const sfxBuf={};
 async function sfxLoad(id){if(sfxBuf[id]||!SFX_CLIPS[id])return sfxBuf[id];try{sfxBuf[id]=await decode(b64buf(SFX_CLIPS[id]))}catch(e){}return sfxBuf[id]}
 async function playSfx(id,vm=1){if(!sound||!SFX_CLIPS[id])return;const a=A();if(!a)return;const buf=sfxBuf[id]||await sfxLoad(id);if(!buf)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=.85*vm;const lp=SFX_LP[id];if(lp){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;f.Q.value=.5;s.connect(f).connect(g)}else s.connect(g);g.connect(master);s.start()}
 const SFX_LP={ching:3800};
-const shotStyle=b=>b.missile?null:b.owner===P?(bulSel!=='std'?BULLETS.find(x=>x.id===bulSel):null):(b.owner&&b.owner.isP&&NET.pk&&NET.pk.bu&&NET.pk.bu!=='std'?BULLETS.find(x=>x.id===NET.pk.bu)||null:null);
+const ABRAMS_BUL=()=>BULLETS.find(x=>x.id==='apexmsl')||null;
+const shotStyle=b=>b.missile?null:b.owner&&b.owner.gtk&&(JET||JETG)?ABRAMS_BUL():b.owner===P?(bulSel!=='std'?BULLETS.find(x=>x.id===bulSel):null):(b.owner&&b.owner.isP&&NET.pk&&NET.pk.bu&&NET.pk.bu!=='std'?BULLETS.find(x=>x.id===NET.pk.bu)||null:null);
 const hasBow=k=>k.id==='tankie'||k.id==='custom';
 // A twinkling four-point sparkle for the metal skins.
 function sparkle(c,x,y,s,ph,col){const T=performance.now()/1000,k=.25+.75*Math.pow(Math.max(0,Math.sin(T*2.4+ph)),2),r=s*k;if(r<.2)return;c.save();c.globalAlpha*=.6+.4*k;c.fillStyle=col;c.shadowColor=col;c.shadowBlur=4;c.beginPath();c.moveTo(x,y-r*1.6);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r*1.6);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r*1.6);c.fill();c.restore()}
@@ -1628,7 +1629,7 @@ function simulate(sh,a,bounces){
 function fire(t){
   const a=t.tur,x=t.x+Math.cos(a)*24,y=t.y+Math.sin(a)*24;t.recoil=1;if(t.s.invis)t.reveal=Math.max(t.reveal,.25);
   muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a),o:t.p2?1:0});
-  if(t.p2)NOEMIT++;try{const sd=t===P?sndSel:t.p2&&NET.pk?NET.pk.sd:null;if(t.isP&&sd&&sd!=='std'&&SFX_CLIPS[sd])playSfx(sd,t===P?1:.8);else play(t.isP?'shot':'eshot')}finally{if(t.p2)NOEMIT--}if(t===P)buzz(10);
+  if(t.p2)NOEMIT++;try{const sd=t.gtk&&(JET||JETG)?'apex':t===P?sndSel:t.p2&&NET.pk?NET.pk.sd:null;if(t.isP&&sd&&sd!=='std'&&SFX_CLIPS[sd])playSfx(sd,t===P?1:.8);else play(t.isP?'shot':'eshot')}finally{if(t.p2)NOEMIT--}if(t===P)buzz(10);
   if(solid(x,y)){puff(x,y);play('fizz');return}
   const sp=t.s.bspeed*(t.isP?1:Math.min(1.4,t.mul));
   bullets.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,b:t.s.bounces,owner:t,age:0,fast:t.s.fast,trail:0,split:t.s.split?1:0});
@@ -1743,7 +1744,7 @@ function tutEnd(force){if(!tut)return;if(!force&&TUT[tut.step]&&TUT[tut.step].mu
 function tutEvent(k){if(!tut||phase!=='play')return;if(TUT[tut.step].on!==k)return;tut.step++;play('start');buzz(15);setTimeout(tutShow,250)}
 $('ctSkip').addEventListener('click',()=>{A();tutEnd()});
 $('ctGo').addEventListener('click',()=>{A();tutEnd()});
-function tryFire(quiet,t=P){if(NET.mode==='guest'){if(!quiet){if(P&&P.alive&&!P.jet&&(phase==='play'||phase==='won')&&!netPaused&&(P.cd||0)<=0&&shotsOf(P)<(P.s.shots||5)){P.cd=.16;P.recoil=1;muzzleFx(P.x+Math.cos(P.tur)*24,P.y+Math.sin(P.tur)*24,P.tur);if(sndSel!=='std'&&SFX_CLIPS[sndSel])playSfx(sndSel);else play('shot')}netAct({a:'f',x:aimPt?r1(aimPt.x):null,y:aimPt?r1(aimPt.y):null,ta:P?r2(P.tur):null})}return}
+function tryFire(quiet,t=P){if(NET.mode==='guest'){if(!quiet){if(P&&P.alive&&!P.jet&&(phase==='play'||phase==='won')&&!netPaused&&(P.cd||0)<=0&&shotsOf(P)<(P.s.shots||5)){P.cd=.16;P.recoil=1;muzzleFx(P.x+Math.cos(P.tur)*24,P.y+Math.sin(P.tur)*24,P.tur);{const sd=P.gtk&&JETG?'apex':sndSel;if(sd!=='std'&&SFX_CLIPS[sd])playSfx(sd);else play('shot')}}netAct({a:'f',x:aimPt?r1(aimPt.x):null,y:aimPt?r1(aimPt.y):null,ta:P?r2(P.tur):null})}return}
   if((phase!=='play'&&phase!=='won')||paused||!t||!t.alive)return;const rf=pon('rapid',t);if(shotsOf(t)>=(rf?14:t.s.shots)||t.cd>0){if(!quiet&&t===P)play('empty');return}fire(t);t.cd=rf?.07:.16;if(t===P)tutEvent('fire')}
 function powFx(id,x,y,me){NOEMIT++;
   if(me)buzz(20);{const pk={shield:'shield',smoke:'smoke',radar:'radar',freeze:'freeze',missile:'missile',decoy:'teleport'}[id];if(pk&&!sp(pk,me?.95:.6)){osc(420,1300,.18,'square',.06);osc(840,2200,.22,'sine',.05,.05)}}
@@ -5504,7 +5505,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 
 /* ================= Apex: Hawk helicopter (pick Fighter or Hawk before you take off) ================= */
 let JCRAFT=['jet','heli','tank'].includes(LS.get('apexCraft','jet'))?LS.get('apexCraft','jet'):'jet',JRC=JCRAFT;
-const HELI_SPD=92,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=235,TOW_TURN=2.6,TOW_MAX=4,TOW_RANGE=W,TOW_RLD=1.6,TOW_FUSE=30,TOW_BLAST=56;
+const HELI_SPD=101,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=235,TOW_TURN=2.6,TOW_MAX=4,TOW_RANGE=W,TOW_RLD=1.6,TOW_FUSE=30,TOW_BLAST=56;
 const heliSafe=(x,y)=>x<0||y<0||x>W||y>H; // the dark ring outside the battlefield
 // cartoon top-down utility helicopter (Black Hawk style), nose points +x
 function heliShape(c){c.beginPath();c.moveTo(16,0);c.quadraticCurveTo(15,-6.5,8,-7);c.lineTo(-8,-6.5);c.quadraticCurveTo(-12,-5,-13,-2.2);c.lineTo(-31,-1.6);c.lineTo(-31,1.6);c.lineTo(-13,2.2);c.quadraticCurveTo(-12,5,-8,6.5);c.lineTo(8,7);c.quadraticCurveTo(15,6.5,16,0);c.closePath()}
@@ -5748,7 +5749,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.23.20';
+const BUILD='2026.12.24.1';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
