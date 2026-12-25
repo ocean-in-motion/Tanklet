@@ -1974,9 +1974,16 @@ function draw(){
     const n=enemies().length,bonus=(mission+1)%5===0;
     ctx.fillText(intro?`${n} enemy tank${n===1?'':'s'}`:phase==='won'?(bonus&&lives<LIVES_MAX?'Bonus life! Next mission coming up':bonus?'Lives full! Next mission coming up':'Next mission coming up'):`${Math.max(0,lives-1)} ${lives-1===1?'life':'lives'} left`,W/2,H/2+26);
     if(wst&&typeof drawWinStars==='function')drawWinStars();
-    if(intro){const cnt={};for(const e of enemies())cnt[e.type]=(cnt[e.type]||0)+1;const ks=Object.keys(cnt),gap=96,x0=W/2-(ks.length-1)*gap/2;
-      ctx.font='600 15px Outfit,system-ui,sans-serif';
-      ks.forEach((k,i)=>{const x=x0+i*gap,y=H/2+62;ctx.fillStyle=SPECS[k].color;ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;rr(x-34,y-9,22,18,4);ctx.fill();ctx.stroke();ctx.fillStyle='#eaf6f8';ctx.textAlign='left';ctx.fillText(`${SPECS[k].name} ×${cnt[k]}`,x-6,y+5)});ctx.textAlign='center'}
+    if(intro){const cnt={};for(const e of enemies())cnt[e.type]=(cnt[e.type]||0)+1;const ks=Object.keys(cnt);
+      /* enemy chips: each is measured, laid out left to right with room between, and wrapped onto more rows (smaller text if needed) so names never overlap */
+      let fs=15,rows;const maxW=W-48,SW=22,PAD=6,GAP=20;
+      for(;;){ctx.font='600 '+fs+'px Outfit,system-ui,sans-serif';const it=ks.map(k=>{const t=`${SPECS[k].name} ×${cnt[k]}`;return {k,t,w:SW+PAD+ctx.measureText(t).width}});
+        rows=[[]];let rw=0;for(const x of it){const add=(rows[rows.length-1].length?GAP:0)+x.w;if(rows[rows.length-1].length&&rw+add>maxW){rows.push([x]);rw=x.w}else{rows[rows.length-1].push(x);rw+=add}}
+        if(rows.length<=2||fs<=11)break;fs-=1}
+      const lh=fs+12,y0=H/2+62-(rows.length-1)*lh*.35;
+      rows.forEach((row,ri)=>{const tw=row.reduce((a,x,i)=>a+x.w+(i?GAP:0),0);let x=W/2-tw/2;const y=y0+ri*lh;
+        for(const it of row){ctx.fillStyle=SPECS[it.k].color;ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;rr(x,y-9,SW,18,4);ctx.fill();ctx.stroke();ctx.fillStyle='#eaf6f8';ctx.textAlign='left';ctx.fillText(it.t,x+SW+PAD,y+fs*.34);x+=it.w+GAP}});
+      ctx.textAlign='center'}
   }
 }
 
@@ -5749,7 +5756,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.24.1';
+const BUILD='2026.12.24.2';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
