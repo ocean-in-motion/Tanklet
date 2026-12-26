@@ -2335,7 +2335,14 @@ function acctView(){const u=acct.user;$('acReset').hidden=true;$('acForm').hidde
   $('acP').textContent=u?`${u.email}. Your progress saves to your account automatically, on every phone and browser you sign in on.`:'Sign in so your level, medals, skins and bullets follow you to any phone or browser.';acctBtn()}
 function acMsg(t,cls){const m=$('acMsg');m.textContent=t;m.className='note'+(cls?' '+cls:'')}
 const acErr=e=>{const t=(e&&e.message||'')+'';return /Invalid login/i.test(t)?'That email and password don\'t match. Check them, or tap Create account if you\'re new.':/already registered|already exists/i.test(t)?'That email already has an account. Tap Sign in instead.':/at least 6|password should/i.test(t)?'Passwords need at least 6 characters.':/valid email|invalid email|email address/i.test(t)?'That email doesn\'t look right.':/rate|too many/i.test(t)?'Too many tries. Wait a minute and try again.':/fetch|network|Failed/i.test(t)?'Can\'t reach the save server. Check your connection.':t||'Something went wrong. Try again.'};
-async function acctGo(create){if(acct.busy)return;/* the age check is for making a new account; people signing back in already passed it. Kid mode (set by a parent) still blocks both */if(create&&ageState()===''){openAge('new',()=>acctGo(create));return}if(isKid()){kidUI();return}const email=$('acEmail').value.trim(),pw=$('acPw').value;
+function emailTypo(e){const m=/^([^@\s]+)@([^@\s]+)$/.exec(String(e||'').toLowerCase());if(!m)return null;const d=m[2];
+  const T={'gmail.com':['gamil.com','gmial.com','gmai.com','gmal.com','gmail.co','gmail.cm','gmail.con','gmaill.com','gnail.com','gmsil.com','gmil.com','gamail.com','gmali.com','gmail.om','gmaul.com','gmail.comm','gmailcom','gmail.c'],
+    'yahoo.com':['yaho.com','yahooo.com','yhoo.com','yahoo.co','yahoo.con','yaoo.com','yahho.com'],'hotmail.com':['hotmial.com','hotmal.com','hotmai.com','hotmail.co','hotmail.con','hotmil.com','homail.com'],
+    'outlook.com':['outlok.com','outloo.com','outlook.co','outlook.con','outllok.com'],'icloud.com':['iclod.com','icloud.co','icloud.con','icoud.com','iclould.com','icluod.com'],'aol.com':['aol.co','aol.con','ao.com']};
+  for(const k in T)if(T[k].includes(d))return m[1]+'@'+k;return null}
+async function acctGo(create){if(acct.busy)return;/* the age check is for making a new account; people signing back in already passed it. Kid mode (set by a parent) still blocks both */if(create&&ageState()===''){openAge('new',()=>acctGo(create));return}if(isKid()){kidUI();return}let email=$('acEmail').value.trim(),pw=$('acPw').value;
+  /* catch common email typos (gamil.com, hotmial.com…) before making an account, so welcome and reset emails can arrive */
+  if(create){const fix=emailTypo(email);if(fix){const ok=await confirmBox('Check your email','Did you mean '+fix+'?','Use '+fix.split('@')[1]);if(ok){email=fix;$('acEmail').value=fix}}}
   if(!/^\S+@\S+\.\S+$/.test(email)){acMsg('Enter your email.','bad');return}if(pw.length<6){acMsg('Passwords need at least 6 characters.','bad');return}
   acct.busy=true;acMsg(create?'Creating your account…':'Signing in…');
   try{const sb=await getSB();const r=create?await sb.auth.signUp({email,password:pw}):await sb.auth.signInWithPassword({email,password:pw});if(r.error)throw r.error;
@@ -2346,7 +2353,7 @@ async function acctGo(create){if(acct.busy)return;/* the age check is for making
 async function acctInit(){try{if(!localStorage.getItem('tankie.auth'))return;const sb=await getSB();const {data}=await sb.auth.getSession();if(!data.session)return;acct.user=data.session.user;if(ageState()==='')LS.set('age','ok');acctBtn();await cloudPull()}catch(e){}}
 // Password reset: email a link that brings the player back here to set a new password.
 const RESET_URL=location.origin+location.pathname;
-$('acForgot').addEventListener('click',async()=>{A();const email=$('acEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){acMsg('Type your email above first, then tap Forgot password?','bad');$('acEmail').focus();return}
+$('acForgot').addEventListener('click',async()=>{A();let email=$('acEmail').value.trim();{const fix=emailTypo(email);if(fix&&await confirmBox('Check your email','Did you mean '+fix+'?','Use '+fix.split('@')[1])){email=fix;$('acEmail').value=fix}}if(!/^\S+@\S+\.\S+$/.test(email)){acMsg('Type your email above first, then tap Forgot password?','bad');$('acEmail').focus();return}
   acMsg('Sending a reset link…');try{const sb=await getSB();const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:RESET_URL});if(error)throw error;
     acMsg(`If ${email} has a Tanklet account, a reset link is on its way. Check your inbox (and spam).`,'good')}catch(e){acMsg(/not authorized|authorized/i.test(e.message||'')?"Password reset emails aren't switched on yet. Try again soon.":acErr(e),'bad')}});
 function showResetBox(){hideScr&&hideScr();['ov','setov','skinov','pwlistov'].forEach(id=>$(id).classList.remove('show'));paused=true;$('acForm').hidden=true;$('acSigned').hidden=true;$('acReset').hidden=false;
@@ -5751,7 +5758,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.24.2';
+const BUILD='2026.12.26.1';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
