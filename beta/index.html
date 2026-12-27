@@ -2865,7 +2865,7 @@ async function renderFriends(){const B=$('frBody');B.innerHTML='';const msg=$('f
   const card=document.createElement('div');card.className='frme';card.appendChild(avatar(myIcon,64));
   const info=document.createElement('div');info.innerHTML=`<b class="frname"></b><span class="frcode">Your friend code: <code></code></span><div class="frbtns"><button class="mini" id="frCopy">Copy code</button><button class="mini" id="frEdit">Edit name &amp; icon</button></div>`;
   info.querySelector('.frname').textContent=me.name;info.querySelector('code').textContent=me.friend_code;card.appendChild(info);B.appendChild(card);
-  info.querySelector('#frCopy').addEventListener('click',async()=>{A();const t=`Add me on Tanklet! My friend code is ${me.friend_code}. Play at https://ocean-in-motion.github.io/Tanklet/`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Friend code copied!')}catch(e){toast('Your code: '+me.friend_code)}});
+  info.querySelector('#frCopy').addEventListener('click',async()=>{A();const t=`Add me on Tanklet! My friend code is ${me.friend_code}. Play at https://tanklet.app/`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Friend code copied!')}catch(e){toast('Your code: '+me.friend_code)}});
   info.querySelector('#frEdit').addEventListener('click',()=>{A();ed.hidden=!ed.hidden});
   const ed=document.createElement('div');ed.className='fred';ed.hidden=true;B.appendChild(ed);iconEditor(ed);
   const add=document.createElement('div');add.className='skcode';add.innerHTML='<input id="frIn" placeholder="TNK-4K9P" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="frAdd">Add</button>';B.appendChild(add);
@@ -3039,7 +3039,7 @@ const INV_MAX=2,INV_PER=3;
   getSB().then(sb=>sb.rpc('tk_invite_name',{p_code:m[1].toUpperCase()})).then(r=>{if(r&&r.data)setTimeout(()=>toast(`${r.data} invited you to Tanklet! Make an account and clear your first mission to help them earn T Bucks.`),1800)}).catch(()=>{})}}catch(e){}})();
 async function inviteCheck(){const code=LS.get('invite','');if(!code||LS.get('invite_done','')||!acct.user||best<3)return;
   try{const n=await rpcSB('tk_claim_invite',{p_code:code,p_device:devId()});LS.set('invite_done','1');if(n)toast(`You helped ${n} earn a free loadout! You're now friends.`)}catch(e){}}
-const inviteLink=()=>me?`https://ocean-in-motion.github.io/Tanklet/?invite=${me.friend_code}`:'https://ocean-in-motion.github.io/Tanklet/';
+const inviteLink=()=>me?`https://tanklet.app/?invite=${me.friend_code}`:'https://tanklet.app/';
 async function inviteCard(box){const d=document.createElement('div');d.className='shp feat invc';box.appendChild(d);
   let st={invited:0,claimed:0};try{const r=await rpcSB('tk_invite_status');if(r&&r[0])st=r[0]}catch(e){}
   const done=st.claimed>=INV_MAX,goal=(st.claimed+1)*INV_PER,can=!done&&st.invited>=goal,inRound=Math.max(0,Math.min(INV_PER,st.invited-st.claimed*INV_PER));
@@ -4942,7 +4942,7 @@ async function renderProfMe(){const B=$('acMe');if(!B)return;B.innerHTML='';if(!
   const info=document.createElement('div');info.innerHTML='<b class="frname"></b><span class="frcode">Friend code: <code></code></span><div class="frbtns"><button class="mini" type="button" data-k="copy">Copy code</button><button class="mini" type="button" data-k="edit">Edit name &amp; icon</button></div>';
   info.querySelector('.frname').textContent=me.name;info.querySelector('code').textContent=me.friend_code;card.appendChild(info);B.appendChild(card);
   const ed=document.createElement('div');ed.className='fred';ed.hidden=true;B.appendChild(ed);
-  info.querySelector('[data-k=copy]').addEventListener('click',async()=>{A();const t=`Add me on Tanklet! My friend code is ${me.friend_code}. Play at https://ocean-in-motion.github.io/Tanklet/`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Friend code copied!')}catch(e){toast('Your code: '+me.friend_code)}});
+  info.querySelector('[data-k=copy]').addEventListener('click',async()=>{A();const t=`Add me on Tanklet! My friend code is ${me.friend_code}. Play at https://tanklet.app/`;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Friend code copied!')}catch(e){toast('Your code: '+me.friend_code)}});
   info.querySelector('[data-k=edit]').addEventListener('click',()=>{A();if(!ed.firstChild)iconEditor(ed);ed.hidden=!ed.hidden});profBtn()}
 {const _av=acctView;acctView=function(){_av();const u=acct.user;
   if(!$('acReset').hidden)return;
@@ -5363,7 +5363,7 @@ function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{ma
     <button class="cta" type="button" id="lvFr">Send to a friend</button><button class="cta alt" type="button" id="lvOut">Share outside the game</button><button class="cta alt" type="button" id="lvDone">Done</button></div>`;document.body.appendChild(o);
   const close=()=>{A();o.classList.remove('show')};$('lvX').addEventListener('click',close);$('lvDone').addEventListener('click',close);o.addEventListener('click',e=>{if(e.target===o)close()});
   $('lvFr').addEventListener('click',()=>{A();const c=o._c;if(!c)return;if(!acct.user){o.classList.remove('show');openProfile('home','home','Sign in or create an account first, then you can send your level to friends.');return}shareToFriends(c,'Send my level to…')});
-  $('lvOut').addEventListener('click',async()=>{A();const c=o._c;if(!c)return;const link=typeof inviteLink==='function'?inviteLink():'https://ocean-in-motion.github.io/Tanklet/';
+  $('lvOut').addEventListener('click',async()=>{A();const c=o._c;if(!c)return;const link=typeof inviteLink==='function'?inviteLink():'https://tanklet.app/';
     const t=c.m==='apex'?`I made it to level ${c.L} in Operation Apex on Tanklet! Can you fly further? ${link}`:`I made it to Endless level ${c.L} on Tanklet! Can you beat it? ${link}`;
     try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Copied! Paste it anywhere.')}catch(e){if(e&&e.name==='AbortError')return;toast('Could not open sharing here.')}})})();
 function lvShare(){const n=lvNow();if(!n)return;const c=lvCard(n.m,n.L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=n.m==='apex'?`Apex level ${n.L}`:`Endless level ${n.L}`;
@@ -5763,7 +5763,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.26.1';
+const BUILD='2026.12.27.1';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)

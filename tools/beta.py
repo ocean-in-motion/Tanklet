@@ -1,6 +1,6 @@
 """Build the beta copy of Tanklet from index.html.
 
-The beta lives at ocean-in-motion.github.io/Tanklet/beta/ and is where every change goes first.
+The beta lives at tanklet.app/beta/ and is where every change goes first.
 It loads the same sounds and pictures as the real game, shows a BETA badge, and any links it makes
 (shared maps, password reset) point at the real game.
 Usage: python3 tools/beta.py            (writes beta/index.html and beta/version.json from index.html)
