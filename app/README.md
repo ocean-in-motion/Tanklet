@@ -8,31 +8,18 @@ This folder is the App Store and Google Play version of Tanklet, with the Home S
 
 ## First time on your MacBook
 
-1. Install **Xcode** from the Mac App Store, and **Node.js 24** from nodejs.org.
-2. Open Terminal and run:
-   ```
-   git clone https://github.com/ocean-in-motion/Tanklet.git
-   cd Tanklet/app
-   npm install
-   npx cap sync
-   ```
+1. Install **Xcode** from the Mac App Store.
+2. Get the project onto your Mac with its packages (Claude can do this for you): the Tanklet repo with `npm install` run in `Tanklet/app`.
 
 ## iPhone
 
-1. In Finder, open `Tanklet/app/ios/App/App.xcodeproj` (Xcode opens).
-2. Click **App** in the left list, then the **App** target, then **Signing & Capabilities**:
-   - Team: **OIM COLLECTIVE LLC**. Bundle Identifier: `app.tanklet`.
-   - Click **+ Capability**, add **App Groups**, then click **+** and type `group.app.tanklet`.
-3. Add the widget: **File › New › Target…**, pick **Widget Extension**, click Next.
-   - Product Name: `TankletWidget`. Untick **Include Live Activity**, **Include Control** and **Include Configuration App Intent**. Click Finish, then **Activate** if asked.
-4. In the new **TankletWidget** folder in the left list, select every file Xcode made except `Info.plist` and `Assets.xcassets`, press Delete, and choose **Move to Trash**.
-5. From Finder, drag `Tanklet/app/ios/TankletWidget/TankletWidget.swift` and `PressStart2P-Regular.ttf` into that folder in Xcode. In the box that opens, tick **only TankletWidget** under Targets, then Finish.
-6. Click the **TankletWidget** target:
-   - **General**: set Minimum Deployments to **iOS 17.0**.
-   - **Signing & Capabilities**: Team **OIM COLLECTIVE LLC**, then **+ Capability › App Groups**, tick `group.app.tanklet`.
-   - **Info**: hover any row, click **+**, choose **Fonts provided by application**, open it and set Item 0 to `PressStart2P-Regular.ttf`.
-7. Plug in your iPhone, pick it at the top of Xcode (scheme **App**), and press ▶ Run. The first time, your iPhone may ask you to trust the developer in Settings › General › VPN & Device Management.
-8. Open Tanklet once and play for a moment, then long-press your Home Screen, tap **+** or **Edit**, search **Tanklet**, and add a widget.
+The widget is already set up in the Xcode project: the **TankletWidget** target (iOS 17+), its font, and the App Group `group.app.tanklet` for both the app and the widget. You only pick your team and run.
+
+1. In Finder, open `Tanklet/app/ios/App/App.xcodeproj` (Xcode opens). Wait for "Resolving packages" at the top to finish.
+2. Click **App** at the top of the left list. Under **Targets** click **App**, then **Signing & Capabilities**, and set Team to **OIM COLLECTIVE LLC**.
+3. Under **Targets** click **TankletWidget**, **Signing & Capabilities**, and set Team to **OIM COLLECTIVE LLC** too.
+4. Plug in your iPhone, pick it at the top of Xcode (scheme **App**), and press ▶ Run. The first time, your iPhone may ask you to trust the developer in Settings › General › VPN & Device Management, and to turn on Developer Mode.
+5. Open Tanklet once and play for a moment, then long-press your Home Screen, tap **+** or **Edit**, search **Tanklet**, and add a widget.
 
 If Xcode shows a red error, copy its text and send it to Claude.
 
@@ -45,4 +32,4 @@ If Xcode shows a red error, copy its text and send it to Claude.
 
 ## After changing anything in this folder
 
-Run `npx cap sync` in `Tanklet/app` before building again. Game changes don't need this: they go live at tanklet.app.
+Run `npx cap sync` in `Tanklet/app` before building again (it also points the iPhone project back at its `symlinks` folder, which is fine). Game changes don't need this: they go live at tanklet.app.
