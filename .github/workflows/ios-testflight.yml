@@ -30,7 +30,19 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           mkdir -p ~/private_keys
-          printf '%s\n' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          F=~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          # tidy common paste problems: Windows line ends, smart spaces, missing BEGIN/END lines, one long line
+          python3 - "$F" <<'PY'
+          import os, re, sys
+          k = os.environ.get('ASC_KEY_P8', '')
+          k = k.replace('\r', '').replace('\u00a0', ' ').strip()
+          body = re.sub(r'-----(BEGIN|END)[^-]*-----', '', k)
+          body = re.sub(r'[^A-Za-z0-9+/=]', '', body)
+          print('Key check: BEGIN line', 'BEGIN PRIVATE KEY' in k, '| END line', 'END PRIVATE KEY' in k, '| key characters', len(body))
+          if len(body) < 150: sys.exit('ASC_KEY_P8 looks too short or empty: paste the whole AuthKey .p8 file again')
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], 'w').write('-----BEGIN PRIVATE KEY-----\n' + '\n'.join(lines) + '\n-----END PRIVATE KEY-----\n')
+          PY
       - name: Build and archive
         working-directory: app/ios/App
         env:
