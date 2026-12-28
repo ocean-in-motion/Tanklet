@@ -1,0 +1,31 @@
+name: Android app (test APK)
+# Builds the Tanklet Android app (with its Home Screen widgets) on GitHub's machines.
+# Run it from the Actions tab: "Android app (test APK)" › Run workflow. When it finishes, open the run
+# and download "Tanklet-android" at the bottom. Unzip it on the Android phone and open the .apk to install
+# (the phone asks once to allow installs from that app).
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: android-actions/setup-android@v3
+      - name: Install app packages
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Build the test APK
+        working-directory: app/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tanklet-android
+          path: app/android/app/build/outputs/apk/debug/*.apk
