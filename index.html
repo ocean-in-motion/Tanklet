@@ -5758,7 +5758,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.27.1';
+const BUILD='2026.12.28.1';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -5880,6 +5880,31 @@ const OVFB={jet_missile:v=>{if(!sp('missile',.6*v))play('shot',v)},jet_gun:v=>pl
   heli_rockets:v=>play('shot',.5*v),heli_volcano:v=>play('drop',v),boss_hit:()=>osc(300,120,.18,'square',.07),combo:()=>osc(700,1100,.16,'square',.06)};
 {const _o=ovPlay;ovPlay=function(k,fb,vm=1){let fired=false;NOEMIT++;try{_o(k,fb,vm)}finally{NOEMIT--}try{if(OVFB[k]&&fwdLive())emit({e:'ov',k,v:Math.round(vm*100)/100})}catch(e){}}}
 {const _g=gEvent;gEvent=function(v){if(v&&v.e==='sp'){sp(v.k,v.v);return}if(v&&v.e==='sx'){playSfx(v.k,v.v);return}if(v&&v.e==='ov'){ovPlay(v.k,()=>OVFB[v.k]&&OVFB[v.k](v.v||1),v.v||1);return}return _g(v)}}
+
+/* ---------- Home Screen widget (iPhone and Android app only) ---------- */
+{const WP=()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.TankletWidget}catch(e){return null}};
+  let wLastArt='',wLastJson='';
+  const wAccent=hex=>{try{const n=parseInt(String(hex).replace('#','').slice(0,6),16),r=n>>16,g=n>>8&255,b=n&255,l=(.299*r+.587*g+.114*b)/255;
+    if(!(l>=0))return '#ff2d95';if(l>=.32)return '#'+n.toString(16).padStart(6,'0');const m=c=>Math.round(c+(255-c)*.45);return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return '#ff2d95'}};
+  const wShrink=(src,sx,sy,sw,sh,w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;const c=o.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(src,sx,sy,sw,sh,0,0,w,h);return o.toDataURL('image/png')};
+  const wRoomArt=room=>{const cv=document.createElement('canvas');cv.width=368;cv.height=172;const c=cv.getContext('2d');
+    const keep={T:g2.T,ox:g2.ox,oy:g2.oy},G0={COLS:G2.COLS,ROWS:G2.ROWS,WH:G2.WH},R0={floor:ROOM.floor,wall:ROOM.wall};
+    try{g2.T=29;g2.ox=0;g2.oy=58;G2.COLS=13;G2.ROWS=4;G2.WH=2;ROOM.floor=room.floor;ROOM.wall=room.wall;
+      c.save();c.beginPath();c.rect(0,58,368,114);c.clip();g2DrawFloor(c);c.restore();
+      c.save();c.beginPath();c.rect(0,0,368,58);c.clip();drawWall(c);c.restore()}
+    finally{Object.assign(g2,keep);Object.assign(G2,G0);ROOM.floor=R0.floor;ROOM.wall=R0.wall}
+    return wShrink(cv,0,0,368,172,184,86)};
+  const wTankArt=k=>{const cv=document.createElement('canvas');skinPreview(cv,k);return wShrink(cv,16,4,136,120,32,28)};
+  window.widgetSync=async function(){const W=WP();if(!W)return;
+    try{try{petTick()}catch(e){}
+      const k=(typeof mySkin==='function'?mySkin():null)||SKINS[0],room=LS.json('room',null)||ROOM;
+      const data={tag:String((me&&me.name)||'Tanklet').slice(0,16),accent:wAccent(k.body),gas:+PET.gas||0,rest:+PET.rest||0,cond:+PET.cond||0,sleep:!!PET.sleep,t:+PET.t||Date.now()};
+      const json=JSON.stringify(data),artKey=JSON.stringify([k.id,k.body,k.tur,k.pat,k.tp,room.floor,room.wall]),arg={json};
+      if(artKey!==wLastArt){arg.room=wRoomArt(room);arg.tank=wTankArt(k)}
+      if(json===wLastJson&&!arg.room)return;
+      await W.save(arg);wLastJson=json;if(arg.room)wLastArt=artKey}catch(e){console.warn('widget sync',e)}};
+  if(WP()){setTimeout(()=>window.widgetSync(),3000);setInterval(()=>window.widgetSync(),60000);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)window.widgetSync()})}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

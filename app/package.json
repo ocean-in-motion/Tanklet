@@ -1,0 +1,18 @@
+{
+  "name": "tanklet-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tanklet for iPhone and Android, with Home Screen widgets",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0"
+  }
+}

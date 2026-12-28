@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tanklet</string>
+    <string name="title_activity_main">Tanklet</string>
+    <string name="package_name">app.tanklet</string>
+    <string name="custom_url_scheme">app.tanklet</string>
+    <string name="widget_description">Your tank in its garage, with Gas, Rest and Condition.</string>
+</resources>
