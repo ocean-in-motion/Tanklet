@@ -18,13 +18,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: android-actions/setup-android@v3
       - name: Install app packages
         working-directory: app
         run: npm ci --no-audit --no-fund
       - name: Build the test APK
         working-directory: app/android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: Tanklet-android
