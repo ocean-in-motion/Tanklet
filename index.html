@@ -1164,6 +1164,7 @@ function mixHex(h,k){const n=parseInt(h.slice(1),16);const f=c=>Math.max(0,Math.
 let customHSL={h:28,s:95,l:52};try{const v=JSON.parse(localStorage.getItem('treads.custom')||'null');if(v&&isFinite(v.h))customHSL=v}catch(e){}
 let customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);
 SKINS.splice(1,0,{id:'custom',name:'Color Wheel',free:1,get body(){return customHex},get tur(){return mixHex(customHex,.28)},get bow(){return [mixHex(customHex,-.6),mixHex(customHex,.62),mixHex(customHex,.78),mixHex(customHex,.12)]}});
+SKINS.splice(2,0,{id:'custom2',name:'Color Wheel No Bow',get body(){return customHex},get tur(){return mixHex(customHex,.28)},get bow(){return [mixHex(customHex,-.6),mixHex(customHex,.62),mixHex(customHex,.78),mixHex(customHex,.12)]}});/* same Color Wheel paint, no bow, 45 T Bucks */
 let ownedSkins=['tankie'],skinSel='tankie';
 try{ownedSkins=JSON.parse(localStorage.getItem('treads.skins')||'["tankie"]');if(!ownedSkins.includes('tankie'))ownedSkins.unshift('tankie');skinSel=localStorage.getItem('treads.skin')||'tankie';if(!ownedSkins.includes(skinSel)&&skinSel!=='custom')skinSel='tankie'}catch(e){}
 ownedSkins=ownedSkins.filter(id=>id!=='custom');ownedSkins.splice(1,0,'custom');
@@ -2588,7 +2589,7 @@ function drawWheel(){const cv=$('skWheel'),c=cv.getContext('2d'),W=cv.width,R=W/
   for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-R+.5,dy=y-R+.5,r=Math.hypot(dx,dy);if(r>R)continue;const hx=hslHex((Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(100,r/R*100),L),n=parseInt(hx.slice(1),16),i=(y*W+x)*4;d[i]=n>>16;d[i+1]=n>>8&255;d[i+2]=n&255;d[i+3]=r>R-1.5?Math.round((R-r)/1.5*255):255}
   c.putImageData(img,0,0);const a=customHSL.h*Math.PI/180,rr=customHSL.s/100*R;c.lineWidth=4;c.strokeStyle='#fff';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,11,0,7);c.stroke();c.lineWidth=2;c.strokeStyle='#000';c.beginPath();c.arc(R+Math.cos(a)*rr,R+Math.sin(a)*rr,14,0,7);c.stroke()}
 let wheelRAF=0;function setCustom(){customHex=hslHex(customHSL.h,customHSL.s,customHSL.l);try{localStorage.setItem('treads.custom',JSON.stringify(customHSL))}catch(e){}cloudPush();
-  if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();const b=document.querySelector('.bxt[data-t="k"][data-id="custom"] canvas');if(b)skinPreview(b,SKINS.find(k=>k.id==='custom'))})}
+  if(!wheelRAF)wheelRAF=requestAnimationFrame(()=>{wheelRAF=0;drawWheel();for(const id of ['custom','custom2']){const b=document.querySelector(`.bxt[data-t="k"][data-id="${id}"] canvas`);if(b)skinPreview(b,SKINS.find(k=>k.id===id))}})}
 function wheelPick(e){const cv=$('skWheel'),r=cv.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;customHSL.h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360);customHSL.s=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);setCustom()}
 $('skWheel').addEventListener('pointerdown',e=>{e.preventDefault();$('skWheel').setPointerCapture(e.pointerId);wheelPick(e)});
 $('skWheel').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wheelPick(e)});
@@ -2601,7 +2602,7 @@ function renderSounds(){const g=$('sdgrid');g.innerHTML='';const list=[...SNDS].
       if(owned){sndSel=k.id;try{localStorage.setItem('treads.sfxSel',sndSel)}catch(e){}cloudPush();$('sdgrid').querySelectorAll('.snd').forEach(x=>x.classList.toggle('on',x.dataset.id===sndSel))}
       else lockedTap(k,'s')});g.appendChild(b)})}
 // Customize menu: one box per loadout (tank + bullet + sound). Tap any piece you own to use it.
-const VIBES={tankie:['#ff4fa3','#ffd1e6','#3a0a22'],custom:['linear-gradient(90deg,#ff5f6d,#ffc371,#7ee07e,#4dd2ff,#b38cff)','','#1a1a1a'],
+const VIBES={tankie:['#ff4fa3','#ffd1e6','#3a0a22'],custom:['linear-gradient(90deg,#ff5f6d,#ffc371,#7ee07e,#4dd2ff,#b38cff)','','#1a1a1a'],custom2:['linear-gradient(90deg,#ff5f6d,#ffc371,#7ee07e,#4dd2ff,#b38cff)','','#1a1a1a'],
  duck:['#ffe066','#8fd8ff','#2a2000'],roscoe:['#1c1d21','#e9e6df','#ffffff'],bubble:['#ff9ad5','#8fd8ff','#3a0a2a'],candy:['#ff3b5c','#ffe3e8','#4a0010'],
  gold:['#a8750c','#ffe27a','#2a1d00'],galaxy:['#140a3a','#7b4dff','#ffffff'],robot:['#4b5a66','#22d3ee','#ffffff'],knight:['#59626b','#e2c46a','#ffffff'],
  dragon:['#1f6b35','#ff8a1f','#ffffff'],bush:['#24521a','#9be37a','#ffffff'],bath:['#1f6f9e','#6fbfe6','#ffffff'],apex:['#8a8a8a','#e8352a','#ffffff'],trash:['#2f6f3a','#ffd83a','#ffffff'],more:['#13262e','#24505c','#eaf6f8']};
@@ -2623,6 +2624,7 @@ function bxBox(key,title,tag,tiles){const v=VIBES[key]||VIBES.more,b=document.cr
 function renderSkins(){const L=$('bxlist');const st=L.closest('.card')?.scrollTop||0;L.innerHTML='';const cu=skinSel==='custom';$('skCustom').hidden=!cu;if(cu){$('skBr').value=customHSL.l;drawWheel()}
   L.appendChild(bxBox('tankie','Tanklet','FREE',[['k','tankie'],['b','std'],['s','std']]));
   L.appendChild(bxBox('custom','Color Wheel','FREE',[['k','custom'],['',null],['',null]]));
+  L.appendChild(bxBox('custom2','Color Wheel No Bow',ownedSkins.includes('custom2')?'OWNED':null,[['k','custom2'],['',null],['',null]]));
   for(const bd of LOADOUTS){const all=ownedSkins.includes(bd.skin)&&ownedBul.includes(bd.bullet)&&ownedSnd.includes(bd.sound);L.appendChild(bxBox(bd.id,bd.name,all?'OWNED':(bd.price||LOADOUT_PRICE),[['k',bd.skin],['b',bd.bullet],['s',bd.sound]]))}
   for(const bd of LO_CODE){if(!(ownedSkins.includes(bd.skin)||ownedBul.includes(bd.bullet)||ownedSnd.includes(bd.sound)))continue;L.appendChild(bxBox(bd.id,bd.name,'OWNED',[['k',bd.skin],['b',bd.bullet],['s',bd.sound]]))}
   const c=L.closest('.card');if(c)c.scrollTop=st}
@@ -2888,7 +2890,7 @@ function iconEditor(box){const p=iconParts(myIcon);let sel={...p};
   const prev=()=>{const pv=box.querySelector('#icPrev');pv.innerHTML='';pv.appendChild(avatar(`${sel.k}|${sel.bg}|${sel.em}`,84))};
   const mk=(row,items,key,render)=>{const R=box.querySelector(row);R.innerHTML='';for(const it of items){const b=document.createElement('button');b.className='icb'+(sel[key]===it.id?' on':'')+(it.lock?' locked':'');b.setAttribute('aria-label',it.label);render(b,it);
     b.addEventListener('click',()=>{A();if(it.lock){toast(it.lock);return}sel[key]=it.id;mk(row,items,key,render);prev()});R.appendChild(b)}};
-  mk('#icK',ownedSkins.filter(k=>k!=='custom').map(id=>({id,label:(SKINS.find(s=>s.id===id)||{}).name})),'k',(b,it)=>{const c=document.createElement('canvas');b.appendChild(c);skinPreview(c,SKINS.find(s=>s.id===it.id))});
+  mk('#icK',ownedSkins.filter(k=>k!=='custom'&&k!=='custom2').map(id=>({id,label:(SKINS.find(s=>s.id===id)||{}).name})),'k',(b,it)=>{const c=document.createElement('canvas');b.appendChild(c);skinPreview(c,SKINS.find(s=>s.id===it.id))});
   mk('#icB',Object.keys(ICON_BG).map(id=>({id,label:id})),'bg',(b,it)=>{b.classList.add('sw');b.style.background=ICON_BG[it.id]});
   mk('#icE',Object.keys(EMBLEMS).map(id=>({id,label:id==='none'?'No badge':id,lock:embOk(id)?'':EMB_LOCK[id]})),'em',(b,it)=>{b.innerHTML=it.id==='none'?'<span style="font-size:12px">None</span>':`<svg viewBox="0 0 24 24" width="22" height="22" fill="#eaf6f8">${EMBLEMS[it.id].replace('stroke="#fff"','stroke="#eaf6f8"')}</svg>`});
   prev();
@@ -3437,7 +3439,7 @@ passCard=function(){const d=document.createElement('div');d.className='shp pass'
   const sw=document.createElement('p');sw.className='pswipe';sw.textContent='Swipe to see all '+PASS.tiers.length+' tiers →';tr.after(sw);tr.scrollLeft=0;const edge=()=>{const end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;tr.classList.toggle('end',end);sw.classList.toggle('gone',tr.scrollLeft>20)};tr.addEventListener('scroll',edge,{passive:true});setTimeout(()=>{tr.scrollLeft=0;edge()},30);return d};
 
 /* ================= The shop (T Bucks) ================= */
-const PRICE={bundle:300,allBundles:2400,trail:100,boom:100,decor:75,decorPack:250,pass:400};
+const PRICE={wheel2:45,bundle:300,allBundles:2400,trail:100,boom:100,decor:75,decorPack:250,pass:400};
 const TB_PACKS=[{n:500,p:'$4.99'},{n:1100,p:'$9.99',tag:'+10% bonus'},{n:2800,p:'$24.99',tag:'+12% bonus'},{n:6000,p:'$49.99',tag:'Best value'}];
 let shopTab='featured',tbArm='';
 function tbBuy(it,btn){if(it.give.every(i=>have(i))){toast('You already own that.');return}const bal=tbBal();
@@ -4787,13 +4789,13 @@ $('gascv').addEventListener('pointercancel',()=>$('gascv').dispatchEvent(new Poi
 // ---- Color Wheel lives in its own popup, opened by tapping the Color Wheel tank ----
 (function(){const sc=$('skCustom'),slot=$('cwSlot');if(sc&&slot){slot.appendChild(sc);sc.hidden=false}})();
 const _renderSkinsCW=renderSkins;renderSkins=function(){_renderSkinsCW();$('skCustom').hidden=false};
-let cwRaf=0;function cwLoop(){if(!$('cwov').classList.contains('show')){cwRaf=0;return}try{skinPreview($('cwPrev'),SKINS.find(k=>k.id==='custom'))}catch(e){}cwRaf=requestAnimationFrame(cwLoop)}
+let cwRaf=0;function cwLoop(){if(!$('cwov').classList.contains('show')){cwRaf=0;return}try{skinPreview($('cwPrev'),SKINS.find(k=>k.id===(skinSel==='custom2'?'custom2':'custom')))}catch(e){}cwRaf=requestAnimationFrame(cwLoop)}
 function openCW(){$('skBr').value=customHSL.l;$('cwov').classList.add('show');drawWheel();if(!cwRaf)cwRaf=requestAnimationFrame(cwLoop)}
-$('bxlist').addEventListener('click',e=>{const t=e.target.closest('[data-t="k"][data-id="custom"]');if(!t)return;setTimeout(()=>{if(skinSel==='custom')openCW()},0)});
+$('bxlist').addEventListener('click',e=>{const t=e.target.closest('[data-t="k"][data-id="custom"],[data-t="k"][data-id="custom2"]');if(!t)return;setTimeout(()=>{if(skinSel===t.dataset.id)openCW()},0)});
 $('cwDone').addEventListener('click',()=>{A();sfx.tick();$('cwov').classList.remove('show');renderSkins()});
 
 // ---- Starter Pack owners can switch the Tanklet bow between gold and pink ----
-function bowUI(){const b=$('skBow');b.hidden=!owns('starter');if(b.hidden)return;const gold=LS.get('goldbow','0')!=='0';b.innerHTML=`<i style="background:${gold?'#ffd34d':(skinSel==='custom'?customHex:'#ff8cc4')}"></i>Bow: ${gold?'Gold':'Tank colour'} · tap to switch`}
+function bowUI(){const b=$('skBow');b.hidden=!owns('starter')||skinSel==='custom2';if(b.hidden)return;const gold=LS.get('goldbow','0')!=='0';b.innerHTML=`<i style="background:${gold?'#ffd34d':(skinSel==='custom'?customHex:'#ff8cc4')}"></i>Bow: ${gold?'Gold':'Tank colour'} · tap to switch`}
 $('skBow').addEventListener('click',()=>{A();sfx.tick();LS.set('goldbow',LS.get('goldbow','0')!=='0'?'0':'1');bowUI();renderSkins()});
 const _renderSkinsBow=renderSkins;renderSkins=function(){_renderSkinsBow();bowUI()};
 
@@ -4839,8 +4841,8 @@ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 // ---- Visit a friend's garage: drive your tank around their room (look, don't touch) ----
 var VISIT=null;
 const HOUSE_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M8.5 20v-6h7v6" stroke="#ffd34d"/></svg>';
-function visitSkin(v){let k=SKINS.find(x=>x.id===v.skin&&x.id!=='custom')||null;
-  if(v.skin==='custom'){let h=null;try{h=JSON.parse(v.custom||'null')}catch(e){}const body=h&&h.h!=null?hslHex(h.h,h.s,h.l):'#ff2d95';k={id:'custom',body,tur:mixHex(body,.28),bow:[mixHex(body,-.6),mixHex(body,.62),mixHex(body,.75),mixHex(body,.2)]}}
+function visitSkin(v){let k=SKINS.find(x=>x.id===v.skin&&x.id!=='custom'&&x.id!=='custom2')||null;
+  if(v.skin==='custom'||v.skin==='custom2'){let h=null;try{h=JSON.parse(v.custom||'null')}catch(e){}const body=h&&h.h!=null?hslHex(h.h,h.s,h.l):'#ff2d95';k={id:v.skin,body,tur:mixHex(body,.28),bow:[mixHex(body,-.6),mixHex(body,.62),mixHex(body,.75),mixHex(body,.2)]}}
   return k||SKINS.find(x=>x.id==='tankie')||SKINS[0]}
 function botThink(v){const R=v.bot,sx=Math.floor(R.x),sy=Math.floor(R.y),use=ROOM.items.filter(it=>FUR[it.id]&&FUR[it.id].kind!=='rug');
   if(use.length&&Math.random()<.65){const it=use[Math.random()*use.length|0],f=FUR[it.id],{w,h}=fdim(it);let goal;
@@ -5758,7 +5760,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.28.1';
+const BUILD='2026.12.28.2';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -5905,6 +5907,12 @@ const OVFB={jet_missile:v=>{if(!sp('missile',.6*v))play('shot',v)},jet_gun:v=>pl
       await W.save(arg);wLastJson=json;if(arg.room)wLastArt=artKey}catch(e){console.warn('widget sync',e)}};
   if(WP()){setTimeout(()=>window.widgetSync(),3000);setInterval(()=>window.widgetSync(),60000);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)window.widgetSync()})}}
+
+/* ---- Color Wheel No Bow: buy in place for 45 T Bucks ---- */
+{const _rsW2=renderSkins;renderSkins=function(){_rsW2();try{if(ownedSkins.includes('custom2'))return;const box=document.querySelector('#bxlist .bx[data-box="custom2"]');if(!box)return;const h=box.querySelector('.bxh');if(h.querySelector('.skbuy'))return;
+  const b=document.createElement('button');b.className='skbuy';b.innerHTML=coinSVG(14)+' '+fmtTB(PRICE.wheel2);b.setAttribute('aria-label','Buy the Color Wheel No Bow tank for '+PRICE.wheel2+' T Bucks');
+  b.addEventListener('click',e=>{e.stopPropagation();A();buyTB(PRICE.wheel2,'The Color Wheel No Bow tank',['k:custom2'],renderSkins,rewardPic('k:custom2',96))});h.appendChild(b)}catch(e){}};
+  const _ltW2=lockedTap;lockedTap=function(k,isBul){if(k&&k.id==='custom2'&&!isBul){const m=$('skMsg');m.className='note';m.textContent=`Color Wheel No Bow is the Color Wheel tank without the bow. Tap its price to buy it for ${PRICE.wheel2} T Bucks.`;sfx.tick();return}return _ltW2(k,isBul)}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
