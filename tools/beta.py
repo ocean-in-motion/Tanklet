@@ -5,14 +5,21 @@ It loads the same sounds and pictures as the real game, shows a BETA badge, and 
 (shared maps, password reset) point at the real game.
 Usage: python3 tools/beta.py            (writes beta/index.html and beta/version.json from index.html)
        python3 tools/beta.py SOURCE     (build from another file)
+       python3 tools/beta.py --apex1    (beta with the original Operation Apex)
 """
 import os, re, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'index.html')
+_a = [a for a in sys.argv[1:] if not a.startswith('--')]
+src = _a[0] if _a else os.path.join(root, 'index.html')
 s = open(src, encoding='utf-8').read()
 inject = ('<base href="../">\n<script>window.TANKLET_BETA=1</script>\n'
           '<style>#betaTag{position:fixed;left:8px;bottom:8px;z-index:95;font:800 11px Outfit,system-ui,sans-serif;'
           'letter-spacing:.12em;color:#041417;background:#ffd34d;border-radius:6px;padding:3px 7px;pointer-events:none}</style>\n')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import apex2
+# beta runs the Operation Apex rebuild; the live game keeps the original until it launches
+if '--apex1' not in sys.argv:
+    s = apex2.swap(s)
 assert s.count('<head>') >= 1
 s = s.replace('<head>', '<head>\n' + inject, 1)
 s = s.replace('location.origin+location.pathname', "location.origin+location.pathname.replace(/beta\\/(index\\.html)?$/,'')")

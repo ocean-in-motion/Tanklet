@@ -4982,7 +4982,7 @@ const NAME_CODE=/^NAME-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
   if(!acct.user){m.className='note bad';m.textContent='Sign in first, then use your name code.';return}
   m.textContent='Checking…';try{const n=await rpcSB('tk_claim_name',{p_code:raw});if(me)me.name=n;$('skIn').value='';m.className='note good';m.textContent=`The name ${n} is yours! Your friends will see it.`;try{play('win')}catch(e){}profBtn()}catch(e){m.className='note bad';m.textContent=errText(e)}}}
 
-/* ================= Operation Apex: jet mini game (in honor of Alexander) ================= */
+/*APEX1:BEGIN*//* ================= Operation Apex: jet mini game (in honor of Alexander) ================= */
 var JET=null,JETG=false;const JB=[];
 const JET_PAIR_GAP=.35,JET_PAIR_RL=3.5;var JMR={n:0,until:0,mx:1};
 const JET_SPD=205,JET_TURN=2.5,JET_MIS_CD=1.2,JET_MIS_MAX=3,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9;
@@ -5071,7 +5071,7 @@ function jetEngine(){const a=ac;if(!a||!master)return;const live=jetOn()&&sound&
     const g=a.createGain();g.gain.value=0;g.connect(master);JEN.g=g;
     if(want==='file'){const s=a.createBufferSource();s.buffer=ob;s.loop=true;s.connect(g);s.start();JEN.nodes=[s];JEN.base=.6}
     else{const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;f.connect(g);const o1=a.createOscillator(),o2=a.createOscillator();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=58;o2.frequency.value=61.5;o1.connect(f);o2.connect(f);o1.start();o2.start();JEN.nodes=[o1,o2];JEN.base=.05}}
-  if(JEN.g){JEN.g.gain.setTargetAtTime(want?JEN.base*vol*(P.stealth>0?.35:1):0,a.currentTime,.15)}}
+  if(JEN.g){JEN.g.gain.setTargetAtTime(want?JEN.base*vol*(P.stealth>0?.35:1):0,a.currentTime,.15)}}/*APEX1:END*/
 if(window.__board){const _bp=window.__board.play;window.__board.play=function(k){sound=true;const a=A();a&&a.resume&&a.resume();
   if(k==='jet_missile')return ovPlay(k,()=>{if(!sp('missile',.6))play('shot')});if(k==='jet_gun')return ovPlay(k,()=>play('shot',.45),.8);if(k==='jet_bomb')return ovPlay(k,()=>play('drop'));
   if(k==='jet_stealth')return ovPlay(k,()=>{if(!sp('smoke',.8))osc(900,300,.3,'sine',.05)});if(k==='jet_flares')return ovPlay(k,()=>{if(!sp('missile',.4))osc(1600,500,.25,'sawtooth',.05)});
@@ -5079,7 +5079,7 @@ if(window.__board){const _bp=window.__board.play;window.__board.play=function(k)
   if(k==='jet_engine'){const ob=SND_OVB.jet_engine&&SND_OVB.jet_engine.buf,v=sndOvVol(k);if(!a||v<=0)return;const g=a.createGain();g.connect(master);
     if(ob){const s2=a.createBufferSource();s2.buffer=ob;g.gain.value=.6*v;s2.connect(g);s2.start();s2.stop(a.currentTime+Math.min(2.5,ob.duration))}
     else{const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;f.connect(g);g.gain.value=.05*v;for(const fr of[58,61.5]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start();o.stop(a.currentTime+2.5)}}return}
-  return _bp(k)}}
+  return _bp(k)}}/*APEX1:BEGIN*/
 let jetSmT=0;
 function jetSmoke(){const now=performance.now();if(now-jetSmT<35)return;jetSmT=now;if(phase==='intro')return;
   for(const t of players()){if(!t||!t.alive)continue;const tx=t.x-Math.cos(t.body)*19,ty=t.y-Math.sin(t.body)*19;
@@ -5188,7 +5188,7 @@ function openJet(){hideScr();['mgov'].forEach(id=>$(id).classList.remove('show')
   // Mini Games tile
   const t=document.createElement('button');t.className='hchal hapex';t.id='hApex';
   t.innerHTML='<svg viewBox="-22 -16 44 32" width="26" height="22"><g transform="rotate(-90)"><path d="M15 0L9 -2L5 -3.3L-1 -3.9L-5.4 -11.4L-10.5 -11.7L-12.9 -5.2L-16.5 -8.6L-19 -8.6L-17.6 -3L-18 0L-17.6 3L-19 8.6L-16.5 8.6L-12.9 5.2L-10.5 11.7L-5.4 11.4L-1 3.9L5 3.3L9 2Z" fill="#9aa6ad" stroke="#ffd34d" stroke-width="1.4" stroke-linejoin="round"/></g></svg><span><b>Operation Apex</b><small>In honor of Alexander</small></span>';
-  t.addEventListener('click',()=>{A();openJet()});const L=$('mgList');if(L)L.insertBefore(t,L.firstChild)})();
+  t.addEventListener('click',()=>{A();openJet()});const L=$('mgList');if(L)L.insertBefore(t,L.firstChild)})();/*APEX1:END*/
 
 /* ================= Gift opened popup ================= */
 function giftPop(g){let o=$('giftov');if(!o){o=document.createElement('div');o.className='ov';o.id='giftov';o.setAttribute('role','dialog');
@@ -5236,9 +5236,9 @@ $('nxMap').addEventListener('click',()=>{if(NXR.on){NXR.on=false;clearInterval(N
   $('lostLeave').addEventListener('click',()=>{A();o.classList.remove('show');['nextov','jetov'].forEach(id=>$(id)&&$(id).classList.remove('show'));leaveNet()});
   $('lostWait').addEventListener('click',()=>{A();o.classList.remove('show');NET.lostHold=performance.now()})})();
 setInterval(()=>{const o=$('lostov');if(!o)return;if(NET.mode!=='guest'||!NET.peer){o.classList.remove('show');return}const quiet=performance.now()-(NET.last||0);
-  const ho=NET.ho&&NET.cur&&NET.cur.ho;if((quiet>1500||ho)&&!(NET.lostHold&&performance.now()-NET.lostHold<8000))o.classList.add('show');else if(quiet<600&&!ho)o.classList.remove('show')},250);
+  const ho=NET.ho&&NET.cur&&NET.cur.ho;if((quiet>1500||ho)&&!(NET.lostHold&&performance.now()-NET.lostHold<8000))o.classList.add('show');else if(quiet<600&&!ho)o.classList.remove('show')},250);/*APEX1:BEGIN*/
 // guest on the jet card: leave instead of back-to-mini-games
-$('jtDone').addEventListener('click',e=>{if(NET.mode!=='guest')return;e.stopImmediatePropagation();A();$('jetov').classList.remove('show');leaveNet()},true);
+$('jtDone').addEventListener('click',e=>{if(NET.mode!=='guest')return;e.stopImmediatePropagation();A();$('jetov').classList.remove('show');leaveNet()},true);/*APEX1:END*/
 
 /* ================= Purple stars: Endless 101+ (traded for T Bucks in the Shop) ================= */
 var PSTARS=LS.json('pstars',{}),PSPENT=+(LS.get('pspent','0'))||0;
@@ -5377,10 +5377,10 @@ function lvTry(m){if(m==='apex'){openJet();return}if(best>=100){showMap();try{ma
     try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Copied! Paste it anywhere.')}catch(e){if(e&&e.name==='AbortError')return;toast('Could not open sharing here.')}})})();
 function lvShare(){const n=lvNow();if(!n)return;const c=lvCard(n.m,n.L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=n.m==='apex'?`Apex level ${n.L}`:`Endless level ${n.L}`;
   $('lvS').textContent=n.m==='apex'?'Show your friends how far you flew.':'Show your friends how far you made it.';$('lvFr').textContent=acct.user?'Send to a friend':'Sign in to send to friends';o.classList.add('show')}
-$('nxShare').addEventListener('click',()=>{A();lvShare()});$('jtShare').addEventListener('click',()=>{A();if(!JET&&o_jl)lvShareL('apex',o_jl);else lvShare()});
+$('nxShare').addEventListener('click',()=>{A();lvShare()});/*APEX1:BEGIN*/$('jtShare').addEventListener('click',()=>{A();if(!JET&&o_jl)lvShareL('apex',o_jl);else lvShare()});/*APEX1:END*/
 var o_jl=0;function lvShareL(m,L){const c=lvCard(m,L),o=$('lvshov');o._c=c;$('lvIc').textContent=c.ic;$('lvH').textContent=m==='apex'?`Apex level ${L}`:`Endless level ${L}`;$('lvS').textContent='Show your friends how far you made it.';$('lvFr').textContent=acct.user?'Send to a friend':'Sign in to send to friends';o.classList.add('show')}
 {const _nc=nextChoice;nextChoice=function(){_nc();$('nxShare').hidden=!(NET.mode!=='guest'&&((typeof JET!=='undefined'&&JET)||mission>100))}}
-{const _jc=jetCard;jetCard=function(mode){_jc(mode);const over=mode==='over';o_jl=over?Math.max(1,mission-99):0;$('jtShare').hidden=!over||!!NET.mode}}
+/*APEX1:BEGIN*/{const _jc=jetCard;jetCard=function(mode){_jc(mode);const over=mode==='over';o_jl=over?Math.max(1,mission-99):0;$('jtShare').hidden=!over||!!NET.mode}}/*APEX1:END*/
 // Game over and pause in Endless or Apex: share button too
 (function(){const b=document.createElement('button');b.className='cta alt shbtn';b.id='ovShare';b.type='button';b.hidden=true;b.innerHTML=$('nxShare').innerHTML;b.addEventListener('click',()=>{A();lvShare()});
   const anchor=$('ovMap');anchor.parentNode.insertBefore(b,anchor)})();
@@ -5405,7 +5405,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape'||typingIn(e))return;const t=t
 try{if(!/[?&]play=1/.test(location.search)){history.pushState({tk:1},'');addEventListener('popstate',()=>{if(backStep())history.pushState({tk:1},'')})}}catch(e){}
 // tapping the dark area around a card with a close button closes it
 document.addEventListener('click',e=>{const o=e.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;
-  if(['ov','nextov','linkov','holdov','lostov','ageov','pinov','cfov','rep','lifeov','powov','adov'].includes(o.id))return;const x=o.querySelector('.xbtn');if(x&&x.offsetParent!==null)x.click()});
+  if(['ov','nextov','linkov','holdov','lostov','ageov','pinov','cfov','rep','lifeov','powov','adov'].includes(o.id))return;const x=o.querySelector('.xbtn');if(x&&x.offsetParent!==null)x.click()});/*APEX1:BEGIN*/
 
 /* ---- Apex co-op: mid-air collisions count if the jets touch on either screen ---- */
 const JET_HIT=24;
@@ -5429,7 +5429,7 @@ function jetCrash(){for(const j of[P,P2]){j.inv=0;if(j.pw){j.pw.armor=false;j.pw
 {const _tw=toWorld;toWorld=function(e){const p=_tw(e);if(!((typeof JET!=='undefined'&&JET)||JETG))return p;const {s,ox,oy}=jetView();return {x:(p.x-ox)/s,y:(p.y-oy)/s}}}
 {const _cw=clampW;clampW=function(p){if(!((typeof JET!=='undefined'&&JET)||JETG))return _cw(p);const B=jetBounds();return {x:Math.max(B.x0,Math.min(B.x1,p.x)),y:Math.max(B.y0,Math.min(B.y1,p.y))}}}
 // leaving the shot-down card stops the game-over tune
-['jtGo','jtDone','jtX','jtNew'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{try{dirgeStop(.4)}catch(e){}})});
+['jtGo','jtDone','jtX','jtNew'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{try{dirgeStop(.4)}catch(e){}})});/*APEX1:END*/
 
 /* ================= Garage on a computer: keyboard driving, E to use, hand cursor, clearer hint ================= */
 function g2Hover(e,p){const cv=$('g2cv');if(!cv||e.pointerType!=='mouse')return;let hit=false;
@@ -5472,7 +5472,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)
 {const _st2=startNet;startNet=async function(m,c){if(!NET.solo){const J=(typeof JET!=='undefined'&&JET)?JET.saved:null;NET.solo=J?{mission:J.mission,lives:J.lives,kills:{...(J.kills||{})},runOk,best:J.best!=null?J.best:best,endBest:J.endBest}:{mission,lives,kills:{...kills},runOk,best,endBest}}return _st2(m,c)}}
 {const _sv2=save;save=function(){if(coop||NET.mode)return;return _sv2()}}
 // "Keep playing solo" on the host's hold screen now just leaves co-op cleanly
-(function(){const b=$('hoSolo');if(b){const nb=b.cloneNode(true);nb.textContent='Leave co-op';b.replaceWith(nb);nb.addEventListener('click',()=>{A();leaveNet(true,'You left co-op. Your own progress is right where you left it.')})}})();
+(function(){const b=$('hoSolo');if(b){const nb=b.cloneNode(true);nb.textContent='Leave co-op';b.replaceWith(nb);nb.addEventListener('click',()=>{A();leaveNet(true,'You left co-op. Your own progress is right where you left it.')})}})();/*APEX1:BEGIN*/
 /* ---- Apex co-op: the partner's shots leave from where their jet really is, pointed where it really points ---- */
 function p2Now(fn){return function(t,...a){const i=NET.inp;if(NET.mode==='host'&&t&&t===P2&&i&&i.x!=null&&i.wc===NET.wc){const sv={x:t.x,y:t.y,body:t.body,tur:t.tur,aimA:t.aimA};
     const age=Math.min(.3,Math.max(0,(performance.now()-(NET.inpT||0))/1000+(NET.rtt||120)/2000));t.x=i.x+(i.vx||0)*age;t.y=i.y+(i.vy||0)*age;if(i.b!=null){t.body=i.b;t.tur=t.aimA=t.jet?i.b:(i.tu!=null?i.tu:t.tur)}
@@ -5493,7 +5493,7 @@ const JLG=[];
   for(let k=JLG.length-1;k>=0;k--){const b=JLG[k];b.age+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let hit=b.age>.6;
     if(!hit)for(const t of tanks)if(t.alive&&!t.isP&&Math.hypot(t.x-b.x,t.y-b.y)<(t.s&&t.s.boss?23:17)){hit=true;for(let q=0;q<4;q++)parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.25,max:.25,r:1.8,c:'#ffd36e',g:0});break}
     if(hit)JLG.splice(k,1)}
-  for(const b of JLG)bullets.push(b)}}
+  for(const b of JLG)bullets.push(b)}}/*APEX1:END*/
 
 
 /* ---- PC: click and drag any sideways row (garage items, tabs) to scroll it ---- */
@@ -5524,7 +5524,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
   let best=null;for(let y=0;y<G2.ROWS;y++)for(let x=0;x<G2.COLS;x++){if(B[y][x])continue;const n=g2Reach(B,x,y),d=Math.abs(x-q.gx)+Math.abs(y-q.gy);if(!best||n>best.n||(n===best.n&&d<best.d))best={x,y,n,d}}
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 {const _se=setEdit;setEdit=function(on){const r=_se(on);if(!on&&g2Rescue())toast('Your tank was boxed in, so it scooted out.');return r}}
-{const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
+{const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}/*APEX1:BEGIN*/
 
 /* ================= Apex: Hawk helicopter (pick Fighter or Hawk before you take off) ================= */
 let JCRAFT=['jet','heli','tank'].includes(LS.get('apexCraft','jet'))?LS.get('apexCraft','jet'):'jet',JRC=JCRAFT;
@@ -5769,7 +5769,7 @@ const HB_ICONS={};
       bo.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="7" cy="15" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="16" cy="11" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="14" cy="19" r="2.4" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><path d="M12 3v4M9 5l3-2 3 2" stroke="#3a2203" stroke-width="1.8" stroke-linecap="round"/></svg><small>Volcano</small><i></i>'}
     else{st.innerHTML=HB_ICONS.st;bo.innerHTML=HB_ICONS.bo}}
   if(on&&NET.mode==='guest'){const now=performance.now(),dt=Math.min(.1,(now-(HB_ICONS.t||now))/1000);HB_ICONS.t=now;P.rkCd=Math.max(0,(P.rkCd||0)-dt);P.vmCd=Math.max(0,(P.vmCd||0)-dt)}
-  if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
+  if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}/*APEX1:END*/
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
 const BUILD='2026.12.28.6';
@@ -5821,7 +5821,7 @@ $('bgGo').addEventListener('click',async()=>{A();const t=$('bgIn').value.trim();
 $('bugBtn').addEventListener('click',()=>{A();if(!acct.user||chatOff()){bugForm();return}
   BUGWHERE=placeNow();$('setov').classList.remove('show');BUGREP=1;openOcean();setTimeout(()=>{const n=$('bugNote');if(n)n.hidden=false;const i=$('chIn');if(i){i.placeholder='What went wrong?';i.focus()}},400)});
 {const _sc3=sendChat;sendChat=async function(kind,body,card,to){const f=to||CH.f;if(BUGREP&&f&&f.ocean&&kind==='text'&&body&&body.trim()){const ok=await _sc3(kind,('🐞 BUG: '+body.trim()).slice(0,200),card,to);if(ok){await _sc3(kind,bugDiag().slice(0,200),card,to);BUGREP=0;const n=$('bugNote');if(n)n.hidden=true;$('chIn').placeholder='Message';toast('Thanks! Ocean got your bug report.')}return ok}return _sc3(kind,body,card,to)}}
-$('chBack').addEventListener('click',()=>{BUGREP=0;const n=$('bugNote');if(n)n.hidden=true;$('chIn').placeholder='Message'},true);
+$('chBack').addEventListener('click',()=>{BUGREP=0;const n=$('bugNote');if(n)n.hidden=true;$('chIn').placeholder='Message'},true);/*APEX1:BEGIN*/
 /* ---- Operation Apex: PC keys 1-4, per-vehicle tips, pause wording ---- */
 const APEXKEYS={jet:[['jmi','Missile',()=>usePower(P,'jmis')],['jst','Stealth',()=>usePower(P,'stealth')],['jfl','Flares',()=>usePower(P,'flares')],['jbo','Bomb',()=>tryBomb()]],
   heli:[['jmi','Hellfire',()=>usePower(P,'jmis')],['jst','Rockets',()=>usePower(P,'hrk')],['jfl','Flares',()=>usePower(P,'flares')],['jbo','Volcano',()=>usePower(P,'hvm')]],
@@ -5835,9 +5835,9 @@ const KB_FINE=matchMedia('(hover:hover) and (pointer:fine)');
   const tp=$('tipT');if(tp){const pc=KB_FINE.matches;tp.textContent=kind==='tank'?(pc?'Click to fire · WASD to drive · 1–4 for Darts, Stealth, Infrared, Bomb':'Tap to fire · drive with the stick'):kind==='heli'?(pc?'Click or hold to fire · WASD to fly · let go over the dark airspace to hover · 1–4 for weapons':'Tap or hold to fire · let go of the stick over the dark airspace to hover'):(pc?'Click or hold to fire · WASD to fly · 1–4 for Missile, Stealth, Flares, Bomb':'Tap or hold to fire the gun · steer with the stick')}}}
 {const _jcu=jetUI;jetUI=function(){const was=jetOn();_jcu();if(!was)jetUI._k=null}}
 {const _so2=showOv;showOv=function(mode){_so2(mode);if(JET&&mode==='pause'){$('ovRetry').textContent='Retry level';$('ovMap').textContent='Back to Mini Games'}}}
-$('ovMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagation();A();ovOverFix&&ovOverFix();$('ov').classList.remove('show');jetEnd();openMini()},true);
+$('ovMap').addEventListener('click',e=>{if(!JET)return;e.stopImmediatePropagation();A();ovOverFix&&ovOverFix();$('ov').classList.remove('show');jetEnd();openMini()},true);/*APEX1:END*/
 /* ---- garage item menu: fade the right edge while there's more to scroll ---- */
-(function(){const t=$('g2tray');if(!t)return;const upd=()=>t.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>8);t.addEventListener('scroll',upd,{passive:true});new MutationObserver(()=>requestAnimationFrame(upd)).observe(t,{childList:true});addEventListener('resize',upd);setInterval(()=>{if(t.offsetParent)upd()},1500)})();
+(function(){const t=$('g2tray');if(!t)return;const upd=()=>t.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>8);t.addEventListener('scroll',upd,{passive:true});new MutationObserver(()=>requestAnimationFrame(upd)).observe(t,{childList:true});addEventListener('resize',upd);setInterval(()=>{if(t.offsetParent)upd()},1500)})();/*APEX1:BEGIN*/
 /* ---- co-op: partner's own rockets and darts show instantly on their screen ---- */
 const JLR=[];
 function lrPush(o){o.lg=1;o.lr=1;JLR.push(o)}
@@ -5871,18 +5871,18 @@ function apexPic(){const c=$('jtJet');if(!c)return;const x=c.getContext('2d');x.
 function heliSpawn(p){const B=jetBounds();p.x=B.x0+24;p.y=Math.max(B.y0+30,Math.min(B.y1-30,p.y));p.body=0;p.tur=p.aimA=0;p.spd=0;p._hpx=null;p._hsp=1;/* tell the partner's phone this was a jump, so it places the Hawk there at once instead of snapping later */if(NET.mode==='host'&&p===P2){NET.wc=(NET.wc||0)+1;NET.ibuf=[];p._sx=p.x;p._sy=p.y;p._al=1}
   const o=p===P?P2:P;if(o&&o.heli!==false&&apexCraft(o)==='heli'&&Math.abs(o.x-p.x)<40&&Math.abs(o.y-p.y)<50)p.y=Math.max(B.y0+30,Math.min(B.y1-30,o.y+(o.y<H/2?60:-60)))}
 // the partner's choice arrives a moment after the level loads: place their Hawk as soon as we know
-{const _st7=step;step=function(dt){if(JET&&NET.mode==='host'&&P2&&P2.alive&&!P2._hsp&&apexCraft(P2)==='heli')heliSpawn(P2);return _st7(dt)}}
+{const _st7=step;step=function(dt){if(JET&&NET.mode==='host'&&P2&&P2.alive&&!P2._hsp&&apexCraft(P2)==='heli')heliSpawn(P2);return _st7(dt)}}/*APEX1:END*/
 
 /* screen readers and the Tab key only see the screen on top: the game behind a menu is made inert */
 (function(){let q=0;const sync=()=>{q=0;const open=!!document.querySelector('.ov.show,.scr.show');const hd=$('pause')&&$('pause').parentElement;
   for(const el of [$('wrap'),hd!==document.body?hd:null,$('pause'),$('snd')])if(el){if(open){el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}else{el.removeAttribute('inert');el.removeAttribute('aria-hidden')}}};
-  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(sync)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
+  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(sync)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();/*APEX1:BEGIN*/
 
 /* co-op partner: pick a vehicle when the host starts Operation Apex (not before a normal match) */
 (function(){const o=document.createElement('div');o.className='ov';o.id='crov';o.innerHTML='<div class="card"><h2>Operation Apex</h2><p>Your partner started Operation Apex. Pick your vehicle.</p>'+craftPickHTML()+'<button class="cta" id="crGo" type="button">Ready</button></div>';document.body.appendChild(o);
   o.querySelectorAll('.crb').forEach(b=>b.addEventListener('click',()=>{A();craftSet(b.dataset.c);craftPaint()}));
   $('crGo').addEventListener('click',()=>{A();NET.crk=NET.crSeen||0;o.classList.remove('show')})})();
-{const _as=applySnap;applySnap=function(s){const r=_as(s);try{if(NET.mode==='guest'&&s&&s.jt&&s.jr&&s.jr!==NET.crSeen){NET.crSeen=s.jr;NET.crk=0;craftPaint();$('crov').classList.add('show')}if(NET.mode==='guest'&&s&&!s.jt&&$('crov').classList.contains('show'))$('crov').classList.remove('show')}catch(e){}return r}}
+{const _as=applySnap;applySnap=function(s){const r=_as(s);try{if(NET.mode==='guest'&&s&&s.jt&&s.jr&&s.jr!==NET.crSeen){NET.crSeen=s.jr;NET.crk=0;craftPaint();$('crov').classList.add('show')}if(NET.mode==='guest'&&s&&!s.jt&&$('crov').classList.contains('show'))$('crov').classList.remove('show')}catch(e){}return r}}/*APEX1:END*/
 
 /* co-op sound: the host forwards battle sounds (shots, bounces, bombs, power-ups) so the partner hears everything too */
 const FWD_S=new Set(['shot','eshot','bounce','wallhit','drop','fizz','thud','pickup','beep','win','start','life']);
