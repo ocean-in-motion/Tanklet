@@ -67,6 +67,7 @@ const AXI={ // button icons (same pictures as before)
   volcano:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="7" cy="15" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="16" cy="11" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="14" cy="19" r="2.4" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><path d="M12 3v4M9 5l3-2 3 2" stroke="#3a2203" stroke-width="1.8" stroke-linecap="round"/></svg>',
   ir:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ff8a7a" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#ff5a4a" stroke="none"/></svg>',
   dart:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-linecap="round"><path d="M4 20L17 7" stroke="#e9eef0" stroke-width="2.2"/><path d="M17 7l3-3M15 5l4 0M19 9l0-4" stroke="#ff9f43" stroke-width="2"/><path d="M4 20l2.5-1M4 20l1-2.5" stroke="#ff9f43" stroke-width="2"/></svg>'};
+AXI.hellfire=AXI.missile; // the Hawk's Hellfire uses the same missile picture as before
 const VEH={
   jet:{name:'Lightning II',sub:'Fast · missiles · bomb · stealth',air:true,
     slots:[{el:'jmi',act:'missile',label:'AGM-65D'},{el:'jst',act:'stealth',label:'Stealth'},{el:'jfl',act:'flares',label:'Flares'},{el:'jbo',act:'bomb',label:'Bomb'}],
