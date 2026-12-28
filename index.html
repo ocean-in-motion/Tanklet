@@ -1025,6 +1025,17 @@ body.lefty .pad{flex-direction:row-reverse}
 
 
 <style id="fix23">
+/* home: Garage, Mini Games and a locked Coming soon, three across */
+#home .hrow{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(100%,420px)!important;gap:8px!important}
+#home .hrow .hchal{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px!important;padding:10px 6px!important;min-height:76px}
+#home .hrow .hchal span{flex:none;align-items:center;min-width:0;max-width:100%}
+#home .hrow .hchal b{font-size:11px!important;white-space:nowrap}
+#home .hrow .hchal small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#home .hrow .hchal svg{width:22px;height:22px;flex:none}
+#home .hrow .hsoon{opacity:.75;filter:grayscale(.6);cursor:default}
+#home .hrow .hsoon b{color:#c9d4d8;white-space:normal!important;line-height:1.5}
+#home .hrow .hsoon:active{transform:none;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+
 @media (orientation:landscape) and (hover:hover) and (pointer:fine) and (min-height:521px){
   /* PC: battlefield in the middle, score top-left, buttons top-right, power-up wheel to the right of the field, sized to the screen */
   .app{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
@@ -3316,8 +3327,9 @@ const _renderShop=renderShop;renderShop=function(){_renderShop();const L=$('shop
 /* ================= Home: Garage + Mini Games ================= */
 (function(){const row=document.querySelector('#home .hrow'),list=$('mgList');if(!row||!row.children||!row.children.length||!list||!list.insertBefore)return;[...row.children].forEach(ch=>list.insertBefore(ch,$('mgSoon')));
   row.innerHTML=`<button class="hchal hgar" id="hGar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3DBCCA" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-7h10v7M7 16h10" stroke="#ffd34d"/></svg><span><b>Garage</b><small id="hGarT"></small></span><i class="dot" id="hGarDot" hidden></i></button>
-  <button class="hchal hmini" id="hMini"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="#ffd34d" stroke="none"/><circle cx="18" cy="13.8" r="1" fill="#3DBCCA" stroke="none"/></svg><span><b>Mini Games</b><small id="hMiniT"></small></span><i class="dot" id="hMiniDot" hidden></i></button>`;
-  $('hGar').addEventListener('click',()=>{A();openGarage()});$('hMini').addEventListener('click',()=>{A();openMini()});
+  <button class="hchal hmini" id="hMini"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="#ffd34d" stroke="none"/><circle cx="18" cy="13.8" r="1" fill="#3DBCCA" stroke="none"/></svg><span><b>Mini Games</b><small id="hMiniT"></small></span><i class="dot" id="hMiniDot" hidden></i></button>
+  <button class="hchal hsoon" id="hSoon" type="button" aria-disabled="true" aria-label="Coming soon, locked"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9fb3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Coming soon</b></span></button>`;
+  $('hGar').addEventListener('click',()=>{A();openGarage()});$('hSoon').addEventListener('click',()=>{A();sfx.tick();toast('Something new is coming soon! 🔒')});$('hMini').addEventListener('click',()=>{A();openMini()});
   for(const id of['hChal','hSpin'])$(id).addEventListener('click',()=>$('mgov').classList.remove('show'),true)})();
 function openMini(){hideScr();subFrom='home';homeExtras();$('mgov').classList.add('show')}
 $('mgDone').addEventListener('click',()=>{A();$('mgov').classList.remove('show');backTo()});
@@ -5596,7 +5608,7 @@ function towBlast(b,already){missileFx(b.x,b.y);missileFx(b.x,b.y);for(let k=0;k
 {const _tb2=tryBomb;tryBomb=function(t=P){if(NET.mode!=='guest'&&t&&t.heli)return;if(NET.mode==='guest'&&JETG&&P&&P.heli)return;return _tb2(t)}}
 {const _u2=usePower;usePower=function(t=P,id){const h=(t&&t.heli)||(NET.mode==='guest'&&JETG&&P&&P.heli);if(h&&id!=='flares'&&id!=='jmis'){if(id==='stealth'&&t===P)play('empty');return}return _u2(t,id)}}
 // who flies what: set once per tank when the run starts (new tanks each level reload to 4 TOWs)
-{const _jr=jetRun;jetRun=function(L){JRC=JCRAFT;const r=_jr(L);if(JET){JET.craft=JCRAFT;JET.craft2=null;JET.run=1+Math.floor(Math.random()*1e6);JET.runAt=performance.now();JET.waitTold=0}return r}}
+{const _jr=jetRun;jetRun=function(L){JRC=JCRAFT;/* a run started right after another one must not load its first level with the old vehicle */if(JET){JET.craft=JCRAFT;JET.craft2=null}const r=_jr(L);if(JET){JET.craft=JCRAFT;JET.craft2=null;JET.run=1+Math.floor(Math.random()*1e6);JET.runAt=performance.now();JET.waitTold=0}return r}}
 {const _st4=step;step=function(dt){if(JET){if(P&&P.heli==null&&P.isP)P.heli=JET.craft==='heli';
     if(P2&&NET.mode==='host'){const i=NET.inp;if(JET.craft2==null&&i&&i.cr!=null&&(i.ck===JET.run||performance.now()-(JET.runAt||0)>25000))JET.craft2=['jet','heli','tank'][i.cr]||'jet';/* hold the countdown until the partner picks a vehicle */if(JET.craft2==null&&phase==='intro'){phaseT=Math.max(phaseT,.6);if(!JET.waitTold){JET.waitTold=1;toast('Waiting for your partner to pick a vehicle…')}}if(JET.craft2!=null&&P2.heli==null)P2.heli=JET.craft2==='heli'}
     if(phase==='play'||phase==='won')for(const t of[P,P2])heliTick(t,dt)}else{if(P&&P.heli)P.heli=null;if(P2&&P2.heli&&!JETG)P2.heli=null}
@@ -5760,7 +5772,7 @@ const HB_ICONS={};
   if(on){st.style.setProperty('--cdk',((P.rkCd||0)/RKT_CD).toFixed(3));bo.style.setProperty('--cdk',((P.vmCd||0)/VM_CD).toFixed(3));st.classList.remove('live');st.classList.toggle('wait',(P.rkCd||0)>0);bo.classList.toggle('wait',(P.vmCd||0)>0)}}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.28.4';
+const BUILD='2026.12.28.6';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
