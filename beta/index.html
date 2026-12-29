@@ -2806,20 +2806,65 @@ let crates=+LS.get('crates','0')||0;
 function addCrate(){crates++;LS.set('crates',String(crates))}
 function useCrate(){if(crates<=0)return false;crates--;LS.set('crates',String(crates));setTimeout(()=>toast('Supply crate opened: armour plating this mission!'),900);return true}
 
-/* ---------- rewarded ads (pretend ad in test mode) ---------- */
+/* ---------- ads ----------
+   Phone app: real AdMob ads. Website: ads only in test mode, as a 5-second pretend ad.
+   Rewarded ads are always the player's choice (extra life, supply drop, test drive, bonus spin), 5 a day.
+   The gas pump plays a full-screen ad while the tank fills. No-ads rewards skips every ad. */
 const AD_CAP=5;
+const ADMOB=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.isPluginAvailable&&C.isPluginAvailable('AdMob')?C.Plugins.AdMob:null}catch(e){return null}})();
+const ADU={android:{rw:'ca-app-pub-2317267419421951/5393084284',gas:'ca-app-pub-2317267419421951/2525103169'},
+  ios:{rw:'ca-app-pub-2317267419421951/4221328210',gas:'ca-app-pub-2317267419421951/8571636767'},
+  /* Google's sample ads: testers never see (or tap) real ads */
+  test:{android:{rw:'ca-app-pub-3940256099942544/5224354917',gas:'ca-app-pub-3940256099942544/1033173712'},
+    ios:{rw:'ca-app-pub-3940256099942544/1712485313',gas:'ca-app-pub-3940256099942544/4411468910'}}};
+const adsOn=()=>TEST||!!ADMOB;
+const adTester=()=>TEST||TPERKS.some(k=>owns('test:'+k));
+function adUnit(k){const p=window.Capacitor.getPlatform()==='ios'?'ios':'android';return (adTester()?ADU.test[p]:ADU[p])[k]}
 function adsLeft(){const a=LS.json('ads',{d:'',n:0});return a.d===today()?Math.max(0,AD_CAP-a.n):AD_CAP}
+function adCount(){const a=LS.json('ads',{d:'',n:0});LS.put('ads',{d:today(),n:(a.d===today()?a.n:0)+1})}
+/* game sound goes quiet while an ad plays */
+function adHush(on){try{if(!ac)return;if(on)ac.suspend();else if(sound)ac.resume()}catch(e){}}
+const ADM={on:{},ready:null};
+if(ADMOB)['onRewardedVideoAdReward','onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow','interstitialAdDismissed','interstitialAdFailedToShow']
+  .forEach(e=>{try{ADMOB.addListener(e,x=>{const f=ADM.on[e];if(f)f(x)})}catch(err){}});
+function admInit(){if(!ADMOB)return Promise.reject(new Error('no ads'));if(ADM.ready)return ADM.ready;
+  let kid=false;try{kid=isKid()}catch(e){}
+  ADM.ready=(async()=>{
+    try{let c=await ADMOB.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')await ADMOB.showConsentForm()}catch(e){}
+    await ADMOB.initialize({tagForChildDirectedTreatment:kid,tagForUnderAgeOfConsent:kid,maxAdContentRating:kid?'General':'ParentalGuidance'})})();
+  ADM.ready.catch(()=>{ADM.ready=null});return ADM.ready}
 function adWatch(label,cb){if(owns('noads')){toast('No-ads rewards: instant prize!');cb();return}
   if(adsLeft()<=0){toast('That is all the ad prizes for today. Come back tomorrow!');return}
-  const o=$('adov');$('adLbl').textContent=label;o.classList.add('show');paused=true;let n=5;const tick=()=>{$('adCount').textContent=n>0?`Your prize in ${n}…`:'Done!';
-    if(n<=0){const a=LS.json('ads',{d:'',n:0});LS.put('ads',{d:today(),n:(a.d===today()?a.n:0)+1});setTimeout(()=>{o.classList.remove('show');cb()},400);return}n--;setTimeout(tick,1000)};tick()}
+  const o=$('adov');$('adLbl').textContent=label;o.classList.add('show');
+  if(!ADMOB){/* test mode on the website: pretend ad */
+    let n=5;const tick=()=>{$('adCount').textContent=n>0?`Your prize in ${n}…`:'Done!';
+      if(n<=0){adCount();setTimeout(()=>{o.classList.remove('show');cb()},400);return}n--;setTimeout(tick,1000)};tick();return}
+  $('adCount').textContent='Loading the ad…';
+  let got=false,done=false;
+  const end=(ok,msg)=>{if(done)return;done=true;['onRewardedVideoAdReward','onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow'].forEach(k=>delete ADM.on[k]);
+    adHush(false);o.classList.remove('show');if(ok){adCount();cb()}else if(msg)toast(msg)};
+  ADM.on.onRewardedVideoAdReward=()=>{got=true};
+  ADM.on.onRewardedVideoAdDismissed=()=>setTimeout(()=>end(got,'Watch the whole ad to get your prize.'),300);
+  ADM.on.onRewardedVideoAdFailedToShow=()=>end(false,'That ad would not play. Try again in a minute.');
+  admInit().then(()=>ADMOB.prepareRewardVideoAd({adId:adUnit('rw')}))
+    .then(()=>{if(done)return;adHush(true);return ADMOB.showRewardVideoAd().catch(()=>{})})
+    .catch(()=>end(false,'No ad is ready right now. Try again in a minute.'))}
+/* gas pump: the tank fills for as long as the ad plays, then tops off */
+function gasAd(){GS2.realAd=0;if(owns('noads')){GS2.dur=2.5;return}if(!ADMOB)return;
+  GS2.realAd=1;GS2.dur=45;let done=false;
+  const end=()=>{if(done)return;done=true;delete ADM.on.interstitialAdDismissed;delete ADM.on.interstitialAdFailedToShow;adHush(false);GS2.realAd=0;
+    if(GS2.step!==3)return;GS2.from=GS2.fill;GS2.t0=performance.now();GS2.dur=Math.max(.8,4*(100-GS2.fill)/100)};
+  ADM.on.interstitialAdDismissed=end;ADM.on.interstitialAdFailedToShow=end;
+  admInit().then(()=>ADMOB.prepareInterstitial({adId:adUnit('gas')}))
+    .then(()=>{if(done||GS2.step!==3)return end();adHush(true);return ADMOB.showInterstitial()})
+    .catch(end)}
 
 /* ---------- shop ---------- */
 const SHOP_ITEMS=()=>{const L=[];const first=+LS.get('first',Date.now()),wk=Date.now()-first<7*864e5;
   if(!owns('starter')&&wk)L.push({id:'starter',big:1,name:'Starter Pack',price:'$1.99',desc:'The Rubber Ducky loadout, the Sparkles trail and a gold Founder bow for your Tanklet and Color Wheel tanks.',
     note:'Only in your first week · ends in '+Math.max(1,Math.ceil((first+7*864e5-Date.now())/864e5))+' days',give:['starter','trail:sparkle',...bundleIds(LOADOUTS.find(b=>b.id==='duck'))]});
   L.push({id:'pass:'+PASS.id,pass:1});
-  if(!owns('noads'))L.push({id:'noads',name:'No-ads rewards',price:'$9.99',desc:'Get every ad prize instantly, without watching anything. Forever.',give:['noads']});
+  if(!owns('noads'))L.push({id:'noads',name:'No-ads rewards',price:'$9.99',desc:'Get every ad prize instantly and skip the gas pump ad. Forever.',give:['noads']});
   const missing=LOADOUTS.filter(bd=>bundleIds(bd).some(i=>!have(i)));if(missing.length>1)L.push({id:'allbundles',name:'Every loadout',price:'$14.99',desc:`All ${LOADOUTS.length} loadouts at once. Saves you $${(LOADOUTS.length*2.99-14.99).toFixed(2)}.`,give:LOADOUTS.flatMap(bundleIds)});
   for(const t of TRAILS)if(!t.free&&!t.pass&&!t.champ&&!t.slot&&!hasTrail(t.id))L.push({id:'trail:'+t.id,small:1,name:t.name+' trail',price:'$0.99',kind:'trail',give:['trail:'+t.id]});
   for(const b of BOOMS)if(!b.free&&!b.pass&&!b.slot&&!hasBoom(b.id))L.push({id:'boom:'+b.id,small:1,name:b.name+' explosion',price:'$0.99',kind:'boom',give:['boom:'+b.id]});
@@ -2849,7 +2894,7 @@ function renderShop()/* the shop sells T Bucks, the Season Pass, coffee and gift
   if(shopTab==='featured'){const st=items.find(i=>i.id==='starter');
     if(st){const d=shpCard('Starter Pack',st.note,'The Rubber Ducky loadout, the Sparkles trail, a gold Founder bow and 300 T Bucks.');d.classList.add('feat');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'$1.99 · test':'$1.99 · app';b.addEventListener('click',()=>{A();realBuy({id:'starter',name:'Starter Pack',give:[...st.give,'tb:300:starter']},b)});d.appendChild(b);L.appendChild(d)}
     if(passOn())L.appendChild(passCard());
-    if(!owns('noads')){const d=shpCard('No-ads rewards','Forever','Get every ad prize instantly, without watching anything.');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'$9.99 · test':'$9.99 · app';b.addEventListener('click',()=>{A();realBuy({id:'noads',name:'No-ads rewards',give:['noads']},b)});d.appendChild(b);L.appendChild(d)}
+    if(!owns('noads')){const d=shpCard('No-ads rewards','Forever','Get every ad prize instantly and skip the gas pump ad.');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'$9.99 · test':'$9.99 · app';b.addEventListener('click',()=>{A();realBuy({id:'noads',name:'No-ads rewards',give:['noads']},b)});d.appendChild(b);L.appendChild(d)}
     const tip=shpCard('Buy the dev a coffee','',owns('tip')?'Thank you so much! Your pixel supporter heart is on the home screen.':'Say thanks with a coffee and get a pixel supporter heart on your home screen.');tip.classList.add('coffee');tip.insertAdjacentHTML('afterbegin','<span class="cfi">'+PX_COFFEE(44)+'</span>');const tb=document.createElement('button');tb.className='spb';tb.textContent=TEST?(owns('tip')?'Another coffee · $0.99':'$0.99 · test'):'$0.99 · app';tb.addEventListener('click',()=>{A();realBuy({id:'tip',name:'Coffee for the dev',give:['tip']},tb)});tip.appendChild(tb);L.appendChild(tip);
     const gf=shpCard('Gift a loadout','Coming with the app','Buy a loadout for a friend and send it to them.');L.appendChild(gf)}
   if(shopTab==='bundles'){const miss=LOADOUTS.filter(bd=>bundleIds(bd).some(i=>!have(i)));
@@ -2891,7 +2936,7 @@ function renderExtras(){const L=$('bxlist');if(!L)return;
 
 /* ---------- home extras ---------- */
 function homeExtras(){
-  const sd=$('hDrop');if(sd){const got=LS.get('drop','')===today();sd.hidden=!TEST||got;}
+  const sd=$('hDrop');if(sd){const got=LS.get('drop','')===today();sd.hidden=!adsOn()||got;}
   const wc=$('hChalT');if(wc)wc.textContent='Ends in '+weekLeft();const gb=$('hGiftDot');if(gb)gb.hidden=!inboxN}
 homeExtras=runsAfter(homeExtras,'homeExtras');
 function weekLeft(){const w=tkWeek(),end=((w+1)*7-3)*864e5,ms=end-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;return d>0?`${d}d ${h}h`:`${h}h ${Math.floor(ms/6e4)%60}m`}
@@ -3019,11 +3064,11 @@ document.querySelectorAll('.chtab').forEach(t=>t.addEventListener('click',()=>{A
 $('hDrop').addEventListener('click',()=>{A();adWatch('Daily supply drop',()=>{LS.set('drop',today());addCrate();play('win');toast('Supply crate ready: armour plating on your next mission!');homeExtras()})});
 $('ovAd').addEventListener('click',()=>{A();adWatch('Extra life',()=>{adLifeM=mission;lives=1;hud(true);$('ov').classList.remove('show');paused=false;loadMission(true);last=performance.now();toast('Extra life! Your medal run is still going.')})});
 let adLifeM=-1;
-// show the extra-life ad button on Game over (test mode only)
-AFTER.showOv.push(function(_r,mode){const b=$('ovAd');if(b)b.hidden=!(TEST&&mode==='over'&&!NET.mode&&adLifeM!==mission&&(owns('noads')||adsLeft()>0))});
+// show the extra-life ad button on Game over (phone app, or test mode)
+AFTER.showOv.push(function(_r,mode){const b=$('ovAd');if(b)b.hidden=!(adsOn()&&mode==='over'&&!NET.mode&&adLifeM!==mission&&(owns('noads')||adsLeft()>0))});
 // test drive buttons on locked loadout items
 const _lockedTap=lockedTap;lockedTap=function(k,isBul){_lockedTap(k,isBul);const type=isBul==='s'?'sound':isBul?'bullet':'skin',bd=bundleOf(type,k.id);const m=$('skMsg');
-  if(!bd||!TEST||trial)return;const b=document.createElement('button');b.className='mini go';b.style.marginTop='8px';b.textContent='▶ Test drive for 3 missions';b.addEventListener('click',()=>{A();adWatch('Test drive: '+bd.name,()=>{trialStart(bd);renderSkins()})});m.appendChild(document.createElement('br'));m.appendChild(b)};
+  if(!bd||!adsOn()||trial)return;const b=document.createElement('button');b.className='mini go';b.style.marginTop='8px';b.textContent='▶ Test drive for 3 missions';b.addEventListener('click',()=>{A();adWatch('Test drive: '+bd.name,()=>{trialStart(bd);renderSkins()})});m.appendChild(document.createElement('br'));m.appendChild(b)};
 AFTER.renderSkins.push(function(_r){renderExtras();const st=$('trialNote');if(st){st.hidden=!trial;if(trial){const bd=LOADOUTS.find(b=>b.id===trial.b);st.textContent=`Test driving ${bd?bd.name:''}: ${trial.left} mission${trial.left===1?'':'s'} left`}}});
 // keep the new things in the cloud save
 SAVE_KEYS.push('owned','trail','boom','icon','crates','pass_'+PASS.id);
@@ -3056,10 +3101,10 @@ const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay()
 let slotBusy=false,slotCredit=0;
 function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft');
   go.disabled=slotBusy||!(free||slotCredit>0);go.textContent=slotBusy?'Spinning…':free?'Free spin':slotCredit>0?'Bonus spin':'No spins left';
-  const canAd=(TEST||owns('noads'))&&!free&&slotCredit<=0&&slotAdsLeft()>0&&!slotBusy;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus spin (${slotAdsLeft()} left today)`:`▶ Watch an ad for another spin (${slotAdsLeft()} left)`;
-  left.textContent=owns('test:spins')?'Tester: unlimited spins are on.':free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(TEST||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
+  const canAd=(adsOn()||owns('noads'))&&!free&&slotCredit<=0&&slotAdsLeft()>0&&!slotBusy;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus spin (${slotAdsLeft()} left today)`:`▶ Watch an ad for another spin (${slotAdsLeft()} left)`;
+  left.textContent=owns('test:spins')?'Tester: unlimited spins are on.':free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(adsOn()||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
   homeSpin()}
-function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free spin':(TEST||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
+function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free spin':(adsOn()||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
 function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_PRIZES){const b=document.createElement('div');b.className='schip'+(have(p.id)?' on':'');
   b.innerHTML=(p.kind==='emb'?`<svg viewBox="0 0 24 24" width="28" height="28" fill="#eaf6f8">${EMBLEMS[p.k]}</svg>`:fxIcon(p.kind,p.k))+'<span></span>';b.querySelector('span').textContent=have(p.id)?'Owned':p.name;b.title=p.name;g.appendChild(b)}}
 function slotFill(strip,final,n){const cells=[];for(let i=0;i<n;i++)cells.push(SYMS[Math.random()*SYMS.length|0]);cells.push(final);strip.innerHTML=cells.map(k=>`<div>${symSVG(k)}</div>`).join('');return cells.length}
@@ -4263,14 +4308,14 @@ function gas2Draw(now){const cv=$('gascv');if(!$('gasov').classList.contains('sh
     const NR=GS2.nz||nozTarget();if((GS2.step===0||GS2.step===4)&&Math.hypot(p.x-NR.x,p.y-NR.y)<u*.95){mode='noz';GS2.gx=p.x-NR.x;GS2.gy=p.y-NR.y;GS2.tap={x:p.x,y:p.y,t:performance.now(),moved:0};GS2.noz={x:NR.x,y:NR.y};GS2.drag=1;GS2.snap=0;GS2.hold=GS2.step;GS2.step=GS2.step===4?6:GS2.step;buzz(8);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
     else if(GS2.step===1&&GS2.coin&&Math.hypot(p.x-GS2.coin.x,p.y-GS2.coin.y)<u*.6){mode='coin';GS2.coin.home=0;GS2.cdx=p.x-GS2.coin.x;GS2.cdy=p.y-GS2.coin.y;sfx.tick&&sfx.tick();cv.setPointerCapture(e.pointerId)}
     else if(GS2.step===1){$('gasMsg').textContent='Grab the T Buck on the screen and pull it down into the coin slot.'}
-    else if(GS2.step===2){const B=L.btn;if(p.x>=B.x&&p.x<=B.x+B.w*.68&&p.y>=B.y&&p.y<=B.y+B.h){GS2.step=3;GS2.t0=performance.now();GS2.from=GS2.fill;GS2.dur=Math.max(4,10*(100-GS2.fill)/100);play('thud',.4);buzz(15);gasMsg2()}
+    else if(GS2.step===2){const B=L.btn;if(p.x>=B.x&&p.x<=B.x+B.w*.68&&p.y>=B.y&&p.y<=B.y+B.h){GS2.step=3;GS2.t0=performance.now();GS2.from=GS2.fill;GS2.dur=Math.max(4,10*(100-GS2.fill)/100);gasAd();play('thud',.4);buzz(15);gasMsg2()}
       else if(p.x>=B.x&&p.x<=B.x+B.w*2.2&&p.y>=B.y&&p.y<=B.y+B.h){$('gasMsg').textContent='Tanks run on regular! Press 87.'}}});
   cv.addEventListener('pointermove',e=>{const p=pos(e),L=GS2.L;if(mode==='noz'){const u=L.u,nx=Math.max(u*.3,Math.min(L.w-u*.3,p.x-(GS2.gx||0))),ny=Math.max(u*.3,Math.min(L.h-u*.3,p.y-(GS2.gy||0)));GS2.noz={x:nx,y:ny};if(GS2.tap&&Math.hypot(p.x-GS2.tap.x,p.y-GS2.tap.y)>u*.3)GS2.tap.moved=1;const tg=GS2.hold===0?nozDock():L.holster,near=Math.hypot(nx-tg.x,ny-tg.y)<u*(GS2.snap?1.35:1.1);if(near&&!GS2.snap){GS2.snap=1;buzz(10);sfx.tick&&sfx.tick()}else if(!near)GS2.snap=0}else if(mode==='coin'){GS2.coin.x=p.x-GS2.cdx;GS2.coin.y=p.y-GS2.cdy;const near=Math.hypot(GS2.coin.x-L.slot.x,GS2.coin.y-L.slot.y)<L.u*.55;if(near&&!GS2.csnap){GS2.csnap=1;buzz(8)}else if(!near)GS2.csnap=0}});
   cv.addEventListener('pointerup',()=>{const L=GS2.L;if(!L){mode=null;return}const u=L.u;
     if(mode==='noz'){const tapped=GS2.tap&&!GS2.tap.moved&&performance.now()-GS2.tap.t<600;GS2.tap=null;const ok=!!GS2.snap||tapped;GS2.snap=0;GS2.drag=0;if(GS2.hold===0){if(ok){GS2.step=1;play('thud',.4);buzz(15)}else{GS2.step=0}}
       else{if(ok){GS2.step=5;play('bounce');buzz(12);$('gasDone').hidden=false}else{GS2.step=4}}GS2.noz={...L.holster};gasMsg2()}
     else if(mode==='coin'){GS2.csnap=0;const C=GS2.coin;if(Math.hypot(C.x-L.slot.x,C.y-L.slot.y)<u*.75){if(!tbSpend(1)){$('gasMsg').textContent='You need 1 T Buck.';gasCoinReset();needTB(1)}
-        else{GS2.drop={x:C.x,y:C.y,t0:performance.now()};GS2.coin=null;coinDropSnd();buzz([10,20,15]);tbUI();GS2.step=3;GS2.paidAt=performance.now();GS2.t0=performance.now()+350;GS2.from=GS2.fill;GS2.dur=8;gasMsg2()}}
+        else{GS2.drop={x:C.x,y:C.y,t0:performance.now()};GS2.coin=null;coinDropSnd();buzz([10,20,15]);tbUI();GS2.step=3;GS2.paidAt=performance.now();GS2.t0=performance.now()+350;GS2.from=GS2.fill;GS2.dur=8;gasAd();gasMsg2()}}
       else{gasCoinReset();$('gasMsg').textContent='Almost! Drop the T Buck right on the coin slot.'}}
     mode=null})})();
 
@@ -5950,7 +5995,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.6';
+const BUILD='2026.12.29.7';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)

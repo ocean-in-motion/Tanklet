@@ -5,4 +5,5 @@
     <string name="package_name">app.tanklet</string>
     <string name="custom_url_scheme">app.tanklet</string>
     <string name="widget_description">Your tank in its garage, with Gas, Rest and Condition.</string>
+    <string name="admob_app_id">ca-app-pub-2317267419421951~6039329420</string>
 </resources>
