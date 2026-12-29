@@ -25,7 +25,7 @@ jobs:
         working-directory: app
         run: |
           npm ci --no-audit --no-fund
-          npx cap copy ios
+          npx cap sync ios
       - name: Write the App Store Connect key
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

@@ -22,7 +22,7 @@ jobs:
         working-directory: app
         run: |
           npm ci --no-audit --no-fund
-          npx cap copy android
+          npx cap sync android
       - name: Build the test APK
         working-directory: app/android
         run: |

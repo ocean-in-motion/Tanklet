@@ -1659,7 +1659,7 @@ function simulate(sh,a,bounces){
 function fire(t){
   const a=t.tur,x=t.x+Math.cos(a)*24,y=t.y+Math.sin(a)*24;t.recoil=1;if(t.s.invis)t.reveal=Math.max(t.reveal,.25);
   muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a),o:t.p2?1:0});
-  if(t.p2)NOEMIT++;try{const sd=t.gtk&&(JET||JETG)?'apex':t===P?sndSel:t.p2&&NET.pk?NET.pk.sd:null;if(t.isP&&sd&&sd!=='std'&&SFX_CLIPS[sd])playSfx(sd,t===P?1:.8);else play(t.isP?'shot':'eshot')}finally{if(t.p2)NOEMIT--}if(t===P)buzz(10);
+  if(t.p2)NOEMIT++;try{const sd=t.gtk&&(JET||JETG)?'apex':t===P?sndSel:t.p2&&NET.pk?NET.pk.sd:null;if(t.isP&&sd&&sd!=='std'&&SFX_CLIPS[sd])playSfx(sd,t===P?1:.8);else play(t.isP?'shot':'eshot')}finally{if(t.p2)NOEMIT--}
   if(solid(x,y)){puff(x,y);play('fizz');return}
   const sp=t.s.bspeed*(t.isP?1:Math.min(1.4,t.mul));
   bullets.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,b:t.s.bounces,owner:t,age:0,fast:t.s.fast,trail:0,split:t.s.split?1:0});
@@ -2454,7 +2454,7 @@ function homeGeo(){const cv=$('homeTank'),r=cv.getBoundingClientRect(),hr=$('hom
 function homeFire(){const g=homeGeo(),a=HB.aim,mx=g.cx+Math.cos(a)*24*g.sc,my=g.cy+HB.y+Math.sin(a)*24*g.sc,sp=Math.max(innerWidth,innerHeight)*1.1;
   HB.shells.push({x:mx,y:my,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a,age:0,gc:GUM[Math.random()*GUM.length|0],tr:[]});
   for(let i=0;i<10;i++){const q=a+(Math.random()-.5)*1.1,v=60+Math.random()*160;HB.parts.push({x:mx,y:my,vx:Math.cos(q)*v,vy:Math.sin(q)*v,life:.35,max:.35,r:3+Math.random()*4,c:i%2?'#ffd38a':'#ffffff'})}
-  HB.rec=1;if(sndSel!=='std'&&SFX_CLIPS[sndSel])playSfx(sndSel);else play('shot');buzz(12)}
+  HB.rec=1;if(sndSel!=='std'&&SFX_CLIPS[sndSel])playSfx(sndSel);else play('shot')}
 function homePoke(){HB.vy-=320;HB.sqv+=9}
 $('home').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;A();const g=homeGeo(),x=e.clientX-$('home').getBoundingClientRect().left,y=e.clientY-$('home').getBoundingClientRect().top;
   const onTank=e.target===$('homeTank')||Math.hypot(x-g.cx,y-(g.cy+HB.y))<g.r.width*.42;HB.idle=0;
@@ -5181,16 +5181,16 @@ function axGun(t,quiet){if(!live(t)||t.gtk||(t.gcd||0)>0)return;if(t.over){if(!q
   if(t.heat>=1){t.heat=1;t.over=1;puff(t.x,t.y,8,'#9aa4aa');if(t===P){play('empty');if(!window.__hotTold){window.__hotTold=1;toast('Gun overheated! Let it cool.')}}}
   const a=t.body+(Math.random()-.5)*.05,x=t.x+Math.cos(t.body)*16,y=t.y+Math.sin(t.body)*16;
   bullets.push({x,y,vx:Math.cos(a)*GUN_SPD,vy:Math.sin(a)*GUN_SPD,b:0,owner:t,age:0,trail:0,air:1,gun:1});
-  parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0});ovPlay('jet_gun',()=>play('shot',t===P?.45:.25),t===P?.8:.5);if(t===P)buzz(4)}
+  parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0});ovPlay('jet_gun',()=>play('shot',t===P?.45:.25),t===P?.8:.5)}
 const AXDO={
   missile(t){if(t.cd>0||bullets.filter(b=>b.owner===t&&b.air&&b.missile).length>=JET_MIS_MAX)return false;
     if((t.cd||0)<-(JET_PAIR_RL-JET_PAIR_GAP))t.msN=0;t.msN=(t.msN||0)+1;if(t.msN>=2){t.msN=0;t.cd=t.cdMx=JET_PAIR_RL}else t.cd=t.cdMx=JET_PAIR_GAP;
     const a=t.body,x=t.x+Math.cos(a)*14,y=t.y+Math.sin(a)*14;bullets.push({x,y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,b:0,owner:t,age:0,trail:0,missile:1,air:1});
-    muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)},
+    muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6)},
   hellfire(t){if(t.tow==null)t.tow=TOW_MAX;if(t.tow<=0||bullets.some(b=>b.tow&&b.owner===t&&b.wired)){if(t===P&&t.tow<=0)toast('Out of Hellfires. Hover in the dark safe airspace to reload.');return false}
     t.tow--;t.tside=-(t.tside||1);const h=t.body,sd=t.tside,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*13,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*13;
     bullets.push({x,y,lx:x,ly:y,vx:Math.cos(h)*TOW_SPD*.6,vy:Math.sin(h)*TOW_SPD*.6,b:0,owner:t,age:0,trail:0,missile:0,air:1,tow:1,wired:1,side:sd});
-    puff(x,y,6,'#cfd6da');emit({e:'f',x:r1(x),y:r1(y),a:r2(h)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6);if(t===P)buzz(10)},
+    puff(x,y,6,'#cfd6da');emit({e:'f',x:r1(x),y:r1(y),a:r2(h)});ovPlay('jet_missile',()=>{if(!sp('missile',t===P?.6:.4))play('shot')},t===P?1:.6)},
   stealth(t){if((t.stCd||0)>0)return false;const tk=!!t.gtk;t.stealth=tk?TK_ST_DUR:JET_ST_DUR;t.stCd=tk?TK_ST_CD:JET_ST_CD;puff(t.x,t.y,tk?12:10,'#8a969c');
     ovPlay('jet_stealth',()=>{if(!sp('smoke',t===P?.8:.5))osc(900,300,.3,'sine',.05)},t===P?1:.6);if(t===P)buzz(20)},
   flares(t){if((t.flCd||0)>0)return false;t.flCd=JET_FL_CD;flareBurst(t.x,t.y,t.body,true);emit({e:'jfl',x:r1(t.x),y:r1(t.y),a:r2(t.body)});
@@ -5200,15 +5200,14 @@ const AXDO={
     ovPlay('jet_bomb',()=>play('drop'),t===P?1:.6);if(t===P)buzz(15);emit({e:'gb',x:r1(b.x),y:r1(b.y),vx:r1(b.vx),vy:r1(b.vy)})},
   rockets(t){if((t.rkCd||0)>0)return false;t.rkCd=RKT_CD;
     for(let i=0;i<4;i++)setTimeout(()=>{if(!t.alive||!jetOn())return;const sd=i%2?1:-1,h=t.body+(Math.random()-.5)*.04,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*7.5,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*7.5;
-      bullets.push({x,y,vx:Math.cos(h)*RKT_SPD,vy:Math.sin(h)*RKT_SPD,b:0,owner:t,age:0,trail:0,air:1,rkt:1});puff(x,y,3,'#cfd6da');ovPlay('heli_rockets',()=>play('shot',t===P?.5:.3),t===P?.9:.5)},i*90);
-    if(t===P)buzz([6,30,6,30,6])},
+      bullets.push({x,y,vx:Math.cos(h)*RKT_SPD,vy:Math.sin(h)*RKT_SPD,b:0,owner:t,age:0,trail:0,air:1,rkt:1});puff(x,y,3,'#cfd6da');ovPlay('heli_rockets',()=>play('shot',t===P?.5:.3),t===P?.9:.5)},i*90);},
   volcano(t){if((t.vmCd||0)>0)return false;t.vmCd=VM_CD;const h=t.body;
     for(let i=0;i<6;i++){const sd=i%2?1:-1,along=(i>>1)-1,a=h+sd*Math.PI/2+(Math.random()-.5)*.5,s=70+Math.random()*60;
       VM.push({x:t.x+Math.cos(h)*along*8,y:t.y+Math.sin(h)*along*8,vx:Math.cos(a)*s+Math.cos(h)*(t.spd||0)*.5,vy:Math.sin(a)*s+Math.sin(h)*(t.spd||0)*.5,t:0,arm:VM_ARM,own:t})}
     while(VM.length>24)VM.shift();puff(t.x,t.y,8,'#9aa4a0');ovPlay('heli_volcano',()=>play('drop'),t===P?1:.6);if(t===P)buzz(14)},
   dart(t){if((t.dcd||0)>0)return false;const a=t.tur||0,x=t.x+Math.cos(a)*20,y=t.y+Math.sin(a)*20;
     bullets.push({x,y,vx:Math.cos(a)*DART_SPD,vy:Math.sin(a)*DART_SPD,b:0,owner:t,age:0,trail:0,dart:1,fast:1});t.recoil=1;t.dcd=DART_CD;
-    muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});play('shot',t===P?.55:.35);if(t===P)buzz(6)}};
+    muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});play('shot',t===P?.55:.35)}};
 // which buttons each vehicle may use (anything else is ignored)
 const AXACTS={jet:['missile','stealth','flares','bomb'],heli:['hellfire','rockets','flares','volcano'],tank:['dart','stealth','ir','bomb']};
 // the host's partner: its shots leave from where its vehicle really is right now
@@ -5879,7 +5878,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.28.9';
+const BUILD='2026.12.28.10';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -5979,6 +5978,10 @@ const OVFB={jet_missile:v=>{if(!sp('missile',.6*v))play('shot',v)},jet_gun:v=>pl
   b.addEventListener('click',e=>{e.stopPropagation();A();buyTB(PRICE.wheel2,'The Color Wheel No Bow tank',['k:custom2'],renderSkins,rewardPic('k:custom2',96))});h.appendChild(b)}catch(e){}};
   const _ltW2=lockedTap;lockedTap=function(k,isBul){if(k&&k.id==='custom2'&&!isBul){const m=$('skMsg');m.className='note';m.textContent=`Color Wheel No Bow is the Color Wheel tank without the bow. Tap its price to buy it for ${PRICE.wheel2} T Bucks.`;sfx.tick();return}return _ltW2(k,isBul)}}
 {const _vt=()=>{try{const m=/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(BUILD);const el=$('verTxt');if(el&&m){const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];el.textContent=`Version ${mo} ${+m[3]} build ${+m[4]}`}}catch(e){}};_vt();setTimeout(_vt,0)}
+/* vibration: explosions, not shooting. A short gap between buzzes so big fights don't turn into one long rumble */
+{const _bz=buzz;let last=0;buzz=function(ms){const now=performance.now();const m=Array.isArray(ms)?Math.max(...ms):ms;if(now-last<(m>=30?60:110))return;last=now;return _bz(ms)}}
+{const _kf=killFx;killFx=function(x,y,col,who){const r=_kf.apply(this,arguments);if(who!==1)buzz(who===2?24:16);return r}}
+{const _mf=missileFx;missileFx=function(x,y){const r=_mf.apply(this,arguments);buzz(20);return r}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
