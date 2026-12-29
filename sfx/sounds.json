@@ -416,6 +416,18 @@
           "kind": "code",
           "name": "Volcano mines",
           "where": "The Hawk scatters its 6 Volcano mines. Uses the bomb drop sound until you upload one"
+        },
+        {
+          "key": "tank_icrm",
+          "kind": "code",
+          "name": "Abrams ICRM jammer",
+          "where": "You tap ICRM and the blue jamming bubble turns on"
+        },
+        {
+          "key": "tank_jam",
+          "kind": "code",
+          "name": "Bullet jammed",
+          "where": "An enemy shot or missile breaks apart on the ICRM bubble (keep it very short)"
         }
       ]
     }
