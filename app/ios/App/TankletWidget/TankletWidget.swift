@@ -1,4 +1,5 @@
 import WidgetKit
+import CoreImage
 import SwiftUI
 
 // Tanklet Home Screen widgets: small, medium and large.
@@ -118,6 +119,21 @@ extension Image {
     }
 }
 
+extension UIImage {
+    /// Tinted Home Screens show dark colors as see-through, so the treads vanished.
+    /// This lifts dark colors toward gray only where the picture is solid (R' = 0.6R + 0.4A), so transparent edges stay transparent.
+    func liftedDarks() -> UIImage {
+        guard let ci = CIImage(image: self), let f = CIFilter(name: "CIColorMatrix") else { return self }
+        f.setValue(ci, forKey: kCIInputImageKey)
+        f.setValue(CIVector(x: 0.6, y: 0, z: 0, w: 0.4), forKey: "inputRVector")
+        f.setValue(CIVector(x: 0, y: 0.6, z: 0, w: 0.4), forKey: "inputGVector")
+        f.setValue(CIVector(x: 0, y: 0, z: 0.6, w: 0.4), forKey: "inputBVector")
+        f.setValue(CIVector(x: 0, y: 0, z: 0, w: 1), forKey: "inputAVector")
+        guard let out = f.outputImage, let cg = CIContext().createCGImage(out, from: ci.extent) else { return self }
+        return UIImage(cgImage: cg, scale: scale, orientation: imageOrientation)
+    }
+}
+
 extension WidgetRenderingMode {
     /// Tinted or clear Home Screen: iOS paints everything in one color, keeping only transparency.
     var isTinted: Bool { self != .fullColor }
@@ -166,11 +182,12 @@ struct RoomView: View {
 }
 
 struct TankSprite: View {
+    @Environment(\.widgetRenderingMode) var mode
     let image: UIImage?
     let accent: Color
     var body: some View {
         if let image {
-            Image(uiImage: image).interpolation(.none).resizable().keepColor()
+            Image(uiImage: mode.isTinted ? image.liftedDarks() : image).interpolation(.none).resizable().keepColor()
         } else {
             ZStack {
                 Rectangle().fill(Color(hex: "#2a2a30"))
