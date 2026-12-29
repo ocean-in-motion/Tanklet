@@ -5391,7 +5391,7 @@ let AXTOP=0;
   const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}}
 {const _uc=useCrate;useCrate=function(){if(JET)return false;return _uc()}}
 {const _lm=loadMission;loadMission=function(keep){_lm(keep);JB.length=0;JF.length=0;VM.length=0;ECHO.length=0;
-  if(!JET)return;TIR.on=0;TIR.cd=0;
+  if(!JET)return;TIR.on=0;TIR.cd=0;JET.curL=Math.max(1,mission-99);
   for(const t of[P,P2]){if(!t)continue;const c=t===P?JET.c1:(JET.c2||'jet'),ox=t.x,oy=t.y;setCraft(t,c);resetGear(t);spawnAt(t,c);
     // the partner's vehicle jumped to its start spot: tell its phone so it doesn't glide there
     if(t===P2&&NET.mode==='host'&&(t.x!==ox||t.y!==oy)){NET.wc=(NET.wc||0)+1;NET.ibuf=[];t._sx=t.x;t._sy=t.y;t._al=1}}}}
@@ -5430,7 +5430,8 @@ let AXTOP=0;
   if(v&&v.e==='jfl'){flareBurst(v.x,v.y,v.a,false);return}
   if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}
   if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}apexCard('over',{lost:v.c||craftOf(P),L:Math.max(1,(v.m||100)-99),guest:true});return}
-  if(v&&v.e==='load'){$('jetov').classList.remove('show');$('crov').classList.remove('show');for(const k in GCD)delete GCD[k];GMS.until=0;GMS.n=0;TIR.on=0;TIR.cd=0}
+  if(v&&v.e==='jw'){$('crov').classList.remove('show');$('jetov').classList.remove('show');return}
+  if(v&&v.e==='load'){$('jetov').classList.remove('show');for(const k in GCD)delete GCD[k];GMS.until=0;GMS.n=0;TIR.on=0;TIR.cd=0}
   const r=_ge(v);if(v&&v.e==='nx'&&JETG){$('nxT').textContent=`Operation Apex · Level ${Math.max(1,v.m-100)} cleared!`;$('nxWait').textContent='Waiting for your partner to pick: next level or Mini Games…'}return r}}
 {const _dw=draw;draw=function(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return _dw();
   if(JET&&JET.wait){ctx.fillStyle='#071820';ctx.fillRect(0,0,W,H);return}
@@ -5479,7 +5480,7 @@ function apexRun(L,livesLeft){if(NET.mode==='guest'){toast('Only the host can st
   JET={saved,seed:1+(Math.random()*1e6|0),run:1+Math.floor(Math.random()*1e6),c1:JCRAFT,c2:null,L:Math.max(1,L|0),lives:livesLeft||3,wait:0};
   if(NET.mode==='host'&&NET.peer){JET.wait=1;JET.askAt=performance.now();apexCard('wait');apexWaitTick();return}
   apexGo()}
-function apexGo(){if(!JET)return;JET.wait=0;mission=99+JET.L;lives=JET.lives;lives2=3;hideScr();['jetov','mgov','ov','nextov','rep','crov'].forEach(id=>$(id)&&$(id).classList.remove('show'));
+function apexGo(){if(!JET)return;const was=JET.wait;JET.wait=0;if(was&&NET.mode==='host'&&NET.peer)netFlush({e:'jw'});mission=99+JET.L;lives=JET.lives;lives2=3;hideScr();['jetov','mgov','ov','nextov','rep','crov'].forEach(id=>$(id)&&$(id).classList.remove('show'));
   paused=false;loadMission();hud(true);last=performance.now()}
 // host: wait for the partner's pick (it rides on the partner's input), up to 25 seconds
 function apexWaitTick(){if(!JET||!JET.wait)return;if(!NET.mode||!NET.peer){apexEnd();return}
@@ -5555,6 +5556,10 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
     if(P2)P2.jet=JETG&&!P2.gtk?1:0;
     if(s.jt&&s.jr&&s.jr!==NET.crSeen){NET.crSeen=s.jr;NET.crk=0;craftPaint();$('jetov').classList.remove('show');$('crov').classList.add('show')}
     if(!s.jt&&$('crov').classList.contains('show'))$('crov').classList.remove('show')}}catch(e){}return r}}
+// a partner joins while the host is already in an Apex run: the partner picks a vehicle, then that level starts again for both
+{const _ls=linkStart;linkStart=function(role){const r=_ls(role);
+  if(role==='host'&&JET&&!JET.wait){const L=JET.curL||1;setTimeout(()=>{if(JET&&!JET.wait&&NET.mode==='host'&&NET.peer){apexRun(L,3);toast('Your partner joined! They are picking a vehicle.')}},0)}
+  return r}}
 
 
 if(window.__board){const _bp=window.__board.play;window.__board.play=function(k){sound=true;const a=A();a&&a.resume&&a.resume();
@@ -5856,7 +5861,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.28.6';
+const BUILD='2026.12.28.7';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)

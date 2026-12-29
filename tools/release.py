@@ -2,7 +2,6 @@
 
 index.html is the live game and the source for everything. Beta is built from it (tools/beta.py),
 so releasing only updates version.json, which makes players get the "A new version of Tanklet is ready" bar.
-(The beta copy differs from the live game while the Operation Apex rebuild is being tested; see tools/apex2.py.)
 Usage: python3 tools/release.py
 """
 import os, re
