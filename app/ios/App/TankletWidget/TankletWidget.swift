@@ -108,10 +108,10 @@ extension Color {
 private let ink = Color(hex: "#081114")
 
 extension Image {
-    /// Pictures stay in full color when the Home Screen is tinted or clear (iOS 18+).
+    /// Pictures take on the Home Screen tint like the app icons do (iOS 18+); full color otherwise.
     @ViewBuilder func keepColor() -> some View {
         if #available(iOS 18.0, *) {
-            self.widgetAccentedRenderingMode(.fullColor)
+            self.widgetAccentedRenderingMode(.accentedDesaturated)
         } else {
             self
         }
@@ -182,7 +182,7 @@ struct NameBadge: View {
     let scale: CGFloat
     var body: some View {
         VStack(spacing: 4 * scale) {
-            Text("TANKLET").font(pixelFont(6 * scale)).foregroundStyle(Color(hex: data.accent))
+            Text("TANKLET").font(pixelFont(6 * scale)).foregroundStyle(Color(hex: data.accent)).widgetAccentable()
             Text(data.tag).font(pixelFont(9 * scale)).foregroundStyle(.white)
                 .lineLimit(1).minimumScaleFactor(0.5)
         }
@@ -203,7 +203,7 @@ struct XPBar: View {
             HStack {
                 Text(label).foregroundStyle(Color(hex: "#c9d4d8"))
                 Spacer()
-                Text("\(Int(value.rounded()))%").foregroundStyle(accent)
+                Text("\(Int(value.rounded()))%").foregroundStyle(accent).widgetAccentable()
             }
             .font(pixelFont(7.5))
             GeometryReader { g in
@@ -212,7 +212,7 @@ struct XPBar: View {
                 if mode.isTinted {
                     ZStack(alignment: .leading) {
                         Rectangle().fill(Color.white.opacity(0.22))
-                        Rectangle().fill(Color.white).frame(width: fill + 2 * u)
+                        Rectangle().fill(Color.white).frame(width: fill + 2 * u).widgetAccentable()
                     }
                 } else {
                 ZStack(alignment: .topLeading) {
