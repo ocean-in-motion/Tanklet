@@ -173,6 +173,8 @@ body.jetmode #jfl{left:calc(50% - var(--jd) - var(--js)/2);border:2px solid #6b4
 .chb{max-width:78%;padding:9px 12px 16px;border-radius:16px;position:relative;font:500 15px/1.35 Outfit,sans-serif;word-wrap:break-word;color:#eaf6f8}.chb time{position:absolute;right:10px;bottom:3px;font-size:10px;opacity:.6}
 .chb.me{align-self:flex-end;background:#1d6f7a;border-bottom-right-radius:5px}.chb.them{align-self:flex-start;background:#18303a;border-bottom-left-radius:5px}.chb.hid{font-style:italic;opacity:.7}
 .chb.card{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:180px;text-align:center;border:2px solid rgba(255,211,77,.45);background:linear-gradient(160deg,#2a2440,#14262d)}.chb.card .chic{font-size:30px}.chb.card small{color:#ffe9a6;font-weight:700}.chb.card .mini{margin-top:6px}
+.chb.rx{margin-bottom:16px}.chrx{position:absolute;bottom:-19px;background:#0b171b;border:2px solid #16303a;border-radius:12px;padding:0 6px;font-size:14px;line-height:20px;white-space:nowrap}.chb.me .chrx{right:8px}.chb.them .chrx{left:8px}
+.chpick{display:flex;gap:2px;padding:4px;border-radius:22px;background:#0b171b;border:2px solid #2a4a55;box-shadow:0 6px 18px rgba(0,0,0,.45);margin:0 0 4px}.chpick.me{align-self:flex-end}.chpick.them{align-self:flex-start}.chpick button{font-size:22px;width:38px;height:38px;border-radius:50%;background:none;border:0;cursor:pointer;transition:transform .12s}.chpick button:active,.chpick button:hover{transform:scale(1.25)}.chpick button.on{background:#1d6f7a}
 .chbar{padding:8px 10px calc(10px + var(--sab));border-top:2px solid #16303a;background:#0b171b}.chquick{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.chquick::-webkit-scrollbar{display:none}
 .chquick button{flex:none;padding:7px 12px;border-radius:999px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:700 13px Outfit,sans-serif;cursor:pointer}
 .chrow2{display:flex;gap:8px;align-items:center}.chrow2 input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:2px solid #2a5260;background:#0f1f26;color:#eaf6f8;font:500 16px Outfit,sans-serif}.chrow2 .cta{width:auto;margin:0;padding:11px 16px}.chrow2 .note{flex:1;margin:0;font-size:13px}
@@ -4393,11 +4395,12 @@ function openChat(f){CH.f=f;$('chatL').classList.remove('show');$('chatS').class
 function chatInputUI(){const off=chatOff();$('chIn').hidden=off;$('chSend').hidden=off;$('chOffNote').hidden=!off}
 function renderQuick(){const Q=$('chQuick');Q.innerHTML='';for(const q of QUICK){const b=document.createElement('button');b.textContent=q;b.addEventListener('click',()=>{A();sendChat('quick',q)});Q.appendChild(b)}}
 async function loadChat(scroll){if(!CH.f)return;let m=[];try{m=await rpcSB('tk_chat_with',{p_code:CH.f.friend_code})||[]}catch(e){if(scroll)$('chMsgs').innerHTML='<p class="spd">Could not load messages.</p>';return}
-  const key=m.map(x=>x.id).join(',');if(!scroll&&key===CH.key)return;CH.key=key;CH.msgs=m;const B=$('chMsgs'),atEnd=B.scrollHeight-B.scrollTop-B.clientHeight<60;B.innerHTML='';
+  const key=m.map(x=>x.id+(x.my_r||'')+(x.their_r||'')).join(',');if(!scroll&&key===CH.key)return;CH.key=key;CH.msgs=m;const B=$('chMsgs'),atEnd=B.scrollHeight-B.scrollTop-B.clientHeight<60;B.innerHTML='';
   if(!m.length)B.innerHTML=`<p class="spd">No messages yet. Send ${CH.f.name} a quick hello or share something!</p>`;
   let lastDay='';for(const x of m){const day=new Date(x.created_at).toDateString();if(day!==lastDay){lastDay=day;const h=document.createElement('p');h.className='chday';h.textContent=chTime(x.created_at).includes(':')?'Today':new Date(x.created_at).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});B.appendChild(h)}
     B.appendChild(bubble(x))}
   if(scroll||atEnd)B.scrollTop=B.scrollHeight;
+  if(scroll&&!CH.f.ocean&&m.some(x=>!x.mine)&&!LS.get('rxTip','')){LS.set('rxTip','1');setTimeout(()=>toast('Tip: tap a message to react with an emoji'),600)}
   if(CH.threads.length){const t=CH.threads.find(t=>t.friend_code===CH.f.friend_code);if(t&&t.unread){CH.unread=Math.max(0,CH.unread-t.unread);t.unread=0;chatBadge()}}}
 function bubble(x){const w=document.createElement('div');w.className='chb '+(x.mine?'me':'them')+(x.kind==='card'?' card':'');
   if(x.kind==='card'&&x.card){const c=x.card;w.innerHTML=`<span class="chic"></span><b></b><small></small>`;w.querySelector('.chic').textContent=c.ic||'✨';w.querySelector('b').textContent=c.t||'';w.querySelector('small').textContent=c.s||'';
@@ -4406,7 +4409,20 @@ function bubble(x){const w=document.createElement('div');w.className='chb '+(x.m
     if(!x.mine&&c.k==='chal'){const b=document.createElement('button');b.className='mini go';b.textContent=c.w===tkWeek()?'Try to beat it':'Open challenge';b.addEventListener('click',()=>{A();$('chatS').classList.remove('show');clearInterval(CH.poll);openChallenge()});w.appendChild(b)}}
   else if(x.body==null){w.classList.add('hid');w.textContent='Message hidden. Free chat is off.'}
   else w.textContent=x.body;
-  const t=document.createElement('time');t.textContent=chTime(x.created_at).includes(':')?chTime(x.created_at):'';w.appendChild(t);return w}
+  const t=document.createElement('time');t.textContent=chTime(x.created_at).includes(':')?chTime(x.created_at):'';w.appendChild(t);
+  if(CH.f&&!CH.f.ocean){chReacts(w,x);w.addEventListener('click',e=>{if(e.target.closest('button'))return;chPick(w,x)})}return w}
+/* emoji reactions on friend messages: tap a message to react, tap your reaction again to take it back */
+const CH_RX=['❤️','😂','🔥','👍','😮','😢'];
+function chReacts(w,x){let r=w.querySelector('.chrx');if(r)r.remove();const L=[x.their_r,x.my_r].filter(Boolean);if(!L.length){w.classList.remove('rx');return}
+  w.classList.add('rx');r=document.createElement('span');r.className='chrx';r.textContent=L[0]===L[1]?L[0]+' 2':L.join('');w.appendChild(r)}
+function chPick(w,x){let p=$('chPick');if(p&&p.dataset.id==String(x.id)){p.remove();return}if(p)p.remove();
+  p=document.createElement('div');p.id='chPick';p.className='chpick '+(x.mine?'me':'them');p.dataset.id=x.id;
+  for(const e of CH_RX){const b=document.createElement('button');b.textContent=e;if(x.my_r===e)b.className='on';b.setAttribute('aria-label','React '+e);
+    b.addEventListener('click',ev=>{ev.stopPropagation();A();p.remove();chReact(w,x,x.my_r===e?null:e)});p.appendChild(b)}
+  w.after(p);if(sfx.tick)sfx.tick()}
+async function chReact(w,x,e){const old=x.my_r;x.my_r=e;chReacts(w,x);CH.key='';if(e)buzz(12);
+  try{await rpcSB('tk_chat_react',{p_id:x.id,p_emoji:e})}catch(err){x.my_r=old;chReacts(w,x);toast('Could not react. Try again.')}}
+document.addEventListener('click',e=>{const p=$('chPick');if(p&&!e.target.closest('#chPick,.chb'))p.remove()});
 async function sendChat(kind,body,card,to){const f=to||CH.f;if(!f)return false;if(kind==='text'){if(chatOff()){toast('Free chat is off in Settings.');return false}body=cleanText(body);if(!body.replace(/\*/g,'').trim())return false}
   try{await rpcSB('tk_chat_send',{p_code:f.friend_code,p_kind:kind,p_body:body||null,p_card:card||null});play('bounce',.3);if(!to||(CH.f&&to.friend_code===CH.f.friend_code&&$('chatS').classList.contains('show')))loadChat(true);return true}
   catch(e){toast(errText(e));return false}}
@@ -5990,7 +6006,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.7';
+const BUILD='2026.12.29.8';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)

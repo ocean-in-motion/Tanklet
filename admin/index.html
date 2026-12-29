@@ -35,6 +35,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 .sk[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 14px rgba(255,45,149,.45)}
 .sk[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-size:13px;display:grid;place-items:center}
 .row{display:flex;gap:10px}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.emo button{font-size:20px;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);cursor:pointer;padding:0 8px}.emo button:last-of-type{font-size:13px;font-weight:700}.emo button.on{border-color:var(--accent);background:rgba(61,188,202,.18)}.emo input{width:74px;height:44px;font-size:18px;text-align:center}.prev{color:var(--muted);font-size:13.5px;margin:6px 0 0}
 .btn{min-height:50px;border-radius:14px;border:none;background:var(--accent);color:#03292e;font:800 17px Outfit,system-ui,sans-serif;cursor:pointer;padding:0 16px;width:100%;margin-top:14px}
 .btn.alt{background:#0b1519;color:var(--ink);border:1px solid var(--line);font-weight:700;margin-top:8px}
 .btn:disabled{opacity:.45}
@@ -212,9 +213,11 @@ h2{font-size:17px;letter-spacing:.01em;margin:0 0 12px}
   <p class="msg" id="bcMsg"></p>
 </section>
 <section data-tab="msgs" hidden>
-  <h2>Announce a Loadout drop</h2>
-  <label for="dropIn">Every player gets this in their 🔔 inbox and as a phone alert (if they have the app and "New loadouts" switched on). A 🎁 is added in front.</label>
+  <h2>Announce to every player</h2>
+  <label for="dropIn">Every player gets this in their 🔔 inbox and as a phone alert (if they have the app and "New loadouts" switched on). Pick the emoji that goes in front.</label>
+  <div class="emo" id="dropEmo"></div>
   <input id="dropIn" maxlength="120" placeholder="The Taco Tank loadout is here! Find it in Loadouts.">
+  <p class="prev" id="dropPrev"></p>
   <button class="btn" id="dropGo" type="button">Announce to everyone</button>
   <p class="msg" id="dropMsg"></p>
 </section>
@@ -562,10 +565,17 @@ async function loadMsgs(){let rows=[];try{rows=await rpc('tk_ocean_admin',{p_sec
   for(const r of outs){const li=document.createElement('li');li.dataset.id=r.id;li.dataset.kind='out';const b=document.createElement('b');b.className='msgbody';b.textContent=r.body;const sm=document.createElement('small');sm.textContent=`To ${r.name==='Everyone'?'everyone':r.name} · ${fmtD(r.created_at)}`;
     const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini';del.textContent='Delete';del.classList.add('del');del.addEventListener('click',()=>adminDelete('out',[r.id]));st.appendChild(del);li.append(b,sm,st);OU.appendChild(li)}}
 $('inRef').addEventListener('click',loadMsgs);
+const DROP_EMO=['🎁','🎉','🆕','🔥','⭐','🏆','🛠️','🎄','❄️','💌','⚔️','📣'];let dropIc='🎁';
+function dropPrev(){const t=$('dropIn').value.trim();$('dropPrev').textContent='Phone alert: Tanklet · '+(dropIc?dropIc+' ':'')+(t||'Your message')}
+(function(){const E=$('dropEmo');for(const e of [...DROP_EMO,'']){const b=document.createElement('button');b.type='button';b.textContent=e||'None';b.className=e===dropIc?'on':'';
+  b.addEventListener('click',()=>{dropIc=e;E.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const c=$('dropCustom');if(c)c.value='';dropPrev()});E.appendChild(b)}
+  const c=document.createElement('input');c.id='dropCustom';c.maxLength=4;c.placeholder='Other';c.setAttribute('aria-label','Type any emoji');
+  c.addEventListener('input',()=>{const v=c.value.trim();if(!v)return;dropIc=v;E.querySelectorAll('button').forEach(x=>x.classList.remove('on'));dropPrev()});E.appendChild(c);
+  $('dropIn').addEventListener('input',dropPrev);dropPrev()})();
 $('dropGo').addEventListener('click',async()=>{const t=$('dropIn').value.trim();if(!t){setMsg('dropMsg','Type the announcement first.','bad');return}
-  if(!await askSure({title:'Announce to every player?',body:'"🎁 '+t+'" goes to every player\'s inbox, and to their phone if they have the app.',ok:'Announce'}))return;
+  if(!await askSure({title:'Announce to every player?',body:'"'+(dropIc?dropIc+' ':'')+t+'" goes to every player\'s inbox, and to their phone if they have the app.',ok:'Announce'}))return;
   $('dropGo').disabled=true;setMsg('dropMsg','Sending…');
-  try{const n=await rpc('tk_drop_announce',{p_secret:KEY,p_body:t});$('dropIn').value='';setMsg('dropMsg',`Announced to ${n} player${n===1?'':'s'}.`,'good')}
+  try{const n=await rpc('tk_drop_announce',{p_secret:KEY,p_body:t,p_icon:dropIc});$('dropIn').value='';dropPrev();setMsg('dropMsg',`Announced to ${n} player${n===1?'':'s'}.`,'good')}
   catch(e){setMsg('dropMsg',"Couldn't send: "+(e.message||'unknown error'),'bad')}$('dropGo').disabled=false});
 async function checkInbox(){if(!KEY)return;try{const rows=await rpc('tk_ocean_admin',{p_secret:KEY})||[];const n=rows.filter(r=>r.kind==='in'&&r.id>+LS2.get('seenIn','0')).length;$('inN').textContent=n;$('inN').hidden=!n}catch(e){}}
 setTimeout(checkInbox,1500);
