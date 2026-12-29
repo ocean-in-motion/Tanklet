@@ -4,8 +4,28 @@
   "webDir": "www",
   "server": {
     "url": "https://tanklet.app/",
-    "allowNavigation": ["tanklet.app", "*.supabase.co"]
+    "allowNavigation": [
+      "tanklet.app",
+      "*.supabase.co"
+    ]
   },
-  "ios": { "contentInset": "never", "backgroundColor": "#081114" },
-  "android": { "backgroundColor": "#081114" }
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#081114"
+  },
+  "android": {
+    "backgroundColor": "#081114"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tanklet",
+      "iconColor": "#3DBCCA"
+    },
+    "FirebaseMessaging": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
+    }
+  }
 }

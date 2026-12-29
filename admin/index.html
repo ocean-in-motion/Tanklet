@@ -211,6 +211,13 @@ h2{font-size:17px;letter-spacing:.01em;margin:0 0 12px}
   <button class="btn" id="bcGo">Send to everyone</button>
   <p class="msg" id="bcMsg"></p>
 </section>
+<section data-tab="msgs" hidden>
+  <h2>Announce a Loadout drop</h2>
+  <label for="dropIn">Every player gets this in their 🔔 inbox and as a phone alert (if they have the app and "New loadouts" switched on). A 🎁 is added in front.</label>
+  <input id="dropIn" maxlength="120" placeholder="The Taco Tank loadout is here! Find it in Loadouts.">
+  <button class="btn" id="dropGo" type="button">Announce to everyone</button>
+  <p class="msg" id="dropMsg"></p>
+</section>
 <section data-tab="msgs" hidden id="repSec">
   <h2>🚩 Player reports</h2>
   <p class="sub" style="margin:0 0 10px">When a player reports someone, it lands here with the reported player's last messages. Look them up in Players.</p>
@@ -555,6 +562,11 @@ async function loadMsgs(){let rows=[];try{rows=await rpc('tk_ocean_admin',{p_sec
   for(const r of outs){const li=document.createElement('li');li.dataset.id=r.id;li.dataset.kind='out';const b=document.createElement('b');b.className='msgbody';b.textContent=r.body;const sm=document.createElement('small');sm.textContent=`To ${r.name==='Everyone'?'everyone':r.name} · ${fmtD(r.created_at)}`;
     const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini';del.textContent='Delete';del.classList.add('del');del.addEventListener('click',()=>adminDelete('out',[r.id]));st.appendChild(del);li.append(b,sm,st);OU.appendChild(li)}}
 $('inRef').addEventListener('click',loadMsgs);
+$('dropGo').addEventListener('click',async()=>{const t=$('dropIn').value.trim();if(!t){setMsg('dropMsg','Type the announcement first.','bad');return}
+  if(!await askSure({title:'Announce to every player?',body:'"🎁 '+t+'" goes to every player\'s inbox, and to their phone if they have the app.',ok:'Announce'}))return;
+  $('dropGo').disabled=true;setMsg('dropMsg','Sending…');
+  try{const n=await rpc('tk_drop_announce',{p_secret:KEY,p_body:t});$('dropIn').value='';setMsg('dropMsg',`Announced to ${n} player${n===1?'':'s'}.`,'good')}
+  catch(e){setMsg('dropMsg',"Couldn't send: "+(e.message||'unknown error'),'bad')}$('dropGo').disabled=false});
 async function checkInbox(){if(!KEY)return;try{const rows=await rpc('tk_ocean_admin',{p_secret:KEY})||[];const n=rows.filter(r=>r.kind==='in'&&r.id>+LS2.get('seenIn','0')).length;$('inN').textContent=n;$('inN').hidden=!n}catch(e){}}
 setTimeout(checkInbox,1500);
 

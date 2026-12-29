@@ -1002,12 +1002,16 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
   <div class="verRow"><small id="verTxt">Version Dec 24 build 1</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
   <p class="sethead" id="stNotifH">Notifications</p>
+  <label class="srow tg"><span>Messages from friends</span><input type="checkbox" id="stN_chat"><i></i></label>
+  <label class="srow tg"><span>New friends</span><input type="checkbox" id="stN_friends"><i></i></label>
   <label class="srow tg"><span>Gifts from friends</span><input type="checkbox" id="stN_gifts"><i></i></label>
+  <label class="srow tg"><span>Messages from Ocean</span><input type="checkbox" id="stN_ocean"><i></i></label>
+  <label class="srow tg"><span>New loadouts &amp; seasons</span><input type="checkbox" id="stN_news"><i></i></label>
+  <label class="srow tg"><span>Garage tank needs gas or rest</span><input type="checkbox" id="stN_garage"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
   <label class="srow tg"><span>Invites</span><input type="checkbox" id="stN_invites"><i></i></label>
-  <label class="srow tg"><span>New loadouts &amp; seasons</span><input type="checkbox" id="stN_news"><i></i></label>
   <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
-  <p class="note sethint">These show in the 🔔 inbox now, and as phone alerts once Tanklet is in the app stores. Never more than one a day, and never between 9pm and 9am.</p>
+  <p class="note sethint" id="stNotifHint">These show in the 🔔 inbox, and as phone alerts in the Tanklet app. Phone alerts stay quiet between 9pm and 9am.</p>
   <p class="sethead">Chat &amp; parental controls</p>
   <label class="srow tg"><span>Free chat (typing messages)</span><input type="checkbox" id="stChat"><i></i></label>
   <button class="cta alt" id="stPin">Set a parent PIN</button>
@@ -2395,7 +2399,7 @@ $('acPw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const r=await cloudPull();acMsg(r==='loaded'?`Loaded your newer save: mission ${mission+1}.`:'All synced.','good')}catch(e){acMsg(acErr(e),'bad')}});
 $('acOut').addEventListener('click',async()=>{A();let saved=true;try{await cloudPushNow()}catch(e){saved=false}
   if(!saved&&!await confirmBox("Couldn't save to your account",'Your newest progress hasn\'t reached your account yet (no connection?). It stays on this device and saves the next time you sign in here. Sign out anyway?','Sign out',true))return;
-  try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg(saved?'Signed out. Your progress is saved in your account.':'Signed out. Your newest progress is kept on this device and will save next time you sign in here.','good')});
+  await pushForget();try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg(saved?'Signed out. Your progress is saved in your account.':'Signed out. Your newest progress is kept on this device and will save next time you sign in here.','good')});
 let delArm=0;
 $('acDel').addEventListener('click',async()=>{A();const b=$('acDel');
   if(Date.now()-delArm>6000){delArm=Date.now();b.textContent='Tap again to delete for good';acMsg('This deletes your account and its cloud save. Your progress on this device stays.','bad');setTimeout(()=>{if(Date.now()-delArm>=6000)b.textContent='Delete my account'},6100);return}
@@ -3137,7 +3141,9 @@ const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)}
 
 /* ---------- Notifications: in-game inbox now, phone alerts with the app ---------- */
 if(!settings.notif||typeof settings.notif!=='object')settings.notif={gifts:true,challenge:true,invites:true,news:true,spin:true};
-const NKEYS=['gifts','challenge','invites','news','spin'],KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge',idea:'news'};
+// one switch per kind of alert: it covers the 🔔 inbox and the phone (a switch that's never been set counts as on)
+const NKEYS=['chat','friends','gifts','ocean','news','garage','challenge','invites','spin'],
+  KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge',idea:'news',chat:'chat',map:'chat',friend:'friends',ocean:'ocean',pet:'garage'};
 const NEWS=[{id:'frost-s1',from:'2026-12-19',to:PASS.ends,title:'❄️ Frost Season is here: the Frosty tank, Snowball bullets and a brand-new Tanklet Pass.'}];
 let serverNotes=[];
 function localNotes(){const L=[],w=tkWeek(),now=new Date();
@@ -3152,12 +3158,13 @@ function allNotes(){const rd=new Set(LS.json('notes_read',[]));const srv=serverN
 function bellUI(){const b=$('hBellN');if(!b)return;const n=allNotes().filter(x=>!x.read).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('hBell').classList.toggle('bring',n>0)}
 async function pullNotes(){if(!acct.user){serverNotes=[];bellUI();return}try{serverNotes=await rpcSB('tk_my_notes')||[]}catch(e){}bellUI()}
 const ago=d=>{const s=(Date.now()-d)/1000;return s<3600?Math.max(1,Math.round(s/60))+'m ago':s<86400?Math.round(s/3600)+'h ago':Math.round(s/86400)+'d ago'};
-const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰'};
+const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰',friend:'🤝',chat:'💬',map:'🗺️',ocean:'💌',pet:'🔧'};
+function openNoteKind(k){if(k==='gift'||k==='invite'||k==='friend')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='idea')openIdeaBox();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()}
 function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes();L.innerHTML='';
   if(!list.length)L.innerHTML='<p class="spd">You are all caught up!</p>';
   for(const n of list){const r=document.createElement('div');r.className='frrow ntrow'+(n.read?'':' unread');r.innerHTML='<span class="nti"></span><div><b></b><small></small></div>';
     r.querySelector('.nti').textContent=NICON[n.kind]||'🔔';r.querySelector('b').textContent=n.title.replace(/^\S+\s/,'');r.querySelector('b').style.whiteSpace='normal';r.querySelector('small').textContent=ago(n.at);
-    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');const k=n.kind;if(k==='gift'||k==='invite')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='idea')openIdeaBox();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()});L.appendChild(r)}
+    r.addEventListener('click',()=>{A();$('notov').classList.remove('show');openNoteKind(n.kind)});L.appendChild(r)}
   $('ntHint').textContent=acct.user?'':'Sign in to get messages from friends here too.';$('notov').classList.add('show');
   LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...localNotes().map(n=>n.id),...serverNotes.map(n=>'s:'+n.id)])].slice(-120));
   if(acct.user&&serverNotes.some(n=>!n.read)){rpcSB('tk_read_notes').catch(()=>{});serverNotes.forEach(n=>n.read=true)}bellUI()}
@@ -3168,9 +3175,39 @@ function notifSync(){if(!acct.user)return;let tz='';try{tz=Intl.DateTimeFormat()
 for(const k of NKEYS)$('stN_'+k).addEventListener('change',e=>{settings.notif={...settings.notif,[k]:e.target.checked};saveSettings();notifSync();bellUI()});
 const _os=openSettings;openSettings=function(){_os();for(const k of NKEYS)$('stN_'+k).checked=settings.notif[k]!==false};
 AFTER.homeExtras.push(function(_r){bellUI();pullNotes()});
-const _sb2=socialBoot;socialBoot=async function(){await _sb2();pullNotes();notifSync()};
+const _sb2=socialBoot;socialBoot=async function(){await _sb2();pullNotes();notifSync();pushSetup()};
 setInterval(()=>{if($('home').classList.contains('show')&&acct.user)pullNotes()},60000);
 bellUI();
+
+/* ---------- Phone alerts (Tanklet app only) ----------
+   Alerts from the server: each 🔔 note can also go to the phone (push.sql + the "push" Edge Function);
+   here the phone asks for permission and tells the server where to send them.
+   Reminders on the phone itself: the garage tank and the daily spin, set when the game goes to the background.
+   Every alert follows the same Settings switches as the 🔔 inbox. */
+const CAP=window.Capacitor,IN_APP=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const FMSG=IN_APP&&CAP.Plugins.FirebaseMessaging,LNOTE=IN_APP&&CAP.Plugins.LocalNotifications;
+let pushTok='';
+const pushSave=t=>{if(t&&acct.user){pushTok=t;rpcSB('tk_push_register',{p_token:t,p_platform:CAP.getPlatform()}).catch(()=>{})}};
+async function pushSetup(){if(!FMSG)return;
+  try{let p=(await FMSG.checkPermissions()).receive;if(p!=='granted'&&p!=='denied')p=(await FMSG.requestPermissions()).receive;
+    if(p==='granted'&&acct.user){const {token}=await FMSG.getToken();if(token!==pushTok)pushSave(token)}}catch(e){}}
+// signing out: this phone stops getting that account's alerts
+async function pushForget(){if(!pushTok)return;try{await rpcSB('tk_push_forget',{p_token:pushTok})}catch(e){}pushTok=''}
+const openFromAlert=k=>{if(!k)return;showHome();setTimeout(()=>openNoteKind(k),250)};
+if(FMSG){FMSG.addListener('tokenReceived',e=>pushSave(e&&e.token));
+  FMSG.addListener('notificationActionPerformed',e=>openFromAlert(e&&e.notification&&e.notification.data&&e.notification.data.kind))}
+if(LNOTE)LNOTE.addListener('localNotificationActionPerformed',e=>openFromAlert(e&&e.notification&&e.notification.extra&&e.notification.extra.kind));
+const REMIND={garage:7101,spin:7102};
+async function remindersSchedule(){if(!LNOTE)return;try{
+  await LNOTE.cancel({notifications:Object.values(REMIND).map(id=>({id}))});
+  if((await LNOTE.checkPermissions()).display!=='granted')return;
+  const quiet=d=>{const h=d.getHours();if(h>=21){d.setDate(d.getDate()+1);d.setHours(9,0,0,0)}else if(h<9)d.setHours(9,0,0,0);return d},L=[];
+  if(settings.notif.garage!==false){petTick();const hGas=(PET.gas-25)/2,hRest=PET.sleep?1e9:(PET.rest-25)/4,h=Math.min(hGas,hRest); // gas drops 2 an hour, rest 4
+    if(h>0&&h<24*7)L.push({id:REMIND.garage,title:'Tanklet',body:hGas<=hRest?'⛽ Your tank is running low on gas. Fill it up in the Garage!':'💤 Your tank is getting sleepy. Tuck it in in the Garage!',schedule:{at:quiet(new Date(Date.now()+h*36e5))},extra:{kind:'pet'}})}
+  if(settings.notif.spin!==false){const t=new Date();t.setHours(9,0,0,0);if(t<=Date.now())t.setDate(t.getDate()+1);L.push({id:REMIND.spin,title:'Tanklet',body:'🎰 Your free Lucky Spin is ready.',schedule:{at:t},extra:{kind:'spin'}})}
+  if(L.length)await LNOTE.schedule({notifications:L})}catch(e){}}
+if(IN_APP){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')remindersSchedule()});setTimeout(pushSetup,2500)}
+else{const h=$('stNotifHint');if(h)h.textContent='These show in the 🔔 inbox. Get the Tanklet app for phone alerts too (quiet between 9pm and 9am).'}
 
 var LIVES_MAX=5;
 
@@ -5908,7 +5945,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.5';
+const BUILD='2026.12.29.6';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)

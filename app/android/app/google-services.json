@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025564194883",
+    "project_id": "tanklet",
+    "storage_bucket": "tanklet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025564194883:android:7e761cea88a5ca6d6f7cf6",
+        "android_client_info": {
+          "package_name": "app.tanklet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAohORlMBbCT68WtNTOSLR2whPHQ5Os3D0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
