@@ -107,6 +107,22 @@ extension Color {
 
 private let ink = Color(hex: "#081114")
 
+extension Image {
+    /// Pictures stay in full color when the Home Screen is tinted or clear (iOS 18+).
+    @ViewBuilder func keepColor() -> some View {
+        if #available(iOS 18.0, *) {
+            self.widgetAccentedRenderingMode(.fullColor)
+        } else {
+            self
+        }
+    }
+}
+
+extension WidgetRenderingMode {
+    /// Tinted or clear Home Screen: iOS paints everything in one color, keeping only transparency.
+    var isTinted: Bool { self != .fullColor }
+}
+
 /// The pixel font if it was added to the widget, otherwise a bold monospaced font.
 private func pixelFont(_ size: CGFloat) -> Font {
     UIFont(name: "PressStart2P-Regular", size: size) != nil
@@ -123,7 +139,7 @@ struct RoomView: View {
             let s = geo.size.width / roomW
             ZStack(alignment: .topLeading) {
                 if let room = entry.room {
-                    Image(uiImage: room).interpolation(.none).resizable()
+                    Image(uiImage: room).interpolation(.none).resizable().keepColor()
                         .frame(width: geo.size.width, height: geo.size.height)
                 } else {
                     VStack(spacing: 0) {
@@ -150,7 +166,7 @@ struct TankSprite: View {
     let accent: Color
     var body: some View {
         if let image {
-            Image(uiImage: image).interpolation(.none).resizable()
+            Image(uiImage: image).interpolation(.none).resizable().keepColor()
         } else {
             ZStack {
                 Rectangle().fill(Color(hex: "#2a2a30"))
@@ -161,6 +177,7 @@ struct TankSprite: View {
 }
 
 struct NameBadge: View {
+    @Environment(\.widgetRenderingMode) var mode
     let data: TankData
     let scale: CGFloat
     var body: some View {
@@ -170,13 +187,14 @@ struct NameBadge: View {
                 .lineLimit(1).minimumScaleFactor(0.5)
         }
         .padding(.horizontal, 8 * scale).padding(.vertical, 6 * scale)
-        .background(RoundedRectangle(cornerRadius: 8 * scale).fill(ink.opacity(0.8)))
-        .overlay(RoundedRectangle(cornerRadius: 8 * scale).stroke(.black, lineWidth: 1.5 * scale))
+        .background(RoundedRectangle(cornerRadius: 8 * scale).fill(mode.isTinted ? Color.white.opacity(0.12) : ink.opacity(0.8)))
+        .overlay(RoundedRectangle(cornerRadius: 8 * scale).stroke(mode.isTinted ? Color.white.opacity(0.35) : .black, lineWidth: 1.5 * scale))
     }
 }
 
 /// A Minecraft-style XP bar: black outline, ten notches, lighter top edge, darker bottom edge.
 struct XPBar: View {
+    @Environment(\.widgetRenderingMode) var mode
     let label: String
     let value: Double
     let accent: Color
@@ -191,6 +209,12 @@ struct XPBar: View {
             GeometryReader { g in
                 let u = g.size.width / 182          // one bar pixel
                 let fill = 180 * u * CGFloat(min(100, max(0, value)) / 100)
+                if mode.isTinted {
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(Color.white.opacity(0.22))
+                        Rectangle().fill(Color.white).frame(width: fill + 2 * u)
+                    }
+                } else {
                 ZStack(alignment: .topLeading) {
                     Rectangle().fill(.black)
                     Rectangle().fill(Color(hex: "#2d2d2d")).frame(width: 180 * u, height: 4 * u).offset(x: u, y: u)
@@ -201,6 +225,7 @@ struct XPBar: View {
                         Rectangle().fill(.black.opacity(0.45)).frame(width: u, height: 4 * u)
                             .offset(x: (1 + 18 * CGFloat(k)) * u, y: u)
                     }
+                }
                 }
             }
             .aspectRatio(182 / 6, contentMode: .fit)
@@ -254,7 +279,7 @@ struct TankletWidgetView: View {
                     NameBadge(data: entry.data, scale: geo.size.width / 364).padding(.leading, 14).padding(.top, 11)
                 }
                 .frame(height: geo.size.width * roomH / roomW)
-                Rectangle().fill(Color(hex: "#2b4750")).frame(height: 2)
+                Rectangle().fill(Color(hex: "#2b4750").opacity(0.6)).frame(height: 2)
                 VStack(spacing: 16) {
                     XPBar(label: "Gas", value: n.gas, accent: accent)
                     XPBar(label: "Rest", value: n.rest, accent: accent)
