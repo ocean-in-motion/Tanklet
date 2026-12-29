@@ -4820,8 +4820,23 @@ const SND_OVB={};
 var SND_BAKED={};
 function sndOvUrl(k){const o=SND_OV[k];if(o&&o.url)return o.url;const b=SND_BAKED[k];return b&&b.file?'sfx/'+k+'.mp3':null}
 function sndOvVol(k){const o=SND_OV[k];if(o&&o.vol!=null)return +o.vol;const b=SND_BAKED[k];return b&&b.volonly?+b.vol:1}
+/* How the game plays some uploaded sounds (the files themselves stay as uploaded):
+   trim  - start at the first loud moment, so the sound plays right away
+   loop  - cut the quiet ends and blend the end into the start, so it loops without a bump
+   rate  - playback speed (below 1 is lower)        lp - cut sharp highs above this many Hz */
+const SND_TUNE={jet_gun:{rate:.82},jet_flares:{trim:1},tank_icrm:{trim:1},heli_rockets:{lp:2200},heli_rotor:{loop:1}};
+function sndShape(k,buf){const tn=SND_TUNE[k];if(!tn||!(tn.trim||tn.loop))return buf;const a=ensureAc(),ch=buf.numberOfChannels,sr=buf.sampleRate,N=buf.length;
+  let pk=0;for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(d[i]))}if(!pk)return buf;
+  const loud=(i,th)=>{for(let c=0;c<ch;c++)if(Math.abs(buf.getChannelData(c)[i])>th)return true;return false};
+  let s0=0;while(s0<N-1&&!loud(s0,pk*(tn.loop?.05:.12)))s0++;s0=Math.max(0,s0-Math.round(sr*.008));
+  let s1=N;if(tn.loop){while(s1>s0+1&&!loud(s1-1,pk*.05))s1--}
+  const len=s1-s0,xf=tn.loop?Math.min(Math.round(sr*.12),len>>2):0,out=a.createBuffer(ch,len-xf,sr);
+  for(let c=0;c<ch;c++){const d=buf.getChannelData(c),o=out.getChannelData(c);
+    for(let i=0;i<len-xf;i++)o[i]=d[s0+i];
+    for(let i=0;i<xf;i++){const f=i/xf;o[i]=d[s0+i]*Math.sqrt(f)+d[s0+len-xf+i]*Math.sqrt(1-f)}} // blend the tail into the start
+  return out}
 function sndOvLoad(k){const u=sndOvUrl(k);if(!u||SND_OVB[k]&&SND_OVB[k].u===u)return;const a=ensureAc();if(!a)return;SND_OVB[k]={u,buf:null};
-  fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{if(SND_OVB[k]&&SND_OVB[k].u===u)SND_OVB[k].buf=b}).catch(()=>{delete SND_OVB[k]})}
+  fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{if(SND_OVB[k]&&SND_OVB[k].u===u)SND_OVB[k].buf=sndShape(k,b)}).catch(()=>{delete SND_OVB[k]})}
 function sndOvApply(){for(const k of Object.keys(SND_OVB))if(!sndOvUrl(k))delete SND_OVB[k];
   for(const k of SND_FILES){const u=sndOvUrl(k);if(SND.buf[k]&&SND.buf[k]._ov!==u){delete SND.buf[k];SND.loading[k]=0;sndLoad(k)}}
   for(const k of new Set([...Object.keys(SND_OV),...Object.keys(SND_BAKED)]))if(!SND_FILES.includes(k)&&!MUS_SRC[k.replace('music_','')])sndOvLoad(k);
@@ -4929,7 +4944,9 @@ const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV
   list.prepend(bar)};
 
 // a sound with its own Admin entry that falls back to a shared sound until Ocean gives it its own file
-function ovPlay(k,fallback,vm=1){try{const b=SND_OVB[k];if(sound&&b&&b.buf){const a=A();if(!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b.buf;g.gain.value=vm*sndOvVol(k);s.connect(g);g.connect(master);s.start();s.stop(a.currentTime+Math.min(b.buf.duration,4));return}}catch(e){}if(sndOvVol(k)>0)fallback()}
+function ovPlay(k,fallback,vm=1){try{const b=SND_OVB[k];if(sound&&b&&b.buf){const a=A();if(!a)return;const s=a.createBufferSource(),g=a.createGain(),tn=SND_TUNE[k]||{};s.buffer=b.buf;g.gain.value=vm*sndOvVol(k);
+  if(tn.rate)s.playbackRate.value=tn.rate;let out=s;if(tn.lp){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=tn.lp;s.connect(f);out=f}
+  out.connect(g);g.connect(master);s.start();s.stop(a.currentTime+Math.min(b.buf.duration/(tn.rate||1),4));return}}catch(e){}if(sndOvVol(k)>0)fallback()}
 
 // the short menu/mini-game blip gets its own Admin entry ("Menu tap")
 {const _tickOv=sfx.tick;sfx.tick=()=>ovPlay('tap',_tickOv,.7)}
@@ -5091,13 +5108,16 @@ const axBestOf=c=>+LS.get(AXBEST[c]||'jetBest','0')||0;
 let jetBest=Math.max(axBestOf('jet'),axBestOf('heli'),axBestOf('tank'));
 
 /* ---------- numbers (same as the original Apex) ---------- */
-const JET_SPD=205,JET_TURN=2.5,JET_MIS_MAX=3,JET_PAIR_GAP=.35,JET_PAIR_RL=3.5,JET_BOMB_CD=1.8,JET_ST_DUR=2.6,JET_ST_CD=9,JET_FL_DUR=2,JET_FL_CD=7;
+const JET_SPD=205,JET_TURN=2.5,JET_MIS_MAX=3,JET_PAIR_GAP=.35,JET_PAIR_RL=3.5,JET_BOMB_CD=1.8,JET_BOMB_FALL=1.25,JET_ST_DUR=2.6,JET_ST_CD=9,JET_FL_DUR=2,JET_FL_CD=7;
 const HELI_SPD=101,HELI_DRIFT=40,HELI_TURN=3,HELI_ACC=150,TOW_SPD=235,TOW_TURN=2.6,TOW_MAX=4,TOW_RANGE=W,TOW_RLD=1.6,TOW_FUSE=30,TOW_BLAST=56;
-const RKT_SPD=380,RKT_CD=2.6,RKT_LIFE=1,RKT_BLAST=30,VM_CD=12,VM_ARM=1,VM_LIFE=20,VM_FUSE=22,VM_BLAST=34;
+const RKT_SPD=380,RKT_CD=2.6,RKT_LIFE=1,RKT_BLAST=30,VM_CD=12,VM_ARM=1,VM_LIFE=20,VM_FUSE=32,VM_BLAST=38,VM_THROW=[115,90];
 const TK_ST_DUR=6,TK_ST_CD=12,TK_IR_DUR=5,TK_IR_CD=10,TK_SPD_X=1.3;
-// ICRM jammer: a blue bubble that destroys enemy rounds that touch it
-const ICRM_DUR=4,ICRM_CD=14,ICRM_R=36;
+// ICRM jammer: an invisible triangle around the Abrams (seen only with Infrared) that destroys enemy rounds touching it
+const ICRM_DUR=4,ICRM_CD=14,ICRM_R=56; // ICRM_R: from the tank to each corner
 const GUN_SPD=560,JET_HIT=24,JET_WS=.7;
+// machine gun: seconds between rounds and heat per round (same overheat time for both)
+const GUN={jet:{cd:.058,heat:.054},heli:{cd:.17,heat:.094}};
+const gunOf=t=>t.heli?GUN.heli:GUN.jet;
 
 /* ---------- airspace and camera ---------- */
 const jetSc=()=>(innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches)?JET_WS:.86;
@@ -5133,7 +5153,7 @@ const AXI={ // button icons (same pictures as before)
   rockets:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-linecap="round"><path d="M4 8h11M4 12h13M4 16h11" stroke="#d6dacd" stroke-width="2.2"/><path d="M15 8l3 0M17 12l3 0M15 16l3 0" stroke="#ff8f6b" stroke-width="2.2"/></svg>',
   volcano:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="7" cy="15" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="16" cy="11" r="3" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><circle cx="14" cy="19" r="2.4" fill="#55603f" stroke="#1d2418" stroke-width="1.2"/><path d="M12 3v4M9 5l3-2 3 2" stroke="#3a2203" stroke-width="1.8" stroke-linecap="round"/></svg>',
   ir:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ff8a7a" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#ff5a4a" stroke="none"/></svg>',
-  icrm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke="#5fdcff" stroke-width="2" stroke-dasharray="3 2.2"/><rect x="8.5" y="9" width="7" height="6" rx="1.5" fill="#a9b3b8"/><path d="M15.5 12h3" stroke="#a9b3b8" stroke-width="1.8"/><path d="M3 5l2 1.5M21 5l-2 1.5" stroke="#ff8f6b" stroke-width="1.8"/></svg>'};
+  icrm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-linecap="round"><path d="M12 2.5L22 20H2z" stroke="#5fdcff" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="3 2.2"/><rect x="8.5" y="12" width="7" height="5" rx="1.5" fill="#a9b3b8"/><path d="M12 12V9" stroke="#a9b3b8" stroke-width="1.8"/><path d="M3 5l2 1.5M21 5l-2 1.5" stroke="#ff8f6b" stroke-width="1.8"/></svg>'};
 AXI.hellfire=AXI.missile; // the Hawk's Hellfire uses the same missile picture as before
 const VEH={
   jet:{name:'Lightning II',sub:'Fast · missiles · bomb · stealth',air:true,
@@ -5146,7 +5166,7 @@ const VEH={
     tipPC:'Click or hold to fire · WASD to fly · let go over the dark airspace to hover · 1–4 for weapons',tip:'Tap or hold to fire · let go of the stick over the dark airspace to hover'},
   tank:{name:'Abrams',sub:'Ground · shots · ICRM jammer · bomb · infrared',air:false,
     slots:[{el:'jic',act:'icrm',label:'ICRM'},{el:'jst',act:'stealth',label:'Stealth'},{el:'jir',act:'ir',label:'Infrared'},{el:'jbo',act:'bomb',label:'Bomb'}],
-    help:['<b>M1 Abrams.</b> Drive with the stick at regular Tanklet speed. It stays on the battlefield, and planes fly over it.','<b>Tap the battlefield</b> to fire regular Tanklet shots.','<b>ICRM</b> puts a blue jamming bubble around you for 4 seconds. Enemy shots and missiles that touch it break apart. Your own shots go out as normal.','<b>Bomb</b> lays the regular Tanklet bomb.','<b>Stealth</b> hides you for 6 seconds. Tanks lose track of you and their shots pass through.','<b>Infrared</b> turns everything red for 5 seconds so you can spot ghost tanks and planes in stealth.','One hit takes you down.'],
+    help:['<b>M1 Abrams.</b> Drive with the stick at regular Tanklet speed. It stays on the battlefield, and planes fly over it.','<b>Tap the battlefield</b> to fire regular Tanklet shots.','<b>ICRM</b> puts an invisible jamming triangle around you for 4 seconds. Enemy shots and missiles that touch it break apart; your own shots go out as normal. Turn on Infrared to see it.','<b>Bomb</b> lays the regular Tanklet bomb.','<b>Stealth</b> hides you for 6 seconds. Tanks lose track of you and their shots pass through.','<b>Infrared</b> turns everything red for 5 seconds so you can spot ghost tanks and planes in stealth.','One hit takes you down.'],
     tipPC:'Click to fire · WASD to drive · 1–4 for ICRM, Stealth, Infrared, Bomb',tip:'Tap to fire · drive with the stick'}};
 // where each vehicle starts a level (the map already put the player on its start square)
 function spawnAt(t,c){const B=jetBounds(),mid={x:W/2,y:H/2};
@@ -5157,7 +5177,7 @@ function spawnAt(t,c){const B=jetBounds(),mid={x:W/2,y:H/2};
 /* ---------- guns, missiles, bombs and powers (the host runs these) ---------- */
 const live=t=>(phase==='play'||phase==='won')&&!paused&&t&&t.alive;
 function axGun(t,quiet){if(!live(t)||t.gtk||(t.gcd||0)>0)return;if(t.over){if(!quiet&&t===P)play('empty');return}
-  t.gcd=t.heli?.17:.075;t.heat=(t.heat||0)+(t.heli?.094:.07);
+  const G=gunOf(t);t.gcd=G.cd;t.heat=(t.heat||0)+G.heat;
   if(t.heat>=1){t.heat=1;t.over=1;puff(t.x,t.y,8,'#9aa4aa');if(t===P){play('empty');if(!window.__hotTold){window.__hotTold=1;toast('Gun overheated! Let it cool.')}}}
   const a=t.body+(Math.random()-.5)*.05,x=t.x+Math.cos(t.body)*16,y=t.y+Math.sin(t.body)*16;
   bullets.push({x,y,vx:Math.cos(a)*GUN_SPD,vy:Math.sin(a)*GUN_SPD,b:0,owner:t,age:0,trail:0,air:1,gun:1});
@@ -5176,13 +5196,13 @@ const AXDO={
   flares(t){if((t.flCd||0)>0)return false;t.flCd=JET_FL_CD;flareBurst(t.x,t.y,t.body,true);emit({e:'jfl',x:r1(t.x),y:r1(t.y),a:r2(t.body)});
     ovPlay('jet_flares',()=>OVFB.jet_flares(t===P?1:.6),t===P?1:.6);if(t===P)buzz([10,20,10])},
   bomb(t){if(t.gtk){if(!layMine(t))return false;return}if(phase!=='play')return false;if((t.bcd||0)>0)return false;
-    t.bcd=JET_BOMB_CD;const b={x:t.x,y:t.y,vx:Math.cos(t.body)*JET_SPD*.45,vy:Math.sin(t.body)*JET_SPD*.45,t:.9,T:.9,owner:t};JB.push(b);
+    t.bcd=JET_BOMB_CD;const b={x:t.x,y:t.y,vx:Math.cos(t.body)*JET_SPD*.45,vy:Math.sin(t.body)*JET_SPD*.45,t:JET_BOMB_FALL,T:JET_BOMB_FALL,owner:t};JB.push(b);
     ovPlay('jet_bomb',()=>OVFB.jet_bomb(t===P?1:.6),t===P?1:.6);if(t===P)buzz(15);emit({e:'gb',x:r1(b.x),y:r1(b.y),vx:r1(b.vx),vy:r1(b.vy)})},
   rockets(t){if((t.rkCd||0)>0)return false;t.rkCd=RKT_CD;
     for(let i=0;i<4;i++)setTimeout(()=>{if(!t.alive||!jetOn())return;const sd=i%2?1:-1,h=t.body+(Math.random()-.5)*.04,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*7.5,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*7.5;
       bullets.push({x,y,vx:Math.cos(h)*RKT_SPD,vy:Math.sin(h)*RKT_SPD,b:0,owner:t,age:0,trail:0,air:1,rkt:1});puff(x,y,3,'#cfd6da');ovPlay('heli_rockets',()=>play('shot',t===P?.5:.3),t===P?.9:.5)},i*90);},
   volcano(t){if((t.vmCd||0)>0)return false;t.vmCd=VM_CD;const h=t.body;
-    for(let i=0;i<6;i++){const sd=i%2?1:-1,along=(i>>1)-1,a=h+sd*Math.PI/2+(Math.random()-.5)*.5,s=70+Math.random()*60;
+    for(let i=0;i<6;i++){const sd=i%2?1:-1,along=(i>>1)-1,a=h+sd*Math.PI/2+(Math.random()-.5)*.5,s=VM_THROW[0]+Math.random()*VM_THROW[1];
       VM.push({x:t.x+Math.cos(h)*along*8,y:t.y+Math.sin(h)*along*8,vx:Math.cos(a)*s+Math.cos(h)*(t.spd||0)*.5,vy:Math.sin(a)*s+Math.sin(h)*(t.spd||0)*.5,t:0,arm:VM_ARM,own:t})}
     while(VM.length>24)VM.shift();puff(t.x,t.y,8,'#9aa4a0');ovPlay('heli_volcano',()=>OVFB.heli_volcano(t===P?1:.6),t===P?1:.6);if(t===P)buzz(14)},
   icrm(t){if((t.icCd||0)>0)return false;t.icrm=ICRM_DUR;t.icCd=ICRM_CD;ovPlay('tank_icrm',()=>OVFB.tank_icrm(1),t===P?1:.6);if(t===P)buzz(18)}};
@@ -5218,7 +5238,7 @@ function echoStep(dt){const me=P&&P.role===2?P:null;if(!JETG||!me){ECHO.length=0
   // hide the host's copies of my quick shots; my own copies are already on screen
   bullets=bullets.filter(b=>!(b.owner===me&&(b.gun||b.rkt)));
   if(me.jet&&!me.gtk){me._lg=Math.max(0,(me._lg||0)-dt);me._heat=Math.max(0,(me._heat||0)-dt*(me.over?.68:.45));
-    if(me.alive&&pad.main!==null&&(phase==='play'||phase==='won')&&!netPaused&&!me.over&&me._lg<=0){me._lg=me.heli?.17:.075;me._heat=Math.min(1,(me._heat||0)+(me.heli?.094:.07));
+    if(me.alive&&pad.main!==null&&(phase==='play'||phase==='won')&&!netPaused&&!me.over&&me._lg<=0){const G=gunOf(me);me._lg=G.cd;me._heat=Math.min(1,(me._heat||0)+G.heat);
       const a=me.body+(Math.random()-.5)*.05,x=me.x+Math.cos(me.body)*16,y=me.y+Math.sin(me.body)*16;
       ECHO.push({x,y,vx:Math.cos(a)*GUN_SPD,vy:Math.sin(a)*GUN_SPD,b:0,owner:me,age:0,trail:0,air:1,gun:1,lg:1});parts.push({x,y,vx:0,vy:0,life:.06,max:.06,r:4,c:'#fff3c4',g:0})}}
   for(let k=ECHO.length-1;k>=0;k--){const b=ECHO[k];b.age+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
@@ -5227,17 +5247,19 @@ function echoStep(dt){const me=P&&P.role===2?P:null;if(!JETG||!me){ECHO.length=0
     if(hit){ECHO.splice(k,1);if(b.gun)for(let q=0;q<4;q++)parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.25,max:.25,r:1.8,c:'#ffd36e',g:0});else puff(b.x,b.y,b.rkt?6:3,'#cfd6da')}}
   for(const b of ECHO)bullets.push(b)}
 
-/* ---------- ICRM jammer (the host decides; both screens draw it) ---------- */
+/* ---------- ICRM jammer: a triangle that turns with the Abrams. The host decides what it
+   stops; it can't be seen unless your Infrared is on (both screens follow that rule). ---------- */
 function icrmFx(x,y){for(let k=0;k<7;k++){const a=Math.random()*6.28,v=60+Math.random()*90;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.28,max:.28,r:1.6+Math.random(),c:k%2?'#7fe9ff':'#e6fbff',g:0})}}
-// enemy rounds that touch an Abrams' bubble break apart; players' own rounds pass through
+// is (x,y) inside t's triangle, grown by pad? (equilateral: inside when within the inner radius of all 3 sides)
+function icrmHas(t,x,y,pad){const dx=x-t.x,dy=y-t.y,r=ICRM_R/2+pad,h=t.body||0;
+  for(let k=0;k<3;k++){const n=h+Math.PI+k*2*Math.PI/3;if(dx*Math.cos(n)+dy*Math.sin(n)>r)return false}return true}
+// enemy rounds that touch an Abrams' triangle break apart; players' own rounds pass through
 function icrmStep(){for(const t of players()){if(!t||!t.alive||!t.gtk||!(t.icrm>0))continue;
-    for(const b of bullets){if(b.dead||!b.owner||b.owner.isP)continue;
-      if(Math.hypot(b.x-t.x,b.y-t.y)>ICRM_R+(b.missile?6:2))continue;
+    for(const b of bullets){if(b.dead||!b.owner||b.owner.isP||!icrmHas(t,b.x,b.y,b.missile?6:2))continue;
       b.dead=1;icrmFx(b.x,b.y);emit({e:'jam',x:r1(b.x),y:r1(b.y)});ovPlay('tank_jam',()=>OVFB.tank_jam(1),t===P?.8:.5)}}}
-function drawIcrm(t){const fade=t.icrm<.6&&NET.mode!=='guest'?Math.max(.15,t.icrm/.6):1,p=.5+.5*Math.sin(clock*9),R=ICRM_R+p*1.5;
-  ctx.save();ctx.globalAlpha=fade;const g=ctx.createRadialGradient(t.x,t.y,R*.35,t.x,t.y,R);g.addColorStop(0,'rgba(60,190,255,0)');g.addColorStop(.75,'rgba(60,190,255,.16)');g.addColorStop(1,'rgba(120,225,255,.42)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(t.x,t.y,R,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=`rgba(140,235,255,${.55+.35*p})`;ctx.shadowColor='#3fd2ff';ctx.shadowBlur=14;ctx.stroke();
-  ctx.setLineDash([5,7]);ctx.lineDashOffset=-clock*30;ctx.lineWidth=1.2;ctx.strokeStyle='rgba(220,250,255,.6)';ctx.beginPath();ctx.arc(t.x,t.y,R-5,0,7);ctx.stroke();ctx.restore()}
+function drawIcrm(t){if(!(TIR.on>0))return;const p=.5+.5*Math.sin(clock*9),h=t.body||0;
+  ctx.save();ctx.translate(t.x,t.y);ctx.rotate(h);ctx.beginPath();for(let k=0;k<3;k++){const a=k*2*Math.PI/3;ctx.lineTo(Math.cos(a)*ICRM_R,Math.sin(a)*ICRM_R)}ctx.closePath();
+  ctx.fillStyle='rgba(60,190,255,.14)';ctx.fill();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle=`rgba(140,235,255,${.55+.35*p})`;ctx.shadowColor='#3fd2ff';ctx.shadowBlur=14;ctx.stroke();ctx.restore()}
 
 /* ---------- Infrared (your own screen only) ---------- */
 const TIR={on:0,cd:0,last:0};
@@ -5434,7 +5456,7 @@ let AXTOP=0;
   if(P){P._gx=P.x;P._gy=P.y}if(P2){P2._gx=P2.x;P2._gy=P2.y}}}
 {const _ge=gEvent;gEvent=function(v){
   if(v&&v.e==='jfl'){flareBurst(v.x,v.y,v.a,false);return}
-  if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:.9,T:.9});return}
+  if(v&&v.e==='gb'){JB.push({x:v.x,y:v.y,vx:v.vx,vy:v.vy,t:JET_BOMB_FALL,T:JET_BOMB_FALL});return}
   if(v&&v.e==='jgo'){try{dirgePlay()}catch(e){}apexCard('over',{lost:v.c||craftOf(P),L:Math.max(1,(v.m||100)-99),guest:true});return}
   if(v&&v.e==='jw'){$('crov').classList.remove('show');$('jetov').classList.remove('show');return}
   if(v&&v.e==='load'){$('jetov').classList.remove('show');for(const k in GCD)delete GCD[k];GMS.until=0;GMS.n=0;TIR.on=0;TIR.cd=0}
@@ -5866,7 +5888,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.2';
+const BUILD='2026.12.29.3';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
