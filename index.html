@@ -674,6 +674,10 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .verRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #24414c}.verRow small{color:var(--muted);font-size:12px}
 #bugBtn{border:1px solid #3d5a63;background:#0b1a1f;color:#eaf6f8;border-radius:12px;padding:9px 12px;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer}
 #bugNote{margin:4px 10px 0;font-size:12px;color:#ffd34d}
+
+/* friends: online dot and last online */
+.av{position:relative}.av .odot{position:absolute;right:-1px;top:-1px;z-index:2;width:12px;height:12px;border-radius:50%;background:#4ade80;border:2px solid #0f1d22;box-shadow:0 0 8px rgba(74,222,128,.7)}
+.frrow .seen{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}.frrow .seen.on{color:#4ade80;font-weight:700}.frrow .seen:empty{display:none}
 </style>
 </head>
 <body>
@@ -2926,14 +2930,27 @@ async function loadInbox(box){box.innerHTML='';let ib=[];try{ib=await rpcSB('tk_
   const h=document.createElement('h3');h.className='frh';h.textContent='Gifts for you';box.appendChild(h);
   for(const g of ib){const r=document.createElement('div');r.className='frrow gift';r.appendChild(avatar(g.from_icon,40));const t=document.createElement('div');t.innerHTML='<b></b><small>Sent you a gift: 5 T Bucks!</small>';t.firstChild.textContent=g.from_name;r.appendChild(t);
     const b=document.createElement('button');b.className='mini go';b.textContent='Open';b.addEventListener('click',async()=>{A();b.disabled=true;try{if(await rpcSB('tk_open_gift',{p_id:g.id})){tbAdd(5,'w');tbUI();play('win');giftPop(g)}r.remove();inboxN=Math.max(0,inboxN-1);homeExtras()}catch(e){b.disabled=false;toast(errText(e))}});r.appendChild(b);box.appendChild(r)}}
+/* Friends list: loads once, then each add-on (chat, visit, layout, gift all) works on the rows it built */
+AFTER.friendRows=[];
+// online = checked in during the last 2.5 minutes (the game checks in every minute while open)
+const ONLINE_MS=150000;
+function seenText(ts){if(!ts)return '';const ms=Date.now()-new Date(ts).getTime();if(ms<ONLINE_MS)return 'Online';
+  const m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24);
+  return 'Last online '+(m<60?m+'m ago':h<24?h+'h ago':d===1?'yesterday':d<7?d+' days ago':new Date(ts).toLocaleDateString([],{month:'short',day:'numeric'}))}
 async function loadFriendList(list){list.innerHTML='<p class="spd">Loading friends…</p>';let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){list.innerHTML='<p class="spd">Could not load friends.</p>';return}
-  list.innerHTML='';if(!fr.length){list.innerHTML='<p class="spd">No friends yet. Share your code and add theirs above!</p>';return}
-  for(const f of fr){const r=document.createElement('div');r.className='frrow';r.appendChild(avatar(f.icon,44));const t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=f.name;
-    t.lastChild.textContent=(f.mission>=100?'Beat all 100'+(f.endless?` · Endless ${f.endless}`:''):`On mission ${Math.min(100,f.mission+1)}`)+(f.week_ms?` · Challenge ${fmtT(f.week_ms)}`:'');r.appendChild(t);
+  list.innerHTML='';if(!fr.length){list.innerHTML='<p class="spd">No friends yet. Share your code and add theirs above!</p>';for(const h of AFTER.friendRows)h(list,fr);return}
+  for(const f of fr){const r=document.createElement('div');r.className='frrow';const av=avatar(f.icon,44),seen=seenText(f.last_seen);
+    if(seen==='Online'){const dot=document.createElement('span');dot.className='odot';dot.title='Online';av.appendChild(dot)}r.appendChild(av);
+    const t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=f.name;
+    t.lastChild.textContent=(f.mission>=100?'Beat all 100'+(f.endless?` · Endless ${f.endless}`:''):`On mission ${Math.min(100,f.mission+1)}`)+(f.week_ms?` · Challenge ${fmtT(f.week_ms)}`:'');if(seen){const e=document.createElement('em');e.className='seen'+(seen==='Online'?' on':'');e.textContent=seen;t.appendChild(e)}r.appendChild(t);
     const g=document.createElement('button');g.className='mini go';g.textContent=f.gifted_today?'Sent ✓':'🎁 Gift';g.disabled=f.gifted_today;g.setAttribute('aria-label','Send '+f.name+' a free gift');
     g.addEventListener('click',async()=>{A();g.disabled=true;try{await rpcSB('tk_send_gift',{p_code:f.friend_code});g.textContent='Sent ✓';toast(`Gift sent to ${f.name}!`)}catch(e){g.disabled=false;toast(errText(e))}});
     const x=document.createElement('button');x.className='mini x';x.textContent='✕';x.setAttribute('aria-label','Remove '+f.name);x.addEventListener('click',async()=>{A();if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='Remove?';return}try{await rpcSB('tk_remove_friend',{p_code:f.friend_code});r.remove()}catch(e){toast(errText(e))}});
-    r.append(g,x);list.appendChild(r)}}
+    r.append(g,x);list.appendChild(r)}
+  for(const h of AFTER.friendRows)h(list,fr)}
+// check in once a minute while the game is open and on screen, so friends see you as online
+function tkPing(){if(!acct.user||document.visibilityState!=='visible')return;rpcSB('tk_ping').catch(()=>{})}
+setInterval(tkPing,60000);document.addEventListener('visibilitychange',tkPing);setTimeout(tkPing,4000);
 function iconEditor(box){const p=iconParts(myIcon);let sel={...p};
   box.innerHTML=`<label class="fl">Display name</label><div class="skcode"><input id="frName" maxlength="16" autocomplete="off"><button id="frNameGo">Save</button></div>
     <label class="fl">Icon tank</label><div class="icrow" id="icK"></div><label class="fl">Colour</label><div class="icrow" id="icB"></div><label class="fl">Badge</label><div class="icrow" id="icE"></div>
@@ -4326,8 +4343,8 @@ setTimeout(refreshUnread,2500);setInterval(()=>{if(!document.hidden&&$('home').c
 /* Friends screen gets a Messages button and a chat button per friend */
 const _renderFriendsC=renderFriends;renderFriends=async function(){await _renderFriendsC();if(!acct.user)return;const B=$('frBody');if(!B||$('frChat'))return;
   chatBadge()};
-const _loadFLC=loadFriendList;loadFriendList=async function(list){await _loadFLC(list);let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){return}
-  list.querySelectorAll('.frrow').forEach((r,i)=>{const f=fr[i];if(!f)return;const c=document.createElement('button');c.className='mini';c.textContent='💬';c.setAttribute('aria-label','Chat with '+f.name);c.addEventListener('click',()=>{A();$('frov').classList.remove('show');hideScr();openChat(f)});r.insertBefore(c,r.querySelector('.mini.go'))})};
+AFTER.friendRows.push(function(list,fr){
+  list.querySelectorAll('.frrow').forEach((r,i)=>{const f=fr[i];if(!f)return;const c=document.createElement('button');c.className='mini';c.textContent='💬';c.setAttribute('aria-label','Chat with '+f.name);c.addEventListener('click',()=>{A();$('frov').classList.remove('show');hideScr();openChat(f)});r.insertBefore(c,r.querySelector('.mini.go'))})});
 /* weekly challenge: brag button after a clear */
 const _openChalC=openChallenge;openChallenge=function(){const r=_openChalC.apply(this,arguments);try{const b=$('chBrag');const cc=chalCard();b.hidden=!cc||!acct.user}catch(e){}return r};
 /* ---------- parental control: free chat on/off with an optional parent PIN ---------- */
@@ -4912,7 +4929,7 @@ async function visitFriend(f){if(VISIT)return;let d=null;try{d=await rpcSB('tk_f
   setTimeout(()=>{if(VISIT){g2.emote={t:`Hi ${VISIT.name}! 👋`,until:performance.now()+2000}}},2900)}
 const _closeG2V=closeGarage2;closeGarage2=function(){if(!VISIT)return _closeG2V();ROOM=VISIT.mine;{const hn=$('gar2').querySelector('.g2hint');if(hn&&VISIT.hint)hn.textContent=VISIT.hint}g2.tank.x=VISIT.back.x;g2.tank.y=VISIT.back.y;g2.tank.path=[];VISIT=null;
   $('gar2').classList.remove('visit','show');$('gar2').querySelector('.g2top h2').textContent='Garage';showHome();openFriends()};
-const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV(list);let fr=[];try{fr=await rpcSB('tk_friends_list')||[]}catch(e){return}
+AFTER.friendRows.push(function(list,fr){
   list.querySelectorAll('.frrow').forEach((r,i)=>{const f=fr[i];if(!f||r.querySelector('.vis'))return;const v=document.createElement('button');v.className='mini vis';v.innerHTML=HOUSE_SVG;v.setAttribute('aria-label','Visit '+f.name+"'s garage");v.addEventListener('click',()=>{A();visitFriend(f)});r.insertBefore(v,r.querySelector('.mini.go'))});
   // tidy layout: name + status chips on top, a row of action buttons underneath
   list.querySelectorAll('.frrow').forEach(r=>{if(r.querySelector('.fract'))return;const act=document.createElement('div');act.className='fract';
@@ -4936,7 +4953,7 @@ const _loadFLV=loadFriendList;loadFriendList=async function(list){await _loadFLV
       try{await rpcSB('tk_send_gift',{p_code:fr[i].friend_code});sent++}catch(e){}g.innerHTML='<span>Sent ✓</span>'}
     toast(sent?`Gifts sent to ${sent} friend${sent>1?'s':''}! 🎁`:'Everyone already has a gift from you today.');upd()});
   list.querySelectorAll('.frrow .mini.go').forEach(g=>g.addEventListener('click',()=>setTimeout(upd,1500)));
-  list.prepend(bar)};
+  list.prepend(bar)});
 
 // a sound with its own Admin entry that falls back to a shared sound until Ocean gives it its own file
 function ovPlay(k,fallback,vm=1){try{const b=SND_OVB[k];if(sound&&b&&b.buf){const a=A();if(!a)return;const s=a.createBufferSource(),g=a.createGain(),tn=SND_TUNE[k]||{};s.buffer=b.buf;g.gain.value=vm*sndOvVol(k);
@@ -5883,7 +5900,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.3';
+const BUILD='2026.12.29.4';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
