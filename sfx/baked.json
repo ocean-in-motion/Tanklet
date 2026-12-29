@@ -1,8 +1,14 @@
 {
  "beep": {
   "file": false,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/beep/20261221-133917-c04cf2f8a5.wav",
-  "vol": 1.0
+  "src": null,
+  "vol": 0.65
+ },
+ "ching": {
+  "file": false,
+  "src": null,
+  "vol": 0.75,
+  "volonly": true
  },
  "coin": {
   "file": false,
@@ -25,10 +31,51 @@
   "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/gas/20261221-134601-e8b918096d.wav",
   "vol": 0.35
  },
+ "heli_rockets": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/heli_rockets/20261229-173951-a15c025d3b.wav",
+  "vol": 0.75
+ },
+ "heli_rotor": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/heli_rotor/20261229-163202-dd69896d91.mp3",
+  "vol": 1.25
+ },
+ "heli_volcano": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/heli_volcano/20261229-175036-4f7d691175.wav",
+  "vol": 0.65
+ },
+ "jet_bomb": {
+  "file": false,
+  "src": null,
+  "vol": 0.8,
+  "volonly": true
+ },
+ "jet_engine": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jet_engine/20261229-161950-1662b1eb04.mp3",
+  "vol": 0.7
+ },
+ "jet_flares": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jet_flares/20261229-173700-b356f9f58e.wav",
+  "vol": 0.75
+ },
+ "jet_gun": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jet_gun/20261229-163315-8bff32b08e.mp3",
+  "vol": 1.0
+ },
+ "jet_stealth": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jet_stealth/20261229-164551-ffb3b264c9.wav",
+  "vol": 0.3
+ },
  "jingle": {
   "file": false,
   "src": null,
-  "vol": 0.8
+  "vol": 0.35
  },
  "oneup": {
   "file": false,
@@ -60,6 +107,16 @@
   "file": true,
   "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/spin_pair/20261221-140608-513901de5a.wav",
   "vol": 1.0
+ },
+ "tank_icrm": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/tank_icrm/20261229-175926-76e2801eaf.wav",
+  "vol": 1.0
+ },
+ "tank_jam": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/tank_jam/20261229-180115-e0ea97c3b7.wav",
+  "vol": 0.4
  },
  "tap": {
   "file": true,
