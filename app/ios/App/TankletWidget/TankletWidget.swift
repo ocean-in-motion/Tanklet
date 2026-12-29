@@ -133,14 +133,17 @@ private func pixelFont(_ size: CGFloat) -> Font {
 // MARK: - Pieces
 
 struct RoomView: View {
+    @Environment(\.widgetRenderingMode) var mode
     let entry: TankEntry
     var body: some View {
         GeometryReader { geo in
             let s = geo.size.width / roomW
             ZStack(alignment: .topLeading) {
                 if let room = entry.room {
+                    // tinted Home Screen: the room fades back so the tank doesn't blend into the floor
                     Image(uiImage: room).interpolation(.none).resizable().keepColor()
                         .frame(width: geo.size.width, height: geo.size.height)
+                        .opacity(mode.isTinted ? 0.32 : 1)
                 } else {
                     VStack(spacing: 0) {
                         Color(hex: "#7a3b2e").frame(height: geo.size.height / 3)
@@ -150,6 +153,7 @@ struct RoomView: View {
                 let spot = entry.data.sleep ? Spot.sleeping : Spot.all[entry.spot]
                 TankSprite(image: entry.tank, accent: Color(hex: entry.data.accent))
                     .frame(width: tankW * s, height: tankH * s)
+                    .shadow(color: .black.opacity(mode.isTinted ? 0.7 : 0), radius: 1.5 * s)
                     .rotationEffect(.degrees(spot.turn))
                     .offset(x: spot.x * s, y: spot.y * s)
                 if entry.data.sleep {
