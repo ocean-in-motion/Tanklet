@@ -20,7 +20,9 @@ jobs:
           node-version: '24'
       - name: Install app packages
         working-directory: app
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap copy android
       - name: Build the test APK
         working-directory: app/android
         run: |
