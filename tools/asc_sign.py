@@ -56,7 +56,10 @@ def setup():
     open(f'{tmp}/c.cer', 'wb').write(base64.b64decode(r['data']['attributes']['certificateContent']))
     sh('openssl', 'x509', '-inform', 'DER', '-in', f'{tmp}/c.cer', '-out', f'{tmp}/c.crt')
     p12pw = uuid.uuid4().hex
-    sh('openssl', 'pkcs12', '-export', '-legacy', '-inkey', f'{tmp}/k.pem', '-in', f'{tmp}/c.crt', '-out', f'{tmp}/c.p12', '-passout', 'pass:' + p12pw)
+    base = ['openssl', 'pkcs12', '-export', '-inkey', f'{tmp}/k.pem', '-in', f'{tmp}/c.crt', '-out', f'{tmp}/c.p12', '-passout', 'pass:' + p12pw]
+    # OpenSSL 3 needs -legacy for a .p12 the macOS keychain can read; LibreSSL has no such option
+    if subprocess.run(base[:3] + ['-legacy'] + base[3:], capture_output=True).returncode != 0:
+        sh(*base)
     # 2. a temporary keychain holding it
     subprocess.run(['security', 'delete-keychain', KC], capture_output=True)
     sh('security', 'create-keychain', '-p', KC_PW, KC)
