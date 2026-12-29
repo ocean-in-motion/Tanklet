@@ -1025,6 +1025,19 @@ body.lefty .pad{flex-direction:row-reverse}
 
 
 <style id="fix23">
+/* Dec 28: room for the iPhone camera (Dynamic Island) on popups, and a roomier home screen */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+.ov{padding-top:max(20px,calc(var(--sat) + 10px));padding-bottom:max(20px,calc(var(--sab) + 10px))}
+.ov:not(#rep)>.card{max-height:calc(100dvh - max(20px,calc(var(--sat) + 10px)) - max(20px,calc(var(--sab) + 10px)));overflow-y:auto;overscroll-behavior:contain}
+@media (orientation:portrait){
+  #home{justify-content:flex-start}
+  #home .homeIn{box-sizing:border-box;height:100%;justify-content:flex-start;padding-top:calc(max(14px,var(--sat)) + 58px);padding-bottom:max(18px,calc(var(--sab) + 8px))}
+  /* the tank sits centered between the top buttons and the title, and gets a little smaller on short phones */
+  #home #homeTank{margin-top:auto;margin-bottom:auto;flex:0 1 min(58vw,216px);height:auto!important;min-height:96px;max-height:min(58vw,216px)}
+  #home .homeIn>*:not(#homeTank){flex-shrink:0}
+  #home .logo{margin-top:0}
+}
+
 /* home: Garage, Mini Games and a locked Coming soon, three across */
 #home .hrow{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(100%,420px)!important;gap:8px!important}
 #home .hrow .hchal{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px!important;padding:10px 6px!important;min-height:76px}
@@ -5856,7 +5869,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.28.7';
+const BUILD='2026.12.28.8';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -5955,6 +5968,7 @@ const OVFB={jet_missile:v=>{if(!sp('missile',.6*v))play('shot',v)},jet_gun:v=>pl
   const b=document.createElement('button');b.className='skbuy';b.innerHTML=coinSVG(14)+' '+fmtTB(PRICE.wheel2);b.setAttribute('aria-label','Buy the Color Wheel No Bow tank for '+PRICE.wheel2+' T Bucks');
   b.addEventListener('click',e=>{e.stopPropagation();A();buyTB(PRICE.wheel2,'The Color Wheel No Bow tank',['k:custom2'],renderSkins,rewardPic('k:custom2',96))});h.appendChild(b)}catch(e){}};
   const _ltW2=lockedTap;lockedTap=function(k,isBul){if(k&&k.id==='custom2'&&!isBul){const m=$('skMsg');m.className='note';m.textContent=`Color Wheel No Bow is the Color Wheel tank without the bow. Tap its price to buy it for ${PRICE.wheel2} T Bucks.`;sfx.tick();return}return _ltW2(k,isBul)}}
+{const _vt=()=>{try{const m=/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(BUILD);const el=$('verTxt');if(el&&m){const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];el.textContent=`Version ${mo} ${+m[3]} build ${+m[4]}`}}catch(e){}};_vt();setTimeout(_vt,0)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
