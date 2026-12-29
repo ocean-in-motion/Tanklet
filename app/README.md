@@ -6,6 +6,14 @@ This folder is the App Store and Google Play version of Tanklet, with the Home S
 - App ID (bundle ID): `app.tanklet`. Change it in `capacitor.config.json` before your first upload if you want a different one: it can't change after the app is in the stores.
 - The game sends the widget the player's name, skin color, Gas, Rest, Condition and pixel art of their tank, floor and wall. The widgets redraw on their own every 20 to 30 minutes: the tank moves to a new spot and Gas and Rest drain on the game's own clock.
 
+## Building without a Mac (how it's done now)
+
+Both apps build on GitHub's machines. On github.com/ocean-in-motion/Tanklet open **Actions**:
+- **iPhone app to TestFlight** › Run workflow: builds, signs with a temporary App Store certificate (revoked when it's done) and uploads. The build shows up in the TestFlight app a few minutes later.
+- **Android app (test APK)** › Run workflow: download "Tanklet-android" from the finished run and install the .apk on an Android phone.
+
+The iPhone build uses the repo secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (an Admin App Store Connect API key).
+
 ## First time on your MacBook
 
 1. Install **Xcode** from the Mac App Store.
