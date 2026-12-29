@@ -2410,7 +2410,7 @@ $('acPw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const r=await cloudPull();acMsg(r==='loaded'?`Loaded your newer save: mission ${mission+1}.`:'All synced.','good')}catch(e){acMsg(acErr(e),'bad')}});
 $('acOut').addEventListener('click',async()=>{A();let saved=true;try{await cloudPushNow()}catch(e){saved=false}
   if(!saved&&!await confirmBox("Couldn't save to your account",'Your newest progress hasn\'t reached your account yet (no connection?). It stays on this device and saves the next time you sign in here. Sign out anyway?','Sign out',true))return;
-  await pushForget();try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg(saved?'Signed out. Your progress is saved in your account.':'Signed out. Your newest progress is kept on this device and will save next time you sign in here.','good')});
+  await pushForget();try{if(IAP.P&&IAP.ready)await IAP.P.logOut()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg(saved?'Signed out. Your progress is saved in your account.':'Signed out. Your newest progress is kept on this device and will save next time you sign in here.','good')});
 let delArm=0;
 $('acDel').addEventListener('click',async()=>{A();const b=$('acDel');
   if(Date.now()-delArm>6000){delArm=Date.now();b.textContent='Tap again to delete for good';acMsg('This deletes your account and its cloud save. Your progress on this device stays.','bad');setTimeout(()=>{if(Date.now()-delArm>=6000)b.textContent='Delete my account'},6100);return}
@@ -2880,7 +2880,8 @@ const SHOP_ITEMS=()=>{const L=[];const first=+LS.get('first',Date.now()),wk=Date
 const have=i=>i.startsWith('k:')?ownedSkins.includes(i.slice(2)):i.startsWith('b:')?ownedBul.includes(i.slice(2)):i.startsWith('s:')?ownedSnd.includes(i.slice(2)):owns(i);
 let shopArm='';
 function buy(it,btn){if(it.info){toast('Gifting arrives with the app version. For now, send them a code!');return}
-  if(!TEST){toast('Purchases arrive with the app version. Have a code? Use it in Loadouts.');return}
+  if(iapOn()){iapBuy(it.id,it.name||'Tanklet Pass',btn);return}
+  if(!TEST){toast(IN_APP?'Update Tanklet to buy this.':'Purchases are in the Tanklet app. Have a code? Use it in Loadouts.');return}
   if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}
   shopArm='';grant(it.give);if(it.id==='pass:'+PASS.id)passGrant();play('win');toast(`Test purchase: ${it.name||'Tanklet Pass'} added (no money taken)`);renderShop();homeExtras()}
 function passCard(){const d=document.createElement('div');d.className='shp pass';const prem=owns('pass:'+PASS.id),t=passTier(),pts=passPts%PASS.per,maxed=t>=PASS.tiers.length;
@@ -2891,17 +2892,17 @@ function passCard(){const d=document.createElement('div');d.className='shp pass'
     <div class="ptrack"></div>`;
   const tr=d.querySelector('.ptrack');PASS.tiers.forEach((r,i)=>{const c=document.createElement('div');c.className='ptier'+(i<t?' got':'');c.innerHTML=`<em>${i+1}</em>`;
     for(const [k,lab] of [['free','Free'],['premium','Premium']]){const s=document.createElement('span');s.className=k+(r[k]?'':' none')+(k==='premium'&&!prem?' lock':'');s.textContent=r[k]?REWARD_NAME(r[k]):'·';s.title=lab;c.appendChild(s)}tr.appendChild(c)});
-  const b=document.createElement('button');b.className='spb';b.textContent=prem?'Premium pass active ✓':'Get Premium · $3.99';b.disabled=prem;b.addEventListener('click',()=>{A();buy({id:'pass:'+PASS.id,name:'Premium Tanklet Pass',give:['pass:'+PASS.id]},b)});d.appendChild(b);return d}
+  const b=document.createElement('button');b.className='spb';b.textContent=prem?'Premium pass active ✓':'Get Premium · '+iapPrice('pass:'+PASS.id,'$3.99');b.disabled=prem;b.addEventListener('click',()=>{A();buy({id:'pass:'+PASS.id,name:'Premium Tanklet Pass',give:['pass:'+PASS.id]},b)});d.appendChild(b);return d}
 function renderShop()/* the shop sells T Bucks, the Season Pass, coffee and gifts; everything else is bought where it is shown */{const L=$('shopList');L.innerHTML='';const note=$('shopNote');note.className='note'+(TEST?' good':'');note.textContent=TEST?'Test mode: real-money buys are free and only on this phone.':'';
   const top=document.createElement('div');top.className='shtop';top.innerHTML=`<div class="shbal" id="shopBal"></div><div class="shtabs" role="tablist"></div>`;L.appendChild(top);
   const tabs=[['featured','Featured'],['bundles','Loadouts'],['style','Style'],['garage','Garage'],['tbucks','T Bucks']];
   for(const[k,lab]of tabs){const b=document.createElement('button');b.className='shtab'+(shopTab===k?' on':'');b.textContent=lab;b.setAttribute('role','tab');b.setAttribute('aria-selected',shopTab===k);b.addEventListener('click',()=>{A();sfx.tick();shopTab=k;tbArm='';renderShop();$('shopov').querySelector('.card').scrollTop=0});top.lastChild.appendChild(b)}
   tbUI();const items=SHOP_ITEMS();
   if(shopTab==='featured'){const st=items.find(i=>i.id==='starter');
-    if(st){const d=shpCard('Starter Pack',st.note,'The Rubber Ducky loadout, the Sparkles trail, a gold Founder bow and 300 T Bucks.');d.classList.add('feat');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'$1.99 · test':'$1.99 · app';b.addEventListener('click',()=>{A();realBuy({id:'starter',name:'Starter Pack',give:[...st.give,'tb:300:starter']},b)});d.appendChild(b);L.appendChild(d)}
+    if(st){const d=shpCard('Starter Pack',st.note,'The Rubber Ducky loadout, the Sparkles trail, a gold Founder bow and 300 T Bucks.');d.classList.add('feat');const b=document.createElement('button');b.className='spb';b.textContent=iapPrice('starter','$1.99');b.addEventListener('click',()=>{A();realBuy({id:'starter',name:'Starter Pack',give:[...st.give,'tb:300:starter']},b)});d.appendChild(b);L.appendChild(d)}
     if(passOn())L.appendChild(passCard());
-    if(!owns('noads')){const d=shpCard('No-ads rewards','Forever','Get every ad prize instantly and skip the gas pump ad.');const b=document.createElement('button');b.className='spb';b.textContent=TEST?'$9.99 · test':'$9.99 · app';b.addEventListener('click',()=>{A();realBuy({id:'noads',name:'No-ads rewards',give:['noads']},b)});d.appendChild(b);L.appendChild(d)}
-    const tip=shpCard('Buy the dev a coffee','',owns('tip')?'Thank you so much! Your pixel supporter heart is on the home screen.':'Say thanks with a coffee and get a pixel supporter heart on your home screen.');tip.classList.add('coffee');tip.insertAdjacentHTML('afterbegin','<span class="cfi">'+PX_COFFEE(44)+'</span>');const tb=document.createElement('button');tb.className='spb';tb.textContent=TEST?(owns('tip')?'Another coffee · $0.99':'$0.99 · test'):'$0.99 · app';tb.addEventListener('click',()=>{A();realBuy({id:'tip',name:'Coffee for the dev',give:['tip']},tb)});tip.appendChild(tb);L.appendChild(tip);
+    if(!owns('noads')){const d=shpCard('No-ads rewards','Forever','Get every ad prize instantly and skip the gas pump ad.');const b=document.createElement('button');b.className='spb';b.textContent=iapPrice('noads','$9.99');b.addEventListener('click',()=>{A();realBuy({id:'noads',name:'No-ads rewards',give:['noads']},b)});d.appendChild(b);L.appendChild(d)}
+    const tip=shpCard('Buy the dev a coffee','',owns('tip')?'Thank you so much! Your pixel supporter heart is on the home screen.':'Say thanks with a coffee and get a pixel supporter heart on your home screen.');tip.classList.add('coffee');tip.insertAdjacentHTML('afterbegin','<span class="cfi">'+PX_COFFEE(44)+'</span>');const tb=document.createElement('button');tb.className='spb';tb.textContent=(owns('tip')?'Another coffee · ':'')+iapPrice('tip','$0.99');tb.addEventListener('click',()=>{A();realBuy({id:'tip',name:'Coffee for the dev',give:['tip']},tb)});tip.appendChild(tb);L.appendChild(tip);
     const gf=shpCard('Gift a loadout','Coming with the app','Buy a loadout for a friend and send it to them.');L.appendChild(gf)}
   if(shopTab==='bundles'){const miss=LOADOUTS.filter(bd=>bundleIds(bd).some(i=>!have(i)));
     if(miss.length>1){const d=shpCard('Every loadout',`${miss.length} loadouts`,`Everything you don't have yet, in one go. Saves ${fmtTB(miss.length*PRICE.bundle-PRICE.allBundles)} T Bucks.`);d.classList.add('feat');const b=priceBtn(PRICE.allBundles);b.addEventListener('click',()=>{A();tbBuy({id:'allbundles',name:'Every loadout',cost:PRICE.allBundles,give:miss.flatMap(bundleIds)},b)});d.appendChild(b);L.appendChild(d)}
@@ -2920,7 +2921,7 @@ function renderShop()/* the shop sells T Bucks, the Season Pass, coffee and gift
     for(const[sid,sn]of DSETS){const its=DECOR_ITEMS.filter(x=>x.set===sid),n=its.filter(x=>hasDec(x.id)).length,t=document.createElement('div');t.className='stile set';const pic=rewardPic('dec:'+its[2].id,52);t.appendChild(pic);const b=document.createElement('b');b.textContent=sn;t.appendChild(b);const s=document.createElement('small');s.textContent=`${n}/${its.length} won`;t.appendChild(s);g2.appendChild(t)}
     sp.appendChild(g2);L.appendChild(sp)}
   if(shopTab==='tbucks'){const d=shpCard('T Bucks',TEST?'Test mode':'With the app','Spend T Bucks on loadouts, styles, decor and the Premium Pass.');const g=tileGrid();
-    for(const pk of TB_PACKS){const t=document.createElement('div');t.className='stile pack';t.innerHTML='<span class="pkc">'+coinSVG(pk.n>=2800?48:pk.n>=1100?42:36)+'</span>'+`<b>${fmtTB(pk.n)}</b>`+`<small>${pk.tag||'Starter'}</small>`;const b=document.createElement('button');b.className='spb';b.textContent=pk.p+(TEST?' · test':' · app');b.addEventListener('click',()=>{A();realBuy({id:'tb'+pk.n,name:fmtTB(pk.n)+' T Bucks',tb:pk.n},b)});t.appendChild(b);g.appendChild(t)}
+    for(const pk of TB_PACKS){const t=document.createElement('div');t.className='stile pack';t.innerHTML='<span class="pkc">'+coinSVG(pk.n>=2800?48:pk.n>=1100?42:36)+'</span>'+`<b>${fmtTB(pk.n)}</b>`+`<small>${pk.tag||'Starter'}</small>`;const b=document.createElement('button');b.className='spb';b.textContent=iapPrice('tb'+pk.n,pk.p);b.addEventListener('click',()=>{A();realBuy({id:'tb'+pk.n,name:fmtTB(pk.n)+' T Bucks',tb:pk.n},b)});t.appendChild(b);g.appendChild(t)}
     d.appendChild(g);L.appendChild(d);
     const e=shpCard('Earn free T Bucks','Just by playing');const ul=document.createElement('ul');ul.className='earn';
     for(const[a,b]of[['Clear a mission for the first time','5'],['Every star you earn','2'],['Beat a boss for the first time','20'],['Every trophy','25'],['Two of a kind in the Lucky Spin','5'],['Tanklet Pass tiers','40–100']]){const li=document.createElement('li');li.innerHTML=`<span></span><em>${coinSVG(16)} ${b}</em>`;li.firstChild.textContent=a;ul.appendChild(li)}
@@ -3232,6 +3233,7 @@ for(const k of NKEYS)$('stN_'+k).addEventListener('change',e=>{settings.notif={.
 const _os=openSettings;openSettings=function(){_os();for(const k of NKEYS)$('stN_'+k).checked=settings.notif[k]!==false};
 AFTER.homeExtras.push(function(_r){bellUI();pullNotes()});
 const _sb2=socialBoot;socialBoot=async function(){await _sb2();pullNotes();notifSync();pushSetup()};
+const _sbI=socialBoot;socialBoot=async function(){await _sbI();iapSync()};
 setInterval(()=>{if($('home').classList.contains('show')&&acct.user)pullNotes()},60000);
 bellUI();
 
@@ -3614,7 +3616,57 @@ function tbBuy(it,btn){if(it.give.every(i=>have(i))){toast('You already own that
   if(bal<it.cost){needTB(it.cost-bal);return}
   if(tbArm!==it.id){tbArm=it.id;btn.innerHTML='Tap again to buy';return}
   tbArm='';if(!tbSpend(it.cost))return;grant(it.give);if(it.after)it.after();play('life');toast(`${it.name} is yours!`);renderShop();homeExtras()}
-function realBuy(it,btn){if(!TEST){toast('Real-money purchases arrive with the app. You can still spend T Bucks!');return}
+/* ---------- real-money purchases ----------
+   Phone app: Apple / Google checkout through RevenueCat, which checks every receipt with the store.
+   Website: test mode only (beta / local), otherwise players are pointed to the app.
+   Each store product maps to what it gives; every store transaction is granted once (iapdone, synced). */
+const IAP_KEYS={ios:'appl_PASTE_KEY',android:'goog_PASTE_KEY'};
+const IAP_PROD={starter:'starter_pack',noads:'no_ads',tip:'coffee',tb500:'tb_500',tb1100:'tb_1100',tb2800:'tb_2800',tb6000:'tb_6000'};
+const iapProd=id=>id&&id.startsWith('pass:')?'pass_'+id.slice(5):IAP_PROD[id];
+const IAP_ONCE=p=>p==='starter_pack'||p==='no_ads'||p.startsWith('pass_');   // bought once, restorable
+function iapGive(p){if(p==='starter_pack')return {give:['starter','trail:sparkle',...bundleIds(LOADOUTS.find(b=>b.id==='duck')),'tb:300:starter']};
+  if(p==='no_ads')return {give:['noads']};if(p==='coffee')return {give:['tip']};
+  const t=/^tb_(\d+)$/.exec(p);if(t)return {tb:+t[1]};
+  const ps=/^pass_(\w+)$/.exec(p);if(ps)return {give:['pass:'+ps[1]],pass:ps[1]};return null}
+const IAP={P:null,ready:null,price:{},busy:false};
+(function(){try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||!C.isPluginAvailable||!C.isPluginAvailable('Purchases'))return;
+  const key=IAP_KEYS[C.getPlatform()==='ios'?'ios':'android'];if(!key||key.includes('PASTE'))return;IAP.P=C.Plugins.Purchases;IAP.key=key}catch(e){}})();
+const iapOn=()=>!!IAP.P;
+function iapInit(){if(!IAP.P)return Promise.reject(new Error('no store'));if(IAP.ready)return IAP.ready;
+  IAP.ready=(async()=>{await IAP.P.configure({apiKey:IAP.key,appUserID:acct.user?acct.user.id:null});
+    try{const ids=[...Object.values(IAP_PROD),'pass_'+PASS.id];const r=await IAP.P.getProducts({productIdentifiers:ids,type:'NON_SUBSCRIPTION'});
+      for(const pr of (r&&r.products)||[])IAP.price[pr.identifier]=pr.priceString;if(typeof renderShop==='function'&&$('shopov').classList.contains('show'))renderShop()}catch(e){}})();
+  IAP.ready.catch(()=>{IAP.ready=null});return IAP.ready}
+/* the price on a buy button: the store's own price in the app, otherwise ours */
+function iapPrice(id,fallback){const p=IAP.price[iapProd(id)];return p||fallback+(TEST&&!iapOn()?' · test':'')}
+const iapDone=()=>new Set(LS.json('iapdone',[]));
+function iapGrant(tx,p,quiet){const d=iapDone();if(tx&&d.has(tx))return false;const g=iapGive(p);if(!g)return false;
+  if(tx){d.add(tx);LS.put('iapdone',[...d].slice(-400))}
+  if(g.give)grant(g.give,quiet);if(g.tb)tbAdd(g.tb,'b');if(g.pass&&g.pass===PASS.id)passGrant();
+  if(typeof cloudPush==='function')cloudPush();return true}
+async function iapBuy(id,name,btn){const p=iapProd(id);if(!p||IAP.busy)return;
+  if(shopArm!==id){shopArm=id;btn.dataset.t=btn.textContent;btn.textContent='Tap again to buy';return}shopArm='';
+  IAP.busy=true;btn.disabled=true;btn.textContent='Opening the store…';
+  try{await iapInit();const r=await IAP.P.getProducts({productIdentifiers:[p],type:'NON_SUBSCRIPTION'});const pr=r&&r.products&&r.products[0];
+    if(!pr)throw new Error('That item is not in the store yet.');
+    const res=await IAP.P.purchaseStoreProduct({product:pr});const tx=res&&res.transaction&&res.transaction.transactionIdentifier;
+    iapGrant(tx||('t'+Date.now()),p);play('win');toast(`${name} is yours! Thank you 💖`)}
+  catch(e){if(!(e&&(e.userCancelled||e.code==='1')))toast((e&&e.message&&e.message.length<90)?e.message:'The purchase did not go through. You were not charged.')}
+  IAP.busy=false;renderShop();homeExtras()}
+/* restore: anything bought once (Starter Pack, No-ads, Passes) comes back on a new phone */
+async function iapRestore(btn){if(!iapOn())return;btn.disabled=true;btn.textContent='Checking…';let n=0;
+  try{await iapInit();const r=await IAP.P.restorePurchases();const L=(r&&r.customerInfo&&r.customerInfo.nonSubscriptionTransactions)||[];
+    for(const t of L)if(IAP_ONCE(t.productIdentifier)&&iapGrant(t.transactionIdentifier,t.productIdentifier,true))n++;
+    toast(n?`Restored ${n} purchase${n===1?'':'s'}!`:'Everything you bought is already here.')}catch(e){toast('Could not reach the store. Try again.')}
+  renderShop();homeExtras()}
+/* quietly finish anything bought once that never got delivered (app closed mid-purchase, other phone) */
+async function iapSync(){if(!iapOn())return;try{await iapInit();if(acct.user)try{await IAP.P.logIn({appUserID:acct.user.id})}catch(e){}
+  const r=await IAP.P.getCustomerInfo();for(const t of (r&&r.customerInfo&&r.customerInfo.nonSubscriptionTransactions)||[])if(IAP_ONCE(t.productIdentifier))iapGrant(t.transactionIdentifier,t.productIdentifier,true)}catch(e){}}
+SAVE_KEYS.push('iapdone');
+AFTER.mergeSaves.push(function(o,loc,cl){const J=v=>{try{return JSON.parse(v||'[]')||[]}catch(e){return []}};o.iapdone=JSON.stringify([...new Set([...J(loc.iapdone),...J(cl.iapdone)])].slice(-400))});
+if(IAP.P)setTimeout(()=>{iapInit().then(iapSync).catch(()=>{})},3000);
+function realBuy(it,btn){if(iapOn()){iapBuy(it.id,it.name,btn);return}
+  if(!TEST){toast(IN_APP?'Update Tanklet to buy this.':'Purchases are in the Tanklet app. You can still spend T Bucks!');return}
   if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}shopArm='';if(it.give)grant(it.give);if(it.tb)tbAdd(it.tb,'b');if(it.after)it.after();play('win');toast(`Test purchase: ${it.name} (no money taken)`);renderShop();homeExtras()}
 function priceBtn(cost,owned){const b=document.createElement('button');b.className='spb tbb';b.disabled=!!owned;b.innerHTML=owned?'Owned ✓':coinSVG(18)+' '+fmtTB(cost);return b}
 function shpCard(title,sub,desc){const d=document.createElement('div');d.className='shp';d.innerHTML='<div class="sph"><b></b><small></small></div>'+(desc?'<p class="spd"></p>':'');d.querySelector('b').textContent=title;d.querySelector('small').textContent=sub||'';if(desc)d.querySelector('.spd').textContent=desc;return d}
@@ -4917,6 +4969,9 @@ document.addEventListener('visibilitychange',()=>{if(!MUS.el)return;if(document.
 // warm the cache so battle music can start the instant the jingle ends
 setTimeout(()=>{['music_battle','music_boss','music_menu'].forEach(f=>fetch('sfx/'+f+'.mp3').catch(()=>{}))},4000);
 
+
+/* App Store rule: a Restore purchases button in the Shop */
+{const _rsR=renderShop;renderShop=function(){_rsR();if(!iapOn()||shopTab!=='featured')return;const L=$('shopList');const b=document.createElement('button');b.className='cta alt';b.type='button';b.id='iapRestore';b.textContent='Restore purchases';b.style.marginTop='6px';b.addEventListener('click',()=>{A();iapRestore(b)});L.appendChild(b)}}
 // ---- Frost Season: the snowball bullets come with their own snowball shot sound ----
 const _lockedTapF=lockedTap;lockedTap=function(k,isBul){if(k&&k.id==='snowball'){const m=$('skMsg');m.className='note';m.textContent=`${isBul==='s'?'The snowball sound':'Snowball bullets'} come${isBul==='s'?'s':''} with the Frost Season premium pass, together with ${isBul==='s'?'the snowball bullets':'their own snowball sound'}.`;sfx.tick();return}return _lockedTapF(k,isBul)};
 try{if(ownedBul.includes('snowball')&&!ownedSnd.includes('snowball'))grant(['s:snowball'])}catch(e){}
@@ -6023,7 +6078,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.10';
+const BUILD='2026.12.29.11';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
