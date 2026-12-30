@@ -11,10 +11,10 @@
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#081114"
+    "backgroundColor": "#000000"
   },
   "android": {
-    "backgroundColor": "#081114"
+    "backgroundColor": "#000000"
   },
   "plugins": {
     "LocalNotifications": {
