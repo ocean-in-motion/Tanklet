@@ -34,6 +34,18 @@
           "where": "The opening BUILT BY O.I.M. screen, as the sonar rings pulse out from the logo (phone app only)"
         },
         {
+          "key": "intro_pixel",
+          "kind": "code",
+          "name": "Intro pixel forming",
+          "where": "Plays as each row of big pixels forms when the opening screen breaks apart (phone app only)"
+        },
+        {
+          "key": "intro_shatter",
+          "kind": "code",
+          "name": "Intro shatter",
+          "where": "Tapping the opening screen to skip it shatters the pixels (phone app only)"
+        },
+        {
           "key": "tap",
           "kind": "code",
           "name": "Menu tap",
