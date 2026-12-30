@@ -28,6 +28,12 @@
       "name": "Menus",
       "sounds": [
         {
+          "key": "intro_ping",
+          "kind": "code",
+          "name": "Intro sonar ping",
+          "where": "The opening BUILT BY O.I.M. screen, as the sonar rings pulse out from the logo (phone app only)"
+        },
+        {
           "key": "tap",
           "kind": "code",
           "name": "Menu tap",
