@@ -1,5 +1,11 @@
 name: Save my sounds as the new originals
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Save just this sound key (leave empty to save every Admin change)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -10,6 +16,8 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Copy the sounds from Admin into the game
+        env:
+          ONLY: ${{ inputs.only }}
         run: python3 .github/scripts/bake_sounds.py
       - name: Save to the repo
         run: |

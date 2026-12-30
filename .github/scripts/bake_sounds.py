@@ -14,8 +14,11 @@ kinds = {s["key"]: s["kind"] for g in manifest["groups"] for s in g["sounds"]}
 baked_path = "sfx/baked.json"
 baked = json.load(open(baked_path)) if os.path.exists(baked_path) else {}
 
+only = os.environ.get("ONLY", "").strip()
 done = []
 for key, c in sorted(changes.items()):
+    if only and key != only:
+        continue
     if key not in kinds or not key.replace("_", "").isalnum():
         print("skip unknown", key); continue
     url, vol = c.get("url"), float(c.get("vol") if c.get("vol") is not None else 1)
