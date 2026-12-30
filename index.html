@@ -730,7 +730,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     g.restore();g.textAlign='center';g.textBaseline='middle';
     const b=fade(t,2.7,3.6);g.globalAlpha=b;g.fillStyle='#eef6f7';g.font=`700 ${Math.round(Math.min(26,m*.062))}px Silkscreen,monospace`;
     g.save();g.translate(cx,cy+L/2+48);try{g.letterSpacing=(3+(1-b)*10)+'px'}catch(e){}g.fillText('BUILT BY O.I.M.',0,0);g.restore();
-    const n=calm?(t>3.7?TAG.length:0):Math.floor(cl((t-3.8)/1.5)*TAG.length);if(n>0){g.globalAlpha=1;g.fillStyle='#8fd8e0';g.font=`italic 500 ${Math.round(Math.min(18,m*.045))}px Outfit,system-ui,sans-serif`;
+    const n=Math.floor(cl((t-3.8)/1.5)*TAG.length);if(n>0){g.globalAlpha=1;g.fillStyle='#8fd8e0';g.font=`italic 500 ${Math.round(Math.min(18,m*.045))}px Outfit,system-ui,sans-serif`;
       const full=g.measureText(TAG).width,part=TAG.slice(0,n);g.textAlign='left';g.fillText(part,cx-full/2,cy+L/2+90);
       if(n<TAG.length&&Math.floor(t*6)%2===0){const w=g.measureText(part).width;g.fillRect(cx-full/2+w+2,cy+L/2+81,2,18)}}
     g.restore();g.globalAlpha=1;
@@ -755,8 +755,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   function frame(now){if(done)return;const dt=last?Math.min((now-last)/1000,1/30):0;last=now;const t=(now-t0)/1000;c.setTransform(R,0,0,R,0,0);
     if(mode==='show'){if(!pinged&&t>1.6){pinged=true;sfx('intro_ping')}
       const ready=()=>{const h=document.getElementById('home'),mp=document.getElementById('mapov');return loaded&&((h&&h.classList.contains('show'))||(mp&&mp.classList.contains('show'))||!!document.querySelector('.scr.show'))};
-      scene(c,t);if(t>HOLD&&(ready()||t>HOLD+4)){if(calm){mode='fade';mt=0}else{freeze(t);mode='sweep';mt=0}cv.style.background='transparent'}}
-    else if(mode==='fade'){mt+=dt;scene(c,t);cv.style.opacity=String(1-cl(mt/.6));if(mt>=.6)return finish()}
+      scene(c,t);if(t>HOLD&&(ready()||t>HOLD+4)){freeze(t);mode='sweep';mt=0;cv.style.background='transparent'}}
     else if(mode==='sweep'){mt+=dt;const p=cl(mt/SWEEP),rows=Math.floor(inout(p)*(G.ch+1));
       if(rows>G.rows){for(let r=G.rows;r<rows;r++)sfx('intro_pixel',.8+.5*r/G.ch);G.rows=rows}
       c.clearRect(0,0,W,H);c.drawImage(off,0,0,W,H);c.fillStyle='#000';c.fillRect(0,0,W,Math.min(H,rows*B));drawBlocks(rows,true);
@@ -772,7 +771,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   /* a tap shatters it; that same tap must not also press a menu button underneath */
   let eat=0;const swallow=e=>{if(performance.now()<eat){e.preventDefault();e.stopPropagation()}};
   for(const ev of['pointerup','mouseup','touchend','click'])document.addEventListener(ev,swallow,true);
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eat=performance.now()+650;if(calm)return finish();shatter(e.clientX,e.clientY)});
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eat=performance.now()+650;shatter(e.clientX,e.clientY)});
   (document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 20px Silkscreen'),document.fonts.load('italic 500 16px Outfit')]),new Promise(r=>setTimeout(r,400))]):Promise.resolve())
     .then(()=>{t0=performance.now();raf=requestAnimationFrame(frame)});
   window.__introSkip=finish})();
@@ -6169,7 +6168,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.19';
+const BUILD='2026.12.29.20';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
