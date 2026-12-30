@@ -62,10 +62,9 @@
   "vol": 0.7
  },
  "jet_bomb": {
-  "file": false,
-  "src": null,
-  "vol": 0.8,
-  "volonly": true
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/jet_bomb/20261229-173214-d3f288cb7c.wav",
+  "vol": 0.8
  },
  "jet_engine": {
   "file": true,
