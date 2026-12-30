@@ -387,7 +387,6 @@ const BOWPAL={pink:['#9e0f55','#ffb3d6','#ffc4de','#ff5fa8'],cyan:['#0b6b7a','#9
 function drawBow(c,x,y,rot,sc,pal='pink',arr){if(!bowP&&window.Path2D)bowP={l:new Path2D(BOW.loops),t:new Path2D(BOW.tails),k:new Path2D(BOW.knot)};if(!bowP)return;const q=arr||BOWPAL[pal];
   c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.lineJoin='round';c.lineWidth=2.2/sc*.55;c.strokeStyle=q[0];
   c.fillStyle=q[1];c.fill(bowP.t);c.stroke(bowP.t);c.fillStyle=q[2];c.fill(bowP.l);c.stroke(bowP.l);c.fillStyle=q[3];c.fill(bowP.k);c.stroke(bowP.k);c.restore()}
-function bowSVG(tr){return `<g transform="${tr}" stroke="#9e0f55" stroke-width="2" stroke-linejoin="round"><path d="${BOW.tails}" fill="#ffb3d6"/><path d="${BOW.loops}" fill="#ffc4de"/><path d="${BOW.knot}" fill="#ff5fa8"/></g>`}
 
 
 // ---------- bullet styles (looks only: same size, speed and bounces as a normal shell) ----------
@@ -423,9 +422,6 @@ const LOADOUTS=[
  {id:'bath',name:'Bubble Bath',skin:'bath',bullet:'bubble',sound:'pop2'},
  {id:'trash',name:'Trash Can',skin:'trash',bullet:'banana',sound:'trash'},
  {id:'apex',name:'APEX (code only)',skin:'apex',bullet:'apexmsl',sound:'apex'}];
-const SNDS=[{id:'std',name:'Tanklet',free:1},...LOADOUTS.map(b=>({id:b.sound,name:b.name+' sound'}))];
-const bundleOf=(type,id)=>LOADOUTS.find(b=>b[type]===id);
-const PACKAGES=Object.fromEntries(LOADOUTS.map(b=>[b.id,['k:'+b.skin,'b:'+b.bullet,'s:'+b.sound]]));
 const GUM=['#ff4d8d','#4dd2ff','#ffd34d','#7ee07e','#b38cff','#ff8a3d'];
 function drawShot(c,st,age,col){c.save();
   if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
@@ -642,7 +638,7 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 let SM=null,SOV={},SB0={},sac=null,cur=null,board=null;const sbuf={};
 const sndAc=()=>{if(!sac)sac=new (window.AudioContext||window.webkitAudioContext)();if(sac.state!=='running')sac.resume();return sac};
 const fileUrl=s=>SOV[s.key]&&SOV[s.key].url?SOV[s.key].url:(s.kind==='file'||s.kind==='music'&&!s.empty||SB0[s.key]&&SB0[s.key].file)?'sfx/'+s.key+'.mp3?v='+((SB0[s.key]&&SB0[s.key].vol)||0):null;
-function stopAll(){try{board&&board.contentWindow.__board.stop()}catch(e){}if(cur){try{cur.src.stop()}catch(e){}cur.btn&&(cur.btn.classList.remove('on'),cur.btn.textContent='▶');cur=null}}
+function stopAll(){try{board&&board.contentWindow.__board.stop()}catch(e){}if(cur){try{cur.src.stop()}catch(e){}if(cur.btn){cur.btn.classList.remove('on');cur.btn.textContent='▶'};cur=null}}
 function getBoard(){if(board)return board;board=document.createElement('iframe');board.src='index.html?board=1';board.setAttribute('aria-hidden','true');board.tabIndex=-1;board.style.cssText='position:fixed;width:2px;height:2px;left:-10px;top:-10px;opacity:0;border:0;pointer-events:none';document.body.appendChild(board);return board}
 async function listen(s,btn){if(cur&&cur.btn===btn){stopAll();return}stopAll();const v=SOV[s.key]?+SOV[s.key].vol:1,u=fileUrl(s);
   if(!u&&s.empty){smsg('Nothing uploaded here yet. Upload a song and it will play in that spot.');return}
