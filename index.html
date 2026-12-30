@@ -782,7 +782,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
       c.setTransform(R,0,0,R,0,0);c.globalAlpha=1;if(mt>=.45)return finish()}
     raf=requestAnimationFrame(frame)}
   let pinged=false;
-  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();setTimeout(()=>{try{AUD.ctx&&AUD.ctx.close()}catch(e){}},1500)}
+  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();try{dispatchEvent(new Event('introdone'))}catch(e){}setTimeout(()=>{try{AUD.ctx&&AUD.ctx.close()}catch(e){}},1500)}
   /* a tap shatters it; that same tap must not also press a menu button underneath */
   let eat=0;const swallow=e=>{if(performance.now()<eat){e.preventDefault();e.stopPropagation()}};
   for(const ev of['pointerup','mouseup','touchend','click'])document.addEventListener(ev,swallow,true);
@@ -5045,16 +5045,19 @@ const MUS={el:null,g:null,cur:null,cue:0,cueDone:0,t:0,ready:false};
 const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx/music_boss.mp3'},MUS_LVL={menu:.34,battle:.42,boss:.44};
 function musInit(){if(MUS.el)return;const a=ensureAc();const el=new Audio();el.crossOrigin='anonymous';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');MUS.el=el;
   try{if(a){const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;src.connect(g).connect(master);MUS.g=g}}catch(e){MUS.g=null}}
-function musVol(v,fade=.5){const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
+function musVol(v,fade=.5){if(MUS.slowIn&&v>0){fade=Math.max(fade,1.8);MUS.slowIn=false}const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
 function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);const c=MUS.cur;setTimeout(()=>{if(MUS.cur===null||MUS.cur!==c)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
   if(MUS.cur!==k||fresh){if(el.getAttribute('src')!==MUS_SRC[k]){el.src=MUS_SRC[k];try{el.load()}catch(e){}}else if(fresh){try{el.currentTime=0}catch(e){}}MUS.cur=k}
   if(play){const p=el.play();if(p&&p.catch)p.catch(()=>{})}}
 function musLevel(){const base=MUS_LVL[MUS.cur]||0;const ducked=document.querySelector('#ov.show,#setov.show,#gasov.show,#slotov.show,#fixov.show,#pwlistov.show');return base*((settings.mus??85)/85)*(ducked?.45:1)}
+// when the opening screen is gone, the menu music starts right away with a slow fade in.
+// (In the app music may start without a tap; in a browser it starts on the tap that skips the intro, or the first tap after.)
+addEventListener('introdone',()=>{MUS.slowIn=true;if(IN_APP||navigator.userActivation&&navigator.userActivation.hasBeenActive){if(!MUS.ready){MUS.ready=true;musInit()}}try{musTick()}catch(e){}});
 // first touch: unlock the one music element so later starts work on iPhone
 addEventListener('pointerup',()=>{if(MUS.ready)return;MUS.ready=true;musInit();const el=MUS.el;if(!el.getAttribute('src'))el.src=MUS_SRC.menu;const p=el.play();if(p&&p.then)p.then(()=>{if(!MUS.cur)el.pause()}).catch(()=>{})},{capture:true});
 const SND_OVR={start:['jingle',1],life:['oneup',1],beep:['beep',.9]};
 const _playM=play;play=function(k,...r){if(k==='start')MUS.cue=performance.now();const o=SND_OVR[k];if(o&&SND.buf[o[0]]&&(!defBuf[k]||defBuf[k].buf!==SND.buf[o[0]]))defBuf[k]={buf:SND.buf[o[0]],gain:o[1]};return _playM(k,...r)};
-function musTick(){if(!MUS.ready)return;const scr=document.querySelector('.scr.show,.ov.show:not(#ov):not(#rep):not(#pwlistov):not(#lifeov):not(#powov):not(#setov):not(#adov)')||(phase!=='play'&&document.querySelector('#setov.show'))||(subFrom!=='pause'&&document.querySelector('#pwlistov.show')),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
+function musTick(){if(document.getElementById('oimIntro')){if(MUS.cur)musSet(null);return}if(!MUS.ready)return;const scr=document.querySelector('.scr.show,.ov.show:not(#ov):not(#rep):not(#pwlistov):not(#lifeov):not(#powov):not(#setov):not(#adov)')||(phase!=='play'&&document.querySelector('#setov.show'))||(subFrom!=='pause'&&document.querySelector('#pwlistov.show')),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
   const was=MUS.lastPh;MUS.lastPh=inMission?phase:'menu';
   if(!sound||(typeof dirge!=='undefined'&&dirge.src)){if(MUS.cur)musSet(null);clearTimeout(MUS.t);MUS.pending=false;return}
   if(inMission){const trk=isBossM()?'boss':'battle';
@@ -6183,7 +6186,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.27';
+const BUILD='2026.12.29.28';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
