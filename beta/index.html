@@ -686,6 +686,41 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 /* friends: online dot and last online */
 .av{position:relative}.av .odot{position:absolute;right:-1px;top:-1px;z-index:2;width:12px;height:12px;border-radius:50%;background:#4ade80;border:2px solid #0f1d22;box-shadow:0 0 8px rgba(74,222,128,.7)}
 .frrow .seen{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}.frrow .seen.on{color:#4ade80;font-weight:700}.frrow .seen:empty{display:none}
+
+/* ---------- ThinkTank (beta) ---------- */
+.tt{background:radial-gradient(120% 80% at 50% 0%,#16303a,#081114)}
+.tt .tth{flex:1;display:flex;align-items:center;gap:8px}.tt .tth b{font:400 18px "Black Ops One","Silkscreen",Outfit,sans-serif;letter-spacing:.04em}
+.ttbeta{font:800 10px Outfit,sans-serif;letter-spacing:.14em;color:#041417;background:#ffd34d;border-radius:6px;padding:2px 6px}
+.ttbody{flex:1;overflow-y:auto;padding:8px 14px calc(var(--sab) + 18px);-webkit-overflow-scrolling:touch;width:100%;max-width:560px;margin:0 auto}
+.ttbal{display:flex;gap:10px;margin-top:8px}.ttbal>div{flex:1;display:flex;align-items:center;gap:8px;background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:8px 10px}
+.ttbal b{display:block;font-size:20px}.ttbal small,.ttfine{color:#9fb3ba;font-size:12px}
+.ttpay{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1d3740}.ttpay:first-of-type{border-top:0}
+.ttic{font-size:24px;width:32px;text-align:center;flex:none}.ttpi{flex:1;min-width:0}.ttpi b,.ttji b{display:block}.ttpi small,.ttji small{display:block;color:#9fb3ba;font-size:12px}
+.ttamt{display:flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap}.ttpay.ready .ttamt{color:#7ee0a8}
+.ttclaim{min-width:92px}.ttclaim:disabled{opacity:.6;background:#0b171b;border-color:#24414c;color:#9fb3ba}
+.ttslots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ttslot{background:#0b171b;border:1px dashed #2a5260;border-radius:12px;padding:10px}
+.ttslot b,.ttslot small{display:block}.ttslot small{color:#9fb3ba;font-size:12px;margin-top:2px}.ttslot.active{border:1px solid #ffd34d}.ttslot.done{border:1px solid #3a7a5a}.ttslot.lost{opacity:.6}.ttslot .mini{margin-top:6px}
+.ttjobs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ttjob{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:10px;color:var(--ink);font:inherit;cursor:pointer}
+.ttjob:active{transform:translateY(1px)}.ttjob .ttji{flex:1;min-width:0}.ttjob em{font-style:normal;font-weight:800;font-size:13px;color:#3DBCCA;white-space:nowrap}.ttjob.locked{opacity:.55}.ttjob.locked em{color:#9fb3ba;font-weight:600;font-size:11px;white-space:normal;max-width:90px;text-align:right}
+.ttxp{display:block;height:6px;border-radius:4px;background:#1d3740;margin:5px 0 3px;overflow:hidden}.ttxp i{display:block;height:100%;background:linear-gradient(90deg,#3DBCCA,#7ee0a8)}
+.tthist{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid #1d3740;font-size:14px}.tthist small{grid-column:1/-1;color:#9fb3ba;font-size:11px}
+.ttnext{opacity:.8}
+.ttplay{background:#081114}
+.ttbar{display:flex;align-items:center;gap:10px;padding:calc(var(--sat) + 8px) 12px 6px}.ttbt{flex:1;min-width:0}.ttbt b,.ttbt small,.ttbs b,.ttbs small{display:block}.ttbt small,.ttbs small{color:#9fb3ba;font-size:12px}.ttbs{text-align:right}.ttbs b{font-size:20px;color:#ffd34d}
+.ttstage{flex:1;position:relative;min-height:0;width:100%;max-width:760px;margin:0 auto}.ttstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tthint{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13px;color:#cfe9ee;pointer-events:none;padding:0 12px}
+.ttctl{display:flex;gap:8px;padding:8px 12px calc(var(--sab) + 12px);justify-content:center;flex-wrap:wrap}
+.ttkey{flex:1;max-width:150px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;border:2px solid #2a5260;background:#0f2228;color:#eaf6f8;font:700 13px Outfit,sans-serif;cursor:pointer;position:relative;touch-action:manipulation}
+.ttkey small{position:absolute;top:3px;right:6px;font-size:10px;color:#6f8a92}.ttkl{font-style:normal;font-size:10px;color:#9fb3ba;font-weight:600}.ttkey b{font-size:14px}.ttkey.ok{animation:ttok .35s}.ttkey.no{animation:ttno .35s}
+@keyframes ttok{0%{background:#1d6f4a}100%{background:#0f2228}}@keyframes ttno{0%{background:#7a2328}100%{background:#0f2228}}
+.ttmet{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid;font:800 12px Outfit,sans-serif;color:#1a1a1a}.ttscrap{background:#5a4030;border-color:#3a2a1a;color:#f0d0c0}
+.ttpass{max-width:320px}
+.ttcover{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(4,10,12,.78);padding:16px}.ttcover[hidden]{display:none}
+.ttcard{width:min(100%,380px);text-align:center}.ttcard h2{margin:0 0 6px}
+.ttsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}.ttsum div{background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:8px 4px}.ttsum b{display:block;font-size:20px;color:#ffd34d}.ttsum small{color:#9fb3ba;font-size:11px}
+#home .htt svg{flex:none}
+@media (prefers-reduced-motion: reduce){.ttkey.ok,.ttkey.no{animation:none}}
 </style>
 </head>
 <body>
@@ -1126,6 +1161,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
   <label class="srow tg"><span>Invites</span><input type="checkbox" id="stN_invites"><i></i></label>
   <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
+  <label class="srow tg" id="stNworkRow" style="display:none"><span>ThinkTank paychecks and shifts</span><input type="checkbox" id="stN_work"><i></i></label>
   <p class="note sethint" id="stNotifHint">These show in the 🔔 inbox, and as phone alerts in the Tanklet app. Phone alerts stay quiet between 9pm and 9am.</p>
   <p class="sethead">Chat &amp; parental controls</p>
   <label class="srow tg"><span>Free chat (typing messages)</span><input type="checkbox" id="stChat"><i></i></label>
@@ -3310,7 +3346,7 @@ const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)}
 /* ---------- Notifications: in-game inbox now, phone alerts with the app ---------- */
 if(!settings.notif||typeof settings.notif!=='object')settings.notif={gifts:true,challenge:true,invites:true,news:true,spin:true};
 // one switch per kind of alert: it covers the 🔔 inbox and the phone (a switch that's never been set counts as on)
-const NKEYS=['chat','friends','gifts','ocean','news','garage','challenge','invites','spin'],
+const NKEYS=['chat','friends','gifts','ocean','news','garage','challenge','invites','spin','work'],
   KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge',idea:'news',chat:'chat',map:'chat',friend:'friends',ocean:'ocean',pet:'garage'};
 const NEWS=[{id:'frost-s1',from:'2026-12-19',to:PASS.ends,title:'❄️ Frost Season is here: the Frosty tank, Snowball bullets and a brand-new Tanklet Pass.'}];
 let serverNotes=[];
@@ -6196,7 +6232,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.31';
+const BUILD='2026.12.30.1';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -6302,6 +6338,237 @@ const OVFB={intro_pixel:v=>{for(let i=0;i<6;i++)setTimeout(()=>osc(420+i*45,400+
 {const _kf=killFx;killFx=function(x,y,col,who){const r=_kf.apply(this,arguments);if(who!==1)buzz(who===2?24:16);return r}}
 {const _mf=missileFx;missileFx=function(x,y){const r=_mf.apply(this,arguments);buzz(20);return r}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+/* =====================================================================
+   THINKTANK INC. (BETA) — jobs, careers, delayed paychecks, BotCoin wallet.
+   Only on the beta copy (tanklet.app/beta/). Server rules live in Supabase (tt_ functions):
+   the server owns time, slots, scores, XP, pay and every wallet change; this file only plays the games.
+   Money from the server is in centi-BotCoin (bc_c): 1 BC = 100.
+   ===================================================================== */
+const TT={on:!!window.TANKLET_BETA,S:null,timer:0,busy:false,job:null};
+const TT_JOBS=[
+  {id:'minting',name:'Minting',ic:'🪙',desc:'Sort metals, stamp coins, catch defects, pack rolls.'},
+  {id:'accounting',name:'Accounting',ic:'🧾',desc:'Match invoices, sort tickets, balance the books.'},
+  {id:'painting',name:'Tank Painting',ic:'🎨',desc:'Mask, mix and spray custom tank paint jobs.'},
+  {id:'building',name:'Tank Building',ic:'🔩',desc:'Snap parts together, wire it up, test drive.'},
+  {id:'refinery',name:'Oil Refinery',ic:'🛢️',desc:'Route pipes, sort products, fill batches.'},
+  {id:'inventory',name:'Inventory',ic:'📦',desc:'Receive, stack, pick and pack the warehouse.'},
+  {id:'marketing',name:'Marketing',ic:'📣',desc:'Design a tank ad and run the campaign.'}];
+const TT_RANKS=['Intern','Trainee','Junior Associate','Associate','Senior Associate','Specialist','Supervisor','Manager','Department Director','Executive'];
+const TT_XP=[0,150,400,800,1400,2200,3300,4700,6500,9000];
+const ttBC=c=>(Math.floor(+c||0)/100).toLocaleString(undefined,{maximumFractionDigits:2});
+const ttJob=id=>TT_JOBS.find(j=>j.id===id)||{id,name:id,ic:'🏭'};
+const ttLeft=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
+const BC_SVG=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#1d6f7a" stroke="#3DBCCA" stroke-width="1.6"/><rect x="7.5" y="7" width="9" height="8" rx="2" fill="none" stroke="#eaf6f8" stroke-width="1.6"/><circle cx="10.4" cy="11" r="1" fill="#eaf6f8"/><circle cx="13.6" cy="11" r="1" fill="#eaf6f8"/><path d="M12 7V5M9 18h6" stroke="#eaf6f8" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const FACTORY_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1" stroke="#ffd34d" stroke-linecap="round"/></svg>';
+
+/* ---------- home: Garage · ThinkTank · Mini Games (beta only; the live game keeps its tiles) ---------- */
+(function(){if(!TT.on)return;try{const soon=$('hSoon'),mini=$('hMini');if(!soon||!mini)return;
+  const b=document.createElement('button');b.className='hchal htt';b.id='hTT';b.type='button';b.setAttribute('aria-label','ThinkTank Incorporated');
+  b.innerHTML=FACTORY_SVG+'<span><b>ThinkTank</b><small>Incorporated</small></span><i class="dot" id="hTTDot" hidden></i>';
+  mini.parentNode.insertBefore(b,mini);soon.remove();b.addEventListener('click',()=>{A();openThinkTank()})}catch(e){}})();
+
+/* ---------- hub ---------- */
+function ttScreen(){let s=$('tthub');if(s)return s;s=document.createElement('div');s.className='scr tt';s.id='tthub';
+  s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home">‹</button><div class="tth"><b>ThinkTank Inc.</b><span class="ttbeta">BETA</span></div><button class="g2b" id="ttHelp" aria-label="How ThinkTank works">?</button></div><div class="ttbody" id="ttBody"></div>`;
+  document.querySelector('.app').appendChild(s);
+  $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttHelp').addEventListener('click',()=>{A();ttGuide(true)});return s}
+function openThinkTank(){hideScr();ttScreen().classList.add('show');ttLoad(true)}
+function closeThinkTank(){clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
+async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<div class="shp"><p class="spd">ThinkTank pays you in BotCoin for doing jobs. Sign in so your career and paychecks are saved.</p><button class="cta" id="ttSign">Sign in or create an account</button></div>`;$('ttSign').addEventListener('click',()=>{A();openProfile('home')});return}
+  if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
+  try{TT.S=await rpcSB('tt_state')}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
+  if(!TT.S||TT.S.off){B.innerHTML='<p class="spd">ThinkTank is closed right now. Check back soon!</p>';return}
+  TT.skew=Date.now()-new Date(TT.S.now).getTime();ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first)ttGuide(false)}
+const ttNow=()=>Date.now()-(TT.skew||0);
+function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
+  /* wallet */
+  const w=document.createElement('div');w.className='shp ttw';
+  w.innerHTML=`<div class="sph"><b>Wallet</b><small>Beta test money</small></div><div class="ttbal"><div>${BC_SVG(30)}<span><b>${ttBC(S.wallet.bc_c)}</b><small>BotCoin</small></span></div><div>${coinSVG(26)}<span><b>${fmtTB(S.wallet.tb)}</b><small>Test T Bucks</small></span></div></div>
+    <p class="spd ttfine">Beta balances are for testing only. They never touch your real T Bucks or purchases.</p>`;B.appendChild(w);
+  /* paychecks */
+  const P=S.paychecks||[];if(P.length){const c=document.createElement('div');c.className='shp';const ready=P.filter(p=>new Date(p.ready_at).getTime()<=ttNow());
+    c.innerHTML=`<div class="sph"><b>Paychecks</b><small>${ready.length?ready.length+' ready':'on the way'}</small></div>`;
+    for(const p of P){const r=document.createElement('div');r.className='ttpay';r.dataset.ready=p.ready_at;const j=ttJob(p.job);
+      r.innerHTML=`<span class="ttic">${j.ic}</span><span class="ttpi"><b>${j.name}</b><small>Score ${p.score} · +${p.xp} XP</small></span><span class="ttamt">${BC_SVG(16)} ${ttBC(p.bc_c)}</span>`;
+      const b=document.createElement('button');b.className='mini go ttclaim';b.type='button';b.addEventListener('click',()=>{A();ttClaim(p.id,b)});r.appendChild(b);c.appendChild(r)}
+    if(ready.length>1){const a=document.createElement('button');a.className='cta';a.id='ttClaimAll';a.textContent=`Claim all ${ready.length} paychecks`;a.addEventListener('click',()=>{A();ttClaimAll(a)});c.appendChild(a)}
+    B.appendChild(c)}
+  /* today's shifts */
+  const T=S.today||[],act=T.find(s=>s.status==='active'),sh=document.createElement('div');sh.className='shp';
+  sh.innerHTML=`<div class="sph"><b>Today's shifts</b><small id="ttReset"></small></div><div class="ttslots"></div>`;
+  const SL=sh.querySelector('.ttslots');for(const n of[1,2]){const s=T.find(x=>x.slot===n),d=document.createElement('div');d.className='ttslot '+(s?s.status:'open');
+    d.innerHTML=s?`<b>${ttJob(s.job).ic} ${ttJob(s.job).name}</b><small>${s.status==='active'?'In progress · stage '+(Math.min(s.stage,ttStages(s.job)-1)+1)+' of '+ttStages(s.job):s.status==='done'?'Done · score '+s.score:'Ended at reset'}</small>`:`<b>Shift ${n}</b><small>Open · pick a job below</small>`;
+    if(s&&s.status==='active'){const b=document.createElement('button');b.className='mini go';b.textContent='▶ Resume';b.addEventListener('click',()=>{A();ttStart(s.job)});d.appendChild(b)}SL.appendChild(d)}
+  B.appendChild(sh);
+  /* careers */
+  const cr=document.createElement('div');cr.className='shp';cr.innerHTML='<div class="sph"><b>Careers</b><small>Rank up by doing each job</small></div><div class="ttjobs"></div>';
+  const J=cr.querySelector('.ttjobs'),used=new Set(T.map(s=>s.job)),slotsLeft=2-T.length;
+  for(const j of TT_JOBS){const c=(S.careers||{})[j.id]||{xp:0,rank:1,best:0,shifts:0},open=!!S.flags['job_'+j.id],lo=TT_XP[c.rank-1]||0,hi=TT_XP[c.rank]||null,pct=hi?Math.round((c.xp-lo)/(hi-lo)*100):100;
+    const card=document.createElement('button');card.type='button';card.className='ttjob'+(open?'':' locked');
+    card.innerHTML=`<span class="ttic">${j.ic}</span><span class="ttji"><b>${j.name}</b><small>${TT_RANKS[c.rank-1]} · rank ${c.rank}</small><i class="ttxp"><i style="width:${pct}%"></i></i><small>${hi?`${c.xp-lo} / ${hi-lo} XP to ${TT_RANKS[c.rank]}`:'Top rank!'}${c.best?' · best '+c.best:''}</small></span><em>${!open?'Opens later in the beta':used.has(j.id)?'Done today':act?'':slotsLeft<=0?'':'Work'}</em>`;
+    card.addEventListener('click',()=>{A();if(!open){toast(j.name+' opens later in the beta.');return}if(used.has(j.id)&&!(act&&act.job===j.id)){toast('You already worked '+j.name+' today. Pick a different job!');return}
+      if(act&&act.job!==j.id){toast('Finish your '+ttJob(act.job).name+' shift first.');return}if(!act&&slotsLeft<=0){toast('Both shifts are used. New shifts at the reset.');return}ttBrief(j)});J.appendChild(card)}
+  B.appendChild(cr);
+  /* coming next */
+  const nx=document.createElement('div');nx.className='shp ttnext';nx.innerHTML='<div class="sph"><b>TankExchange</b><small>Coming next in the beta</small></div><p class="spd">Trade six made-up tank companies with your BotCoin. Turn BotCoin into T Bucks and send it to friends.</p>';B.appendChild(nx);
+  /* history */
+  const H=S.history||[];if(H.length){const h=document.createElement('div');h.className='shp';h.innerHTML='<div class="sph"><b>History</b><small>Last 30</small></div>';
+    for(const x of H){const r=document.createElement('div');r.className='tthist';const amt=x.bc_c?`${x.bc_c>0?'+':''}${ttBC(x.bc_c)} BC`:`${x.tb>0?'+':''}${x.tb} T$`;
+      r.innerHTML=`<span></span><b>${amt}</b><small>${new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>`;r.firstChild.textContent=x.note||x.kind;h.appendChild(r)}B.appendChild(h)}
+  ttTick()}
+function ttTick(){if(!TT.S||!$('tthub').classList.contains('show'))return;const now=ttNow();
+  const r=$('ttReset');if(r)r.textContent='New shifts in '+ttLeft(new Date(TT.S.reset_at).getTime()-now);
+  let n=0;document.querySelectorAll('#ttBody .ttpay').forEach(p=>{const left=new Date(p.dataset.ready).getTime()-now,b=p.querySelector('.ttclaim');
+    if(left>0){b.disabled=true;b.textContent='Ready in '+ttLeft(left);p.classList.remove('ready')}else{n++;b.disabled=TT.busy;b.textContent='Claim';p.classList.add('ready')}});
+  /* a paycheck just became ready: redraw so Claim all and the count update */
+  if(TT.readyN!=null&&n!==TT.readyN){TT.readyN=n;ttRender();return}TT.readyN=n;
+  /* the workday rolled over while the hub is open */
+  if(now>=new Date(TT.S.reset_at).getTime()+1500&&!TT.reloading){TT.reloading=true;ttLoad().finally(()=>{TT.reloading=false})}}
+async function ttClaim(id,b){if(TT.busy)return;TT.busy=true;b.disabled=true;b.textContent='…';
+  try{const r=await rpcSB('tt_claim',{p_id:id});try{sp('coin',.9)||play('win')}catch(e){}buzz([10,20,10]);toast(`+${ttBC(r.paid_c)} BotCoin · balance ${ttBC(r.bc_c)}`)}catch(e){toast(e.message||'Could not claim that yet.')}
+  TT.busy=false;ttLoad()}
+async function ttClaimAll(b){if(TT.busy)return;TT.busy=true;b.disabled=true;b.textContent='Claiming…';
+  try{const r=await rpcSB('tt_claim_all');try{sp('coin',.9)||play('win')}catch(e){}buzz([10,20,10]);toast(r.count?`+${ttBC(r.paid_c)} BotCoin from ${r.count} paychecks · balance ${ttBC(r.bc_c)}`:'Nothing ready yet.')}catch(e){toast(e.message||'Could not claim.')}
+  TT.busy=false;ttLoad()}
+function ttGuide(force){if(!force&&LS.get('ttGuide',''))return;LS.set('ttGuide','1');
+  confirmBox('Welcome to ThinkTank Inc.','Pick up to two different jobs a day. Each shift is a few quick stages. Finish it and your paycheck is ready to claim two hours later, in BotCoin. Doing a job ranks you up in that career. New shifts open every day at '+new Date(TT.S.reset_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. This is a beta: balances are for testing.','Got it')}
+
+/* ---------- shift shell: briefing → stages → stage summary → report → paycheck in 2h ---------- */
+const ttStages=job=>job==='marketing'?5:4;
+const TT_GAMES={};   // each job: {stages:[{name,brief,run(ctx)}]}
+function ttBrief(j){const g=TT_GAMES[j.id];if(!g){toast('That job is still being built.');return}
+  const c=(TT.S.careers||{})[j.id]||{rank:1},act=(TT.S.today||[]).find(s=>s.job===j.id&&s.status==='active');
+  confirmBox(`${j.ic} ${j.name}`,act?`Pick up where you left off: stage ${Math.min(act.stage,ttStages(j.id)-1)+1} of ${ttStages(j.id)}.`:`${j.desc} About 5 to 8 minutes. You're a${/^[AEIOU]/.test(TT_RANKS[c.rank-1])?'n':''} ${TT_RANKS[c.rank-1]}${c.rank<=2?', so you get hints':''}. You can pause any time.`,act?'Resume shift':'Start shift').then(ok=>{if(ok)ttStart(j.id)})}
+async function ttStart(job){if(TT.busy)return;TT.busy=true;let s;
+  try{s=await rpcSB('tt_shift_start',{p_job:job})}catch(e){TT.busy=false;toast(e.message||'Could not start that shift.');return}TT.busy=false;
+  const st=(s.state&&s.state.stages)||[];TT.job={id:s.id,job,seed:s.seed,rank:s.rank,stage:Math.min(st.length,ttStages(job)),stages:st,g:TT_GAMES[job]};
+  clearInterval(TT.timer);$('tthub').classList.remove('show');ttJobScreen().classList.add('show');ttNextStage()}
+function ttJobScreen(){let s=$('ttjob');if(s)return s;s=document.createElement('div');s.className='scr tt ttplay';s.id='ttjob';
+  s.innerHTML=`<div class="ttbar"><button class="g2b" id="ttPause" aria-label="Pause">II</button><div class="ttbt"><b id="ttJobN"></b><small id="ttStageN"></small></div><div class="ttbs"><b id="ttScore">0</b><small id="ttClock"></small></div></div>
+    <div class="ttstage"><canvas id="ttcv"></canvas><p class="tthint" id="ttHint" aria-live="polite"></p></div><div class="ttctl" id="ttCtl"></div>
+    <div class="ttcover" id="ttCover" hidden><div class="shp ttcard"><h2 id="ttCvT"></h2><p class="spd" id="ttCvP"></p><div id="ttCvX"></div><button class="cta" id="ttCvGo"></button><button class="cta alt" id="ttCvLeave" hidden>Save and leave</button></div></div>`;
+  document.querySelector('.app').appendChild(s);
+  $('ttPause').addEventListener('click',()=>{A();ttPause()});
+  addEventListener('keydown',e=>{if(!s.classList.contains('show'))return;if(e.key==='Escape'||e.key==='p'||e.key==='P'){e.preventDefault();ttPause();return}if(TT.run&&TT.run.key&&$('ttCover').hidden){if(TT.run.key(e))e.preventDefault()}});
+  addEventListener('visibilitychange',()=>{if(document.hidden&&s.classList.contains('show')&&TT.run&&!TT.run.paused)ttPause()});
+  return s}
+function ttCover(t,p,go,fn,leave,extra){const c=$('ttCover');c.hidden=false;$('ttCvT').textContent=t;$('ttCvP').textContent=p;$('ttCvX').innerHTML=extra||'';const b=$('ttCvGo');b.textContent=go;b.onclick=()=>{A();c.hidden=true;fn()};
+  const l=$('ttCvLeave');l.hidden=!leave;l.onclick=()=>{A();c.hidden=true;ttLeave()}}
+function ttPause(){const r=TT.run;if(!r||r.paused||!$('ttCover').hidden)return;r.paused=true;ttCover('Paused','The clock is stopped. Leaving keeps your shift: finished stages are saved, and this stage starts over when you come back.','Resume',()=>{r.paused=false;r.last=performance.now()},true)}
+function ttLeave(){if(TT.run){TT.run.dead=true;TT.run=null}$('ttjob').classList.remove('show');openThinkTank()}
+function ttNextStage(){const J=TT.job,g=J.g,i=J.stage;if(i>=g.stages.length)return ttFinish();
+  const S=g.stages[i];$('ttJobN').textContent=ttJob(J.job).name;$('ttStageN').textContent=`Stage ${i+1} of ${g.stages.length} · ${S.name}`;$('ttScore').textContent='0';$('ttClock').textContent='';$('ttHint').textContent='';$('ttCtl').innerHTML='';
+  ttCover(`Stage ${i+1}: ${S.name}`,S.brief(J.rank),'Go!',()=>ttRunStage(S,i))}
+/* a seeded random so a resumed shift gets the same orders */
+function ttRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function ttRunStage(S,i){const cv=$('ttcv'),J=TT.job;const run={paused:false,dead:false,t:0,last:performance.now(),m:{done:0,total:1,hits:0,misses:0,time:0,par:60,bonus:0},
+  rnd:ttRng(J.seed*7+i*977+13),rank:J.rank,hint:J.rank<=2,cv,ctx:cv.getContext('2d'),W:0,H:0,
+  ok(n=1){this.m.hits+=n;try{sfx.tick()}catch(e){}},bad(n=1){this.m.misses+=n;try{osc(170,110,.12,'square',.05)}catch(e){}buzz(25);this.shake=.25},
+  say(t){$('ttHint').textContent=t},score(){const m=this.m,a=m.hits+m.misses?m.hits/(m.hits+m.misses):1;$('ttScore').textContent=Math.round(100*(.55*a+.45*Math.min(1,m.done/Math.max(1,m.total))))},
+  end(){if(this.dead)return;this.dead=true;TT.run=null;this.m.time=Math.max(1,Math.round(this.t));ttStageDone(i,this.m)}};
+  TT.run=run;const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);run.W=r.width;run.H=r.height;cv.width=r.width*d;cv.height=r.height*d;run.ctx.setTransform(d,0,0,d,0,0)};fit();run.fit=fit;
+  const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+  cv.onpointerdown=e=>{if(run.paused||run.dead||!run.down)return;e.preventDefault();run.down(pos(e))};cv.onpointermove=e=>{if(run.move&&!run.paused)run.move(pos(e))};cv.onpointerup=e=>{if(run.up&&!run.paused)run.up(pos(e))};
+  S.run(run);const loop=now=>{if(run.dead)return;let dt=Math.min(.05,(now-run.last)/1000);run.last=now;if(!run.paused){run.t+=dt;if(run.shake)run.shake=Math.max(0,run.shake-dt);
+      const r=cv.getBoundingClientRect();if(Math.abs(r.width-run.W)>1||Math.abs(r.height-run.H)>1)fit();run.step&&run.step(dt);
+      $('ttClock').textContent=run.limit?Math.max(0,Math.ceil(run.limit-run.t))+'s':Math.floor(run.t)+'s'}
+    const g=run.ctx;g.save();if(run.shake&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.translate((Math.random()-.5)*6*run.shake/.25,0);run.draw&&run.draw(g);g.restore();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+async function ttStageDone(i,m){const J=TT.job;J.stages[i]=m;J.stage=i+1;
+  try{await rpcSB('tt_shift_save',{p_id:J.id,p_stage:J.stage,p_state:{stages:J.stages}})}catch(e){toast((e.message||'Could not save')+'. Your stage is kept on this device for now.')}
+  const a=m.hits+m.misses?Math.round(m.hits/(m.hits+m.misses)*100):100;try{sp('star',.7)}catch(e){}
+  ttCover(`Stage ${i+1} done!`,'',J.stage>=J.g.stages.length?'See my results':'Next stage',ttNextStage,true,
+    `<div class="ttsum"><div><b>${a}%</b><small>Accuracy</small></div><div><b>${m.done}/${m.total}</b><small>Completed</small></div><div><b>${m.time}s</b><small>Time (target ${m.par}s)</small></div></div>`)}
+async function ttFinish(){const J=TT.job;ttCover('Clocking out…','Sending your results to ThinkTank.','Please wait',()=>{});$('ttCvGo').disabled=true;let r;
+  try{r=await rpcSB('tt_shift_finish',{p_id:J.id,p_stages:J.stages})}catch(e){$('ttCvGo').disabled=false;ttCover('Could not clock out',(e.message||'Check your connection')+'. Your stages are saved.','Try again',ttFinish,true);return}
+  $('ttCvGo').disabled=false;const p=r.paycheck,c=r.career||{},up=c.rank&&c.old_rank&&c.rank>c.old_rank;try{play('win')}catch(e){}buzz([20,30,40]);
+  ttCover(up?`Promoted to ${TT_RANKS[c.rank-1]}!`:'Shift complete!',`Your paycheck will be ready in two hours. Come back to claim it.`,'Back to ThinkTank',ttLeave,false,
+    `<div class="ttsum"><div><b>${p.score}</b><small>Score</small></div><div><b>+${p.xp}</b><small>${ttJob(J.job).name} XP</small></div><div><b>${ttBC(p.bc_c)}</b><small>BotCoin pending</small></div></div>`)}
+
+/* ---------- MINTING: sort metals · stamp coins · inspect · pack rolls ---------- */
+{const METALS=[{k:'Cu',n:'Copper',c:'#d9814a',d:'#8a4a24'},{k:'Ag',n:'Silver',c:'#cfd8dc',d:'#7d8a90'},{k:'Au',n:'Gold',c:'#ffd34d',d:'#a8801c'},{k:'Ni',n:'Nickel',c:'#9fb7a6',d:'#5e7466'}];
+ const EMB=['tank','gear','star','bolt'];
+ function coin(g,x,y,r,m,emb,o={}){g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);const gr=g.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r);gr.addColorStop(0,'#fff');gr.addColorStop(.25,m.c);gr.addColorStop(1,m.d);
+   g.fillStyle=o.dull?m.d:gr;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.lineWidth=Math.max(1.5,r*.09);g.strokeStyle=m.d;g.stroke();
+   if(emb){const ox=o.off?r*.32:0;g.save();g.translate(ox,o.off?-r*.2:0);g.strokeStyle='rgba(0,0,0,.55)';g.fillStyle='rgba(0,0,0,.42)';g.lineWidth=Math.max(1.2,r*.08);embDraw(g,emb,r*.55);g.restore()}
+   else{const t=o.label!=null?String(o.label):m.k;g.fillStyle='rgba(0,0,0,.65)';g.font=`800 ${Math.round(r*(t.length>1&&o.label!=null?.75:.7))}px Outfit,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,1)}
+   if(o.crack){g.strokeStyle='#1a1010';g.lineWidth=Math.max(1.5,r*.07);g.beginPath();g.moveTo(-r*.7,-r*.3);g.lineTo(-r*.1,0);g.lineTo(-r*.3,r*.25);g.lineTo(r*.6,r*.55);g.stroke()}g.restore()}
+ function embDraw(g,e,s){g.beginPath();if(e==='tank'){g.fillRect(-s*.8,-s*.2,s*1.6,s*.75);g.fillRect(-s*.35,-s*.55,s*.7,s*.4);g.fillRect(s*.3,-s*.45,s*.6,s*.16)}
+   else if(e==='gear'){for(let i=0;i<8;i++){const a=i*Math.PI/4;g.fillRect(Math.cos(a)*s*.62-s*.13,Math.sin(a)*s*.62-s*.13,s*.26,s*.26)}g.arc(0,0,s*.55,0,7);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(0,0,s*.2,0,7);g.fill()}
+   else if(e==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?s*.4:s*.9;i?g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill()}
+   else{g.moveTo(s*.15,-s*.9);g.lineTo(-s*.45,s*.1);g.lineTo(0,s*.1);g.lineTo(-s*.15,s*.9);g.lineTo(s*.5,-s*.15);g.lineTo(s*.05,-s*.15);g.closePath();g.fill()}}
+ function bg(g,W,H){g.fillStyle='#0d1b21';g.fillRect(0,0,W,H);g.strokeStyle='rgba(61,188,202,.07)';for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}}
+ function btnRow(items,onTap){const C=$('ttCtl');C.innerHTML='';const bs=items.map((it,i)=>{const b=document.createElement('button');b.type='button';b.className='ttkey';b.innerHTML=it.html+`<small>${i+1}</small>`;b.setAttribute('aria-label',it.label);b.addEventListener('pointerdown',e=>{e.preventDefault();if(TT.run&&!TT.run.paused)onTap(i,b)});C.appendChild(b);return b});return bs}
+ const flash=(b,ok)=>{b.classList.remove('ok','no');void b.offsetWidth;b.classList.add(ok?'ok':'no')};
+ const metalBtn=m=>`<span class="ttmet" style="background:${m.c};border-color:${m.d}">${m.k}</span><b>${m.n}</b>`;
+ const embSvg=e=>{const c=document.createElement('canvas');c.width=c.height=44;const g=c.getContext('2d');g.translate(22,22);g.fillStyle='#eaf6f8';g.strokeStyle='#eaf6f8';embDraw(g,e,16);return `<img alt="" src="${c.toDataURL()}" width="26" height="26">`};
+ const embName={tank:'Tank',gear:'Gear',star:'Star',bolt:'Bolt'};
+
+ TT_GAMES.minting={stages:[
+  {name:'Sort the metal',brief:r=>`Metal tokens ride the belt. Send each one to its bin before it drops off the end. Each bin shows its metal's letters and color.${r>=5?' Rusty scrap goes in the Scrap bin.':''}`,
+   run(R){const nb=R.rank>=3?4:3,scrap=R.rank>=5,M=METALS.slice(0,nb),N=14+Math.min(8,R.rank*2),q=[];for(let i=0;i<N;i++)q.push(scrap&&R.rnd()<.15?-1:Math.floor(R.rnd()*nb));
+     const items=[...M.map(metalBtn).map((h,i)=>({html:h,label:M[i].n+' bin'}))];if(scrap)items.push({html:'<span class="ttmet ttscrap">✕</span><b>Scrap</b>',label:'Scrap bin'});
+     R.m.total=N;R.m.par=Math.round(N*2.4);let cur=null,idx=0,fly=[];const next=()=>{cur=idx<N?{t:q[idx++],x:-30}:null;if(!cur)setTimeout(()=>R.end(),500)};next();
+     if(R.hint)R.say('Tip: tap a bin, or press its number key.');
+     const send=(b,el)=>{if(!cur)return;const right=cur.t===-1?b===nb:b===cur.t;if(right){R.ok();R.m.done++}else R.bad();flash(el,right);fly.push({t:cur.t,x:cur.x,y:0,b,k:0});next();R.score()};
+     const bs=btnRow(items,(i,el)=>send(i,el));R.key=e=>{const n=+e.key;if(n>=1&&n<=bs.length){send(n-1,bs[n-1]);return true}};
+     R.step=dt=>{const speed=(R.W+60)/Math.max(2.4,4.4-R.rank*.2);if(cur){cur.x+=speed*dt;if(cur.x>R.W+30){R.bad();R.say('Missed one! It fell off the belt.');next();R.score()}}fly.forEach(f=>f.k+=dt*3);fly=fly.filter(f=>f.k<1)};
+     R.draw=g=>{const W=R.W,H=R.H;bg(g,W,H);const y=H*.45;g.fillStyle='#22343b';g.fillRect(0,y+22,W,16);g.fillStyle='#2f4952';for(let x=-(R.t*(W+60)/Math.max(2.4,4.4-R.rank*.2)%28);x<W;x+=28)g.fillRect(x,y+24,14,12);
+       if(cur)cur.t===-1?coin(g,cur.x,y,20,{c:'#7a5a40',d:'#3a2a1a',k:'✕'},null,{crack:true,dull:true}):coin(g,cur.x,y,20,METALS[cur.t],null);
+       fly.forEach(f=>{const bx=(f.b+.5)*W/(nb+(scrap?1:0));const x=f.x+(bx-f.x)*f.k,yy=y+(H-y)*f.k;f.t===-1?coin(g,x,yy,20*(1-f.k*.5),{c:'#7a5a40',d:'#3a2a1a'},null,{dull:true}):coin(g,x,yy,20*(1-f.k*.5),METALS[f.t],null)});
+       g.fillStyle='#9fb3ba';g.font='600 13px Outfit,sans-serif';g.textAlign='center';g.fillText(`${R.m.done} sorted · ${N-idx+(cur?1:0)} to go`,W/2,24)}}},
+  {name:'Stamp the coins',brief:r=>`Blank coins slide under the press. When a coin is inside the press zone, tap the emblem the order asks for. Dead center earns a perfect stamp.${r>=4?' Orders change more often now!':''}`,
+   run(R){const ne=R.rank>=4?4:3,E=EMB.slice(0,ne),N=10+Math.min(8,R.rank*2),ord=[];for(let i=0;i<N;i++)ord.push(E[Math.floor(R.rnd()*ne)]);
+     let i=0,c=null,perf=0,stamp=0;R.m.total=N;R.m.par=Math.round(N*Math.max(2.2,3.8-R.rank*.16)+4);const next=()=>{c=i<N?{x:-30,e:ord[i++],done:false}:null;if(!c)setTimeout(()=>R.end(),500)};next();
+     if(R.hint)R.say('Tip: wait until the coin is between the yellow lines.');
+     const zone=()=>{const h=Math.max(34,Math.min(60,R.W*.045));return {a:R.W/2-h,b:R.W/2+h}};
+     const hit=(k,el)=>{if(!c||c.done)return;const z=zone();stamp=.25;if(c.x<z.a||c.x>z.b){R.bad();flash(el,false);R.say('Too early or late. Stamp inside the zone.');return}
+       if(E[k]!==c.e){R.bad();flash(el,false);R.say(`That order wanted a ${embName[c.e]}.`);c.done='bad';return}
+       R.ok();R.m.done++;flash(el,true);if(Math.abs(c.x-R.W/2)<(zone().b-zone().a)*.15){perf++;R.say('Perfect stamp!')}c.done=true;R.m.bonus=perf/N;R.score()};
+     const bs=btnRow(E.map(e=>({html:embSvg(e)+`<b>${embName[e]}</b>`,label:'Stamp '+embName[e]})),hit);R.key=e=>{const n=+e.key;if(n>=1&&n<=bs.length){hit(n-1,bs[n-1]);return true}if(e.key===' '&&bs[0]){return true}};
+     R.step=dt=>{stamp=Math.max(0,stamp-dt);const speed=(R.W+60)/Math.max(2.2,3.8-R.rank*.16);if(c){c.x+=speed*dt;if(c.x>R.W+30){if(!c.done){R.bad();R.say('A coin got past the press!')}next();R.score()}}};
+     R.draw=g=>{const W=R.W,H=R.H,y=H*.55,z=zone();bg(g,W,H);g.fillStyle='rgba(255,211,77,.12)';g.fillRect(z.a,y-40,z.b-z.a,80);g.strokeStyle='#ffd34d';g.setLineDash([5,5]);g.beginPath();g.moveTo(z.a,y-44);g.lineTo(z.a,y+44);g.moveTo(z.b,y-44);g.lineTo(z.b,y+44);g.stroke();g.setLineDash([]);
+       g.fillStyle='#22343b';g.fillRect(0,y+26,W,12);const px=W/2,ph=y-70+stamp*120;g.fillStyle='#55666d';g.fillRect(px-30,0,60,ph);g.fillStyle='#8fa3aa';g.fillRect(px-36,ph,72,16);
+       if(c)coin(g,c.x,y,24,METALS[2],c.done===true?c.e:null,{});
+       if(c&&!c.done){const ox=Math.max(10,z.a-150),oy=H*.3;g.fillStyle='#0b171b';g.strokeStyle='#3DBCCA';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(ox,oy-24,140,48,10):g.rect(ox,oy-24,140,48);g.fill();g.stroke();
+         g.fillStyle='#eaf6f8';g.font='700 14px Outfit,sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText('Order:',ox+10,oy);g.save();g.translate(ox+72,oy);g.fillStyle='#ffd34d';embDraw(g,c.e,13);g.restore();g.fillStyle='#ffd34d';g.fillText(embName[c.e],ox+90,oy)}
+       g.fillStyle='#9fb3ba';g.font='600 13px Outfit,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(`${R.m.done} stamped · ${N-i+(c?1:0)} to go`,W/2,24)}}},
+  {name:'Inspect the batch',brief:r=>`Tap every bad coin: cracked, stamped off-center${r>=3?', dull':''}${r>=6?', or with the wrong emblem':''}. Then press Pass batch. Good coins should stay.`,
+   run(R){const waves=4,per=6+Math.min(4,Math.floor(R.rank/2)),kinds=['crack','off'].concat(R.rank>=3?['dull']:[]).concat(R.rank>=6?['wrong']:[]),want=EMB[Math.floor(R.rnd()*3)];
+     let w=0,coins=[],t0=0;R.m.total=waves;R.m.par=waves*16;R.limit=0;
+     const deal=()=>{coins=[];const bad=1+Math.floor(R.rnd()*Math.min(3,per-2));const idx=new Set();while(idx.size<bad)idx.add(Math.floor(R.rnd()*per));for(let k=0;k<per;k++){const d=idx.has(k)?kinds[Math.floor(R.rnd()*kinds.length)]:null;coins.push({d,tap:false,e:d==='wrong'?EMB[(EMB.indexOf(want)+1)%4]:want})}t0=R.t;R.limit=R.t+20};deal();
+     if(R.hint)R.say('Tip: look for cracks and emblems that are not centered.');
+     const layout=()=>{const cols=Math.min(per,R.W>520?5:3),rows=Math.ceil(per/cols),cw=R.W/cols,ch=Math.min(110,(R.H-70)/rows);return coins.map((c,k)=>({x:(k%cols+.5)*cw,y:60+(Math.floor(k/cols)+.5)*ch,r:Math.min(34,cw*.32,ch*.38)}))};
+     const pass=()=>{let found=0,miss=0,wrongTap=0;coins.forEach(c=>{if(c.d&&c.tap)found++;else if(c.d)miss++;else if(c.tap)wrongTap++});R.ok(found+coins.filter(c=>!c.d&&!c.tap).length);if(miss+wrongTap)R.bad(miss+wrongTap);
+       if(!miss&&!wrongTap){R.m.done++;R.say('Perfect batch!')}else R.say(`${miss?miss+' bad coin'+(miss>1?'s':'')+' slipped through. ':''}${wrongTap?wrongTap+' good coin'+(wrongTap>1?'s were':' was')+' thrown out.':''}`);
+       R.score();w++;if(w>=waves){R.limit=0;setTimeout(()=>R.end(),400)}else deal()};
+     const C=$('ttCtl');C.innerHTML='';const pb=document.createElement('button');pb.className='cta ttpass';pb.type='button';pb.textContent='Pass batch ✓ (Enter)';pb.addEventListener('click',()=>{if(!R.paused)pass()});C.appendChild(pb);
+     R.down=p=>{layout().forEach((L,k)=>{if(Math.hypot(p.x-L.x,p.y-L.y)<L.r+6){coins[k].tap=!coins[k].tap;try{sfx.tick()}catch(e){}}})};
+     R.key=e=>{if(e.key==='Enter'){pass();return true}const n=+e.key;if(n>=1&&n<=coins.length){coins[n-1].tap=!coins[n-1].tap;return true}};
+     R.step=()=>{if(R.limit&&R.t>R.limit){R.say('Time! The batch went through as it was.');pass()}};
+     R.draw=g=>{bg(g,R.W,R.H);{const t1=`Batch ${Math.min(w+1,waves)} of ${waves} · good coins have a centered`,t2=embName[want];g.font='700 14px Outfit,sans-serif';const w1=g.measureText(t1).width,w2=g.measureText(t2).width,x0=(R.W-(w1+26+w2))/2;g.textAlign='left';g.fillStyle='#eaf6f8';g.fillText(t1,x0,26);g.save();g.translate(x0+w1+13,21);g.fillStyle='#ffd34d';embDraw(g,want,8);g.restore();g.fillStyle='#ffd34d';g.fillText(t2,x0+w1+26,26);g.textAlign='center'}
+       layout().forEach((L,k)=>{const c=coins[k];coin(g,L.x,L.y,L.r,c.d==='dull'?{c:'#9a8a5a',d:'#6a5a2a'}:METALS[2],c.e,{crack:c.d==='crack',off:c.d==='off',dull:c.d==='dull'});
+         g.fillStyle='#9fb3ba';g.font='600 11px Outfit,sans-serif';g.textAlign='center';g.fillText(k+1,L.x,L.y+L.r+13);
+         if(c.tap){g.strokeStyle='#ff5a5f';g.lineWidth=4;g.beginPath();g.moveTo(L.x-L.r*.8,L.y-L.r*.8);g.lineTo(L.x+L.r*.8,L.y+L.r*.8);g.moveTo(L.x+L.r*.8,L.y-L.r*.8);g.lineTo(L.x-L.r*.8,L.y+L.r*.8);g.stroke()}})}}},
+  {name:'Pack the rolls',brief:r=>`Each roll needs an exact value. Coins worth 1, 5 or 10 BC drop one at a time: tap the roll to add it. Going over spills the roll${r>=4?', and some rolls need a mix':''}.`,
+   run(R){const nr=3,targets=[],pool=[1,5,10];const mk=()=>{const t=[15,20,25,30,35,40,45,50][Math.floor(R.rnd()*(4+Math.min(4,R.rank)))];return {t,v:0,sealed:0}};
+     for(let k=0;k<nr;k++)targets.push(mk());const goal=5+Math.min(3,Math.floor(R.rank/3));let sealed=0,c=null,y=0,cnt=0;R.m.total=goal;R.m.par=goal*20;
+     const next=()=>{const need=targets.map(t=>t.t-t.v).filter(n=>n>0),m=Math.min(...need);const fit=pool.filter(p=>p<=m);c={v:fit.length&&R.rnd()<.7?fit[Math.floor(R.rnd()*fit.length)]:pool[Math.floor(R.rnd()*3)]};y=0;cnt++};next();
+     if(R.hint)R.say('Tip: buttons show what each roll still needs.');
+     const add=(k,el)=>{if(!c)return;const t=targets[k];if(t.v+c.v>t.t){R.bad();flash(el,false);R.say(`Too much! That roll needed ${t.t-t.v}. It spilled.`);t.v=0}else{t.v+=c.v;R.ok();flash(el,true);try{sp('coin',.4)}catch(e){}
+       if(t.v===t.t){sealed++;R.m.done=sealed;R.say(`Roll sealed: ${t.t} BC!`);targets[k]=mk();if(sealed>=goal){c=null;R.score();setTimeout(()=>R.end(),400);return}}}R.score();next()};
+     const bs=btnRow(targets.map((t,k)=>({html:`<b>Roll ${k+1}</b>`,label:'Roll '+(k+1)})),add);R.key=e=>{const n=+e.key;if(n>=1&&n<=3){add(n-1,bs[n-1]);return true}};
+     R.step=dt=>{if(!c)return;y+=dt*(60+R.rank*6);if(y>R.H-Math.min(120,R.H*.3)-110){R.say('That coin rolled away. Catch the next one!');next()}
+       bs.forEach((b,k)=>{const t=targets[k];b.innerHTML=`<i class="ttkl">Roll ${k+1} needs</i><b>${t.t-t.v}</b><small>${k+1}</small>`})};
+     R.draw=g=>{const W=R.W,H=R.H;bg(g,W,H);if(c)coin(g,W/2,40+y,26,c.v===1?METALS[0]:c.v===5?METALS[1]:METALS[2],null,{label:c.v});g.textAlign='center'
+       targets.forEach((t,k)=>{const x=(k+.5)*W/3,h=Math.min(120,H*.3),yy=H-h-44,f=t.v/t.t;g.fillStyle='#22343b';g.fillRect(x-22,yy,44,h);g.fillStyle='#ffd34d';g.fillRect(x-22,yy+h*(1-f),44,h*f);g.strokeStyle='#3DBCCA';g.lineWidth=2;g.strokeRect(x-22,yy,44,h);
+         g.fillStyle='#eaf6f8';g.font='700 12px Outfit,sans-serif';g.textBaseline='alphabetic';g.fillText(`${t.v}/${t.t}`,x,yy-6)});
+       g.fillStyle='#9fb3ba';g.font='600 13px Outfit,sans-serif';g.fillText(`${sealed} of ${goal} rolls sealed`,W/2,22)}}}
+ ]}}
+
+/* alerts about work open the hub */
+NICON.work='💵';KIND_PREF.work='work';if(TT.on)$('stNworkRow').style.display='';
+{const _onk=openNoteKind;openNoteKind=function(k){if(k==='work'&&TT.on){openThinkTank();return}return _onk(k)}}
 }
 </script>
 </body>
