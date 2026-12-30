@@ -690,14 +690,14 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 /* Opening card, every time the game opens.
    Show: letterbox bars, drifting specks, the O.I.M. sonar logo easing in with a slow push-in, two sonar pings,
    a soft light sweep, BUILT BY O.I.M., then "This one's for the dreamers." typed out.
-   Exit: a line sweeps top to bottom turning the screen into big pixels (a blip as each row forms),
+   Exit: frost creeps up the glass fast - an icy, uneven front from the bottom and sides turns the screen into big pixels (blips follow it),
    then random clusters of pixels fade away to show the menu. A tap shatters it: the pixels burst apart fast.
    Sounds are Admin sounds intro_ping, intro_pixel, intro_shatter (uploaded file if set, else built-in tones). */
 (function(){const cv=document.getElementById('oimIntro');
   const force=/[?&]intro\b/.test(location.search);
   if(!force&&(navigator.webdriver||/[?&]nointro/.test(location.search))){cv.remove();return}
   const c=cv.getContext('2d'),LOGO=new Path2D("M503.58.66c.23.14.37,1,.89,1.33,1.61,1.01,14.35.81,17.45,1.06,54.22,4.42,113.39,22.22,162.02,45.88,143.77,69.95,246.92,213.85,263.53,373.18.55,5.3-.59,13.05,2.49,17.08l.05,73.89c-3.3,4.17-2.02,11.61-2.55,16.97-8.71,88.13-48.31,178.05-103.96,246.38-80.13,98.38-198.04,160.82-324.59,172.68-12.77,1.2-25.66.43-38.41,1.58l-.32,1.42c-2.59-.26-5.77.36-8.27.05-.51-.06-2.17-1.78-4.99-2.03-12.86-1.17-26.62-.26-39.93-1.55-124.06-12.02-239.95-75.46-319.13-171.64C8.71,656.45-24.78,490.97,20.05,340.27,66.43,184.39,192.01,60.78,349.49,18.01c24.88-6.76,53.29-12.8,79-14.96,6.21-.52,15.16.95,19.97-2.55l55.13.16ZM623.8,409.77c-29.31,18.52-40.97,64.46-20.56,99.21,18.41,31.35,48.51,48.15,81.23,61.71,51.28,21.25,106.69,32.71,162.31,35.1,11.39.49,22.8.5,33.98-.04,3.32-.16,15.87.67,17.76-.23,1.81-.86,3.95-11.49,4.63-13.86,17.52-61.23,19.8-131.27,8.72-193.9-17.25-97.47-68.85-188.43-142.46-253.61-97.77-86.58-230.39-126.23-359.86-106.56C227.23,65.29,79.74,203.65,41.65,384.36c-3.9,18.48-7.93,42.49-8.76,61.21-1.81,40.54.42,82.12,8.76,121.72,1.5,7.1,3.22,14.39,5.08,21.41.83,3.12,2.3,9.9,3.65,12.34.72,1.31,1.85,2.64,3.23,3.26,3.82,1.71,11.26,3.39,15.56,4.44,31.23,7.64,66.31,7.84,94.24-9.65,32.96-20.63,64.96-51.18,95.15-76.27,55.49-46.11,109.79-98.39,178.16-124.7,60.65-23.33,131.15-29.01,195.63-31.27,13.17-.46,26.64.1,38.35,1.17,5.28.48,17.66,3.73,9.89,8.6,0,0-42.12,23.86-56.81,33.14ZM594.15,396.37c-.92-.9-12.1-.11-14.18.06-24.81,2.01-51.01,5.12-75.4,10.06-61.41,12.44-103.21,34.73-151.36,73.04-48.29,38.43-93.82,79.64-142.35,118.03-30.2,23.89-53.54,41.39-94.22,42.72-8.88.29-19.74.29-28.51-.53-8.34-.78-16.92-3.41-25.24-4.49-.93.94,2.02,8.13,2.61,9.64,20.57,52.46,57.29,104.45,96.35,144.04,65.1,65.98,153.52,110.86,245.67,125.16,24.29,3.77,52.15,5.79,76.41,4.51,17.9-.95,34.53-1.04,52.43-3.54,141.88-19.85,264.32-106.85,331.26-232.48,8-15.02,14.6-30.62,21.17-46.32l-.51-3.52-1.01-.49c-22.84-.16-45.81.62-68.43-1.54-63.36-6.05-143.26-25.36-195.73-62.15-54.62-38.3-84.98-115.53-31.44-168.44l2.49-3.76Z"),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOLD=6.4,SWEEP=1.1,CLUSTER=1.3,TAG='This one\u2019s for the dreamers.';
+  const HOLD=6.4,SWEEP=.95,CLUSTER=1.3,TAG='This one\u2019s for the dreamers.';
   let W=0,H=0,R=1,t0=performance.now(),loaded=false,done=false,raf=0,last=0,mode='show',mt=0,B=24;
   const size=()=>{R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;B=Math.max(14,Math.round(Math.min(W,H)/24))};size();addEventListener('resize',size);
   addEventListener('load',()=>{loaded=true});if(document.readyState==='complete')loaded=true;
@@ -739,15 +739,29 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     const vg=g.createRadialGradient(cx,H/2,m*.35,cx,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
   /* ---- pixels: the frozen card as a grid of big blocks ---- */
   const off=document.createElement('canvas'),og=off.getContext('2d');let G=null;
-  /* each block takes the brightest color inside it, so thin lines like the logo stay visible as blocks */
-  function freeze(t){off.width=W;off.height=H;scene(og,t,true);const cw=Math.ceil(W/B),ch=Math.ceil(H/B),px=og.getImageData(0,0,W,H).data,cells=[],st=Math.max(2,Math.floor(B/5));
-    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){let best=-1,r=0,g=0,b=0;
-      for(let yy=y*B+1;yy<Math.min(H,(y+1)*B);yy+=st)for(let xx=x*B+1;xx<Math.min(W,(x+1)*B);xx+=st){const i=(yy*W+xx)*4,l=px[i]+px[i+1]+px[i+2];if(l>best){best=l;r=px[i];g=px[i+1];b=px[i+2]}}
-      const gx=Math.floor(x/3),gy=Math.floor(y/3),h=((gx*73856093)^(gy*19349663)^(x*83492791))>>>0;
-      cells.push({x,y,r,g,b,a:1,start:((((gx*73856093)^(gy*19349663))>>>0)%1000)/1000*.8+((h%100)/100)*.12})}
-    G={cw,ch,cells,rows:0}}
-  function drawBlocks(rowsDone,flash){for(const k of G.cells){if(k.y>=rowsDone||k.a<=0)continue;const f=flash&&k.y===rowsDone-1&&k.r+k.g+k.b>60?.5:0;
-    c.fillStyle=`rgba(${Math.min(255,k.r+f*90)},${Math.min(255,k.g+f*90)},${Math.min(255,k.b+f*90)},${k.a})`;c.fillRect(k.x*B,k.y*B,B+.5,B+.5)}}
+  /* each block takes the brightest color inside it, so thin lines like the logo stay visible as blocks.
+     Frost: every block gets a freeze time - bottom and side edges first, a noisy front with a few branches racing ahead. */
+  function grid(px,b){const cw=Math.ceil(W/b),ch=Math.ceil(H/b),st=Math.max(2,Math.floor(b/5)),out=[];
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){let best=-1,r=0,g=0,bl=0;
+      for(let yy=y*b+1;yy<Math.min(H,(y+1)*b);yy+=st)for(let xx=x*b+1;xx<Math.min(W,(x+1)*b);xx+=st){const i=(yy*W+xx)*4,l=px[i]+px[i+1]+px[i+2];if(l>best){best=l;r=px[i];g=px[i+1];bl=px[i+2]}}
+      out.push({x,y,r,g,b:bl})}return {cw,ch,cells:out}}
+  const hsh=(x,y)=>{let h=(x*374761393+y*668265263)>>>0;h=(h^(h>>>13))*1274126177>>>0;return (h^(h>>>16))/4294967296};
+  const vnoise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hsh(xi,yi),b=hsh(xi+1,yi),c2=hsh(xi,yi+1),d=hsh(xi+1,yi+1);return a+(b-a)*u+(c2-a)*v+(a-b-c2+d)*u*v};
+  function freezeAt(fx,fy){const n=vnoise(fx*5,fy*7)*.6+vnoise(fx*13,fy*17)*.4,edge=Math.min(fx,1-fx),branch=Math.pow(vnoise(fx*9+3,1.7),3)*.35;
+    return cl((1-fy)*.72+n*.3-(edge<.12?(.12-edge)*1.4:0)-branch*fy)}
+  function freeze(t){off.width=W;off.height=H;scene(og,t,true);const px=og.getImageData(0,0,W,H).data;
+    const c1=grid(px,B),c2=grid(px,Math.max(5,Math.round(B/3)));
+    const tint=k=>{k.v=hsh(k.x*7+1,k.y*11+3);if(k.r+k.g+k.b<90){const h=Math.pow(k.v,2.2)*.55;k.r=61*h;k.g=188*h;k.b=202*h}};
+    for(const k of c1.cells){tint(k);k.a=1;k.tf=freezeAt((k.x+.5)/c1.cw,(k.y+.5)/c1.ch);const gx=Math.floor(k.x/3),gy=Math.floor(k.y/3);k.start=hsh(gx,gy)*.8+hsh(k.x,k.y)*.12}
+    for(const k of c2.cells){tint(k);k.tf=freezeAt((k.x+.5)/c2.cw,(k.y+.5)/c2.ch)}
+    G={cw:c1.cw,ch:c1.ch,cells:c1.cells,fine:c2,fb:Math.max(5,Math.round(B/3)),done:0}}
+  function drawFrost(p){const FINE=.07;c.clearRect(0,0,W,H);c.drawImage(off,0,0,W,H);
+    /* fine ice crystals just ahead of the front */
+    for(const k of G.fine.cells){const d=p-(k.tf-FINE);if(d<0||p>=k.tf+.02)continue;const f=cl(d/FINE),h=(.35+.65*k.v)*f;c.fillStyle=`rgb(${k.r+(61-k.r)*h},${k.g+(188-k.g)*h},${k.b+(202-k.b)*h})`;c.fillRect(k.x*G.fb,k.y*G.fb,G.fb+.5,G.fb+.5)}
+    /* frozen big pixels, flashing icy white as they lock in */
+    let n=0;for(const k of G.cells){if(p<k.tf)continue;n++;const fl=(1-cl((p-k.tf)/.14))*(.5+.5*k.v);c.fillStyle=`rgb(${k.r+(61-k.r)*fl},${k.g+(188-k.g)*fl},${k.b+(202-k.b)*fl})`;c.fillRect(k.x*B,k.y*B,B+.5,B+.5)}
+    return n}
+  function drawBlocks(){for(const k of G.cells){if(k.a<=0)continue;c.fillStyle=`rgba(${k.r},${k.g},${k.b},${k.a})`;c.fillRect(k.x*B,k.y*B,B+.5,B+.5)}}
   let shards=null;
   function shatter(fx,fy){if(mode==='shatter'||done)return;const t=(performance.now()-t0)/1000;if(!G)freeze(t);mode='shatter';mt=0;cv.style.background='transparent';sfx('intro_shatter');
     shards=G.cells.filter(k=>k.a>0).map(k=>{const cx=k.x*B+B/2,cy=k.y*B+B/2,dx=cx-fx,dy=cy-fy,dd=Math.max(30,Math.hypot(dx,dy)),sp=500+Math.random()*700;
@@ -756,11 +770,11 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     if(mode==='show'){if(!pinged&&t>1.6){pinged=true;sfx('intro_ping')}
       const ready=()=>{const h=document.getElementById('home'),mp=document.getElementById('mapov');return loaded&&((h&&h.classList.contains('show'))||(mp&&mp.classList.contains('show'))||!!document.querySelector('.scr.show'))};
       scene(c,t);if(t>HOLD&&(ready()||t>HOLD+4)){freeze(t);mode='sweep';mt=0;cv.style.background='transparent'}}
-    else if(mode==='sweep'){mt+=dt;const p=cl(mt/SWEEP),rows=Math.floor(inout(p)*(G.ch+1));
-      if(rows>G.rows){for(let r=G.rows;r<rows;r++)sfx('intro_pixel',.8+.5*r/G.ch);G.rows=rows}
-      c.clearRect(0,0,W,H);c.drawImage(off,0,0,W,H);c.fillStyle='#000';c.fillRect(0,0,W,Math.min(H,rows*B));drawBlocks(rows,true);
-      if(p>=1){mode='clusters';mt=0}}
-    else if(mode==='clusters'){mt+=dt;const p=mt/CLUSTER;c.clearRect(0,0,W,H);for(const k of G.cells)k.a=1-cl((p-k.start)/.22);drawBlocks(G.ch+1,false);if(p>=1.05)return finish()}
+    else if(mode==='sweep'){mt+=dt;const p=cl(mt/SWEEP)*1.03,n=drawFrost(p);
+      /* the blip follows the frost: one per burst of newly frozen pixels, rising in pitch */
+      if(n-G.done>=Math.max(6,G.cells.length/28)&&now-(G.blip||0)>38){G.blip=now;G.done=n;sfx('intro_pixel',.8+.6*n/G.cells.length)}
+      if(p>=1.03){mode='clusters';mt=0}}
+    else if(mode==='clusters'){mt+=dt;const p=mt/CLUSTER;c.clearRect(0,0,W,H);for(const k of G.cells)k.a=1-cl((p-k.start)/.22);drawBlocks();if(p>=1.05)return finish()}
     else if(mode==='shatter'){mt+=dt;c.clearRect(0,0,W,H);const fo=1-cl(mt/.42);
       for(const s of shards){s.vy+=1400*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.rot+=s.vr*dt;s.s=Math.max(.2,1-mt*1.4);
         c.save();c.translate(s.x+B/2,s.y+B/2);c.rotate(s.rot);c.globalAlpha=s.k.a*fo;c.fillStyle=`rgb(${s.k.r},${s.k.g},${s.k.b})`;c.fillRect(-B*s.s/2,-B*s.s/2,B*s.s,B*s.s);c.restore()}
@@ -6168,7 +6182,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.20';
+const BUILD='2026.12.29.22';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
