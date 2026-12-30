@@ -15,6 +15,11 @@ baked_path = "sfx/baked.json"
 baked = json.load(open(baked_path)) if os.path.exists(baked_path) else {}
 
 only = os.environ.get("ONLY", "").strip()
+file_ = os.environ.get("FILE", "").strip()
+if only and file_:
+    if not file_.startswith(only + "/") or ".." in file_:
+        sys.exit("file must be in that sound's own folder")
+    changes = {only: {"url": OK_PREFIX + file_, "vol": float(os.environ.get("VOL") or 1)}}
 done = []
 for key, c in sorted(changes.items()):
     if only and key != only:

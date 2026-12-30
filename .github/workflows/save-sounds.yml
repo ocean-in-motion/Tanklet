@@ -6,6 +6,14 @@ on:
         description: "Save just this sound key (leave empty to save every Admin change)"
         required: false
         default: ""
+      file:
+        description: "With only: a file already in the sounds storage (like jet_bomb/2026....wav) to save for that sound"
+        required: false
+        default: ""
+      vol:
+        description: "With file: its volume (1 = 100%)"
+        required: false
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -18,6 +26,8 @@ jobs:
       - name: Copy the sounds from Admin into the game
         env:
           ONLY: ${{ inputs.only }}
+          FILE: ${{ inputs.file }}
+          VOL: ${{ inputs.vol }}
         run: python3 .github/scripts/bake_sounds.py
       - name: Save to the repo
         run: |
