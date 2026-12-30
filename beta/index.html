@@ -709,6 +709,19 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttopen{color:#9fb3ba}.ttpill{align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#12262d;color:#9fb3ba}
 .ttslot.open{border-style:dashed;border-color:#2a5260}.ttslot.done{border-color:#3a7a5a}.ttslot.done .ttpill{background:#123a2c;color:#7ee0a8}.ttslot.active{border-color:#ffd34d}.ttslot.active .ttpill{background:#3a3210;color:#ffd34d}.ttslot.lost{opacity:.6}.ttslot .mini{margin-top:2px}
 .ttreset{text-align:center}
+.ttcardwrap{margin:0 0 12px;display:flex;flex-direction:column}.ttcarded{align-self:flex-end;margin-top:8px}
+.ttcard2{--cc:#1d7a86;position:relative;overflow:hidden;border-radius:18px;padding:12px 14px 10px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--cc) 82%,#fff) 0%,var(--cc) 45%,color-mix(in srgb,var(--cc) 60%,#000) 100%);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.ttcard2::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);pointer-events:none}
+.ttch{display:flex;align-items:center;gap:8px}.ttch svg{width:20px;height:20px}.ttch svg path{stroke:#fff}.ttch b{font-family:var(--px);font-weight:400;font-size:14px;letter-spacing:.04em;flex:1}
+.ttch small{font-family:var(--px);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.25);border-radius:6px;padding:3px 6px}
+.ttcb{display:flex;gap:12px;align-items:center;margin:10px 0 8px}.ttcpic{flex:none;padding:4px;border-radius:50%;background:rgba(255,255,255,.22)}.ttci{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ttcn{font-size:20px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ttct{font-size:13px;font-weight:700;opacity:.9}.ttcf{margin-top:4px}.ttcf small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}.ttcf b{font-size:14px}
+.ttcfoot{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:10px;letter-spacing:.06em;opacity:.85}.ttbars{flex:1;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 2px,transparent 2px 4px,rgba(255,255,255,.75) 4px 5px,transparent 5px 8px);border-radius:2px}
+.ttcardedit .ttprev{margin:10px 0 4px}.ttlab{font-family:var(--px);font-size:12px;color:#9fb3ba;margin:14px 0 6px}
+.ttchips{display:flex;flex-wrap:wrap;gap:6px}.ttchip{display:flex;align-items:center;gap:6px;border:1px solid #2a5260;background:#0f2228;color:#eaf6f8;border-radius:999px;padding:7px 12px;font:700 13px Outfit,sans-serif;cursor:pointer}.ttchip.on{border-color:#ffd34d;background:#2a2a12}
+.ttsw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ttswb{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}.ttswb.on{border:3px solid #fff;box-shadow:0 0 0 2px #ffd34d}
+.tttester summary{cursor:pointer;color:#9fb3ba;font-weight:700;font-size:13px}.ttcode{display:flex;gap:8px;margin-top:10px}.ttcode input{flex:1;min-width:0;background:#0b171b;border:1px solid #2a5260;border-radius:10px;color:#eaf6f8;font:700 15px Outfit,sans-serif;padding:9px 10px;text-transform:uppercase}
+.tttester .ttbud{margin-top:10px}.tttester .ttbr input{width:22px;height:22px;accent-color:#ffd34d}.ttrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ttrow2 .cta{margin:0;font-size:13px}
 .ttjobs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .ttjob{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:10px;color:var(--ink);font:inherit;cursor:pointer}
 .ttjob:active{transform:translateY(1px)}.ttjob .ttji{flex:1;min-width:0}.ttjob em{font-style:normal;font-weight:800;font-size:13px;color:#3DBCCA;white-space:nowrap}.ttjob.locked{opacity:.55}.ttjob.locked em{color:#9fb3ba;font-weight:600;font-size:11px;white-space:normal;max-width:90px;text-align:right}
@@ -757,14 +770,15 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   if(!force&&(navigator.webdriver||/[?&]nointro/.test(location.search))){cv.remove();return}
   const c=cv.getContext('2d'),LOGO=new Path2D("M503.58.66c.23.14.37,1,.89,1.33,1.61,1.01,14.35.81,17.45,1.06,54.22,4.42,113.39,22.22,162.02,45.88,143.77,69.95,246.92,213.85,263.53,373.18.55,5.3-.59,13.05,2.49,17.08l.05,73.89c-3.3,4.17-2.02,11.61-2.55,16.97-8.71,88.13-48.31,178.05-103.96,246.38-80.13,98.38-198.04,160.82-324.59,172.68-12.77,1.2-25.66.43-38.41,1.58l-.32,1.42c-2.59-.26-5.77.36-8.27.05-.51-.06-2.17-1.78-4.99-2.03-12.86-1.17-26.62-.26-39.93-1.55-124.06-12.02-239.95-75.46-319.13-171.64C8.71,656.45-24.78,490.97,20.05,340.27,66.43,184.39,192.01,60.78,349.49,18.01c24.88-6.76,53.29-12.8,79-14.96,6.21-.52,15.16.95,19.97-2.55l55.13.16ZM623.8,409.77c-29.31,18.52-40.97,64.46-20.56,99.21,18.41,31.35,48.51,48.15,81.23,61.71,51.28,21.25,106.69,32.71,162.31,35.1,11.39.49,22.8.5,33.98-.04,3.32-.16,15.87.67,17.76-.23,1.81-.86,3.95-11.49,4.63-13.86,17.52-61.23,19.8-131.27,8.72-193.9-17.25-97.47-68.85-188.43-142.46-253.61-97.77-86.58-230.39-126.23-359.86-106.56C227.23,65.29,79.74,203.65,41.65,384.36c-3.9,18.48-7.93,42.49-8.76,61.21-1.81,40.54.42,82.12,8.76,121.72,1.5,7.1,3.22,14.39,5.08,21.41.83,3.12,2.3,9.9,3.65,12.34.72,1.31,1.85,2.64,3.23,3.26,3.82,1.71,11.26,3.39,15.56,4.44,31.23,7.64,66.31,7.84,94.24-9.65,32.96-20.63,64.96-51.18,95.15-76.27,55.49-46.11,109.79-98.39,178.16-124.7,60.65-23.33,131.15-29.01,195.63-31.27,13.17-.46,26.64.1,38.35,1.17,5.28.48,17.66,3.73,9.89,8.6,0,0-42.12,23.86-56.81,33.14ZM594.15,396.37c-.92-.9-12.1-.11-14.18.06-24.81,2.01-51.01,5.12-75.4,10.06-61.41,12.44-103.21,34.73-151.36,73.04-48.29,38.43-93.82,79.64-142.35,118.03-30.2,23.89-53.54,41.39-94.22,42.72-8.88.29-19.74.29-28.51-.53-8.34-.78-16.92-3.41-25.24-4.49-.93.94,2.02,8.13,2.61,9.64,20.57,52.46,57.29,104.45,96.35,144.04,65.1,65.98,153.52,110.86,245.67,125.16,24.29,3.77,52.15,5.79,76.41,4.51,17.9-.95,34.53-1.04,52.43-3.54,141.88-19.85,264.32-106.85,331.26-232.48,8-15.02,14.6-30.62,21.17-46.32l-.51-3.52-1.01-.49c-22.84-.16-45.81.62-68.43-1.54-63.36-6.05-143.26-25.36-195.73-62.15-54.62-38.3-84.98-115.53-31.44-168.44l2.49-3.76Z"),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOLD=6.4,SWEEP=.95,CLUSTER=1.3,TAG='This one\u2019s for the dreamers.';
-  let W=0,H=0,R=1,t0=performance.now(),loaded=false,done=false,raf=0,last=0,mode='show',mt=0,B=24;
-  const size=()=>{R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;B=Math.max(14,Math.round(Math.min(W,H)/24))};size();addEventListener('resize',size);
+  let W=0,H=0,R=1,t0=performance.now(),loaded=false,done=false,raf=0,last=0,mode='show',mt=0;
+  const size=()=>{R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R};size();addEventListener('resize',size);
   addEventListener('load',()=>{loaded=true});if(document.readyState==='complete')loaded=true;
   const cl=x=>x<0?0:x>1?1:x,ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)},inout=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},fade=(t,a,b)=>ease((t-a)/(b-a));
   const SPECK=[...Array(46)].map((_,i)=>({x:(i*97.3%100)/100,y:(i*61.7%100)/100,r:.6+(i*13%10)/10*1.4,s:.006+(i*7%10)/1000,a:.15+(i*29%10)/40}));
-  /* ---- sounds (phone app only, game sound on) ---- */
+  /* ---- sounds (when game sound is on). In the app they always play. A browser keeps sound locked until the first tap or key:
+     some browsers (often Chrome, on sites you visit a lot) unlock it early and play the whole intro; otherwise the tap that shatters it unlocks sound, so the shatter is heard. ---- */
   const AUD={on:false,ctx:null,buf:{},ov:{}};
-  try{AUD.on=((window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||force)&&localStorage.getItem('treads.sound')!=='0';
+  try{AUD.on=localStorage.getItem('treads.sound')!=='0';
     AUD.ov=(JSON.parse(localStorage.getItem('treads.sndov')||'{}')||{});if(AUD.on)AUD.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AUD.on=false}
   const vol=k=>{const o=AUD.ov[k];return o&&o.vol!=null?+o.vol:1};
   /* an Admin upload wins; otherwise a sound saved into the game (sfx/baked.json lists them); otherwise built-in tones */
@@ -773,7 +787,9 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     if(o&&o.url)loadSnd(k,o.url);else if(bk&&bk[k]&&bk[k].file)loadSnd(k,'sfx/'+k+'.mp3')}});
   function tone(f1,f2,dur,type,v,at=0){const A=AUD.ctx,o=A.createOscillator(),g=A.createGain(),s=A.currentTime+at;o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+dur);
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+dur);o.connect(g).connect(A.destination);o.start(s);o.stop(s+dur+.05)}
-  function sfx(k,pitch=1){if(!AUD.on||!AUD.ctx)return;const v=vol(k);if(v<=0)return;try{if(AUD.ctx.state!=='running')AUD.ctx.resume();
+  /* tap: true when called from the player's tap, which is allowed to unlock sound. Anything else is skipped while sound is locked,
+     so locked-up sounds never pile up and all play at once later. */
+  function sfx(k,pitch=1,tap=false){if(!AUD.on||!AUD.ctx)return;const v=vol(k);if(v<=0)return;try{if(AUD.ctx.state!=='running'){AUD.ctx.resume();if(!tap)return}
     const b=AUD.buf[k];if(b){const s=AUD.ctx.createBufferSource(),g=AUD.ctx.createGain();s.buffer=b;s.playbackRate.value=pitch;g.gain.value=Math.min(1.5,.8*v);s.connect(g).connect(AUD.ctx.destination);s.start();return}
     if(k==='intro_ping'){tone(1180,1020,1.8,'sine',.11*v);tone(1180,1020,1.2,'sine',.045*v,.6)}
     else if(k==='intro_pixel')tone(520*pitch,500*pitch,.05,'square',.022*v);
@@ -816,15 +832,18 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     for(const k of G.cells){if(p<k.tf)continue;n++;const fl=(1-cl((p-k.tf)/.14))*(.45+.55*k.v);
       c.fillStyle=`rgb(${k.r+(61-k.r)*fl},${k.g+(188-k.g)*fl},${k.b+(202-k.b)*fl})`;c.fillRect(k.x*fb,k.y*fb,fb+.5,fb+.5)}return n}
   function drawCells(){const fb=G.fb;for(const k of G.cells){if(k.a<=0)continue;c.fillStyle=`rgba(${k.r},${k.g},${k.b},${k.a})`;c.fillRect(k.x*fb,k.y*fb,fb+.5,fb+.5)}}
-  /* the shatter breaks whatever is on screen into small pieces of its real colors */
-  function pieces(t){const sb=Math.max(8,Math.round(B/2)),src=document.createElement('canvas');src.width=W;src.height=H;const sg=src.getContext('2d');
-    if(G){sg.drawImage(c.canvas,0,0,W,H)}else scene(sg,t,true);
-    const cw=Math.ceil(W/sb),ch=Math.ceil(H/sb),sm=document.createElement('canvas');sm.width=cw;sm.height=ch;const mg=sm.getContext('2d');mg.drawImage(src,0,0,cw,ch);const px=mg.getImageData(0,0,cw,ch).data,out=[];
-    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4;if(px[i+3]<20)continue;out.push({x,y,r:px[i],g:px[i+1],b:px[i+2],a:px[i+3]/255})}return {sb,cells:out}}
+  /* the shatter breaks whatever is on screen into pieces of its real colors.
+     The piece size grows with the screen so there are never more than about 1,800 pieces (a big monitor gets bigger pieces, not more of them). */
+  const SHARDS=1800,SHATTER=.75;
+  function pieces(t){const sb=Math.max(10,Math.ceil(Math.sqrt(W*H/SHARDS))),cw=Math.ceil(W/sb),ch=Math.ceil(H/sb),sm=document.createElement('canvas');sm.width=cw;sm.height=ch;const mg=sm.getContext('2d');
+    if(G)mg.drawImage(c.canvas,0,0,cw,ch);else{mg.scale(cw/W,ch/H);scene(mg,t,true)}
+    const px=mg.getImageData(0,0,cw,ch).data,out=[];
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4;if(px[i+3]<20)continue;out.push({x,y,col:`rgb(${px[i]},${px[i+1]},${px[i+2]})`,a:px[i+3]/255})}return {sb,cells:out}}
   let shards=null;
-  function shatter(fx,fy){if(mode==='shatter'||done)return;const t=(performance.now()-t0)/1000,P=pieces(t),sb=P.sb;mode='shatter';mt=0;cv.style.background='transparent';sfx('intro_shatter');
-    shards=P.cells.map(k=>{const cx=k.x*sb+sb/2,cy=k.y*sb+sb/2,dx=cx-fx,dy=cy-fy,dd=Math.max(30,Math.hypot(dx,dy)),sp=500+Math.random()*700;
-      return {k,sb,x:k.x*sb,y:k.y*sb,vx:dx/dd*sp+(Math.random()-.5)*200,vy:dy/dd*sp-200+(Math.random()-.5)*200,rot:0,vr:(Math.random()-.5)*14,s:1}})}
+  /* pieces break loose in a ripple that spreads out from the tap, then fly, spin, shrink and fade */
+  function shatter(fx,fy){if(mode==='shatter'||done)return;const t=(performance.now()-t0)/1000,P=pieces(t),sb=P.sb,far=Math.hypot(Math.max(fx,W-fx),Math.max(fy,H-fy));mode='shatter';mt=0;cv.style.background='transparent';sfx('intro_shatter',1,true);
+    shards=P.cells.map(k=>{const cx=k.x*sb+sb/2,cy=k.y*sb+sb/2,dx=cx-fx,dy=cy-fy,d=Math.hypot(dx,dy),dd=Math.max(20,d),sp=380+Math.random()*420;
+      return {k,sb,x:k.x*sb,y:k.y*sb,delay:d/far*.22,vx:dx/dd*sp+(Math.random()-.5)*120,vy:dy/dd*sp-160+(Math.random()-.5)*120,rot:0,vr:(Math.random()-.5)*9}})}
   function frame(now){if(done)return;const dt=last?Math.min((now-last)/1000,1/30):0;last=now;const t=(now-t0)/1000;c.setTransform(R,0,0,R,0,0);
     if(mode==='show'){if(!pinged&&t>1.6){pinged=true;sfx('intro_ping')}
       const ready=()=>{const h=document.getElementById('home'),mp=document.getElementById('mapov');return loaded&&((h&&h.classList.contains('show'))||(mp&&mp.classList.contains('show'))||!!document.querySelector('.scr.show'))};
@@ -835,10 +854,11 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
       else if(n-G.done>=Math.max(6,G.cells.length/28)&&now-(G.blip||0)>38){G.blip=now;G.done=n;sfx('intro_pixel',.8+.6*n/G.cells.length)}
       if(p>=1.03){mode='clusters';mt=0}}
     else if(mode==='clusters'){mt+=dt;const p=mt/CLUSTER;c.clearRect(0,0,W,H);for(const k of G.cells)k.a=1-cl((p-k.start)/.14);drawCells();if(p>=1.05)return finish()}
-    else if(mode==='shatter'){mt+=dt;c.clearRect(0,0,W,H);const fo=1-cl(mt/.42);
-      for(const s of shards){s.vy+=1400*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.rot+=s.vr*dt;s.s=Math.max(.2,1-mt*1.4);
-        const z=s.sb*s.s;c.setTransform(R*Math.cos(s.rot),R*Math.sin(s.rot),-R*Math.sin(s.rot),R*Math.cos(s.rot),R*(s.x+s.sb/2),R*(s.y+s.sb/2));c.globalAlpha=s.k.a*fo;c.fillStyle=`rgb(${s.k.r},${s.k.g},${s.k.b})`;c.fillRect(-z/2,-z/2,z,z)}
-      c.setTransform(R,0,0,R,0,0);c.globalAlpha=1;if(mt>=.45)return finish()}
+    else if(mode==='shatter'){mt+=dt;c.clearRect(0,0,W,H);
+      for(const s of shards){const lt=mt-s.delay;let z=s.sb,al=s.k.a;
+        if(lt>0){s.vy+=1100*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.rot+=s.vr*dt;z=s.sb*Math.max(.25,1-lt*1.15);al*=1-cl((lt-.25)/.3)}
+        if(al<=.01)continue;const co=Math.cos(s.rot),si=Math.sin(s.rot);c.setTransform(R*co,R*si,-R*si,R*co,R*(s.x+s.sb/2),R*(s.y+s.sb/2));c.globalAlpha=al;c.fillStyle=s.k.col;c.fillRect(-z/2,-z/2,z+.5,z+.5)}
+      c.setTransform(R,0,0,R,0,0);c.globalAlpha=1;if(mt>=SHATTER)return finish()}
     raf=requestAnimationFrame(frame)}
   let pinged=false;
   function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();try{dispatchEvent(new Event('introdone'))}catch(e){}setTimeout(()=>{try{AUD.ctx&&AUD.ctx.close()}catch(e){}},1500)}
@@ -6253,7 +6273,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.2';
+const BUILD='2026.12.30.4';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -6380,8 +6400,10 @@ const TT_XP=[0,150,400,800,1400,2200,3300,4700,6500,9000];
 const ttBC=c=>{c=Math.floor(+c||0);return (c/100).toLocaleString(undefined,{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
 const ttJob=id=>TT_JOBS.find(j=>j.id===id)||{id,name:id,ic:'🏭'};
 const ttLeft=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
-/* BotCoin: a gold coin stamped with the robot cent sign (C with antennae, eyes and a flat mouth) */
-const BC_SVG=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" class="bcsvg"><defs><radialGradient id="bcg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#c58a12"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#bcg)" stroke="#8a5d08" stroke-width="1.1"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="#e7a823" stroke-width=".6"/><g fill="#5a3a02" stroke="#5a3a02" stroke-linecap="round"><path d="M16.3 7.7H10.3a3.1 3.1 0 0 0-3.1 3.1v2.6a3.1 3.1 0 0 0 3.1 3.1h6" fill="none" stroke-width="1.35"/><path d="M12.6 7.7V5M12.7 16.5v2.7" stroke-width="1.1"/><circle cx="16.4" cy="7.7" r=".95" stroke="none"/><circle cx="16.4" cy="16.5" r=".95" stroke="none"/><circle cx="12.6" cy="4.7" r=".9" stroke="none"/><circle cx="12.7" cy="19.5" r=".9" stroke="none"/><ellipse cx="10.4" cy="11.4" rx=".75" ry="1.15" stroke="none"/><ellipse cx="14" cy="11.4" rx=".75" ry="1.15" stroke="none"/><rect x="10.6" y="13.5" width="3.1" height=".75" stroke="none"/></g></svg>`;
+/* BotCoin: a gold octagon (the same shape as T Bucks) with Ocean's robot cent sign stamped in.
+   Big coins get a light edge under the sign so it looks engraved; tiny ones skip it and show the sign a bit bigger. */
+const BC_SYM='<path d="M16.3 7.7H10.3a3.1 3.1 0 0 0-3.1 3.1v2.6a3.1 3.1 0 0 0 3.1 3.1h6" fill="none" stroke-width="1.45"/><path d="M12.6 7.7V5.1M12.7 16.5v2.6" stroke-width="1.2"/><circle cx="16.4" cy="7.7" r="1" stroke="none"/><circle cx="16.4" cy="16.5" r="1" stroke="none"/><circle cx="12.6" cy="4.8" r=".95" stroke="none"/><circle cx="12.7" cy="19.3" r=".95" stroke="none"/><ellipse cx="10.5" cy="11.3" rx=".8" ry="1.2" stroke="none"/><ellipse cx="14" cy="11.3" rx=".8" ry="1.2" stroke="none"/><rect x="10.6" y="13.45" width="3.2" height=".8" stroke="none"/>';
+const BC_SVG=s=>{const big=s>=24;return `<svg class="bcsvg" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="bcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#ffcc33"/><stop offset="1" stop-color="#b9780a"/></linearGradient><linearGradient id="bcf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a14"/></linearGradient></defs><path d="M8 1.5h8l6.5 6.5v8L16 22.5H8L1.5 16V8z" fill="url(#bcg)" stroke="#7a4f05" stroke-width="1"/><path d="M8.7 3.4h6.6l5.3 5.3v6.6l-5.3 5.3H8.7l-5.3-5.3V8.7z" fill="url(#bcf)" stroke="#a86d08" stroke-width=".7"/>${big?'<path d="M8.9 3.9h6.2l2.6 2.6" fill="none" stroke="#fff3b8" stroke-width=".6" stroke-linecap="round" opacity=".9"/>':''}<g transform="translate(12 12) scale(${big?.78:.86}) translate(-12 -12)" stroke-linecap="round">${big?`<g transform="translate(.45 .45)" fill="#fff0a8" stroke="#fff0a8" opacity=".75">${BC_SYM}</g>`:''}<g fill="#6b4300" stroke="#6b4300">${BC_SYM}</g></g></svg>`};
 const FACTORY_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1" stroke="#ffd34d" stroke-linecap="round"/></svg>';
 
 /* ---------- home: Garage · ThinkTank · Mini Games (beta only; the live game keeps its tiles) ---------- */
@@ -6401,9 +6423,13 @@ async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<di
   if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
   try{TT.S=await rpcSB('tt_state')}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
   if(!TT.S||TT.S.off){B.innerHTML='<p class="spd">ThinkTank is closed right now. Check back soon!</p>';return}
-  TT.skew=Date.now()-new Date(TT.S.now).getTime();ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first)ttGuide(false)}
+  TT.skew=Date.now()-new Date(TT.S.now).getTime();ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first&&TT.S.card)ttGuide(false)}
 const ttNow=()=>Date.now()-(TT.skew||0);
 function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
+  /* company card: new players make theirs before anything else */
+  if(!S.card||TT.editCard){B.appendChild(ttCardEditor(S));B.appendChild(ttTesterBox(S));return}
+  const cw=document.createElement('div');cw.className='ttcardwrap';cw.appendChild(ttCard(S.card,S));const ed=document.createElement('button');ed.type='button';ed.className='mini ttcarded';ed.textContent='Edit card';
+  ed.addEventListener('click',()=>{A();TT.editCard=true;ttRender()});cw.appendChild(ed);B.appendChild(cw);
   /* wallet */
   const w=document.createElement('div');w.className='shp ttw';
   w.innerHTML=`<div class="sph"><b>Wallet</b><small class="tttest">Test money</small></div>
@@ -6419,21 +6445,22 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
     const a=document.createElement('button');a.className='cta alt';a.id='ttClaimAll';a.hidden=true;a.addEventListener('click',()=>{A();ttClaimAll(a)});c.appendChild(a);
     B.appendChild(c)}
   /* today's shifts */
-  const T=S.today||[],act=T.find(s=>s.status==='active'),sh=document.createElement('div');sh.className='shp';
-  sh.innerHTML=`<div class="sph"><b>Today's shifts</b><small>2 a day</small></div><div class="ttslots"></div><p class="ttfine ttreset" id="ttReset"></p>`;
-  const SL=sh.querySelector('.ttslots');for(const n of[1,2]){const s=T.find(x=>x.slot===n),d=document.createElement('div');d.className='ttslot '+(s?s.status:'open');
+  const all=S.today||[],T=all.filter(s=>!s.test),act=all.find(s=>s.status==='active'),unl=!!(S.tester&&S.tester.unlimited),sh=document.createElement('div');sh.className='shp';
+  sh.innerHTML=`<div class="sph"><b>Today's shifts</b><small>${unl?'Tester: unlimited':'2 a day'}</small></div><div class="ttslots"></div><p class="ttfine ttreset" id="ttReset"></p>`;
+  const SL=sh.querySelector('.ttslots');for(const n of[1,2]){const s=unl?(n===1?act:null):T.find(x=>x.slot===n),d=document.createElement('div');
+    if(unl&&n===2){d.className='ttslot open';d.innerHTML='<small class="ttsl">Tester</small><span class="ttsj"><b class="ttopen">Any job</b></span><em class="ttpill">As many as you like</em>';SL.appendChild(d);continue}d.className='ttslot '+(s?s.status:'open');
     const pill=!s?'Pick a job below':s.status==='active'?`Stage ${Math.min(s.stage,ttStages(s.job)-1)+1} of ${ttStages(s.job)}`:s.status==='done'?`Done · score ${s.score}`:'Ended at reset';
     d.innerHTML=`<small class="ttsl">Shift ${n}</small><span class="ttsj">${s?`<i>${ttJob(s.job).ic}</i><b>${ttJob(s.job).name}</b>`:'<b class="ttopen">Open</b>'}</span><em class="ttpill">${pill}</em>`;
     if(s&&s.status==='active'){const b=document.createElement('button');b.className='mini go';b.textContent='▶ Resume';b.addEventListener('click',()=>{A();ttStart(s.job)});d.appendChild(b)}SL.appendChild(d)}
   B.appendChild(sh);
   /* careers */
   const cr=document.createElement('div');cr.className='shp';cr.innerHTML='<div class="sph"><b>Careers</b><small>Rank up by doing each job</small></div><div class="ttjobs"></div>';
-  const J=cr.querySelector('.ttjobs'),used=new Set(T.map(s=>s.job)),slotsLeft=2-T.length;
+  const J=cr.querySelector('.ttjobs'),used=unl?new Set():new Set(T.map(s=>s.job)),slotsLeft=unl?9:2-T.length;
   for(const j of TT_JOBS){const c=(S.careers||{})[j.id]||{xp:0,rank:1,best:0,shifts:0},open=!!S.flags['job_'+j.id],lo=TT_XP[c.rank-1]||0,hi=TT_XP[c.rank]||null,pct=hi?Math.round((c.xp-lo)/(hi-lo)*100):100;
     const card=document.createElement('button');card.type='button';card.className='ttjob'+(open?'':' locked');
-    card.innerHTML=`<span class="ttic">${j.ic}</span><span class="ttji"><b>${j.name}</b><small>${TT_RANKS[c.rank-1]} · rank ${c.rank}</small><i class="ttxp"><i style="width:${pct}%"></i></i><small>${hi?`${c.xp-lo} / ${hi-lo} XP to ${TT_RANKS[c.rank]}`:'Top rank!'}${c.best?' · best '+c.best:''}</small></span><em>${!open?'Opens later in the beta':used.has(j.id)?'Done today':act?'':slotsLeft<=0?'':'Work'}</em>`;
+    card.innerHTML=`<span class="ttic">${j.ic}</span><span class="ttji"><b>${j.name}</b><small>${TT_RANKS[c.rank-1]} · rank ${c.rank}</small><i class="ttxp"><i style="width:${pct}%"></i></i><small>${hi?`${c.xp-lo} / ${hi-lo} XP to ${TT_RANKS[c.rank]}`:'Top rank!'}${c.best?' · best '+c.best:''}</small></span><em>${!open?'Opens later in the beta':used.has(j.id)?'Done today':act&&act.job===j.id?'Resume':act&&!unl?'':slotsLeft<=0?'':'Work'}</em>`;
     card.addEventListener('click',()=>{A();if(!open){toast(j.name+' opens later in the beta.');return}if(used.has(j.id)&&!(act&&act.job===j.id)){toast('You already worked '+j.name+' today. Pick a different job!');return}
-      if(act&&act.job!==j.id){toast('Finish your '+ttJob(act.job).name+' shift first.');return}if(!act&&slotsLeft<=0){toast('Both shifts are used. New shifts at the reset.');return}ttBrief(j)});J.appendChild(card)}
+      if(act&&act.job!==j.id&&!unl){toast('Finish your '+ttJob(act.job).name+' shift first.');return}if(!act&&slotsLeft<=0){toast('Both shifts are used. New shifts at the reset.');return}ttBrief(j)});J.appendChild(card)}
   B.appendChild(cr);
   /* coming next */
   const nx=document.createElement('div');nx.className='shp ttnext';nx.innerHTML='<div class="sph"><b>TankExchange</b><small>Coming next in the beta</small></div><p class="spd">Trade six made-up tank companies with your BotCoin. Turn BotCoin into T Bucks and send it to friends.</p>';B.appendChild(nx);
@@ -6441,7 +6468,40 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const H=S.history||[];if(H.length){const h=document.createElement('div');h.className='shp';h.innerHTML='<div class="sph"><b>History</b><small>Last 30</small></div>';
     for(const x of H){const r=document.createElement('div');r.className='tthist';const amt=x.bc_c?`${x.bc_c>0?'+':''}${ttBC(x.bc_c)} BC`:`${x.tb>0?'+':''}${x.tb} T$`;
       r.innerHTML=`<span></span><b>${amt}</b><small>${new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>`;r.firstChild.textContent=x.note||x.kind;h.appendChild(r)}B.appendChild(h)}
+  B.appendChild(ttTesterBox(S));
   ttTick()}
+
+/* ---------- company card: name, the player's friends profile tank, favorite job + its rank, a color they pick ---------- */
+const TT_CARD_COLORS={teal:'#1d7a86',gold:'#b8860b',pink:'#c2185b',purple:'#6a3fb5',green:'#2e7d4f',orange:'#c8601a',blue:'#2a5fb8',red:'#b3313a',slate:'#3f4f58'};
+function ttCard(card,S){const col=TT_CARD_COLORS[card.color]||TT_CARD_COLORS.teal,j=ttJob(card.fav),c=(S.careers||{})[card.fav]||{rank:1},el=document.createElement('div');
+  const id=String(parseInt(String(acct.user&&acct.user.id||'0').replace(/[^0-9a-f]/g,'').slice(-6)||'0',16)%1000000).padStart(6,'0'),since=new Date(card.hired_at||Date.now()).toLocaleDateString([],{month:'short',year:'numeric'});
+  el.className='ttcard2';el.style.setProperty('--cc',col);
+  el.innerHTML=`<div class="ttch">${FACTORY_SVG}<b>ThinkTank Inc.</b><small>Employee</small></div><div class="ttcb"><span class="ttcpic"></span><div class="ttci"><b class="ttcn"></b><span class="ttct">${TT_RANKS[c.rank-1]}</span><span class="ttcf"><small>Favorite job</small><b>${j.ic} ${j.name} · rank ${c.rank}</b></span></div></div><div class="ttcfoot"><span>ID ${id}</span><i class="ttbars"></i><span>Since ${since}</span></div>`;
+  el.querySelector('.ttcpic').appendChild(avatar(myIcon,76));el.querySelector('.ttcn').textContent=(me&&me.name)||'New hire';return el}
+function ttCardEditor(S){const first=!S.card,pick={fav:(S.card&&S.card.fav)||'minting',color:(S.card&&S.card.color)||'teal',hired_at:S.card&&S.card.hired_at},box=document.createElement('div');box.className='shp ttcardedit';
+  box.innerHTML=`<div class="sph"><b>${first?'Welcome aboard!':'Your company card'}</b></div>${first?'<p class="spd">Before your first shift, make your company card. Your picture is your friends profile tank, so it changes when you change that.</p>':''}
+    <div class="ttprev"></div><p class="ttlab">Favorite job</p><div class="ttchips"></div><p class="ttlab">Card color</p><div class="ttsw"></div>`;
+  const prev=box.querySelector('.ttprev'),draw=()=>{prev.innerHTML='';prev.appendChild(ttCard(pick,S))};
+  const chips=box.querySelector('.ttchips');for(const j of TT_JOBS){const b=document.createElement('button');b.type='button';b.className='ttchip'+(j.id===pick.fav?' on':'');b.innerHTML=`<span>${j.ic}</span>${j.name}`;
+    b.addEventListener('click',()=>{A();pick.fav=j.id;chips.querySelectorAll('.ttchip').forEach(x=>x.classList.toggle('on',x===b));draw()});chips.appendChild(b)}
+  const sw=box.querySelector('.ttsw');for(const [k,c] of Object.entries(TT_CARD_COLORS)){const b=document.createElement('button');b.type='button';b.className='ttswb'+(k===pick.color?' on':'');b.style.background=c;b.setAttribute('aria-label',k+' card');
+    b.addEventListener('click',()=>{A();pick.color=k;sw.querySelectorAll('.ttswb').forEach(x=>x.classList.toggle('on',x===b));draw()});sw.appendChild(b)}
+  const go=document.createElement('button');go.className='cta';go.type='button';go.textContent=first?'Get hired':'Save card';
+  go.addEventListener('click',async()=>{A();if(TT.busy)return;TT.busy=true;go.disabled=true;try{await rpcSB('tt_card_set',{p_fav:pick.fav,p_color:pick.color});TT.editCard=false;if(first){try{play('win')}catch(e){}toast("You're hired! Pick a job to start your first shift.")}}catch(e){toast(e.message||'Could not save your card.')}TT.busy=false;go.disabled=false;ttLoad().then(()=>{if(first)ttGuide(false)})});
+  box.appendChild(go);if(!first){const no=document.createElement('button');no.className='cta alt';no.type='button';no.textContent='Cancel';no.addEventListener('click',()=>{A();TT.editCard=false;ttRender()});box.appendChild(no)}
+  draw();return box}
+
+/* ---------- testers: a ThinkTank tester code opens every job, allows any number of shifts and makes paychecks instant ---------- */
+function ttTesterBox(S){const box=document.createElement('div');box.className='shp tttester';
+  if(!S.tester){box.innerHTML=`<details><summary>Have a tester code?</summary><div class="ttcode"><input id="ttCodeIn" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TT-XXXX-XXXX" aria-label="Tester code"><button class="mini go" type="button" id="ttCodeGo">Apply</button></div></details>`;
+    box.querySelector('#ttCodeGo').addEventListener('click',async()=>{A();const v=$('ttCodeIn').value.trim();if(!v)return;try{const ok=await rpcSB('tt_tester_redeem',{p_code:v});if(ok){toast('Tester mode on!');ttLoad()}else toast("That code didn't work.")}catch(e){toast(e.message||"Couldn't check the code.")}});return box}
+  const T=S.tester,row=(k,label,sub)=>`<label class="ttbr"><b>${label}<small>${sub}</small></b><input type="checkbox" data-k="${k}" ${T[k]?'checked':''}></label>`;
+  box.innerHTML=`<div class="sph"><b>Tester tools</b><small>Only on your account</small></div><div class="ttbud">${row('alljobs','All jobs open','Even jobs that are still switched off')}${row('unlimited','Unlimited shifts','Repeat any job, as often as you like')}${row('instant','Instant paychecks','No 2-hour wait')}</div>
+    <div class="ttrow2"><button class="cta alt" type="button" id="ttTReset">Reset my ThinkTank</button><button class="cta alt" type="button" id="ttTLeave">Leave tester mode</button></div>`;
+  box.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('change',async()=>{const v={};box.querySelectorAll('input[data-k]').forEach(x=>v[x.dataset.k]=x.checked);try{await rpcSB('tt_tester_set',{p_alljobs:v.alljobs,p_unlimited:v.unlimited,p_instant:v.instant});ttLoad()}catch(e){toast(e.message||'Could not change that.')}}));
+  box.querySelector('#ttTReset').addEventListener('click',async()=>{A();if(!await confirmBox('Start over?','This wipes your ThinkTank card, careers, shifts, paychecks and BotCoin, so you can test it as a brand-new player. Your real game is not touched.','Reset',true))return;try{await rpcSB('tt_tester_reset');TT.editCard=false;toast('ThinkTank reset.');ttLoad(true)}catch(e){toast(e.message||'Could not reset.')}});
+  box.querySelector('#ttTLeave').addEventListener('click',async()=>{A();try{await rpcSB('tt_tester_leave');toast('Tester mode off.');ttLoad()}catch(e){toast(e.message||'Could not leave tester mode.')}});
+  return box}
 function ttTick(){if(!TT.S||!$('tthub').classList.contains('show'))return;const now=ttNow();
   const r=$('ttReset');if(r)r.textContent='New shifts in '+ttLeft(new Date(TT.S.reset_at).getTime()-now);
   let n=0;document.querySelectorAll('#ttBody .ttpay').forEach(p=>{const ready=new Date(p.dataset.ready).getTime(),from=p.dataset.from?new Date(p.dataset.from).getTime():ready-72e5,left=ready-now,b=p.querySelector('.ttclaim'),w=p.querySelector('.ttwait');
