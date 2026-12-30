@@ -730,7 +730,58 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttxp{display:block;height:6px;border-radius:4px;background:#1d3740;margin:5px 0 3px;overflow:hidden}.ttxp i{display:block;height:100%;background:linear-gradient(90deg,#3DBCCA,#7ee0a8)}
 .tthist{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid #1d3740;font-size:14px}.tthist small{grid-column:1/-1;color:#9fb3ba;font-size:11px}
 .tttabs{position:sticky;top:-8px;z-index:5;margin:-8px -14px 12px;padding:10px 14px 10px;background:rgba(9,19,23,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}.ttcvlink{margin-top:10px;width:100%}
-.ttsoon{text-align:center;padding:28px 18px}.ttsoon>b{display:block;font:400 16px Silkscreen,monospace;letter-spacing:.06em;margin:10px 0 6px}.ttsoonic{opacity:.85}
+.pssw{margin:12px 0 4px}.pssw .chtab{display:flex;align-items:center;justify-content:center;gap:6px}
+.ttfl{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.ttfl::-webkit-scrollbar{display:none}
+.ttfp{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:76px;padding:9px 4px;border-radius:14px;border:2px solid #24414c;background:#0b171b;color:#cfe3e8;font:700 12px Outfit,sans-serif;cursor:pointer}
+.ttfp.on{border-color:#ffd34d;background:#1e2a1c;color:#fff}.ttfp span:last-child{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttfa{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.ttfa .g2b{font:800 22px Outfit,sans-serif;color:#eaf6f8}
+.ttfn{display:flex;align-items:center;gap:6px;background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:6px 12px}.ttfn input{width:92px;background:none;border:0;color:#eaf6f8;font:800 26px Outfit,sans-serif;text-align:center;-moz-appearance:textfield}
+.ttfn input::-webkit-outer-spin-button,.ttfn input::-webkit-inner-spin-button,.txin input::-webkit-outer-spin-button,.txin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ttfq{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.ttreqs{margin-top:12px;display:flex;flex-direction:column;gap:6px}.ttreq{display:flex;align-items:center;gap:8px;background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:8px 10px;font-size:13px;color:#cfe3e8}
+.ttreq>span:first-child{flex:1;min-width:0}.ttra{display:flex;gap:6px}.ttrs{font-style:normal;font-size:11px;color:#9fb3ba;font-weight:700}.ttrs.paid{color:#7ee0a8}.ttrs.declined,.ttrs.canceled{color:#ff8a8d}
+.ttrc{text-align:center;max-width:360px}.ttrck{width:60px;height:60px;border-radius:50%;background:#7ee0a8;display:grid;place-items:center;margin:4px auto 8px}
+.ttrcl{display:flex;flex-direction:column;margin:10px 0 16px;text-align:left}.ttrcl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #24414c;padding:8px 2px;font-size:14px}.ttrcl span{color:#9fb3ba}.ttrcl b{text-align:right}
+.tthist b.up{color:#7ee0a8}.tthist b.dn{color:#ff8a8d}
+/* TankExchange: charcoal and gunmetal with electric purple */
+.txw{--tx:#8b5cf6;--tx2:#a78bfa;--txbg:#14121b;--txc:#1c1a25;--txl:#2e2a3d;color:#ece9f5}
+.txw .up{color:#34d399}.txw .dn{color:#fb7185}.txar{vertical-align:-1px}
+.txnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px}.txnav::-webkit-scrollbar{display:none}
+.txn{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--txl);background:var(--txbg);color:#b8b0d0;font:700 13px Outfit,sans-serif;cursor:pointer}.txn.on{background:var(--tx);border-color:var(--tx);color:#fff;box-shadow:0 0 16px rgba(139,92,246,.45)}
+.txcard{display:block;width:100%;text-align:left;background:linear-gradient(180deg,#201d2b,#17151f);border:1px solid var(--txl);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);color:inherit;font:inherit}
+.txcard .spd{color:#b8b0d0}.txh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.txh b{font-size:16px}.txh small,.txlab{color:#8f86a8;font-size:11px;font-weight:700;letter-spacing:.04em}
+.txlab{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:9px;letter-spacing:.08em;margin-bottom:4px}
+.txhero{background:radial-gradient(120% 140% at 0% 0%,rgba(139,92,246,.35),transparent 60%),linear-gradient(180deg,#221d33,#16131f);border-color:#3b3256}
+.txbig{display:flex;align-items:center;gap:8px}.txbig b{font-size:clamp(28px,9vw,40px);font-weight:800;letter-spacing:-.01em}.txd{font-weight:700;font-size:14px;margin:2px 0 10px}
+.txkv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.txkv div,.txgrid div{background:rgba(0,0,0,.25);border:1px solid var(--txl);border-radius:12px;padding:8px 10px;min-width:0}.txkv small,.txgrid small{display:block;color:#8f86a8;font-size:11px}.txkv b,.txgrid b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.txgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.txqa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.txqa4{grid-template-columns:repeat(4,1fr);margin:0 0 12px}.txqa .cta{margin:0;min-height:44px;font-size:14px;padding:8px}
+.txw .cta{background:var(--tx);color:#fff}.txw .cta.alt{background:#262236;color:#ece9f5;border:1px solid var(--txl)}.txw .cta.alt.on{border-color:var(--tx2);color:var(--tx2)}
+.txhl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.txhl .txcard{margin:0;padding:10px;cursor:pointer}.txhl .txcard:first-child{cursor:default}.txhl b{display:block;font-size:14px}.txhl small{font-size:11px;font-weight:700}.txhl span{display:flex;align-items:center;gap:6px}
+.txrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;background:none;border:0;border-top:1px solid rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.txrow:first-of-type{border-top:0}.txnm{flex:1;min-width:0}.txnm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txnm small{color:#8f86a8;font-size:12px;font-weight:700}
+.txpr{text-align:right}.txpr b{display:block;font-size:15px}.txpr small{font-size:12px;font-weight:700}.txsp{flex:none}
+@media (max-width:370px){.txsp{display:none}}
+.txst{color:#4b4560;display:grid;place-items:center;width:28px;height:28px;margin-right:-4px}.txst.on{color:#fbbf24}
+.txal{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 8px;background:#0e0c14}.txal i{display:block}
+.txleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#b8b0d0;margin-bottom:6px}.txleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.txord{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid rgba(255,255,255,.05)}.txord:first-of-type{border-top:0}
+.txos{font-size:12px;font-weight:700;color:#b8b0d0;text-align:right}.txos small{display:block;color:#fbbf24;font-weight:600}.txos.filled{color:#34d399}.txos.canceled,.txos.failed{color:#fb7185}
+.txsub{margin-bottom:10px}.txnews{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;background:none;border:0;border-top:1px solid rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.txnews span{flex:1;min-width:0}.txnews b{display:block;font-size:14px;line-height:1.3}.txnews small{color:#8f86a8;font-size:11px}.txnews em{font-style:normal}
+.txpause{background:#3b2a12;border:1px solid #fbbf24;color:#fde68a;border-radius:12px;padding:8px 12px;font-size:13px;margin:0 0 12px}
+.txback{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--tx2);font:700 14px Outfit,sans-serif;padding:4px 0 10px;cursor:pointer}
+.txath{display:flex;align-items:center;gap:12px;margin-bottom:8px}.txath b{display:block;font-size:20px}.txath small{color:#8f86a8;font-weight:700;font-size:12px}
+.txrng{display:flex;gap:4px;margin:4px 0 8px;overflow-x:auto;scrollbar-width:none}.txrb{flex:1;min-width:38px;padding:6px 0;border-radius:8px;border:0;background:transparent;color:#8f86a8;font:700 12px Outfit,sans-serif;cursor:pointer}.txrb.on{background:#2e2a3d;color:#fff}
+.txchart{position:relative;height:200px;margin:0 -4px;touch-action:pan-y}.txchart canvas{display:block}
+.txtip{position:absolute;top:0;width:120px;background:#0e0c14;border:1px solid var(--tx);border-radius:10px;padding:5px 8px;pointer-events:none;font-size:12px}.txtip b{display:block}.txtip small{color:#8f86a8}
+.txct{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.txct .mini.on,.txkinds .mini.on{border-color:#8b5cf6;color:#c4b5fd;background:#241d3a}
+.txs{max-width:420px;background:linear-gradient(180deg,#201d2b,#17151f);border:1px solid #3b3256;color:#ece9f5}.txsh{display:flex;align-items:center;gap:12px;margin:2px 0 12px}.txsh b{display:block;font-size:18px}.txsh small{color:#8f86a8;font-weight:700}
+.txs .chtab.on{border-color:#8b5cf6;color:#fff;background:#2b2148}.txkinds{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.txkh{color:#b8b0d0;font-size:13px;margin:4px 0 10px;min-height:2.4em}
+.txin{display:block;margin:0 0 8px}.txin small{display:block;color:#8f86a8;font-size:12px;font-weight:700;margin-bottom:4px}.txin input,.txin select{width:100%;box-sizing:border-box;background:#0e0c14;border:1px solid #3b3256;border-radius:12px;color:#fff;font:800 20px Outfit,sans-serif;padding:10px 12px;-moz-appearance:textfield}
+.txin select{font-size:15px;font-weight:700}.txchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.txevery{margin:0 0 10px}
+.txprev{background:#0e0c14;border:1px solid #2e2a3d;border-radius:12px;padding:4px 12px;margin-bottom:12px}.txprev div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed #2e2a3d;font-size:14px}.txprev div:first-child{border-top:0}.txprev span{color:#8f86a8}
+.txs .cta{background:#8b5cf6;color:#fff}.txs .cta:disabled{opacity:.45}.txs h2{margin-top:0}
 .ttcvx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 12px}.ttcvs{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0b171b;border:1px solid #24414c;border-radius:16px;padding:14px 8px;min-width:0}
 .ttcvs b{font-size:clamp(24px,8vw,34px);font-weight:800;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis}.ttcvs small{color:#9fb3ba;font-size:12px;font-weight:700}.ttcvs.to{border-color:#3DBCCA;box-shadow:0 0 0 1px rgba(61,188,202,.25) inset}
 .ttcvq .g2b{font:800 22px Outfit,sans-serif;color:#eaf6f8;flex:none}.ttcvq .g2b:disabled{opacity:.35}.ttcvc .mini{padding-left:12px;padding-right:12px}@media (max-width:380px){.ttcvc .mini{padding-left:8px;padding-right:8px}.ttcvq{gap:5px}.ttcvc{gap:4px}.ttcvq .g2b{width:40px;height:40px}}.ttcvc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
@@ -1210,7 +1261,11 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
   <label class="srow tg"><span>Invites</span><input type="checkbox" id="stN_invites"><i></i></label>
   <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
-  <label class="srow tg" id="stNworkRow" style="display:none"><span>ThinkTank paychecks and shifts</span><input type="checkbox" id="stN_work"><i></i></label>
+  <label class="srow tg ttnrow" style="display:none"><span>ThinkTank paychecks and shifts</span><input type="checkbox" id="stN_work"><i></i></label>
+      <label class="srow tg ttnrow" style="display:none"><span>ThinkTank promotions</span><input type="checkbox" id="stN_promo"><i></i></label>
+      <label class="srow tg ttnrow" style="display:none"><span>BotCoin from friends</span><input type="checkbox" id="stN_coin"><i></i></label>
+      <label class="srow tg ttnrow" style="display:none"><span>TankExchange price alerts</span><input type="checkbox" id="stN_market"><i></i></label>
+      <label class="srow tg ttnrow" style="display:none"><span>TankExchange trades</span><input type="checkbox" id="stN_trade"><i></i></label>
   <p class="note sethint" id="stNotifHint">These show in the 🔔 inbox, and as phone alerts in the Tanklet app. Phone alerts stay quiet between 9pm and 9am.</p>
   <p class="sethead">Chat &amp; parental controls</p>
   <label class="srow tg"><span>Free chat (typing messages)</span><input type="checkbox" id="stChat"><i></i></label>
@@ -3395,7 +3450,7 @@ const _tks=tkSyncSoon;tkSyncSoon=function(){_tks();setTimeout(inviteCheck,3500)}
 /* ---------- Notifications: in-game inbox now, phone alerts with the app ---------- */
 if(!settings.notif||typeof settings.notif!=='object')settings.notif={gifts:true,challenge:true,invites:true,news:true,spin:true};
 // one switch per kind of alert: it covers the 🔔 inbox and the phone (a switch that's never been set counts as on)
-const NKEYS=['chat','friends','gifts','ocean','news','garage','challenge','invites','spin','work'],
+const NKEYS=['chat','friends','gifts','ocean','news','garage','challenge','invites','spin','work','promo','coin','market','trade'],
   KIND_PREF={gift:'gifts',challenge:'challenge',invite:'invites',news:'news',spin:'spin',chal_new:'challenge',chal_end:'challenge',idea:'news',chat:'chat',map:'chat',friend:'friends',ocean:'ocean',pet:'garage'};
 const NEWS=[{id:'frost-s1',from:'2026-12-19',to:PASS.ends,title:'❄️ Frost Season is here: the Frosty tank, Snowball bullets and a brand-new Tanklet Pass.'}];
 let serverNotes=[];
@@ -6061,6 +6116,12 @@ function psUI(){const open=pstarOpen(),n=pstarBal(),b=$('hPS');
   if(b){b.hidden=!open;if(open)$('hPSn').textContent=fmtTB(n)}
   const s=$('shopBal');if(s&&open&&!s.querySelector('.psb'))s.insertAdjacentHTML('beforeend',`<span class="psb">${PS_SVG(18)}<b>${fmtTB(n)}</b></span>`)}
 tbUI=runsAfter(tbUI,'tbUI');AFTER.tbUI.push(psUI);
+/* Purple Stars -> BotCoin (beta). One key per trade, so a retry after a dropped connection is never paid twice. */
+const psBC=()=>+(TT.F&&TT.F.stars&&TT.F.stars.bc_per_star)||125;
+async function psToBC(q,btn){if(!acct.user){toast('Sign in to trade stars for BotCoin.');return}if(btn)btn.disabled=true;
+  if(!TT.psKey||TT.psKey.q!==q)TT.psKey={q,k:'ps'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};let r;
+  try{r=await rpcSB('tt_star_convert',{p_stars:q,p_idem:TT.psKey.k})}catch(e){toast(e.message||'Could not trade. Check your connection.');if(btn)btn.disabled=false;return}
+  TT.psKey=null;PSPENT+=q;savePS();try{sp('coin',.8)}catch(e){}buzz(15);toast(`+${ttBC(r.paid_c)} BotCoin`);if(TT.S)TT.S.wallet.bc_c=r.bc_c;renderShop()}
 function psLockPop(){let o=$('pslockov');if(!o){o=document.createElement('div');o.className='ov';o.id='pslockov';
     o.innerHTML=`<div class="card pslock"><div class="psbig">${PS_SVG(64,'#4b3d73')}<i class="pslk"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#efe6ff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></div>
     <h2>Purple stars are locked</h2><p class="note" id="psWhy"></p>
@@ -6074,10 +6135,14 @@ function psLockPop(){let o=$('pslockov');if(!o){o=document.createElement('div');
   if(shopTab!=='pstars')return;const L=$('shopList');
   const d=shpCard('Purple Stars','Endless levels 101+','Trade purple stars for T Bucks. Each one is worth '+PS_RATE+' T Bucks.');d.classList.add('feat','psc');
   const n=pstarBal(),bal=document.createElement('div');bal.className='psbal';bal.innerHTML=`${PS_SVG(40)}<div><b>${n}</b><small>${n===1?'purple star':'purple stars'} · worth ${fmtTB(n*PS_RATE)} T Bucks</small></div>`;d.appendChild(bal);
+  /* beta (Finance Update): choose what the stars turn into. BotCoin is paid by the server, at the same value as T Bucks. */
+  const toBC=!!(TT.on&&TT.psTo==='bc'),rate=toBC?psBC():PS_RATE,icon=toBC?BC_SVG:coinSVG;
+  if(TT.on){const sw=document.createElement('div');sw.className='mmtabs pssw';sw.innerHTML=`<button type="button" class="chtab${toBC?'':' on'}">${coinSVG(14)} T Bucks</button><button type="button" class="chtab${toBC?' on':''}">${BC_SVG(14)} BotCoin</button>`;
+    sw.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{A();TT.psTo=i?'bc':'tb';renderShop()}));d.appendChild(sw)}
   const g=document.createElement('div');g.className='psrow';
   for(const[q,lab]of[[1,'Trade 1'],[10,'Trade 10'],[n,'Trade all']]){const t=document.createElement('button');t.className='spb';t.type='button';const ok=q>0&&n>=q&&!(lab==='Trade 10'&&n<10);
-    t.innerHTML=`${lab}${q>0?` <small>→ ${coinSVG(14)} ${fmtTB(q*PS_RATE)}</small>`:''}`;t.disabled=!ok;
-    t.addEventListener('click',()=>{A();if(pstarBal()<q||q<1)return;PSPENT+=q;savePS();tbAdd(q*PS_RATE,'w');sp('coin',.8)||(sfx.coin&&sfx.coin());buzz(15);toast(`+${fmtTB(q*PS_RATE)} T Bucks`);renderShop()});g.appendChild(t)}
+    t.innerHTML=`${lab}${q>0?` <small>→ ${icon(14)} ${fmtTB(q*rate)}</small>`:''}`;t.disabled=!ok;
+    t.addEventListener('click',()=>{A();if(pstarBal()<q||q<1)return;if(toBC){psToBC(q,t);return}PSPENT+=q;savePS();tbAdd(q*PS_RATE,'w');sp('coin',.8)||(sfx.coin&&sfx.coin());buzz(15);toast(`+${fmtTB(q*PS_RATE)} T Bucks`);renderShop()});g.appendChild(t)}
   d.appendChild(g);L.appendChild(d);
   const e=shpCard('How to earn purple stars','Endless mode');const ul=document.createElement('ul');ul.className='earn psl';
   for(const a of['Clear an Endless level','Clear it without getting hit','Clear it under the target time','Each level number counts once, so push further for more'])
@@ -6283,7 +6348,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.11';
+const BUILD='2026.12.30.12';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -6441,7 +6506,7 @@ function openThinkTank(){hideScr();ttScreen().classList.add('show');ttLoad(true)
 function closeThinkTank(){closeTTSettings();clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
 async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<div class="shp"><p class="spd">ThinkTank pays you in BotCoin for doing jobs. Sign in so your career and paychecks are saved.</p><button class="cta" id="ttSign">Sign in or create an account</button></div>`;$('ttSign').addEventListener('click',()=>{A();openProfile('home')});return}
   if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
-  try{TT.S=await rpcSB('tt_state')}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
+  try{const [st,fin]=await Promise.all([rpcSB('tt_state'),rpcSB('tt_fin_state').catch(()=>null)]);TT.S=st;TT.F=fin}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
   if(!TT.S||TT.S.off){B.innerHTML='<p class="spd">ThinkTank is closed right now. Check back soon!</p>';return}
   TT.skew=Date.now()-new Date(TT.S.now).getTime();ttSyncConverts(TT.S);ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first&&TT.S.card)ttGuide()}
 const ttNow=()=>Date.now()-(TT.skew||0);
@@ -6450,11 +6515,11 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   if(!S.card||TT.editCard){B.appendChild(ttCardEditor(S));B.appendChild(ttTesterBox(S));return}
   /* tabs: Work · Convert · TankExchange */
   const tabs=document.createElement('div');tabs.className='mmtabs tttabs';tabs.setAttribute('role','tablist');
-  for(const [k,n] of [['work','Work'],['convert','Convert'],['exchange','TankExchange']]){const b=document.createElement('button');b.type='button';b.className='chtab'+(TT.tab===k?' on':'');b.textContent=n;b.setAttribute('role','tab');b.setAttribute('aria-selected',TT.tab===k);
+  for(const [k,n] of [['work','Work'],['wallet','Wallet'],['exchange','TankExchange']]){const b=document.createElement('button');b.type='button';b.className='chtab'+(TT.tab===k?' on':'');b.textContent=n;b.setAttribute('role','tab');b.setAttribute('aria-selected',TT.tab===k);
     b.addEventListener('click',()=>{if(TT.tab===k)return;A();TT.tab=k;TT.readyN=null;ttRender();$('ttBody').scrollTop=0});tabs.appendChild(b)}
   B.appendChild(tabs);
-  if(TT.tab==='convert'){ttConvertTab(S,B);return}
-  if(TT.tab==='exchange'){const x=document.createElement('div');x.className='shp ttsoon';x.innerHTML=`<div class="ttsoonic">${BC_SVG(44)}</div><b>TankExchange</b><p class="spd">Coming soon. Trade made-up tank companies with your BotCoin.</p>`;B.appendChild(x);return}
+  if(TT.tab==='wallet'){ttWalletTab(S,B);return}
+  if(TT.tab==='exchange'){ttExchange(B);return}
   const cw=document.createElement('div');cw.className='ttcardwrap';cw.appendChild(ttCard(S.card,S));B.appendChild(cw);
   B.appendChild(ttWallet(S,true));
   /* paychecks: each one fills a bar while it waits, then becomes a Claim button */
@@ -6484,22 +6549,20 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
     card.addEventListener('click',()=>{A();if(!open){toast(j.name+' opens later in the beta.');return}if(used.has(j.id)&&!(act&&act.job===j.id)){toast('You already worked '+j.name+' today. Pick a different job!');return}
       if(act&&act.job!==j.id&&!unl){toast('Finish your '+ttJob(act.job).name+' shift first.');return}if(!act&&slotsLeft<=0){toast('Both shifts are used. New shifts at the reset.');return}ttBrief(j)});J.appendChild(card)}
   B.appendChild(cr);
-  /* history */
-  const H=S.history||[];if(H.length){const h=document.createElement('div');h.className='shp';h.innerHTML='<div class="sph"><b>History</b><small>Last 30</small></div>';
-    for(const x of H){const r=document.createElement('div');r.className='tthist';const amt=x.kind==='convert'?`+${fmtTB(x.tb)} T$`:`${x.bc_c>0?'+':''}${ttBC(x.bc_c)} BC`;
-      r.innerHTML=`<span></span><b>${amt}</b><small>${new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>`;r.firstChild.textContent=x.note||x.kind;h.appendChild(r)}B.appendChild(h)}
   ttTick()}
 
 function ttWallet(S,link){const w=document.createElement('div');w.className='shp ttw';
   w.innerHTML=`<div class="sph"><b>Wallet</b></div><div class="ttbal"><div>${BC_SVG(34)}<span><b>${ttBC(S.wallet.bc_c)}</b><small>BotCoin</small></span></div><div>${coinSVG(30)}<span><b>${fmtTB(tbBal())}</b><small>T Bucks</small></span></div></div>`;
-  if(link){const b=document.createElement('button');b.type='button';b.className='mini ttcvlink';b.textContent='Convert BotCoin to T Bucks';b.addEventListener('click',()=>{A();TT.tab='convert';ttRender();$('ttBody').scrollTop=0});w.appendChild(b)}
+  if(link){const b=document.createElement('button');b.type='button';b.className='mini ttcvlink';b.textContent='Open wallet: convert, send, history';b.addEventListener('click',()=>{A();TT.tab='wallet';ttRender();$('ttBody').scrollTop=0});w.appendChild(b)}
   return w}
 /* every conversion the server knows about becomes a one-time T Bucks grant (tb:N:tt<ledger id>), so nothing is lost or paid twice */
 function ttSyncConverts(S){const ids=(S.converts||[]).map(c=>`tb:${c.tb}:tt${c.id}`).filter(id=>!owned.has(id));if(ids.length){grant(ids);tbUI()}}
 /* BotCoin to T Bucks: one way, at the server's rate, up to the server's daily limit */
-function ttConvertTab(S,B){const C=S.convert||{},rate=+C.bc_per_tb||0,cap=+C.cap_tb||0,left=Math.max(0,cap-(+C.today_tb||0)),afford=rate?Math.floor(S.wallet.bc_c/(rate*100)):0,max=Math.min(left,afford);
-  B.appendChild(ttWallet(S,false));const c=document.createElement('div');c.className='shp ttcv';B.appendChild(c);
-  if(!C.on||!rate){c.innerHTML='<div class="sph"><b>Convert</b></div><p class="spd">Converting is paused right now. Check back soon!</p>';return}
+/* the Wallet tab: balances, BotCoin -> T Bucks, sending and requesting BotCoin with friends, and the full history */
+function ttWalletTab(S,B){B.appendChild(ttWallet(S,false));B.appendChild(ttConvertCard(S));B.appendChild(ttFriendsCard(S));B.appendChild(ttHistory(S))}
+function ttConvertCard(S){const C=S.convert||{},rate=+C.bc_per_tb||0,cap=+C.cap_tb||0,left=Math.max(0,cap-(+C.today_tb||0)),afford=rate?Math.floor(S.wallet.bc_c/(rate*100)):0,max=Math.min(left,afford);
+  const c=document.createElement('div');c.className='shp ttcv';
+  if(!C.on||!rate){c.innerHTML='<div class="sph"><b>Convert</b></div><p class="spd">Converting is paused right now. Check back soon!</p>';return c}
   if(!TT.cvN||TT.cvN>max)TT.cvN=Math.min(max,Math.max(1,TT.cvN||10));
   c.innerHTML=`<div class="sph"><b>Convert</b><small>${rate} BotCoin = 1 T Buck</small></div>
     <div class="ttcvx"${max?'':' hidden'}><div class="ttcvs">${BC_SVG(38)}<b id="ttCvB"></b><small>BotCoin</small></div>
@@ -6507,21 +6570,243 @@ function ttConvertTab(S,B){const C=S.convert||{},rate=+C.bc_per_tb||0,cap=+C.cap
       <div class="ttcvs to">${coinSVG(36)}<b id="ttCvN"></b><small>T Bucks</small></div></div>
     <div class="ttcvq"${max?'':' hidden'}><button class="g2b" type="button" id="ttCvM" aria-label="Fewer T Bucks">−</button><span class="ttcvc"></span><button class="g2b" type="button" id="ttCvP" aria-label="More T Bucks">+</button></div><button class="cta" type="button" id="ttCvGo2"></button>
     <p class="ttfine">Today: ${fmtTB(cap-left)} of ${fmtTB(cap)} T Bucks converted. The limit resets at ${S.reset_at?new Date(S.reset_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'the daily reset'}. Converting can't be undone.</p>`;
-  const Q=c.querySelector('.ttcvc'),go=$('ttCvGo2'),upd=()=>{const n=TT.cvN;$('ttCvN').textContent=fmtTB(n);$('ttCvB').textContent=ttBC(n*rate*100);$('ttCvM').disabled=n<=1;$('ttCvP').disabled=n>=max;go.disabled=!max;go.textContent=max?`Convert to ${fmtTB(n)} T Bucks`:left?'Not enough BotCoin yet':"Today's limit is used up"};
+  const Q=c.querySelector('.ttcvc'),go=c.querySelector('#ttCvGo2'),q=sel=>c.querySelector(sel),upd=()=>{const n=TT.cvN;q('#ttCvN').textContent=fmtTB(n);q('#ttCvB').textContent=ttBC(n*rate*100);q('#ttCvM').disabled=n<=1;q('#ttCvP').disabled=n>=max;go.disabled=!max;go.textContent=max?`Convert to ${fmtTB(n)} T Bucks`:left?'Not enough BotCoin yet':"Today's limit is used up"};
   for(const v of [10,50,100]){if(v>=max)continue;const b=document.createElement('button');b.type='button';b.className='mini';b.textContent=v;b.addEventListener('click',()=>{A();TT.cvN=v;upd()});Q.appendChild(b)}
   if(max>1){const b=document.createElement('button');b.type='button';b.className='mini';b.textContent='Max';b.setAttribute('aria-label',`Max (${fmtTB(max)} T Bucks)`);b.addEventListener('click',()=>{A();TT.cvN=max;upd()});Q.appendChild(b)}
-  const step=d=>{TT.cvN=Math.max(1,Math.min(max,TT.cvN+d));try{sfx.tick()}catch(e){}upd()};$('ttCvM').addEventListener('click',()=>step(-1));$('ttCvP').addEventListener('click',()=>step(1));
+  const step=d=>{TT.cvN=Math.max(1,Math.min(max,TT.cvN+d));try{sfx.tick()}catch(e){}upd()};q('#ttCvM').addEventListener('click',()=>step(-1));q('#ttCvP').addEventListener('click',()=>step(1));
   if(!max)TT.cvN=0;upd();
   go.addEventListener('click',async()=>{A();const n=TT.cvN;if(!n)return;if(!await confirmBox('Convert BotCoin?',`Trade ${ttBC(n*rate*100)} BotCoin for ${fmtTB(n)} T Bucks? This can't be undone.`,'Convert'))return;
     /* one key per conversion: a retry after a dropped connection gets the same result instead of a second charge */
     if(!TT.cvKey||TT.cvKey.n!==n)TT.cvKey={n,k:Date.now().toString(36)+Math.random().toString(36).slice(2,10)};go.disabled=true;go.textContent='Converting…';let r;
     try{r=await rpcSB('tt_convert',{p_tb:n,p_idem:TT.cvKey.k})}catch(e){toast(e.message||'Could not convert. Check your connection.');upd();return}
     TT.cvKey=null;grant([`tb:${r.tb}:tt${r.id}`]);tbUI();S.wallet.bc_c=r.bc_c;C.today_tb=r.today_tb;(S.converts=S.converts||[]).push({id:r.id,tb:r.tb});
-    try{sp('coin',.8)||play('win')}catch(e){}buzz([15,30,15]);toast(`+${fmtTB(r.tb)} T Bucks added!`);ttLoad()})}
+    try{sp('coin',.8)||play('win')}catch(e){}buzz([15,30,15]);toast(`+${fmtTB(r.tb)} T Bucks added!`);ttLoad()});
+  return c}
+/* every ledger line, newest first, with what it was for */
+function ttHistory(S){const H=S.history||[],h=document.createElement('div');h.className='shp';h.innerHTML='<div class="sph"><b>History</b><small>Last 30</small></div>';
+  if(!H.length){h.insertAdjacentHTML('beforeend','<p class="spd">Nothing yet. Paychecks, conversions, trades and transfers show up here.</p>');return h}
+  for(const x of H){const r=document.createElement('div');r.className='tthist';const bc=x.bc_c?`${x.bc_c>0?'+':''}${ttBC(x.bc_c)} BC`:'',amt=x.kind==='convert'?`${bc} → +${fmtTB(x.tb)} T$`:bc;
+    r.innerHTML=`<span></span><b class="${x.bc_c>0?'up':x.bc_c<0?'dn':''}">${amt}</b><small>${new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>`;r.firstChild.textContent=x.note||x.kind;h.appendChild(r)}
+  return h}
+/* ---------- friends: send and request BotCoin ---------- */
+const ttKey=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+async function ttFriends(){if(TT.fr&&Date.now()-TT.fr.at<60000)return TT.fr.list;let l=[];try{l=await rpcSB('tk_friends_list')||[]}catch(e){}TT.fr={at:Date.now(),list:l};return l}
+function ttReceipt(title,rows){let o=$('ttrcpt');if(!o){o=document.createElement('div');o.className='ov';o.id='ttrcpt';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')})}
+  o.innerHTML=`<div class="card ttrc"><div class="ttrck"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0b171b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2></h2><div class="ttrcl"></div><button class="cta" type="button">Done</button></div>`;
+  o.querySelector('h2').textContent=title;const L=o.querySelector('.ttrcl');for(const [k,v] of rows){const d=document.createElement('div');d.innerHTML='<span></span><b></b>';d.firstChild.textContent=k;d.lastChild.textContent=v;L.appendChild(d)}
+  o.querySelector('.cta').addEventListener('click',()=>{A();o.classList.remove('show')});o.classList.add('show')}
+function ttFriendsCard(S){const F=TT.F,c=document.createElement('div');c.className='shp ttfr';
+  if(!F||!F.send){c.innerHTML='<div class="sph"><b>Friends</b></div><p class="spd">Sending BotCoin to friends is coming soon.</p>';return c}
+  const sd=F.send,cap=+sd.cap_bc||0,sent=(+sd.sent_c||0)/100,left=Math.max(0,cap-sent),locked=!sd.tester&&(+sd.shifts||0)<(+sd.need_shifts||0);
+  c.innerHTML=`<div class="sph"><b>Friends</b><small>Sent today ${ttBC(sent*100)} / ${cap} BC</small></div>
+    <div class="ttfl"><p class="spd">Loading friends…</p></div>
+    <div class="ttfa"><button class="g2b" type="button" data-d="-5" aria-label="Less">−</button><label class="ttfn">${BC_SVG(22)}<input type="number" inputmode="numeric" min="1" max="${cap}" step="1" aria-label="BotCoin amount"></label><button class="g2b" type="button" data-d="5" aria-label="More">+</button></div>
+    <div class="ttfq"></div>
+    <div class="ttrow2"><button class="cta alt" type="button" data-a="req">Request</button><button class="cta" type="button" data-a="send">Send</button></div>
+    <p class="ttfine">${locked?`Work ${sd.need_shifts-sd.shifts} more ThinkTank shift${sd.need_shifts-sd.shifts===1?'':'s'} to unlock sending. You can still ask friends for BotCoin.`:`You can send up to ${cap} BotCoin a day. Sending can't be undone.`}</p>`;
+  const inp=c.querySelector('input'),fl=c.querySelector('.ttfl'),amt=()=>Math.max(0,Math.floor(+inp.value||0));inp.value=TT.frAmt||Math.min(10,cap);
+  inp.addEventListener('input',()=>{TT.frAmt=amt()});c.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{A();inp.value=Math.max(1,Math.min(cap,amt()+ +b.dataset.d));TT.frAmt=amt()}));
+  for(const v of [10,25,50,100])if(v<=cap){const b=document.createElement('button');b.type='button';b.className='mini';b.textContent=v;b.addEventListener('click',()=>{A();inp.value=v;TT.frAmt=v});c.querySelector('.ttfq').appendChild(b)}
+  const sendB=c.querySelector('[data-a="send"]'),reqB=c.querySelector('[data-a="req"]');if(locked)sendB.disabled=true;
+  ttFriends().then(list=>{fl.innerHTML='';if(!list.length){fl.innerHTML='<p class="spd">Add friends on the Friends page to send and request BotCoin.</p>';sendB.disabled=reqB.disabled=true;return}
+    if(!list.some(f=>f.friend_code===TT.frPick))TT.frPick=list[0].friend_code;
+    for(const f of list){const b=document.createElement('button');b.type='button';b.className='ttfp'+(f.friend_code===TT.frPick?' on':'');b.innerHTML='<span></span>';b.lastChild.textContent=f.name;try{b.prepend(avatar(f.icon,30))}catch(e){}
+      b.addEventListener('click',()=>{A();TT.frPick=f.friend_code;fl.querySelectorAll('.ttfp').forEach(x=>x.classList.toggle('on',x===b))});fl.appendChild(b)}});
+  const who=()=>{const f=(TT.fr&&TT.fr.list||[]).find(f=>f.friend_code===TT.frPick);return f&&f.name};
+  sendB.addEventListener('click',async()=>{A();const n=amt(),name=who();if(!name)return;if(n<1||n>left){toast(n>left?`You can send ${ttBC(left*100)} more BotCoin today.`:'Pick an amount.');return}
+    if(n*100>S.wallet.bc_c){toast("You don't have that much BotCoin.");return}
+    if(!await confirmBox('Send BotCoin?',`Send ${n} BotCoin to ${name}? This can't be undone.`,'Send'))return;
+    if(!TT.sendKey||TT.sendKey.n!==n||TT.sendKey.to!==TT.frPick)TT.sendKey={n,to:TT.frPick,k:ttKey('tx')};sendB.disabled=true;let r;
+    try{r=await rpcSB('tt_send',{p_code:TT.frPick,p_bc:n,p_idem:TT.sendKey.k})}catch(e){toast(e.message||'Could not send. Check your connection.');sendB.disabled=false;return}
+    TT.sendKey=null;try{sp('coin',.7)}catch(e){}buzz([10,20,10]);ttReceipt('BotCoin sent!',[['To',r.to],['Amount',`${ttBC(r.sent_c)} BotCoin`],['Your balance',`${ttBC(r.bc_c)} BotCoin`],['Receipt',`#${r.id}`],['When',new Date(r.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})]]);ttLoad()});
+  reqB.addEventListener('click',async()=>{A();const n=amt(),name=who();if(!name)return;if(n<1||n>cap){toast(`Ask for 1 to ${cap} BotCoin.`);return}reqB.disabled=true;
+    try{await rpcSB('tt_request',{p_code:TT.frPick,p_bc:n});toast(`Asked ${name} for ${n} BotCoin.`);ttLoad()}catch(e){toast(e.message||'Could not send the request.');reqB.disabled=false}});
+  /* requests: ones friends sent you (pay or decline) and yours that are still waiting */
+  const RI=F.req_in||[],RO=F.req_out||[];if(RI.length||RO.length){const r=document.createElement('div');r.className='ttreqs';
+    for(const q of RI){const d=document.createElement('div');d.className='ttreq in';d.innerHTML=`<span></span><span class="ttra"><button class="mini" type="button">Decline</button><button class="mini go" type="button">Pay</button></span>`;d.firstChild.textContent=`${q.name} asks for ${ttBC(q.bc_c)} BC`;
+      const [no,yes]=d.querySelectorAll('button');no.addEventListener('click',async()=>{A();try{await rpcSB('tt_request_answer',{p_id:q.id,p_pay:false,p_idem:null});ttLoad()}catch(e){toast(e.message)}});
+      yes.addEventListener('click',async()=>{A();if(locked){toast(`Work ${sd.need_shifts-sd.shifts} more shifts to unlock sending.`);return}if(!await confirmBox('Pay this request?',`Send ${ttBC(q.bc_c)} BotCoin to ${q.name}? This can't be undone.`,'Pay'))return;
+        if(!TT.payKey||TT.payKey.id!==q.id)TT.payKey={id:q.id,k:ttKey('pq')};yes.disabled=true;let x;
+        try{x=await rpcSB('tt_request_answer',{p_id:q.id,p_pay:true,p_idem:TT.payKey.k})}catch(e){toast(e.message||'Could not pay.');yes.disabled=false;return}
+        TT.payKey=null;try{sp('coin',.7)}catch(e){}ttReceipt('Request paid!',[['To',x.to],['Amount',`${ttBC(x.sent_c)} BotCoin`],['Your balance',`${ttBC(x.bc_c)} BotCoin`]]);ttLoad()});r.appendChild(d)}
+    for(const q of RO){const d=document.createElement('div');d.className='ttreq out';d.innerHTML=`<span></span><em></em>`;d.firstChild.textContent=`You asked ${q.name} for ${ttBC(q.bc_c)} BC`;
+      d.lastChild.textContent={pending:'Waiting',paid:'Paid',declined:'Declined',canceled:'Canceled'}[q.status]||q.status;d.lastChild.className='ttrs '+q.status;
+      if(q.status==='pending'){const x=document.createElement('button');x.className='mini';x.type='button';x.textContent='Cancel';x.addEventListener('click',async()=>{A();try{await rpcSB('tt_request_cancel',{p_id:q.id});ttLoad()}catch(e){toast(e.message)}});d.appendChild(x)}r.appendChild(d)}
+    c.appendChild(r)}
+  return c}
+
+/* ---------- TankExchange (beta): six fictional coins traded with BotCoin. Prices, orders and holdings all live on the server. ---------- */
+const TX_COINS={TNX:{c1:'#a78bfa',c2:'#5b21b6',g:'<path d="M13.4 4.5 7.6 13h4.2l-1.2 6.5 5.8-8.6h-4.2z" fill="#fff"/>'},
+  TNM:{c1:'#fdba74',c2:'#9a3412',g:'<path d="M12 4.6l6 2.3v4.3c0 3.6-2.5 6.6-6 8.2-3.5-1.6-6-4.6-6-8.2V6.9z" fill="#fff"/><path d="M12 8v8M9 11h6" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>'},
+  BOT:{c1:'#5eead4',c2:'#0f766e',g:'<rect x="7" y="8.2" width="10" height="8.6" rx="2.2" fill="#fff"/><circle cx="10" cy="12.2" r="1.2" fill="#0f766e"/><circle cx="14" cy="12.2" r="1.2" fill="#0f766e"/><path d="M12 8.2V5.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="5.2" r="1.1" fill="#fff"/><path d="M10.2 15h3.6" stroke="#0f766e" stroke-width="1.2" stroke-linecap="round"/>'},
+  TRL:{c1:'#86efac',c2:'#166534',g:'<path d="M5 9h8v6H5zM13 11h3.2l2 2.2V15H13z" fill="#fff"/><circle cx="8" cy="16.2" r="1.6" fill="#fff" stroke="#166534" stroke-width="1"/><circle cx="15.6" cy="16.2" r="1.6" fill="#fff" stroke="#166534" stroke-width="1"/>'},
+  GRX:{c1:'#fcd34d',c2:'#92400e',g:'<path d="M12 5.2l1.3 1.6 2-.5.5 2 1.9.8-.6 1.9 1.2 1.6-1.6 1.2.1 2-2 .3-.9 1.9-1.9-.8-1.9.8-.9-1.9-2-.3.1-2-1.6-1.2 1.2-1.6-.6-1.9 1.9-.8.5-2 2 .5z" fill="#fff"/><circle cx="12" cy="12" r="2.3" fill="#92400e"/>'},
+  TKC:{c1:'#f9a8d4',c2:'#9d174d',g:'<circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M9.6 9.6h4.8M12 9.6v5.2" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>'}};
+const txIcon=(sym,s=32)=>{const c=TX_COINS[sym]||TX_COINS.TNX,id='txg'+sym;return `<svg class="txic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></linearGradient></defs><path d="M8 1.5h8l6.5 6.5v8L16 22.5H8L1.5 16V8z" fill="url(#${id})" stroke="#0e0b14" stroke-width="1"/><path d="M8.6 3h6.8L21 8.6v6.8L15.4 21H8.6L3 15.4V8.6z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>${c.g}</svg>`};
+const txP=p=>{p=+p||0;return p>=100?p.toFixed(2):p>=1?p.toFixed(2):p.toFixed(4)};
+const txQ=q=>{q=+q||0;return q>=100?q.toFixed(2):q>=1?q.toFixed(4):q.toFixed(6)};
+const txPct=v=>(v>=0?'+':'')+v.toFixed(2)+'%';
+/* the arrow next to every change, so up and down never rely on color alone */
+const txArrow=up=>`<svg class="txar" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="${up?'M5 1.5 9 8H1z':'M5 8.5 1 2h8z'}" fill="currentColor"/></svg>`;
+const txChg=a=>a.open?(a.price-a.open)/a.open*100:0;
+const txSpark=(pts,up,w=72,h=26)=>{if(!pts||pts.length<2)return '';const mn=Math.min(...pts),mx=Math.max(...pts),r=mx-mn||1;return `<svg class="txsp" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${up?'#34d399':'#fb7185'}" stroke-width="1.6" stroke-linejoin="round" points="${pts.map((v,i)=>`${(i/(pts.length-1)*w).toFixed(1)},${(h-2-(v-mn)/r*(h-4)).toFixed(1)}`).join(' ')}"/></svg>`};
+const txAsset=sym=>(TT.X&&TT.X.assets||[]).find(a=>a.sym===sym);
+const txHold=sym=>(TT.X&&TT.X.holdings||[]).find(h=>h.sym===sym);
+async function txLoad(){try{TT.X=await rpcSB('tx_state');TT.Xat=Date.now()}catch(e){TT.Xerr=e.message||'Could not reach TankExchange.'}}
+/* the tab itself: a sub-menu across the top, then the page */
+const TX_PAGES=[['home','Home'],['markets','Markets'],['portfolio','Portfolio'],['orders','Orders'],['alerts','Alerts'],['news','News']];
+function ttExchange(B){const w=document.createElement('div');w.className='txw';B.appendChild(w);TT.x=TT.x||{page:'home'};
+  if(!TT.X||Date.now()-(TT.Xat||0)>60000){w.innerHTML='<p class="spd">Opening TankExchange…</p>';txLoad().then(()=>{if(TT.tab==='exchange'&&$('tthub').classList.contains('show'))ttRender()});if(!TT.X)return}
+  const X=TT.X;if(!X){w.innerHTML=`<p class="note bad">${TT.Xerr||'TankExchange is not open yet.'}</p>`;return}
+  const nav=document.createElement('div');nav.className='txnav';for(const [k,n] of TX_PAGES){const b=document.createElement('button');b.type='button';b.className='txn'+(TT.x.page===k&&!TT.x.sym?' on':'');b.textContent=n;b.addEventListener('click',()=>{A();TT.x={page:k};ttRender();$('ttBody').scrollTop=0});nav.appendChild(b)}w.appendChild(nav);
+  if(!X.on)w.insertAdjacentHTML('beforeend','<p class="txpause">Trading is paused right now. Prices still move; orders wait until it opens again.</p>');
+  if(TT.x.sym)return txAssetPage(w,TT.x.sym);
+  ({home:txHome,markets:txMarkets,portfolio:txPortfolio,orders:txOrders,alerts:txAlerts,news:txNews})[TT.x.page](w)}
+const txOpen=sym=>{A();TT.x={page:TT.x.page,sym};ttRender();$('ttBody').scrollTop=0};
+function txTotals(){const X=TT.X;let val=0,open=0,cost=0;for(const h of X.holdings){const a=txAsset(h.sym);if(!a)continue;val+=h.qty*a.price;open+=h.qty*(a.open||a.price);cost+=h.cost_c/100}return {cash:X.bc_c/100,val,open,cost}}
+function txRow(a){const ch=txChg(a),up=ch>=0,r=document.createElement('button');r.type='button';r.className='txrow';
+  r.innerHTML=`${txIcon(a.sym,36)}<span class="txnm"><b>${a.name}</b><small>${a.sym}</small></span>${txSpark(a.spark,up)}<span class="txpr"><b>${txP(a.price)}</b><small class="${up?'up':'dn'}">${txArrow(up)} ${txPct(ch)}</small></span>`;
+  r.addEventListener('click',()=>txOpen(a.sym));return r}
+function txHome(w){const X=TT.X,t=txTotals(),total=t.cash+t.val,dchg=t.val-t.open,up=dchg>=0;
+  const p=document.createElement('div');p.className='txcard txhero';
+  p.innerHTML=`<small class="txlab">PORTFOLIO VALUE</small><div class="txbig">${BC_SVG(26)}<b>${ttBC(Math.round(total*100))}</b></div>
+    <div class="${up?'up':'dn'} txd">${txArrow(up)} ${up?'+':''}${dchg.toFixed(2)} BC today${t.open?` (${txPct(dchg/t.open*100)})`:''}</div>
+    <div class="txkv"><div><small>Available</small><b>${ttBC(X.bc_c)} BC</b></div><div><small>Invested</small><b>${t.val.toFixed(2)} BC</b></div><div><small>Profit / loss</small><b class="${t.val-t.cost>=0?'up':'dn'}">${t.val-t.cost>=0?'+':''}${(t.val-t.cost).toFixed(2)}</b></div></div>
+    <div class="txqa"><button type="button" class="cta" data-q="buy">Buy</button><button type="button" class="cta alt" data-q="sell">Sell</button><button type="button" class="cta alt" data-q="wallet">Wallet</button></div>`;
+  p.querySelector('[data-q="buy"]').addEventListener('click',()=>{A();txTrade(X.assets[0].sym,'buy')});
+  p.querySelector('[data-q="sell"]').addEventListener('click',()=>{A();const h=X.holdings.find(h=>h.qty>0);if(!h){toast("You don't own any coins yet. Buy some first!");return}txTrade(h.sym,'sell')});
+  p.querySelector('[data-q="wallet"]').addEventListener('click',()=>{A();TT.tab='wallet';ttRender();$('ttBody').scrollTop=0});w.appendChild(p);
+  /* market highlights: biggest mover up and down today, and the market's mood */
+  const by=[...X.assets].sort((a,b)=>txChg(b)-txChg(a)),hi=by[0],lo=by[by.length-1],mood={bull:['Bull market','Prices are mostly rising'],bear:['Bear market','Prices are mostly falling'],calm:['Calm market','Prices are drifting']}[X.regime]||['Market',''];
+  const h=document.createElement('div');h.className='txhl';
+  h.innerHTML=`<div class="txcard"><small class="txlab">MOOD</small><b>${mood[0]}</b><small>${mood[1]}</small></div>`+[[hi,txChg(hi)>=0?'TOP GAINER':'SMALLEST DROP'],[lo,txChg(lo)<0?'TOP LOSER':'SMALLEST GAIN']].map(([a,l])=>`<button type="button" class="txcard" data-s="${a.sym}"><small class="txlab">${l}</small><span>${txIcon(a.sym,22)}<b>${a.sym}</b></span><small class="${txChg(a)>=0?'up':'dn'}">${txArrow(txChg(a)>=0)} ${txPct(txChg(a))}</small></button>`).join('');
+  h.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>txOpen(b.dataset.s)));w.appendChild(h);
+  const m=document.createElement('div');m.className='txcard';m.innerHTML='<div class="txh"><b>Markets</b><small>Prices in BotCoin · 24h</small></div>';for(const a of X.assets)m.appendChild(txRow(a));w.appendChild(m);
+  w.appendChild(txNewsCard(X.news.slice(0,3),'Latest news'))}
+function txMarkets(w){const X=TT.X,watch=new Set(X.watch),c=document.createElement('div');c.className='txcard';c.innerHTML='<div class="txh"><b>All coins</b><small>Tap the star to watch a coin</small></div>';
+  const list=[...X.assets].sort((a,b)=>(watch.has(b.sym)-watch.has(a.sym))||a.ord-b.ord);
+  for(const a of list){const r=txRow(a),st=document.createElement('span');st.className='txst'+(watch.has(a.sym)?' on':'');st.setAttribute('role','button');st.setAttribute('aria-label',(watch.has(a.sym)?'Stop watching ':'Watch ')+a.name);
+    st.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z" fill="currentColor"/></svg>';
+    st.addEventListener('click',async e=>{e.stopPropagation();A();const on=!watch.has(a.sym);try{await rpcSB('tx_watch_set',{p_sym:a.sym,p_on:on});if(on)X.watch.push(a.sym);else X.watch=X.watch.filter(s=>s!==a.sym);ttRender()}catch(er){toast(er.message)}});
+    r.prepend(st);c.appendChild(r)}w.appendChild(c)}
+function txPortfolio(w){const X=TT.X,t=txTotals(),c=document.createElement('div');c.className='txcard';const H=X.holdings.filter(h=>h.qty>1e-9);
+  c.innerHTML=`<div class="txh"><b>Holdings</b><small>${H.length} coin${H.length===1?'':'s'}</small></div>`;
+  if(!H.length){c.insertAdjacentHTML('beforeend','<p class="spd">You don\'t own any coins yet. Open a coin from Markets and tap Buy. You can buy as little as 1 BotCoin\'s worth.</p>');w.appendChild(c);return}
+  /* allocation bar */
+  const bar=document.createElement('div');bar.className='txal';for(const h of H){const a=txAsset(h.sym),v=h.qty*a.price,i=document.createElement('i');i.style.width=(v/t.val*100)+'%';i.style.background=TX_COINS[h.sym].c1;i.title=h.sym;bar.appendChild(i)}c.appendChild(bar);
+  const leg=document.createElement('div');leg.className='txleg';leg.innerHTML=H.map(h=>{const a=txAsset(h.sym);return `<span><i style="background:${TX_COINS[h.sym].c1}"></i>${h.sym} ${(h.qty*a.price/t.val*100).toFixed(0)}%</span>`}).join('');c.appendChild(leg);
+  for(const h of H){const a=txAsset(h.sym),v=h.qty*a.price,pl=v-h.cost_c/100,up=pl>=0,r=document.createElement('button');r.type='button';r.className='txrow';
+    r.innerHTML=`${txIcon(h.sym,36)}<span class="txnm"><b>${txQ(h.qty)} ${h.sym}</b><small>Avg ${txP(h.cost_c/100/h.qty)} BC</small></span><span class="txpr"><b>${v.toFixed(2)} BC</b><small class="${up?'up':'dn'}">${txArrow(up)} ${up?'+':''}${pl.toFixed(2)}</small></span>`;
+    r.addEventListener('click',()=>txOpen(h.sym));c.appendChild(r)}
+  const real=X.holdings.reduce((s,h)=>s+h.realized_c/100,0);c.insertAdjacentHTML('beforeend',`<p class="ttfine">Unrealized: ${(t.val-t.cost).toFixed(2)} BC · Realized from sales: ${real.toFixed(2)} BC</p>`);w.appendChild(c)}
+const TX_KIND={market:'Market',limit:'Limit',stop:'Stop-loss',take:'Take-profit',recurring:'Recurring'};
+function txOrderRow(o){const r=document.createElement('div');r.className='txord';const what=o.side==='buy'?(o.kind==='recurring'?`${ttBC(o.amount_c)} BC every ${o.every_hours>=168?'week':o.every_hours>=24?'day':o.every_hours+'h'}`:`${ttBC(o.amount_c)} BC`):`${txQ(o.qty)} ${o.sym}`;
+  const st=o.status==='open'?(o.kind==='recurring'?`Next ${new Date(o.next_at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:`At ${txP(o.trigger_price)} BC`):o.status==='filled'?`Filled at ${txP(o.fill_price)}`:o.status;
+  r.innerHTML=`${txIcon(o.sym,28)}<span class="txnm"><b>${TX_KIND[o.kind]} ${o.side}</b><small>${what}</small></span><span class="txos ${o.status}">${st}${o.note?`<small>${o.note}</small>`:''}</span>`;
+  if(o.status==='open'){const x=document.createElement('button');x.type='button';x.className='mini';x.textContent='Cancel';x.addEventListener('click',async()=>{A();if(!await confirmBox('Cancel this order?',o.side==='buy'&&o.held_c?`Your ${ttBC(o.held_c)} BotCoin will come back to your wallet.`:'Any coins it was holding go back to your holdings.','Cancel order'))return;
+    try{await rpcSB('tx_cancel',{p_id:o.id});toast('Order canceled.');await txLoad();ttRender()}catch(e){toast(e.message)}});r.appendChild(x)}return r}
+function txOrders(w){const X=TT.X,tabs=[['open','Active'],['filled','Completed'],['canceled','Canceled'],['failed','Failed']],cur=TT.x.os||'open';
+  const nav=document.createElement('div');nav.className='mmtabs txsub';for(const [k,n] of tabs){const b=document.createElement('button');b.type='button';b.className='chtab'+(cur===k?' on':'');b.textContent=n;b.addEventListener('click',()=>{A();TT.x.os=k;ttRender()});nav.appendChild(b)}w.appendChild(nav);
+  const c=document.createElement('div');c.className='txcard';const L=X.orders.filter(o=>o.status===cur);
+  if(!L.length)c.innerHTML=`<p class="spd">${cur==='open'?'No active orders. Limit, stop-loss, take-profit and recurring orders wait here, even while you\'re offline.':'Nothing here yet.'}</p>`;for(const o of L)c.appendChild(txOrderRow(o));w.appendChild(c)}
+function txAlerts(w,only){const X=TT.X,c=document.createElement('div');c.className='txcard';c.innerHTML=`<div class="txh"><b>Price alerts</b><small>We'll notify you when a coin crosses your price</small></div>`;
+  const L=X.alerts.filter(a=>!only||a.sym===only);if(!L.length)c.insertAdjacentHTML('beforeend','<p class="spd">No alerts yet.</p>');
+  for(const a of L){const r=document.createElement('div');r.className='txord';r.innerHTML=`${txIcon(a.sym,26)}<span class="txnm"><b>${a.sym} ${a.dir} ${txP(a.price)} BC</b><small>${a.fired_at?'Went off '+new Date(a.fired_at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Waiting'}</small></span>`;
+    const x=document.createElement('button');x.type='button';x.className='mini';x.textContent='Remove';x.addEventListener('click',async()=>{A();try{await rpcSB('tx_alert_remove',{p_id:a.id});X.alerts=X.alerts.filter(z=>z.id!==a.id);ttRender()}catch(e){toast(e.message)}});r.appendChild(x);c.appendChild(r)}
+  const add=document.createElement('button');add.type='button';add.className='cta alt';add.textContent='New alert';add.addEventListener('click',()=>{A();txAlertNew(only||X.assets[0].sym)});c.appendChild(add);w.appendChild(c)}
+function txNewsCard(L,title){const c=document.createElement('div');c.className='txcard';c.innerHTML=`<div class="txh"><b>${title}</b><small>Fictional news</small></div>`;
+  if(!L.length)c.insertAdjacentHTML('beforeend','<p class="spd">No news yet.</p>');
+  for(const n of L){const r=document.createElement('button');r.type='button';r.className='txnews';r.innerHTML=`${txIcon(n.sym,26)}<span><b></b><small>${n.sym} · ${new Date(n.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><em class="${n.tone>0?'up':'dn'}">${txArrow(n.tone>0)}</em>`;r.querySelector('b').textContent=n.headline;r.addEventListener('click',()=>txOpen(n.sym));c.appendChild(r)}
+  c.insertAdjacentHTML('beforeend','<p class="ttfine">News can push a coin up or down, but nothing is guaranteed.</p>');return c}
+function txNews(w){w.appendChild(txNewsCard(TT.X.news,'TankExchange News'))}
+/* ---------- one coin: price, chart, stats, your position, actions, about, news ---------- */
+const TX_RANGES=['1H','24H','1W','1M','3M','1Y','ALL'];
+function txAssetPage(w,sym){const X=TT.X,a=txAsset(sym);if(!a){TT.x.sym=null;return txHome(w)}const ch=txChg(a),up=ch>=0,h=txHold(sym),watch=X.watch.includes(sym);
+  const back=document.createElement('button');back.type='button';back.className='txback';back.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg> Back';back.addEventListener('click',()=>{A();TT.x.sym=null;ttRender()});w.appendChild(back);
+  const top=document.createElement('div');top.className='txcard txat';
+  top.innerHTML=`<div class="txath">${txIcon(sym,48)}<span><b>${a.name}</b><small>${sym} · ${{tech:'Technology',industry:'Industry',logistics:'Logistics',crypto:'Digital currency'}[a.sector]||a.sector}</small></span></div>
+    <div class="txbig">${BC_SVG(22)}<b>${txP(a.price)}</b></div><div class="${up?'up':'dn'} txd">${txArrow(up)} ${up?'+':''}${(a.price-(a.open||a.price)).toFixed(a.price<1?4:2)} (${txPct(ch)}) today</div>
+    <div class="txrng"></div><div class="txchart"><canvas></canvas><div class="txtip" hidden></div></div><div class="txct"><button type="button" class="mini on" data-t="line">Line</button><button type="button" class="mini" data-t="candle">Candles</button></div>`;
+  w.appendChild(top);const rg=top.querySelector('.txrng'),cv=top.querySelector('canvas');TT.x.range=TT.x.range||'24H';TT.x.ct=TT.x.ct||'line';
+  for(const r of TX_RANGES){const b=document.createElement('button');b.type='button';b.className='txrb'+(TT.x.range===r?' on':'');b.textContent=r;b.addEventListener('click',()=>{A();TT.x.range=r;rg.querySelectorAll('.txrb').forEach(x=>x.classList.toggle('on',x===b));txChart(cv,sym)});rg.appendChild(b)}
+  top.querySelectorAll('[data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===TT.x.ct);b.addEventListener('click',()=>{A();TT.x.ct=b.dataset.t;top.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));txChart(cv,sym)})});
+  txChart(cv,sym);
+  const act=document.createElement('div');act.className='txqa txqa4';act.innerHTML=`<button type="button" class="cta" data-q="buy">Buy</button><button type="button" class="cta alt" data-q="sell">Sell</button><button type="button" class="cta alt" data-q="alert">Alert</button><button type="button" class="cta alt${watch?' on':''}" data-q="watch">${watch?'Watching':'Watch'}</button>`;
+  act.querySelector('[data-q="buy"]').addEventListener('click',()=>{A();txTrade(sym,'buy')});act.querySelector('[data-q="sell"]').addEventListener('click',()=>{A();if(!h||h.qty<=1e-9){toast(`You don't own any ${sym} yet.`);return}txTrade(sym,'sell')});
+  act.querySelector('[data-q="alert"]').addEventListener('click',()=>{A();txAlertNew(sym)});
+  act.querySelector('[data-q="watch"]').addEventListener('click',async()=>{A();try{await rpcSB('tx_watch_set',{p_sym:sym,p_on:!watch});if(watch)X.watch=X.watch.filter(s=>s!==sym);else X.watch.push(sym);ttRender()}catch(e){toast(e.message)}});w.appendChild(act);
+  const st=document.createElement('div');st.className='txcard';const mcap=a.price*a.supply;
+  st.innerHTML=`<div class="txh"><b>Stats</b><small>Last 24 hours</small></div><div class="txgrid"><div><small>High</small><b>${txP(a.high)}</b></div><div><small>Low</small><b>${txP(a.low)}</b></div><div><small>Volume</small><b>${Math.round(a.vol||0).toLocaleString()}</b></div><div><small>Market cap</small><b>${mcap>=1e6?(mcap/1e6).toFixed(1)+'M':Math.round(mcap).toLocaleString()} BC</b></div><div><small>Supply</small><b>${(a.supply/1e6).toFixed(1)}M</b></div><div><small>Open (24h ago)</small><b>${txP(a.open)}</b></div></div>`;w.appendChild(st);
+  const ps=document.createElement('div');ps.className='txcard';
+  if(h&&h.qty>1e-9){const v=h.qty*a.price,pl=v-h.cost_c/100;ps.innerHTML=`<div class="txh"><b>Your ${sym}</b></div><div class="txgrid"><div><small>You own</small><b>${txQ(h.qty)}</b></div><div><small>Worth</small><b>${v.toFixed(2)} BC</b></div><div><small>Avg price</small><b>${txP(h.cost_c/100/h.qty)}</b></div><div><small>Unrealized</small><b class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${pl.toFixed(2)}</b></div><div><small>Realized</small><b class="${h.realized_c>=0?'up':'dn'}">${(h.realized_c/100).toFixed(2)}</b></div></div>`}
+  else ps.innerHTML=`<div class="txh"><b>Your ${sym}</b></div><p class="spd">You don't own any yet.${h&&h.realized_c?` Realized from past sales: ${(h.realized_c/100).toFixed(2)} BC.`:''}</p>`;w.appendChild(ps);
+  const ab=document.createElement('div');ab.className='txcard';ab.innerHTML=`<div class="txh"><b>About ${a.name}</b></div><p class="spd"></p>`;ab.querySelector('p').textContent=a.blurb;w.appendChild(ab);
+  const op=X.orders.filter(o=>o.sym===sym&&o.status==='open');if(op.length){const c=document.createElement('div');c.className='txcard';c.innerHTML='<div class="txh"><b>Open orders</b></div>';for(const o of op)c.appendChild(txOrderRow(o));w.appendChild(c)}
+  w.appendChild(txNewsCard(X.news.filter(n=>n.sym===sym).slice(0,5),`${a.name} news`))}
+/* chart: line with a soft fill, or candles. Drag (or move the mouse) to read a price. */
+async function txChart(cv,sym){const key=sym+TT.x.range;TT.cc=TT.cc||{};let d=TT.cc[key];
+  if(!d||Date.now()-d.at>60000){try{d={at:Date.now(),pts:await rpcSB('tx_chart',{p_sym:sym,p_range:TT.x.range})||[]};TT.cc[key]=d}catch(e){d={pts:[]}}}
+  if(!cv.isConnected)return;const P=d.pts,box=cv.parentNode,tip=box.querySelector('.txtip'),W=box.clientWidth,H=box.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);if(P.length<2){g.fillStyle='#8f86a8';g.font='600 13px Outfit,sans-serif';g.textAlign='center';g.fillText('Not enough history yet',W/2,H/2);return}
+  const lo=Math.min(...P.map(p=>+p[3])),hi=Math.max(...P.map(p=>+p[2])),pad=(hi-lo)*.08||hi*.01,y0=lo-pad,y1=hi+pad,X=i=>8+i/(P.length-1)*(W-56),Y=v=>8+(1-(v-y0)/(y1-y0))*(H-26),up=+P[P.length-1][4]>=+P[0][1],col=up?'#34d399':'#fb7185';
+  g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;g.fillStyle='#8f86a8';g.font='600 10px Outfit,sans-serif';g.textAlign='left';
+  for(let k=0;k<=3;k++){const v=y0+(y1-y0)*k/3,y=Y(v);g.beginPath();g.moveTo(8,y);g.lineTo(W-50,y);g.stroke();g.fillText(txP(v),W-46,y+3)}
+  if(TT.x.ct==='candle'){const cw=Math.max(1.5,Math.min(10,(W-56)/P.length*.65));for(let i=0;i<P.length;i++){const [,o,h2,l,c]=P[i].map(Number),x=X(i),u=c>=o;g.strokeStyle=g.fillStyle=u?'#34d399':'#fb7185';g.beginPath();g.moveTo(x,Y(h2));g.lineTo(x,Y(l));g.stroke();
+      g.fillRect(x-cw/2,Y(Math.max(o,c)),cw,Math.max(1,Math.abs(Y(o)-Y(c))))}}
+  else{const gr=g.createLinearGradient(0,8,0,H-18);gr.addColorStop(0,up?'rgba(52,211,153,.35)':'rgba(251,113,133,.35)');gr.addColorStop(1,'rgba(139,92,246,0)');g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(i),Y(+p[4])):g.moveTo(X(i),Y(+p[4])));
+    g.lineTo(X(P.length-1),H-18);g.lineTo(X(0),H-18);g.closePath();g.fillStyle=gr;g.fill();g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(i),Y(+p[4])):g.moveTo(X(i),Y(+p[4])));g.strokeStyle=col;g.lineWidth=2;g.lineJoin='round';g.stroke()}
+  const fmtT=t=>new Date(t*1000).toLocaleString([],TT.x.range==='1H'||TT.x.range==='24H'?{hour:'numeric',minute:'2-digit'}:TT.x.range==='1W'||TT.x.range==='1M'?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric',year:'2-digit'});
+  g.fillStyle='#8f86a8';g.textAlign='left';g.fillText(fmtT(P[0][0]),8,H-4);g.textAlign='right';g.fillText(fmtT(P[P.length-1][0]),W-50,H-4);
+  const show=ev=>{const r=cv.getBoundingClientRect(),i=Math.round(Math.max(0,Math.min(1,(ev.clientX-r.left-8)/(W-56)))*(P.length-1)),p=P[i];tip.hidden=false;tip.style.left=Math.min(W-130,Math.max(0,X(i)-60))+'px';tip.innerHTML=`<b>${txP(p[4])} BC</b><small>${fmtT(p[0])}</small>`};cv.onpointermove=show;cv.onpointerdown=e=>{show(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}};cv.onpointerleave=cv.onpointerup=()=>{tip.hidden=true}}
+/* ---------- the trade sheet: buy or sell, any order type, with a clear preview before you confirm ---------- */
+function txSheet(html){let o=$('txsheet');if(!o){o=document.createElement('div');o.className='ov';o.id='txsheet';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')})}
+  o.innerHTML=`<div class="card txs"><button class="xbtn" type="button" aria-label="Close" data-close="1"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${html}</div>`;
+  o.querySelector('[data-close]').addEventListener('click',()=>{A();o.classList.remove('show')});o.classList.add('show');return o}
+function txTrade(sym,side){const X=TT.X,a=txAsset(sym),h=txHold(sym),fee=(+X.fee_bp||50)/10000;let kind='market',every=24;
+  const o=txSheet(`<div class="txsh">${txIcon(sym,40)}<span><b>${a.name}</b><small>${sym} · ${txP(a.price)} BC</small></span></div>
+    <div class="mmtabs txside"><button type="button" class="chtab" data-s="buy">Buy</button><button type="button" class="chtab" data-s="sell">Sell</button></div>
+    <div class="txkinds"></div><p class="txkh"></p>
+    <label class="txin txtrig"><small>Price (BotCoin)</small><input type="number" inputmode="decimal" step="any" min="0"></label>
+    <label class="txin txamt"><small></small><input type="number" inputmode="decimal" step="any" min="0"></label><div class="txchips"></div>
+    <div class="txevery mmtabs"><button type="button" class="chtab" data-e="1">Hourly</button><button type="button" class="chtab" data-e="24">Daily</button><button type="button" class="chtab" data-e="168">Weekly</button></div>
+    <div class="txprev"></div><button type="button" class="cta txgo"></button><p class="ttfine">Fee ${(fee*100).toFixed(1)}% per trade. Big orders move the price a little. Orders that wait (limit, stop-loss, take-profit) fill at the price when they trigger, which may differ from your price.</p>`);
+  const q=s=>o.querySelector(s),trig=q('.txtrig input'),amt=q('.txamt input');
+  const draw=()=>{q('.txside').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===side));const K=side==='buy'?[['market','Market'],['limit','Limit'],['recurring','Recurring']]:[['market','Market'],['limit','Limit'],['stop','Stop-loss'],['take','Take-profit']];
+    if(!K.some(k=>k[0]===kind))kind='market';q('.txkinds').innerHTML=K.map(([k,n])=>`<button type="button" class="mini${k===kind?' on':''}" data-k="${k}">${n}</button>`).join('');q('.txkinds').querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{A();kind=b.dataset.k;draw()}));
+    q('.txkh').textContent={market:side==='buy'?'Buy now at the current price.':'Sell now at the current price.',limit:side==='buy'?'Buy automatically when the price drops to your price or lower.':'Sell automatically when the price rises to your price or higher.',stop:'Sell automatically if the price falls to your price, to limit a loss.',take:'Sell automatically when the price climbs to your target, to lock in a profit.',recurring:'Buy the same amount automatically on a schedule.'}[kind];
+    q('.txtrig').hidden=!['limit','stop','take'].includes(kind);if(!q('.txtrig').hidden&&!trig.value)trig.value=txP(a.price*(kind==='take'||(kind==='limit'&&side==='sell')?1.05:.95));
+    q('.txevery').hidden=kind!=='recurring';q('.txevery').querySelectorAll('[data-e]').forEach(b=>{b.classList.toggle('on',+b.dataset.e===every);b.onclick=()=>{A();every=+b.dataset.e;draw()}});
+    q('.txamt small').textContent=side==='buy'?'Spend (BotCoin)':`Sell (${sym})`;const ch=q('.txchips');
+    ch.innerHTML=side==='buy'?[10,25,50,100].map(v=>`<button type="button" class="mini" data-v="${v}">${v}</button>`).join('')+`<button type="button" class="mini" data-v="max">Max</button>`:[25,50,100].map(v=>`<button type="button" class="mini" data-p="${v}">${v===100?'All':v+'%'}</button>`).join('');
+    ch.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{A();amt.value=b.dataset.v==='max'?Math.floor(Math.min(X.bc_c/100,+X.max_bc||2000)):b.dataset.v;prev()}));
+    ch.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{A();amt.value=h?+(h.qty*b.dataset.p/100).toFixed(10):0;prev()}));prev()};
+  const prev=()=>{const n=+amt.value||0,tp=+trig.value||a.price,px2=kind==='market'||kind==='recurring'?a.price:tp,go=q('.txgo');let t='';
+    if(side==='buy'){const coins=n*(1-fee)/px2;t=`<div><span>You spend</span><b>${n||0} BC</b></div><div><span>Fee</span><b>${(n*fee).toFixed(2)} BC</b></div><div><span>You get about</span><b>${txQ(coins)} ${sym}</b></div>`;
+      go.textContent=kind==='market'?`Buy ${sym}`:kind==='recurring'?`Start recurring buy`:`Place limit buy`;go.disabled=!(n>=(+X.min_bc||1))||n*100>X.bc_c||n>(+X.max_bc||2000)}
+    else{const gross=n*px2;t=`<div><span>You sell</span><b>${txQ(n)} ${sym}</b></div><div><span>Fee</span><b>${(gross*fee).toFixed(2)} BC</b></div><div><span>You get about</span><b>${(gross*(1-fee)).toFixed(2)} BC</b></div>`;
+      go.textContent=kind==='market'?`Sell ${sym}`:`Place ${TX_KIND[kind].toLowerCase()}`;go.disabled=!(n>0)||!h||n>h.qty+1e-10}
+    q('.txprev').innerHTML=t+`<div><span>Available</span><b>${side==='buy'?ttBC(X.bc_c)+' BC':txQ(h?h.qty:0)+' '+sym}</b></div>`};
+  q('.txside').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{A();side=b.dataset.s;amt.value='';trig.value='';if(side==='sell'&&(!h||h.qty<=1e-9)){toast(`You don't own any ${sym} yet.`);side='buy'}draw()}));
+  amt.addEventListener('input',prev);trig.addEventListener('input',prev);
+  q('.txgo').addEventListener('click',async()=>{A();const n=+amt.value||0,go=q('.txgo'),k2=`${side}|${kind}|${n}|${trig.value}|${every}`;if(!TT.txKey||TT.txKey.s!==k2)TT.txKey={s:k2,k:ttKey('o')};go.disabled=true;let r;
+    try{r=await rpcSB('tx_order',{p_sym:sym,p_side:side,p_kind:kind,p_bc:side==='buy'?n:null,p_qty:side==='sell'?n:null,p_trigger:['limit','stop','take'].includes(kind)?+trig.value:null,p_every_hours:kind==='recurring'?every:null,p_idem:TT.txKey.k})}
+    catch(e){toast(e.message||'Could not place the order.');go.disabled=false;return}
+    TT.txKey=null;o.classList.remove('show');try{sp('coin',.6)}catch(e){}buzz(12);
+    if(r.status==='filled'&&r.kind==='market')ttReceipt(side==='buy'?`Bought ${sym}!`:`Sold ${sym}!`,side==='buy'?[['Got',`${txQ(r.fill_qty)} ${sym}`],['Price',`${txP(r.fill_price)} BC`],['Spent',`${ttBC(r.amount_c)} BC`],['Fee',`${ttBC(r.fee_c)} BC`]]:[['Sold',`${txQ(r.fill_qty)} ${sym}`],['Price',`${txP(r.fill_price)} BC`],['Received',`${ttBC(r.proceeds_c)} BC`],['Fee',`${ttBC(r.fee_c)} BC`]]);
+    else ttReceipt(kind==='recurring'?'Recurring buy started!':'Order placed!',kind==='recurring'?[['Coin',sym],['Each time',`${ttBC(r.amount_c)} BC`],['First buy',`${txQ(r.fill_qty)} ${sym}`]]:[['Order',`${TX_KIND[kind]} ${side}`],['Coin',sym],['Price',`${txP(r.trigger_price)} BC`],['Status','Waiting (works while you\'re offline)']]);
+    await txLoad();ttRender()});
+  draw()}
+function txAlertNew(sym){const X=TT.X,a=txAsset(sym);let dir='above';
+  const o=txSheet(`<h2>New price alert</h2><label class="txin"><small>Coin</small><select>${X.assets.map(z=>`<option value="${z.sym}"${z.sym===sym?' selected':''}>${z.name} (${z.sym})</option>`).join('')}</select></label>
+    <div class="mmtabs"><button type="button" class="chtab on" data-d="above">Goes above</button><button type="button" class="chtab" data-d="below">Goes below</button></div>
+    <label class="txin"><small>Price (BotCoin)</small><input type="number" inputmode="decimal" step="any" min="0"></label><p class="ttfine txnow"></p><button type="button" class="cta">Create alert</button>`);
+  const sel=o.querySelector('select'),inp=o.querySelector('input'),now=()=>{const z=txAsset(sel.value);o.querySelector('.txnow').textContent=`${z.name} is at ${txP(z.price)} BC now.`;inp.value=txP(z.price*(dir==='above'?1.05:.95))};now();
+  sel.addEventListener('change',now);o.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{A();dir=b.dataset.d;o.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));now()}));
+  o.querySelector('.cta').addEventListener('click',async()=>{A();try{const r=await rpcSB('tx_alert_set',{p_sym:sel.value,p_dir:dir,p_price:+inp.value});X.alerts.unshift(r);o.classList.remove('show');toast('Alert created.');ttRender()}catch(e){toast(e.message||'Could not create the alert.')}})}
 
 /* ---------- ThinkTank settings: sound, alerts, tips, company card, how it works, tester tools ---------- */
 function openTTSettings(){let o=$('ttsetov');if(!o){o=document.createElement('div');o.className='ov';o.id='ttsetov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o)closeTTSettings()})}
-  const S=TT.S||{},tips=LS.get('ttTips','1')!=='0',work=!settings.notif||settings.notif.work!==false;
+  const S=TT.S||{},tips=LS.get('ttTips','1')!=='0';
   o.innerHTML=`<div class="card ttsetc"><button class="xbtn" type="button" id="ttSetX" aria-label="Close" data-close="ttSetX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2>Settings</h2>
     <p class="ttlab">Sound</p>
@@ -6529,7 +6814,8 @@ function openTTSettings(){let o=$('ttsetov');if(!o){o=document.createElement('di
     <label class="srow"><span>Music</span><input type="range" id="ttsMus" min="0" max="100" step="5" value="${settings.mus??85}"></label>
     <p class="ttlab">Shifts</p>
     <label class="srow tg"><span>Beginner tips during shifts</span><input type="checkbox" id="ttsTips" ${tips?'checked':''}><i></i></label>
-    <label class="srow tg"><span>Paycheck and shift alerts</span><input type="checkbox" id="ttsWork" ${work?'checked':''}><i></i></label>
+    <p class="ttlab">Notifications</p>
+    ${[['work','Paychecks and new shifts'],['promo','Promotions'],['coin','BotCoin from friends'],['market','TankExchange price alerts'],['trade','TankExchange trades']].map(([k,t])=>`<label class="srow tg"><span>${t}</span><input type="checkbox" data-nk="${k}" ${!settings.notif||settings.notif[k]!==false?'checked':''}><i></i></label>`).join('')}
     ${S.card?'<button class="cta alt" type="button" id="ttsCard">Edit company card</button>':''}
     <p class="ttlab">How ThinkTank works</p>
     <ul class="tthow"><li>Work up to <b>two different jobs a day</b>. New shifts open at ${S.reset_at?new Date(S.reset_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'the daily reset'}.</li><li>Each shift is a few quick stages. You can pause or leave and pick up where you left off, until the reset.</li><li>Your <b>paycheck</b> is ready to claim <b>two hours</b> after you finish, paid in BotCoin.</li><li>Doing a job ranks you up in that career. Higher ranks pay more and get harder.</li>${S.convert&&S.convert.on?`<li>Turn BotCoin into real T Bucks on the <b>Convert</b> tab: ${S.convert.bc_per_tb} BotCoin = 1 T Buck, up to ${fmtTB(+S.convert.cap_tb||0)} T Bucks a day. It only goes one way.</li>`:''}</ul>
@@ -6539,7 +6825,7 @@ function openTTSettings(){let o=$('ttsetov');if(!o){o=document.createElement('di
   $('ttsVol').addEventListener('input',e=>{settings.vol=+e.target.value;saveSettings()});$('ttsVol').addEventListener('change',()=>{try{sfx.tick()}catch(e){}});
   $('ttsMus').addEventListener('input',e=>{settings.mus=+e.target.value;saveSettings()});
   $('ttsTips').addEventListener('change',e=>LS.set('ttTips',e.target.checked?'1':'0'));
-  $('ttsWork').addEventListener('change',e=>{settings.notif={...settings.notif,work:e.target.checked};saveSettings();notifSync();bellUI()});
+  o.querySelectorAll('[data-nk]').forEach(c=>c.addEventListener('change',e=>{settings.notif={...settings.notif,[c.dataset.nk]:e.target.checked};saveSettings();notifSync();bellUI()}));
   const ec=$('ttsCard');if(ec)ec.addEventListener('click',()=>{A();closeTTSettings();TT.editCard=true;ttRender();$('ttBody').scrollTop=0});
   o.classList.add('show')}
 function closeTTSettings(){const o=$('ttsetov');if(o)o.classList.remove('show')}
@@ -6576,6 +6862,7 @@ function ttTesterBox(S){const box=document.createElement('div');box.className='s
   box.querySelector('#ttTLeave').addEventListener('click',async()=>{A();try{await rpcSB('tt_tester_leave');toast('Tester mode off.');await ttLoad();if($('ttsetov')&&$('ttsetov').classList.contains('show'))openTTSettings()}catch(e){toast(e.message||'Could not leave tester mode.')}});
   return box}
 function ttTick(){if(!TT.S||!$('tthub').classList.contains('show'))return;const now=ttNow();
+  if(TT.tab==='exchange'&&TT.X&&Date.now()-(TT.Xat||0)>60000&&!TT.xBusy&&!document.querySelector('.ov.show')){TT.xBusy=true;txLoad().then(()=>{TT.xBusy=false;if(TT.tab!=='exchange')return;const b=$('ttBody'),y=b.scrollTop;ttRender();b.scrollTop=y})}
   const r=$('ttReset');if(r)r.textContent='New shifts in '+ttLeft(new Date(TT.S.reset_at).getTime()-now);
   let n=0;document.querySelectorAll('#ttBody .ttpay').forEach(p=>{const ready=new Date(p.dataset.ready).getTime(),from=p.dataset.from?new Date(p.dataset.from).getTime():ready-72e5,left=ready-now,b=p.querySelector('.ttclaim'),w=p.querySelector('.ttwait');
     if(left>0){w.hidden=false;b.hidden=true;w.querySelector('.ttprog i').style.width=Math.max(2,Math.min(100,(now-from)/(ready-from)*100))+'%';w.querySelector('span').textContent='Ready in '+ttLeft(left);p.classList.remove('ready')}
@@ -7829,8 +8116,9 @@ TT_GAMES.marketing={brief:mktBrief,stages:[
 }
 
 /* alerts about work open the hub */
-NICON.work='💵';KIND_PREF.work='work';if(TT.on)$('stNworkRow').style.display='';
-{const _onk=openNoteKind;openNoteKind=function(k){if(k==='work'&&TT.on){openThinkTank();return}return _onk(k)}}
+Object.assign(NICON,{work:'💵',promo:'📈',coin:'🪙',market:'📊',trade:'✅'});for(const k of ['work','promo','coin','market','trade'])KIND_PREF[k]=k;
+if(TT.on)document.querySelectorAll('.ttnrow').forEach(r=>r.style.display='');
+{const _onk=openNoteKind;openNoteKind=function(k){if(TT.on&&['work','promo','coin','market','trade'].includes(k)){TT.tab=k==='coin'?'wallet':k==='market'||k==='trade'?'exchange':'work';openThinkTank();return}return _onk(k)}}
 }
 </script>
 </body>
