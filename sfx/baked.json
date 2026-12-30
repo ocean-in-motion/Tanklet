@@ -56,6 +56,11 @@
   "src": null,
   "vol": 1.0
  },
+ "intro_shatter": {
+  "file": true,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/intro_shatter/20261230-030952-bbbd22849d.wav",
+  "vol": 0.7
+ },
  "jet_bomb": {
   "file": false,
   "src": null,
