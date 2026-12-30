@@ -46,6 +46,11 @@
   "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/heli_volcano/20261229-175036-4f7d691175.wav",
   "vol": 0.65
  },
+ "intro_pixel": {
+  "file": true,
+  "src": null,
+  "vol": 1.0
+ },
  "jet_bomb": {
   "file": false,
   "src": null,

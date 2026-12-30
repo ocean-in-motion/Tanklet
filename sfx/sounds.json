@@ -36,8 +36,8 @@
         {
           "key": "intro_pixel",
           "kind": "code",
-          "name": "Intro pixel forming",
-          "where": "Plays as each row of big pixels forms when the opening screen breaks apart (phone app only)"
+          "name": "Intro ice forming",
+          "where": "Ice crackle as the frost creeps up the opening screen (phone app only)"
         },
         {
           "key": "intro_shatter",

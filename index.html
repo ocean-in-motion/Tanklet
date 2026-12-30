@@ -708,7 +708,10 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   try{AUD.on=((window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||force)&&localStorage.getItem('treads.sound')!=='0';
     AUD.ov=(JSON.parse(localStorage.getItem('treads.sndov')||'{}')||{});if(AUD.on)AUD.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AUD.on=false}
   const vol=k=>{const o=AUD.ov[k];return o&&o.vol!=null?+o.vol:1};
-  if(AUD.on)for(const k of['intro_ping','intro_pixel','intro_shatter']){const o=AUD.ov[k];if(o&&o.url)fetch(o.url).then(r=>r.arrayBuffer()).then(b=>AUD.ctx.decodeAudioData(b)).then(b=>{AUD.buf[k]=b}).catch(()=>{})}
+  /* an Admin upload wins; otherwise a sound saved into the game (sfx/baked.json lists them); otherwise built-in tones */
+  const loadSnd=(k,u)=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>AUD.ctx.decodeAudioData(b)).then(b=>{AUD.buf[k]=b}).catch(()=>{});
+  if(AUD.on)fetch('sfx/baked.json').then(r=>r.json()).catch(()=>({})).then(bk=>{for(const k of['intro_ping','intro_pixel','intro_shatter']){const o=AUD.ov[k];
+    if(o&&o.url)loadSnd(k,o.url);else if(bk&&bk[k]&&bk[k].file)loadSnd(k,'sfx/'+k+'.mp3')}});
   function tone(f1,f2,dur,type,v,at=0){const A=AUD.ctx,o=A.createOscillator(),g=A.createGain(),s=A.currentTime+at;o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+dur);
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+dur);o.connect(g).connect(A.destination);o.start(s);o.stop(s+dur+.05)}
   function sfx(k,pitch=1){if(!AUD.on||!AUD.ctx)return;const v=vol(k);if(v<=0)return;try{if(AUD.ctx.state!=='running')AUD.ctx.resume();
@@ -769,7 +772,8 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
       scene(c,t);if(t>HOLD&&(ready()||t>HOLD+4)){freeze(t);mode='sweep';mt=0;cv.style.background='transparent'}}
     else if(mode==='sweep'){mt+=dt;const p=cl(mt/SWEEP)*1.03,n=drawFrost(p);
       /* the blip follows the frost: one per burst of newly frozen pixels, rising in pitch */
-      if(n-G.done>=Math.max(6,G.cells.length/28)&&now-(G.blip||0)>38){G.blip=now;G.done=n;sfx('intro_pixel',.8+.6*n/G.cells.length)}
+      if(AUD.buf.intro_pixel){if(!G.blip){G.blip=now;sfx('intro_pixel')}}
+      else if(n-G.done>=Math.max(6,G.cells.length/28)&&now-(G.blip||0)>38){G.blip=now;G.done=n;sfx('intro_pixel',.8+.6*n/G.cells.length)}
       if(p>=1.03){mode='clusters';mt=0}}
     else if(mode==='clusters'){mt+=dt;const p=mt/CLUSTER;c.clearRect(0,0,W,H);for(const k of G.cells)k.a=1-cl((p-k.start)/.14);drawCells();if(p>=1.05)return finish()}
     else if(mode==='shatter'){mt+=dt;c.clearRect(0,0,W,H);const fo=1-cl(mt/.42);
@@ -6179,7 +6183,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.29.25';
+const BUILD='2026.12.29.26';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
