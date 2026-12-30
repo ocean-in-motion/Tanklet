@@ -691,9 +691,9 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttbal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ttbal>div{display:flex;align-items:center;gap:8px;background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:12px;min-width:0}
 .ttbal svg{flex:none}.ttbal span{min-width:0}.ttbal b{display:block;font-size:clamp(17px,5.2vw,24px);font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis}.ttbal small{display:block;color:#9fb3ba;font-size:12px;margin-top:3px}
 .ttfine{color:#7f979e;font-size:12px;margin:8px 2px 0}.tttest{color:#ffd34d!important;font-weight:700}
-.ttic{font-size:24px;width:32px;text-align:center;flex:none}.ttji b{display:block}.ttji small{display:block;color:#9fb3ba;font-size:12px}
+.ttic{width:40px;flex:none}.ttji b{display:block}.ttji small{display:block;color:#9fb3ba;font-size:12px}
 .ttpay{background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:12px;margin-top:10px}.ttpay.ready{border-color:#c58a12;box-shadow:0 0 0 1px rgba(255,207,63,.25) inset}
-.ttpr{display:flex;align-items:center;gap:10px}.ttjic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#12262d;font-size:22px;flex:none}
+.ttpr{display:flex;align-items:center;gap:10px}.ttjic{display:block;width:40px;height:40px;flex:none}.ttjic svg,.ttic svg{display:block}
 .ttpi{flex:1;min-width:0}.ttpi b{display:block;font-size:15px}.ttpi small{display:block;color:#9fb3ba;font-size:12px;margin-top:2px}
 .ttamt{display:flex;align-items:center;gap:5px;white-space:nowrap}.ttamt b{font-size:18px;font-weight:800;color:#ffd34d}
 .ttwait{display:flex;align-items:center;gap:10px;margin-top:10px}.ttwait[hidden]{display:none}.ttprog{flex:1;height:8px;border-radius:5px;background:#1d3740;overflow:hidden}.ttprog i{display:block;height:100%;background:linear-gradient(90deg,#c58a12,#ffcf3f);border-radius:5px;transition:width .9s linear}
@@ -701,7 +701,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttclaim{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#ffd75a,#e0a21a);color:#3a2500;border-color:#a8720c}.ttclaim[hidden]{display:none}.ttclaim:disabled{opacity:.6}
 #ttClaimAll{margin-top:10px;width:100%}#ttClaimAll[hidden]{display:none}
 .ttslots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ttslot{display:flex;flex-direction:column;gap:6px;background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:12px;min-width:0}
-.ttsl{font-family:var(--px);font-size:11px;letter-spacing:.06em;color:#7f979e;text-transform:uppercase}.ttsj{display:flex;align-items:center;gap:6px;min-width:0}.ttsj i{font-style:normal;font-size:20px}.ttsj b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttsl{font-family:var(--px);font-size:11px;letter-spacing:.06em;color:#7f979e;text-transform:uppercase}.ttsj{display:flex;align-items:center;gap:6px;min-width:0}.ttsj svg{flex:none}.ttsj b{font-size:15px;line-height:1.15}
 .ttopen{color:#9fb3ba}.ttpill{align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#12262d;color:#9fb3ba}
 .ttslot.open{border-style:dashed;border-color:#2a5260}.ttslot.done{border-color:#3a7a5a}.ttslot.done .ttpill{background:#123a2c;color:#7ee0a8}.ttslot.active{border-color:#ffd34d}.ttslot.active .ttpill{background:#3a3210;color:#ffd34d}.ttslot.lost{opacity:.6}.ttslot .mini{margin-top:2px}
 .ttreset{text-align:center}
@@ -711,10 +711,10 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttch{display:flex;align-items:center;gap:8px}.ttch svg{width:20px;height:20px}.ttch svg path{stroke:#fff}.ttch b{font-family:var(--px);font-weight:400;font-size:14px;letter-spacing:.04em;flex:1}
 .ttch small{font-family:var(--px);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.25);border-radius:6px;padding:3px 6px}
 .ttcb{display:flex;gap:12px;align-items:center;margin:10px 0 8px}.ttcpic{flex:none;padding:4px;border-radius:50%;background:rgba(255,255,255,.22)}.ttci{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ttcn{font-size:20px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ttct{font-size:13px;font-weight:700;opacity:.9}.ttcf{margin-top:4px}.ttcf small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}.ttcf b{font-size:14px}
+.ttcn{font-size:20px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ttct{font-size:13px;font-weight:700;opacity:.9}.ttcf{margin-top:4px}.ttcf small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}.ttcf b{display:flex;align-items:center;gap:6px;font-size:14px}.ttcf b svg{flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .ttcfoot{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:10px;letter-spacing:.06em;opacity:.85}.ttbars{flex:1;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 2px,transparent 2px 4px,rgba(255,255,255,.75) 4px 5px,transparent 5px 8px);border-radius:2px}
 .ttcardedit .ttprev{margin:10px 0 4px}.ttlab{font-family:var(--px);font-size:12px;color:#9fb3ba;margin:14px 0 6px}
-.ttchips{display:flex;flex-wrap:wrap;gap:6px}.ttchip{display:flex;align-items:center;gap:6px;border:1px solid #2a5260;background:#0f2228;color:#eaf6f8;border-radius:999px;padding:7px 12px;font:700 13px Outfit,sans-serif;cursor:pointer}.ttchip.on{border-color:#ffd34d;background:#2a2a12}
+.ttchips{display:flex;flex-wrap:wrap;gap:6px}.ttchip svg{flex:none}.ttchip{display:flex;align-items:center;gap:7px;border:1px solid #2a5260;background:#0f2228;color:#eaf6f8;border-radius:999px;padding:7px 12px;font:700 13px Outfit,sans-serif;cursor:pointer}.ttchip.on{border-color:#ffd34d;background:#2a2a12}
 .ttsw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ttswb{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}.ttswb.on{border:3px solid #fff;box-shadow:0 0 0 2px #ffd34d}
 .tttester summary{cursor:pointer;color:#9fb3ba;font-weight:700;font-size:13px}.ttcode{display:flex;gap:8px;margin-top:10px}.ttcode input{flex:1;min-width:0;background:#0b171b;border:1px solid #2a5260;border-radius:10px;color:#eaf6f8;font:700 15px Outfit,sans-serif;padding:9px 10px;text-transform:uppercase}
 .tttester .ttbud{margin-top:10px}.tttester .ttbr input{width:22px;height:22px;accent-color:#ffd34d}.ttrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ttrow2 .cta{margin:0;font-size:13px}
@@ -6268,7 +6268,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.4';
+const BUILD='2026.12.30.5';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -6383,17 +6383,27 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    ===================================================================== */
 const TT={on:!!window.TANKLET_BETA,S:null,timer:0,busy:false,job:null};
 const TT_JOBS=[
-  {id:'minting',name:'Minting',ic:'🪙',desc:'Sort metals, stamp coins, catch defects, pack rolls.'},
-  {id:'accounting',name:'Accounting',ic:'🧾',desc:'Match invoices, sort tickets, balance the books.'},
-  {id:'painting',name:'Tank Painting',ic:'🎨',desc:'Mask, mix and spray custom tank paint jobs.'},
-  {id:'building',name:'Tank Building',ic:'🔩',desc:'Snap parts together, wire it up, test drive.'},
-  {id:'refinery',name:'Oil Refinery',ic:'🛢️',desc:'Route pipes, sort products, fill batches.'},
-  {id:'inventory',name:'Inventory',ic:'📦',desc:'Receive, stack, pick and pack the warehouse.'},
-  {id:'marketing',name:'Marketing',ic:'📣',desc:'Design a tank ad and run the campaign.'}];
+  {id:'minting',name:'Minting',desc:'Sort metals, stamp coins, catch defects, pack rolls.'},
+  {id:'accounting',name:'Accounting',desc:'Match invoices, sort tickets, balance the books.'},
+  {id:'painting',name:'Tank Painting',desc:'Mask, mix and spray custom tank paint jobs.'},
+  {id:'building',name:'Tank Building',desc:'Snap parts together, wire it up, test drive.'},
+  {id:'refinery',name:'Oil Refinery',desc:'Route pipes, sort products, fill batches.'},
+  {id:'inventory',name:'Inventory',desc:'Receive, stack, pick and pack the warehouse.'},
+  {id:'marketing',name:'Marketing',desc:'Design a tank ad and run the campaign.'}];
+/* ThinkTank job icons: one colored tile per job with a bold outlined picture, same look as the BotCoin and T Bucks coins */
+const TT_ICONS={
+ minting:['#ffe27a','#c58a12','<path d="M6 16.6h12v2.3a1.4 1.4 0 0 1-1.4 1.4H7.4A1.4 1.4 0 0 1 6 18.9z" fill="#ffd34d"/><path d="M6.6 13.4h10.8v2.6a1.3 1.3 0 0 1-1.3 1.3H7.9a1.3 1.3 0 0 1-1.3-1.3z" fill="#ffe27a"/><ellipse cx="12" cy="9.6" rx="5.6" ry="3.4" fill="#fff3b0"/><path d="M12 7.6l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z" fill="#c58a12" stroke="none"/><path d="M6.4 9.6v2.6c0 1.9 2.5 3.4 5.6 3.4s5.6-1.5 5.6-3.4V9.6" fill="#ffd34d"/><ellipse cx="12" cy="9.6" rx="5.6" ry="3.4" fill="#fff3b0"/><path d="M12 7.7l.7 1.3 1.5.2-1.1 1 .3 1.4-1.4-.7-1.4.7.3-1.4-1.1-1 1.5-.2z" fill="#c58a12" stroke="none"/>'],
+ accounting:['#7fe3a6','#1f7a4a','<rect x="6.3" y="5.2" width="11.4" height="14.6" rx="1.6" fill="#fffdf4"/><rect x="9.3" y="3.6" width="5.4" height="3" rx="1" fill="#3a4a50"/><path d="M8.3 10.1l1 1 1.7-1.9M8.3 14.6l1 1 1.7-1.9" fill="none" stroke="#1f9a5a" stroke-width="1.5"/><path d="M12.6 10.4h3.4M12.6 14.9h3.4" fill="none" stroke-width="1.4"/>'],
+ painting:['#ff8fc6','#b0306e','<rect x="6.3" y="9.4" width="7.4" height="10.6" rx="1.6" fill="#fffdf4"/><path d="M6.3 12.6h7.4v3.4H6.3z" fill="#3DBCCA"/><rect x="7.8" y="6.6" width="4.4" height="2.8" rx=".7" fill="#9aa5ab"/><path d="M12.2 7.6h1.8" stroke-width="1.6"/><circle cx="16.4" cy="6.2" r="1.05" fill="#ffd34d"/><circle cx="18.4" cy="8.6" r="1.05" fill="#fff"/><circle cx="17.2" cy="10.9" r="1" fill="#7ee0a8"/><circle cx="19.2" cy="5" r=".8" fill="#fff"/>'],
+ building:['#7fb6ff','#2a55a8','<g transform="translate(2.6 2.8) scale(.78)"><path d="M9.8 3.9l.9.2.5-1.1 1.4.6-.3 1.1.7.5 1-.6.8 1.3-.9.8.2.9 1.1.3-.3 1.5-1.2-.1-.4.8.7 1-1.1 1-1-.8-.8.4v1.2H9.9l-.1-1.2-.8-.4-1 .8-1.1-1 .7-1-.4-.8-1.2.1-.3-1.5 1.1-.3.2-.9-.9-.8.8-1.3 1 .6.7-.5-.3-1.1 1.4-.6.5 1.1z" fill="#e6eef2"/><circle cx="9.9" cy="8.4" r="1.7" fill="#2a55a8"/></g><path d="M12.9 13.2l5.5 5.5" stroke-width="3.8"/><path d="M12.9 13.2l5.5 5.5" stroke="#ffd34d" stroke-width="1.8"/><path d="M11.1 10.4a3 3 0 0 0 3.8 3.8l-1.3-1.3.1-1.4 1.4-.1 1.3 1.3a3 3 0 0 0-3.8-3.8z" fill="#ffd34d"/>'],
+ refinery:['#ffb27a','#b85410','<path d="M4.6 19.8h14.8" stroke-width="1.6"/><path d="M6.4 19.8V7.6a2 2 0 0 1 4 0v12.2" fill="#e6eef2"/><path d="M6.4 11h4M6.4 14.4h4" stroke-width=".9"/><path d="M8.4 5.6V3.6" stroke-width="1.2"/><path d="M10.4 9.6h2.4v3" fill="none" stroke-width="1.3"/><path d="M11.6 19.8v-5.4a1.8 1.8 0 0 1 1.8-1.8h3.8a1.8 1.8 0 0 1 1.8 1.8v5.4" fill="#e6eef2"/><path d="M15.3 14.2c1 1.2 1.5 2 1.5 2.7a1.5 1.5 0 0 1-3 0c0-.7.5-1.5 1.5-2.7z" fill="#3a2a10" stroke="none"/>'],
+ inventory:['#f0c88a','#8a5a2a','<rect x="4.8" y="12.6" width="6.8" height="6.8" rx=".9" fill="#c98f4f"/><rect x="12.4" y="12.6" width="6.8" height="6.8" rx=".9" fill="#d9a35e"/><rect x="8.6" y="5.4" width="6.8" height="6.8" rx=".9" fill="#e3b26e"/><path d="M5.4 13.2l5.6 5.6M13 13.2l5.6 5.6M9.2 6l5.6 5.6" stroke-width=".9" stroke="#6b4316"/>'],
+ marketing:['#c3a0ff','#5a2fb0','<path d="M5.4 10.2h2.8l6.6-3.8v11.2l-6.6-3.8H5.4z" fill="#fffdf4"/><path d="M7.6 13.8l1.2 4.2h1.9l-.8-4.2" fill="#e6eef2"/><path d="M16.6 9.3a3.6 3.6 0 0 1 0 5.4M18.4 7.6a6 6 0 0 1 0 8.8" fill="none" stroke="#ffd34d" stroke-width="1.5"/>']};
+function ttIcon(job,s=24){const d=TT_ICONS[job]||TT_ICONS.minting,id='tti'+job;return `<svg class="ttjicon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[0]}"/><stop offset="1" stop-color="${d[1]}"/></linearGradient></defs><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="5.5" fill="url(#${id})" stroke="#0b171b" stroke-width="1.2"/><path d="M4 3.2h16" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/><g stroke="#0b171b" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">${d[2]}</g></svg>`}
 const TT_RANKS=['Intern','Trainee','Junior Associate','Associate','Senior Associate','Specialist','Supervisor','Manager','Department Director','Executive'];
 const TT_XP=[0,150,400,800,1400,2200,3300,4700,6500,9000];
 const ttBC=c=>{c=Math.floor(+c||0);return (c/100).toLocaleString(undefined,{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
-const ttJob=id=>TT_JOBS.find(j=>j.id===id)||{id,name:id,ic:'🏭'};
+const ttJob=id=>TT_JOBS.find(j=>j.id===id)||{id,name:id};
 const ttLeft=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
 /* BotCoin: a gold octagon (the same shape as T Bucks) with Ocean's robot cent sign stamped in.
    Big coins get a light edge under the sign so it looks engraved; tiny ones skip it and show the sign a bit bigger. */
@@ -6434,7 +6444,7 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const P=S.paychecks||[];if(P.length){const c=document.createElement('div');c.className='shp';
     c.innerHTML=`<div class="sph"><b>Paychecks</b><small id="ttPayN"></small></div>`;
     for(const p of P){const r=document.createElement('div'),j=ttJob(p.job);r.className='ttpay';r.dataset.ready=p.ready_at;r.dataset.from=p.completed_at||'';
-      r.innerHTML=`<div class="ttpr"><span class="ttjic">${j.ic}</span><span class="ttpi"><b>${j.name} paycheck</b><small>Score ${p.score} · +${p.xp} XP</small></span><span class="ttamt">${BC_SVG(20)}<b>${ttBC(p.bc_c)}</b></span></div>
+      r.innerHTML=`<div class="ttpr"><span class="ttjic">${ttIcon(j.id,40)}</span><span class="ttpi"><b>${j.name} paycheck</b><small>Score ${p.score} · +${p.xp} XP</small></span><span class="ttamt">${BC_SVG(20)}<b>${ttBC(p.bc_c)}</b></span></div>
         <div class="ttwait"><i class="ttprog"><i></i></i><span></span></div>`;
       const b=document.createElement('button');b.className='cta ttclaim';b.type='button';b.hidden=true;b.innerHTML=`Claim ${BC_SVG(18)} ${ttBC(p.bc_c)}`;b.addEventListener('click',()=>{A();ttClaim(p.id,b)});r.appendChild(b);c.appendChild(r)}
     const a=document.createElement('button');a.className='cta alt';a.id='ttClaimAll';a.hidden=true;a.addEventListener('click',()=>{A();ttClaimAll(a)});c.appendChild(a);
@@ -6445,7 +6455,7 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const SL=sh.querySelector('.ttslots');for(const n of[1,2]){const s=unl?(n===1?act:null):T.find(x=>x.slot===n),d=document.createElement('div');
     if(unl&&n===2){d.className='ttslot open';d.innerHTML='<small class="ttsl">Tester</small><span class="ttsj"><b class="ttopen">Any job</b></span><em class="ttpill">As many as you like</em>';SL.appendChild(d);continue}d.className='ttslot '+(s?s.status:'open');
     const pill=!s?'Pick a job below':s.status==='active'?`Stage ${Math.min(s.stage,ttStages(s.job)-1)+1} of ${ttStages(s.job)}`:s.status==='done'?`Done · score ${s.score}`:'Ended at reset';
-    d.innerHTML=`<small class="ttsl">Shift ${n}</small><span class="ttsj">${s?`<i>${ttJob(s.job).ic}</i><b>${ttJob(s.job).name}</b>`:'<b class="ttopen">Open</b>'}</span><em class="ttpill">${pill}</em>`;
+    d.innerHTML=`<small class="ttsl">Shift ${n}</small><span class="ttsj">${s?`${ttIcon(s.job,24)}<b>${ttJob(s.job).name}</b>`:'<b class="ttopen">Open</b>'}</span><em class="ttpill">${pill}</em>`;
     if(s&&s.status==='active'){const b=document.createElement('button');b.className='mini go';b.textContent='▶ Resume';b.addEventListener('click',()=>{A();ttStart(s.job)});d.appendChild(b)}SL.appendChild(d)}
   B.appendChild(sh);
   /* careers */
@@ -6453,7 +6463,7 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const J=cr.querySelector('.ttjobs'),used=unl?new Set():new Set(T.map(s=>s.job)),slotsLeft=unl?9:2-T.length;
   for(const j of TT_JOBS){const c=(S.careers||{})[j.id]||{xp:0,rank:1,best:0,shifts:0},open=!!S.flags['job_'+j.id],lo=TT_XP[c.rank-1]||0,hi=TT_XP[c.rank]||null,pct=hi?Math.round((c.xp-lo)/(hi-lo)*100):100;
     const card=document.createElement('button');card.type='button';card.className='ttjob'+(open?'':' locked');
-    card.innerHTML=`<span class="ttic">${j.ic}</span><span class="ttji"><b>${j.name}</b><small>${TT_RANKS[c.rank-1]} · rank ${c.rank}</small><i class="ttxp"><i style="width:${pct}%"></i></i><small>${hi?`${c.xp-lo} / ${hi-lo} XP to ${TT_RANKS[c.rank]}`:'Top rank!'}${c.best?' · best '+c.best:''}</small></span><em>${!open?'Opens later in the beta':used.has(j.id)?'Done today':act&&act.job===j.id?'Resume':act&&!unl?'':slotsLeft<=0?'':'Work'}</em>`;
+    card.innerHTML=`<span class="ttic">${ttIcon(j.id,40)}</span><span class="ttji"><b>${j.name}</b><small>${TT_RANKS[c.rank-1]} · rank ${c.rank}</small><i class="ttxp"><i style="width:${pct}%"></i></i><small>${hi?`${c.xp-lo} / ${hi-lo} XP to ${TT_RANKS[c.rank]}`:'Top rank!'}${c.best?' · best '+c.best:''}</small></span><em>${!open?'Opens later in the beta':act&&act.job===j.id?'Resume':used.has(j.id)?'Done today':act&&!unl?'':slotsLeft<=0?'':'Work'}</em>`;
     card.addEventListener('click',()=>{A();if(!open){toast(j.name+' opens later in the beta.');return}if(used.has(j.id)&&!(act&&act.job===j.id)){toast('You already worked '+j.name+' today. Pick a different job!');return}
       if(act&&act.job!==j.id&&!unl){toast('Finish your '+ttJob(act.job).name+' shift first.');return}if(!act&&slotsLeft<=0){toast('Both shifts are used. New shifts at the reset.');return}ttBrief(j)});J.appendChild(card)}
   B.appendChild(cr);
@@ -6471,13 +6481,13 @@ const TT_CARD_COLORS={teal:'#1d7a86',gold:'#b8860b',pink:'#c2185b',purple:'#6a3f
 function ttCard(card,S){const col=TT_CARD_COLORS[card.color]||TT_CARD_COLORS.teal,j=ttJob(card.fav),c=(S.careers||{})[card.fav]||{rank:1},el=document.createElement('div');
   const id=String(parseInt(String(acct.user&&acct.user.id||'0').replace(/[^0-9a-f]/g,'').slice(-6)||'0',16)%1000000).padStart(6,'0'),since=new Date(card.hired_at||Date.now()).toLocaleDateString([],{month:'short',year:'numeric'});
   el.className='ttcard2';el.style.setProperty('--cc',col);
-  el.innerHTML=`<div class="ttch">${FACTORY_SVG}<b>ThinkTank Inc.</b><small>Employee</small></div><div class="ttcb"><span class="ttcpic"></span><div class="ttci"><b class="ttcn"></b><span class="ttct">${TT_RANKS[c.rank-1]}</span><span class="ttcf"><small>Favorite job</small><b>${j.ic} ${j.name} · rank ${c.rank}</b></span></div></div><div class="ttcfoot"><span>ID ${id}</span><i class="ttbars"></i><span>Since ${since}</span></div>`;
+  el.innerHTML=`<div class="ttch">${FACTORY_SVG}<b>ThinkTank Inc.</b><small>Employee</small></div><div class="ttcb"><span class="ttcpic"></span><div class="ttci"><b class="ttcn"></b><span class="ttct">${TT_RANKS[c.rank-1]}</span><span class="ttcf"><small>Favorite job</small><b>${ttIcon(j.id,22)}<span>${j.name} · rank ${c.rank}</span></b></span></div></div><div class="ttcfoot"><span>ID ${id}</span><i class="ttbars"></i><span>Since ${since}</span></div>`;
   el.querySelector('.ttcpic').appendChild(avatar(myIcon,76));el.querySelector('.ttcn').textContent=(me&&me.name)||'New hire';return el}
 function ttCardEditor(S){const first=!S.card,pick={fav:(S.card&&S.card.fav)||'minting',color:(S.card&&S.card.color)||'teal',hired_at:S.card&&S.card.hired_at},box=document.createElement('div');box.className='shp ttcardedit';
   box.innerHTML=`<div class="sph"><b>${first?'Welcome aboard!':'Your company card'}</b></div>${first?'<p class="spd">Before your first shift, make your company card. Your picture is your friends profile tank, so it changes when you change that.</p>':''}
     <div class="ttprev"></div><p class="ttlab">Favorite job</p><div class="ttchips"></div><p class="ttlab">Card color</p><div class="ttsw"></div>`;
   const prev=box.querySelector('.ttprev'),draw=()=>{prev.innerHTML='';prev.appendChild(ttCard(pick,S))};
-  const chips=box.querySelector('.ttchips');for(const j of TT_JOBS){const b=document.createElement('button');b.type='button';b.className='ttchip'+(j.id===pick.fav?' on':'');b.innerHTML=`<span>${j.ic}</span>${j.name}`;
+  const chips=box.querySelector('.ttchips');for(const j of TT_JOBS){const b=document.createElement('button');b.type='button';b.className='ttchip'+(j.id===pick.fav?' on':'');b.innerHTML=`${ttIcon(j.id,20)}${j.name}`;
     b.addEventListener('click',()=>{A();pick.fav=j.id;chips.querySelectorAll('.ttchip').forEach(x=>x.classList.toggle('on',x===b));draw()});chips.appendChild(b)}
   const sw=box.querySelector('.ttsw');for(const [k,c] of Object.entries(TT_CARD_COLORS)){const b=document.createElement('button');b.type='button';b.className='ttswb'+(k===pick.color?' on':'');b.style.background=c;b.setAttribute('aria-label',k+' card');
     b.addEventListener('click',()=>{A();pick.color=k;sw.querySelectorAll('.ttswb').forEach(x=>x.classList.toggle('on',x===b));draw()});sw.appendChild(b)}
@@ -6521,7 +6531,7 @@ const ttStages=job=>job==='marketing'?5:4;
 const TT_GAMES={};   // each job: {stages:[{name,brief,run(ctx)}]}
 function ttBrief(j){const g=TT_GAMES[j.id];if(!g){toast('That job is still being built.');return}
   const c=(TT.S.careers||{})[j.id]||{rank:1},act=(TT.S.today||[]).find(s=>s.job===j.id&&s.status==='active');
-  confirmBox(`${j.ic} ${j.name}`,act?`Pick up where you left off: stage ${Math.min(act.stage,ttStages(j.id)-1)+1} of ${ttStages(j.id)}.`:`${j.desc} About 5 to 8 minutes. You're a${/^[AEIOU]/.test(TT_RANKS[c.rank-1])?'n':''} ${TT_RANKS[c.rank-1]}${c.rank<=2?', so you get hints':''}. You can pause any time.`,act?'Resume shift':'Start shift').then(ok=>{if(ok)ttStart(j.id)})}
+  confirmBox(j.name,act?`Pick up where you left off: stage ${Math.min(act.stage,ttStages(j.id)-1)+1} of ${ttStages(j.id)}.`:`${j.desc} About 5 to 8 minutes. You're a${/^[AEIOU]/.test(TT_RANKS[c.rank-1])?'n':''} ${TT_RANKS[c.rank-1]}${c.rank<=2?', so you get hints':''}. You can pause any time.`,act?'Resume shift':'Start shift').then(ok=>{if(ok)ttStart(j.id)})}
 async function ttStart(job){if(TT.busy)return;TT.busy=true;let s;
   try{s=await rpcSB('tt_shift_start',{p_job:job})}catch(e){TT.busy=false;toast(e.message||'Could not start that shift.');return}TT.busy=false;
   const st=(s.state&&s.state.stages)||[],g=TT_GAMES[job];TT.job={id:s.id,job,seed:s.seed,rank:s.rank,stage:Math.min(st.length,ttStages(job)),stages:st,g,carry:(s.state&&s.state.carry)||{},brief:g.brief?g.brief(ttRng(s.seed^0x5bd1e995),s.rank):null};
