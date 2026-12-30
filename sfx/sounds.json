@@ -21,6 +21,13 @@
           "kind": "music",
           "name": "Boss music",
           "where": "Boss missions"
+        },
+        {
+          "key": "music_thinktank",
+          "kind": "music",
+          "empty": true,
+          "name": "ThinkTank music",
+          "where": "ThinkTank screens and job shifts. Plays the menu music until you upload a song."
         }
       ]
     },
