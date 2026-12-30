@@ -709,7 +709,9 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttopen{color:#9fb3ba}.ttpill{align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#12262d;color:#9fb3ba}
 .ttslot.open{border-style:dashed;border-color:#2a5260}.ttslot.done{border-color:#3a7a5a}.ttslot.done .ttpill{background:#123a2c;color:#7ee0a8}.ttslot.active{border-color:#ffd34d}.ttslot.active .ttpill{background:#3a3210;color:#ffd34d}.ttslot.lost{opacity:.6}.ttslot .mini{margin-top:2px}
 .ttreset{text-align:center}
-.ttcardwrap{margin:0 0 12px;display:flex;flex-direction:column}.ttcarded{align-self:flex-end;margin-top:8px}
+.ttsetc{max-width:420px;max-height:calc(100dvh - 40px);overflow-y:auto;text-align:left}.ttsetc h2{text-align:center}.ttsetc .cta{width:100%;margin-top:10px}
+.ttsetc .ttlab{margin-top:18px}.tthow{margin:0;padding-left:18px;color:#cfe3e8;font-size:14px;line-height:1.45}.tthow li{margin-bottom:6px}.ttsetc .tttester{margin:14px 0 0;background:none;border-color:#24414c}
+.ttcardwrap{margin:0 0 12px}
 .ttcard2{--cc:#1d7a86;position:relative;overflow:hidden;border-radius:18px;padding:12px 14px 10px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--cc) 82%,#fff) 0%,var(--cc) 45%,color-mix(in srgb,var(--cc) 60%,#000) 100%);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
 .ttcard2::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);pointer-events:none}
 .ttch{display:flex;align-items:center;gap:8px}.ttch svg{width:20px;height:20px}.ttch svg path{stroke:#fff}.ttch b{font-family:var(--px);font-weight:400;font-size:14px;letter-spacing:.04em;flex:1}
@@ -6273,7 +6275,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(typeof VISIT
 {const _og=openGarage2;openGarage2=function(...a){const r=_og(...a);setTimeout(()=>{requestAnimationFrame(()=>{if(g2Rescue())toast('Your tank was boxed in, so it scooted out.')})},120);return r}}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.5';
+const BUILD='2026.12.30.6';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -6424,22 +6426,21 @@ const FACTORY_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" s
 
 /* ---------- hub ---------- */
 function ttScreen(){let s=$('tthub');if(s)return s;s=document.createElement('div');s.className='scr tt';s.id='tthub';
-  s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home">‹</button><div class="tth"><b>ThinkTank Inc.</b><span class="ttbeta">BETA</span></div><button class="g2b" id="ttHelp" aria-label="How ThinkTank works">?</button></div><div class="ttbody" id="ttBody"></div>`;
+  s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="tth"><b>ThinkTank Inc.</b><span class="ttbeta">BETA</span></div><button class="g2b" id="ttSet" aria-label="ThinkTank settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="ttbody" id="ttBody"></div>`;
   document.querySelector('.app').appendChild(s);
-  $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttHelp').addEventListener('click',()=>{A();ttGuide(true)});return s}
+  $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttSet').addEventListener('click',()=>{A();openTTSettings()});return s}
 function openThinkTank(){hideScr();ttScreen().classList.add('show');ttLoad(true)}
-function closeThinkTank(){clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
+function closeThinkTank(){closeTTSettings();clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
 async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<div class="shp"><p class="spd">ThinkTank pays you in BotCoin for doing jobs. Sign in so your career and paychecks are saved.</p><button class="cta" id="ttSign">Sign in or create an account</button></div>`;$('ttSign').addEventListener('click',()=>{A();openProfile('home')});return}
   if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
   try{TT.S=await rpcSB('tt_state')}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
   if(!TT.S||TT.S.off){B.innerHTML='<p class="spd">ThinkTank is closed right now. Check back soon!</p>';return}
-  TT.skew=Date.now()-new Date(TT.S.now).getTime();ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first&&TT.S.card)ttGuide(false)}
+  TT.skew=Date.now()-new Date(TT.S.now).getTime();ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first&&TT.S.card)ttGuide()}
 const ttNow=()=>Date.now()-(TT.skew||0);
 function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   /* company card: new players make theirs before anything else */
   if(!S.card||TT.editCard){B.appendChild(ttCardEditor(S));B.appendChild(ttTesterBox(S));return}
-  const cw=document.createElement('div');cw.className='ttcardwrap';cw.appendChild(ttCard(S.card,S));const ed=document.createElement('button');ed.type='button';ed.className='mini ttcarded';ed.textContent='Edit card';
-  ed.addEventListener('click',()=>{A();TT.editCard=true;ttRender()});cw.appendChild(ed);B.appendChild(cw);
+  const cw=document.createElement('div');cw.className='ttcardwrap';cw.appendChild(ttCard(S.card,S));B.appendChild(cw);
   /* wallet */
   const w=document.createElement('div');w.className='shp ttw';
   w.innerHTML=`<div class="sph"><b>Wallet</b><small class="tttest">Test money</small></div>
@@ -6478,8 +6479,32 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const H=S.history||[];if(H.length){const h=document.createElement('div');h.className='shp';h.innerHTML='<div class="sph"><b>History</b><small>Last 30</small></div>';
     for(const x of H){const r=document.createElement('div');r.className='tthist';const amt=x.bc_c?`${x.bc_c>0?'+':''}${ttBC(x.bc_c)} BC`:`${x.tb>0?'+':''}${x.tb} T$`;
       r.innerHTML=`<span></span><b>${amt}</b><small>${new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>`;r.firstChild.textContent=x.note||x.kind;h.appendChild(r)}B.appendChild(h)}
-  B.appendChild(ttTesterBox(S));
   ttTick()}
+
+/* ---------- ThinkTank settings: sound, alerts, tips, company card, how it works, tester tools ---------- */
+function openTTSettings(){let o=$('ttsetov');if(!o){o=document.createElement('div');o.className='ov';o.id='ttsetov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o)closeTTSettings()})}
+  const S=TT.S||{},tips=LS.get('ttTips','1')!=='0',work=!settings.notif||settings.notif.work!==false;
+  o.innerHTML=`<div class="card ttsetc"><button class="xbtn" type="button" id="ttSetX" aria-label="Close" data-close="ttSetX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2>Settings</h2>
+    <p class="ttlab">Sound</p>
+    <label class="srow"><span>Sound effects</span><input type="range" id="ttsVol" min="0" max="100" step="5" value="${settings.vol}"></label>
+    <label class="srow"><span>Music</span><input type="range" id="ttsMus" min="0" max="100" step="5" value="${settings.mus??85}"></label>
+    <p class="ttlab">Shifts</p>
+    <label class="srow tg"><span>Beginner tips during shifts</span><input type="checkbox" id="ttsTips" ${tips?'checked':''}><i></i></label>
+    <label class="srow tg"><span>Paycheck and shift alerts</span><input type="checkbox" id="ttsWork" ${work?'checked':''}><i></i></label>
+    ${S.card?'<button class="cta alt" type="button" id="ttsCard">Edit company card</button>':''}
+    <p class="ttlab">How ThinkTank works</p>
+    <ul class="tthow"><li>Work up to <b>two different jobs a day</b>. New shifts open at ${S.reset_at?new Date(S.reset_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'the daily reset'}.</li><li>Each shift is a few quick stages. You can pause or leave and pick up where you left off, until the reset.</li><li>Your <b>paycheck</b> is ready to claim <b>two hours</b> after you finish, paid in BotCoin.</li><li>Doing a job ranks you up in that career. Higher ranks pay more and get harder.</li><li>This is a beta: BotCoin and test T Bucks never touch your real T Bucks or purchases.</li></ul>
+    <div id="ttsTester"></div></div>`;
+  $('ttsTester').appendChild(ttTesterBox(S));
+  $('ttSetX').addEventListener('click',()=>{A();closeTTSettings()});
+  $('ttsVol').addEventListener('input',e=>{settings.vol=+e.target.value;saveSettings()});$('ttsVol').addEventListener('change',()=>{try{sfx.tick()}catch(e){}});
+  $('ttsMus').addEventListener('input',e=>{settings.mus=+e.target.value;saveSettings()});
+  $('ttsTips').addEventListener('change',e=>LS.set('ttTips',e.target.checked?'1':'0'));
+  $('ttsWork').addEventListener('change',e=>{settings.notif={...settings.notif,work:e.target.checked};saveSettings();notifSync();bellUI()});
+  const ec=$('ttsCard');if(ec)ec.addEventListener('click',()=>{A();closeTTSettings();TT.editCard=true;ttRender();$('ttBody').scrollTop=0});
+  o.classList.add('show')}
+function closeTTSettings(){const o=$('ttsetov');if(o)o.classList.remove('show')}
 
 /* ---------- company card: name, the player's friends profile tank, favorite job + its rank, a color they pick ---------- */
 const TT_CARD_COLORS={teal:'#1d7a86',gold:'#b8860b',pink:'#c2185b',purple:'#6a3fb5',green:'#2e7d4f',orange:'#c8601a',blue:'#2a5fb8',red:'#b3313a',slate:'#3f4f58'};
@@ -6497,20 +6522,20 @@ function ttCardEditor(S){const first=!S.card,pick={fav:(S.card&&S.card.fav)||'mi
   const sw=box.querySelector('.ttsw');for(const [k,c] of Object.entries(TT_CARD_COLORS)){const b=document.createElement('button');b.type='button';b.className='ttswb'+(k===pick.color?' on':'');b.style.background=c;b.setAttribute('aria-label',k+' card');
     b.addEventListener('click',()=>{A();pick.color=k;sw.querySelectorAll('.ttswb').forEach(x=>x.classList.toggle('on',x===b));draw()});sw.appendChild(b)}
   const go=document.createElement('button');go.className='cta';go.type='button';go.textContent=first?'Get hired':'Save card';
-  go.addEventListener('click',async()=>{A();if(TT.busy)return;TT.busy=true;go.disabled=true;try{await rpcSB('tt_card_set',{p_fav:pick.fav,p_color:pick.color});TT.editCard=false;if(first){try{play('win')}catch(e){}toast("You're hired! Pick a job to start your first shift.")}}catch(e){toast(e.message||'Could not save your card.')}TT.busy=false;go.disabled=false;ttLoad().then(()=>{if(first)ttGuide(false)})});
+  go.addEventListener('click',async()=>{A();if(TT.busy)return;TT.busy=true;go.disabled=true;try{await rpcSB('tt_card_set',{p_fav:pick.fav,p_color:pick.color});TT.editCard=false;if(first){try{play('win')}catch(e){}toast("You're hired! Pick a job to start your first shift.")}}catch(e){toast(e.message||'Could not save your card.')}TT.busy=false;go.disabled=false;ttLoad().then(()=>{if(first)ttGuide()})});
   box.appendChild(go);if(!first){const no=document.createElement('button');no.className='cta alt';no.type='button';no.textContent='Cancel';no.addEventListener('click',()=>{A();TT.editCard=false;ttRender()});box.appendChild(no)}
   draw();return box}
 
 /* ---------- testers: a ThinkTank tester code opens every job, allows any number of shifts and makes paychecks instant ---------- */
 function ttTesterBox(S){const box=document.createElement('div');box.className='shp tttester';
   if(!S.tester){box.innerHTML=`<details><summary>Have a tester code?</summary><div class="ttcode"><input id="ttCodeIn" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TT-XXXX-XXXX" aria-label="Tester code"><button class="mini go" type="button" id="ttCodeGo">Apply</button></div></details>`;
-    box.querySelector('#ttCodeGo').addEventListener('click',async()=>{A();const v=$('ttCodeIn').value.trim();if(!v)return;try{const ok=await rpcSB('tt_tester_redeem',{p_code:v});if(ok){toast('Tester mode on!');ttLoad()}else toast("That code didn't work.")}catch(e){toast(e.message||"Couldn't check the code.")}});return box}
+    box.querySelector('#ttCodeGo').addEventListener('click',async()=>{A();const v=$('ttCodeIn').value.trim();if(!v)return;try{const ok=await rpcSB('tt_tester_redeem',{p_code:v});if(ok){toast('Tester mode on!');await ttLoad();if($('ttsetov')&&$('ttsetov').classList.contains('show'))openTTSettings()}else toast("That code didn't work.")}catch(e){toast(e.message||"Couldn't check the code.")}});return box}
   const T=S.tester,row=(k,label,sub)=>`<label class="ttbr"><b>${label}<small>${sub}</small></b><input type="checkbox" data-k="${k}" ${T[k]?'checked':''}></label>`;
   box.innerHTML=`<div class="sph"><b>Tester tools</b><small>Only on your account</small></div><div class="ttbud">${row('alljobs','All jobs open','Even jobs that are still switched off')}${row('unlimited','Unlimited shifts','Repeat any job, as often as you like')}${row('instant','Instant paychecks','No 2-hour wait')}</div>
     <div class="ttrow2"><button class="cta alt" type="button" id="ttTReset">Reset my ThinkTank</button><button class="cta alt" type="button" id="ttTLeave">Leave tester mode</button></div>`;
   box.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('change',async()=>{const v={};box.querySelectorAll('input[data-k]').forEach(x=>v[x.dataset.k]=x.checked);try{await rpcSB('tt_tester_set',{p_alljobs:v.alljobs,p_unlimited:v.unlimited,p_instant:v.instant});ttLoad()}catch(e){toast(e.message||'Could not change that.')}}));
-  box.querySelector('#ttTReset').addEventListener('click',async()=>{A();if(!await confirmBox('Start over?','This wipes your ThinkTank card, careers, shifts, paychecks and BotCoin, so you can test it as a brand-new player. Your real game is not touched.','Reset',true))return;try{await rpcSB('tt_tester_reset');TT.editCard=false;toast('ThinkTank reset.');ttLoad(true)}catch(e){toast(e.message||'Could not reset.')}});
-  box.querySelector('#ttTLeave').addEventListener('click',async()=>{A();try{await rpcSB('tt_tester_leave');toast('Tester mode off.');ttLoad()}catch(e){toast(e.message||'Could not leave tester mode.')}});
+  box.querySelector('#ttTReset').addEventListener('click',async()=>{A();if(!await confirmBox('Start over?','This wipes your ThinkTank card, careers, shifts, paychecks and BotCoin, so you can test it as a brand-new player. Your real game is not touched.','Reset',true))return;try{await rpcSB('tt_tester_reset');TT.editCard=false;closeTTSettings();toast('ThinkTank reset.');ttLoad(true)}catch(e){toast(e.message||'Could not reset.')}});
+  box.querySelector('#ttTLeave').addEventListener('click',async()=>{A();try{await rpcSB('tt_tester_leave');toast('Tester mode off.');await ttLoad();if($('ttsetov')&&$('ttsetov').classList.contains('show'))openTTSettings()}catch(e){toast(e.message||'Could not leave tester mode.')}});
   return box}
 function ttTick(){if(!TT.S||!$('tthub').classList.contains('show'))return;const now=ttNow();
   const r=$('ttReset');if(r)r.textContent='New shifts in '+ttLeft(new Date(TT.S.reset_at).getTime()-now);
@@ -6528,7 +6553,8 @@ async function ttClaim(id,b){if(TT.busy)return;TT.busy=true;b.disabled=true;b.te
 async function ttClaimAll(b){if(TT.busy)return;TT.busy=true;b.disabled=true;b.textContent='Claiming…';
   try{const r=await rpcSB('tt_claim_all');try{sp('coin',.9)||play('win')}catch(e){}buzz([10,20,10]);toast(r.count?`+${ttBC(r.paid_c)} BotCoin from ${r.count} paychecks · balance ${ttBC(r.bc_c)}`:'Nothing ready yet.')}catch(e){toast(e.message||'Could not claim.')}
   TT.busy=false;ttLoad()}
-function ttGuide(force){if(!force&&LS.get('ttGuide',''))return;LS.set('ttGuide','1');
+/* the first time only; after that it lives in ThinkTank settings under How ThinkTank works */
+function ttGuide(){if(LS.get('ttGuide',''))return;LS.set('ttGuide','1');
   confirmBox('Welcome to ThinkTank Inc.','Pick up to two different jobs a day. Each shift is a few quick stages. Finish it and your paycheck is ready to claim two hours later, in BotCoin. Doing a job ranks you up in that career. New shifts open every day at '+new Date(TT.S.reset_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. This is a beta: balances are for testing.','Got it')}
 
 /* ---------- shift shell: briefing → stages → stage summary → report → paycheck in 2h ---------- */
@@ -6560,7 +6586,7 @@ function ttNextStage(){const J=TT.job,g=J.g,i=J.stage;if(i>=g.stages.length)retu
 /* a seeded random so a resumed shift gets the same orders */
 function ttRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function ttRunStage(S,i){const cv=$('ttcv'),J=TT.job;const run={paused:false,dead:false,t:0,last:performance.now(),m:{done:0,total:1,hits:0,misses:0,time:0,par:60,bonus:0},
-  rnd:ttRng(J.seed*7+i*977+13),rank:J.rank,hint:J.rank<=2,brief:J.brief,carry:J.carry,cv,ctx:cv.getContext('2d'),W:0,H:0,
+  rnd:ttRng(J.seed*7+i*977+13),rank:J.rank,hint:J.rank<=2&&LS.get('ttTips','1')!=='0',brief:J.brief,carry:J.carry,cv,ctx:cv.getContext('2d'),W:0,H:0,
   ok(n=1){this.m.hits+=n;try{sfx.tick()}catch(e){}},bad(n=1){this.m.misses+=n;try{osc(170,110,.12,'square',.05)}catch(e){}buzz(25);this.shake=.25},
   say(t){$('ttHint').textContent=t},score(){const m=this.m,a=m.hits+m.misses?m.hits/(m.hits+m.misses):1;$('ttScore').textContent=Math.round(100*(.55*a+.45*Math.min(1,m.done/Math.max(1,m.total))))},
   end(){if(this.dead)return;this.dead=true;TT.run=null;this.m.time=Math.max(1,Math.round(this.t));ttStageDone(i,this.m)}};
