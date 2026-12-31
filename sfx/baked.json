@@ -94,12 +94,12 @@
  "music_thinktank": {
   "file": false,
   "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/music_thinktank/20261230-232533-b7ff43ea34.mp3",
-  "vol": 1.0
+  "vol": 0.52
  },
  "oneup": {
   "file": false,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/oneup/20261221-133758-9e7757c9b7.wav",
-  "vol": 0.8
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/oneup/20261231-172428-11844787de.wav",
+  "vol": 1.0
  },
  "reel_stop": {
   "file": false,
