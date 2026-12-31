@@ -704,13 +704,14 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 /* Errors tab: silent error reports from players' games */
 async function loadErrs(){const ul=$('errs');let rows=[];try{rows=await rpc('tk_admin_errors',{p_secret:KEY})||[]}catch(e){ul.innerHTML='';const li=document.createElement('li');li.textContent="Couldn't load errors. Run errors.sql in Supabase if you haven't.";ul.appendChild(li);return}
   ul.innerHTML='';if(!rows.length){const li=document.createElement('li');li.textContent='No errors. 🎉';ul.appendChild(li);const n=$('errN');if(n)n.hidden=true;return}
-  for(const r of rows){const li=document.createElement('li');li.dataset.id=r.id;li.dataset.kind='err';const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=(r.kind==='report'?'🐞 Player report: ':'')+(r.n>1?'×'+r.n+'  ':'')+r.msg;
-    const c=r.ctx||{};const sm=document.createElement('small');sm.textContent=[new Date(r.last_at).toLocaleString(),'v'+(r.v||'?'),c.plat,c.size,c.where,c.coop?'co-op '+c.coop:''].filter(Boolean).join(' · ');
+  /* one entry per problem: the same error from different builds (only the line numbers change) is grouped together, newest first */
+  const groups=new Map();for(const r of rows){const key=(r.kind||'')+'|'+String(r.msg||'').replace(/:\d+:\d+/g,'');const g=groups.get(key);if(g){g.ids.push(r.id);g.n+=r.n||1;g.vs.add(r.v);if(new Date(r.created_at)<new Date(g.first))g.first=r.created_at}else groups.set(key,{r,ids:[r.id],n:r.n||1,vs:new Set([r.v]),first:r.created_at})}
+  for(const {r,ids,n:count,vs,first} of groups.values()){const li=document.createElement('li');li.dataset.id=ids.join(',');li.dataset.kind='err';const b=document.createElement('b');b.style.letterSpacing='0';b.style.fontWeight='600';b.textContent=(r.kind==='report'?'🐞 Player report: ':'')+(count>1?'×'+count+'  ':'')+r.msg;
+    const c=r.ctx||{};const sm=document.createElement('small');sm.textContent=[new Date(r.last_at).toLocaleString(),vs.size>1?vs.size+' builds, latest v'+(r.v||'?'):'v'+(r.v||'?'),c.plat,c.size,c.where,c.coop?'co-op '+c.coop:''].filter(Boolean).join(' · ');
     const det=document.createElement('details');const su=document.createElement('summary');su.textContent='Details';const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.fontSize='12px';
-    pre.textContent='Where in the code: '+(r.src||'?')+'\nLast taps: '+((c.acts||[]).join(' → ')||'?')+'\nFirst seen: '+new Date(r.created_at).toLocaleString()+'\n'+(c.ua||'');det.append(su,pre);
-    const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini';del.textContent='Fixed';del.setAttribute('aria-label','Mark this error fixed and remove it');
-    del.textContent='Delete';del.classList.add('del');del.setAttribute('aria-label','Delete this error');del.addEventListener('click',()=>adminDelete('err',[r.id]));st.append(del);li.append(b,sm,det,st);ul.appendChild(li)}
-  const n=$('errN');if(n){n.textContent=rows.length;n.hidden=!rows.length}}
+    pre.textContent='Where in the code: '+(r.src||'?')+'\nLast taps: '+((c.acts||[]).join(' → ')||'?')+'\nFirst seen: '+new Date(first).toLocaleString()+'\n'+(c.ua||'');det.append(su,pre);
+    const st=document.createElement('div');st.className='st';const del=document.createElement('button');del.className='mini del';del.textContent='Delete';del.setAttribute('aria-label','Delete this error');del.addEventListener('click',()=>adminDelete('err',ids));st.append(del);li.append(b,sm,det,st);ul.appendChild(li)}
+  const n=$('errN');if(n){n.textContent=groups.size;n.hidden=!groups.size}}
 $('errRef').addEventListener('click',loadErrs);
 $('errClearAll').addEventListener('click',async()=>{const n=document.querySelectorAll('#errs li[data-id]').length;if(!n)return;if(!await askSure({title:'Delete every error?',body:`All ${n} error${n===1?'':'s'} will be removed. This can't be undone.`,ok:'Delete all'}))return;try{await rpc('tk_admin_error_clear',{p_secret:KEY,p_id:null});$('errRef').click();toastA('Deleted every error.')}catch(e){toastA('Could not delete. Try again.',1)}});
 document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='errors')loadErrs()}));
@@ -744,7 +745,7 @@ async function adminDelete(kind,ids){ids=ids.map(Number).filter(Boolean);if(!ids
   const deck=()=>{rows().forEach(li=>{if(li.querySelector(':scope>.pick'))return;const c=document.createElement('input');c.type='checkbox';c.className='pick';c.setAttribute('aria-label','Select');c.addEventListener('change',sync);li.prepend(c)});sync()};
   new MutationObserver(deck).observe(ul,{childList:true});
   all.addEventListener('change',()=>{rows().forEach(li=>{const c=li.querySelector('.pick');if(c)c.checked=all.checked});sync()});
-  go.addEventListener('click',()=>adminDelete(kind,picked().map(li=>li.dataset.id)));deck()});
+  go.addEventListener('click',()=>adminDelete(kind,picked().flatMap(li=>li.dataset.id.split(','))));deck()});
 }
 
 </script>

@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#071114">
 <title>Tanklet</title>
 <link rel="icon" type="image/png" href="icon-512.png"><script>function typingIn(e){const t=e.target;return !!(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))}
+/* the pressed key in lower case. Browser autofill sends key events with no key at all, so this never assumes one. */
+function keyOf(e){return String(e.key||'').toLowerCase()}
 document.fonts&&document.fonts.load('700 40px "Silkscreen"').catch(()=>{})</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1577,7 +1579,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+dur);o.connect(g).connect(A.destination);o.start(s);o.stop(s+dur+.05)}
   /* tap: true when called from the player's tap, which is allowed to unlock sound. Anything else is skipped while sound is locked,
      so locked-up sounds never pile up and all play at once later. */
-  function sfx(k,pitch=1,tap=false){if(!AUD.on||!AUD.ctx)return;const v=vol(k);if(v<=0)return;try{if(AUD.ctx.state!=='running'){AUD.ctx.resume();if(!tap)return}
+  function sfx(k,pitch=1,tap=false){if(!AUD.on||!AUD.ctx)return;const v=vol(k);if(v<=0)return;try{if(AUD.ctx.state!=='running'){AUD.ctx.resume().catch(()=>{});if(!tap)return}
     const b=AUD.buf[k];if(b){const s=AUD.ctx.createBufferSource(),g=AUD.ctx.createGain();s.buffer=b;s.playbackRate.value=pitch;g.gain.value=Math.min(1.5,.8*v);s.connect(g).connect(AUD.ctx.destination);s.start();return}
     if(k==='intro_ping'){tone(1180,1020,1.8,'sine',.11*v);tone(1180,1020,1.2,'sine',.045*v,.6)}
     else if(k==='intro_pixel')tone(520*pitch,500*pitch,.05,'square',.022*v);
@@ -1649,7 +1651,8 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
       c.setTransform(R,0,0,R,0,0);c.globalAlpha=1;if(mt>=SHATTER)return finish()}
     raf=requestAnimationFrame(frame)}
   let pinged=false;
-  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();try{dispatchEvent(new Event('introdone'))}catch(e){}setTimeout(()=>{try{AUD.ctx&&AUD.ctx.close()}catch(e){}},1500)}
+  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();try{dispatchEvent(new Event('introdone'))}catch(e){}/* the intro's own sound engine is done: switch it off first so nothing late tries to use it, then close it */
+  setTimeout(()=>{const c=AUD.ctx;AUD.on=false;AUD.ctx=null;if(c)c.close().catch(()=>{})},1500)}
   /* a tap shatters it; that same tap must not also press a menu button underneath */
   let eat=0;const swallow=e=>{if(performance.now()<eat){e.preventDefault();e.stopPropagation()}};
   for(const ev of['pointerup','mouseup','touchend','click'])document.addEventListener(ev,swallow,true);
@@ -2466,6 +2469,8 @@ try{const r=localStorage.getItem('treads.run');runOk=r===null?mission===0:r==='1
 
 /* ---------- audio ---------- */
 let ac=null,noise=null,master=null,preset='toy',vol=.8;
+/* wake the sound engine; a browser may refuse (no tap yet, or the page is closing) and that's fine */
+function acWake(a){try{const p=a.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function ensureAc(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate;noise=ac.createBuffer(1,n,n);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;master=ac.createGain();master.gain.value=vol;master.connect(ac.destination)}}catch(e){ac=null}return ac}
 
 // ---- Ocean's sound pack: short clips in sfx/, decoded once and played through the master volume ----
@@ -2477,13 +2482,13 @@ function sndAll(){SND_FILES.forEach(sndLoad)}
 function sp(k,vm=1,rate=1,loop=false){try{if(fwdLive())emit({e:'sp',k,v:Math.round(vm*100)/100})}catch(e){}vm*=sndOvVol(k);if(!sound)return null;const b=SND.buf[k];if(!b){sndLoad(k);return null}const a=A();if(!a)return null;
   const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=rate;s.loop=loop;g.gain.value=vm;s.connect(g).connect(master);s.start();
   return {s,g,stop(f=.15){try{const t=a.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+f);s.stop(t+f+.03)}catch(e){}}}}
-function A(){if(!sound)return null;const a=ensureAc();try{if(a&&a.state!=='running')a.resume()}catch(e){}return a}
+function A(){if(!sound)return null;const a=ensureAc();if(a&&a.state!=='running')acWake(a);return a}
 // iPhone: let game sound play even with the silent switch on, and wake audio back up after calls / app switches.
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-let acPrimed=false;function acUnlock(){if(!sound)return;const a=ensureAc();if(!a)return;try{if(a.state!=='running')a.resume()}catch(e){}
+let acPrimed=false;function acUnlock(){if(!sound)return;const a=ensureAc();if(!a)return;if(a.state!=='running')acWake(a);
   if(!acPrimed){acPrimed=true;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}}
 ['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,acUnlock,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&sound){try{if(ac.state!=='running')ac.resume()}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&sound&&ac.state!=='running')acWake(ac)});
 function osc(f,f2,d,type='sine',v=.15,t=0){const a=A();if(!a)return;if(preset==='retro'){if(type!=='square')type='square';v*=.45}if(preset==='soft'){v*=.45;if(type==='square')type='sine'}
   const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(master);o.start(s);o.stop(s+d+.02)}
 function hiss(d,freq,v=.3,type='lowpass'){const a=A();if(!a)return;if(preset==='soft')v*=.45;if(preset==='retro'){freq*=.6}
@@ -2750,7 +2755,7 @@ cv.addEventListener('pointerup',arenaEnd);cv.addEventListener('pointercancel',ar
 press($('bomb'),()=>tryBomb());
 press($('pbtn'),()=>usePower());
 $('pswap').addEventListener('click',()=>{A();const a=activePowers();if(a.length<2)return;const c=curPower(),i=a.indexOf(c);powSel=a[(i+1)%a.length].id;try{localStorage.setItem('treads.pow',powSel)}catch(e){}sfx.tick();lastPw=''});
-addEventListener('keydown',e=>{if(typingIn(e))return;const k=e.key.toLowerCase();if(k==='e'||k==='shift')usePower();if(k==='q')$('pswap').click();
+addEventListener('keydown',e=>{if(typingIn(e))return;const k=keyOf(e);if(k==='e'||k==='shift')usePower();if(k==='q')$('pswap').click();
   // Number keys fire a power-up directly: 1 = first one you earned, 2 = second, and so on.
   if(/^[1-9]$/.test(e.key)&&!e.repeat&&document.activeElement?.tagName!=='INPUT'){const a=activePowers(),p=a[+e.key-1];if(p){powSel=p.id;try{localStorage.setItem('treads.pow',powSel)}catch(_){}lastPw='';usePower(P,p.id)}}});
 const KEYBOARD=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -2826,8 +2831,8 @@ function tryBomb(t=P){
   if(!layMine(t)){if(t===P)play('empty')}else if(t===P){tutEvent('bomb');STATS.bombs=(STATS.bombs||0)+1;saveStats()}}
 
 function toWorld(e){const r=cv.getBoundingClientRect(),p={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};if(!jetOn())return p;const {s,ox,oy}=jetView();return {x:(p.x-ox)/s,y:(p.y-oy)/s}}
-addEventListener('keydown',e=>{if(typingIn(e))return;keys[e.key.toLowerCase()]=1;if(e.key===' '){e.preventDefault();tryBomb()}if(e.key==='Enter')tryFire();if(e.key==='Escape')togglePause()});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
+addEventListener('keydown',e=>{if(typingIn(e))return;keys[keyOf(e)]=1;if(e.key===' '){e.preventDefault();tryBomb()}if(e.key==='Enter')tryFire();if(e.key==='Escape')togglePause()});
+addEventListener('keyup',e=>{keys[keyOf(e)]=0});
 
 /* ---------- update ---------- */
 function playerAim(t=P){
@@ -3942,7 +3947,7 @@ function adUnit(k){const p=window.Capacitor.getPlatform()==='ios'?'ios':'android
 function adsLeft(){const a=LS.json('ads',{d:'',n:0});return a.d===today()?Math.max(0,AD_CAP-a.n):AD_CAP}
 function adCount(){const a=LS.json('ads',{d:'',n:0});LS.put('ads',{d:today(),n:(a.d===today()?a.n:0)+1})}
 /* game sound goes quiet while an ad plays */
-function adHush(on){try{if(!ac)return;if(on)ac.suspend();else if(sound)ac.resume()}catch(e){}}
+function adHush(on){if(!ac)return;if(on)ac.suspend().catch(()=>{});else if(sound)acWake(ac)}
 const ADM={on:{},ready:null};
 if(ADMOB)['onRewardedVideoAdReward','onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow','interstitialAdDismissed','interstitialAdFailedToShow']
   .forEach(e=>{try{ADMOB.addListener(e,x=>{const f=ADM.on[e];if(f)f(x)})}catch(err){}});
@@ -6054,7 +6059,7 @@ async function sndOvFetch(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/tk_soun
   musOvApply();if(dirge.buf&&!dirge.src){dirge.buf=null;dirge.loading=false;dirgeLoad()}if(MUS.el&&MUS.cur){const want=MUS_SRC[MUS.cur];if(want&&MUS.el.getAttribute('src')!==want)MUS.cur=null}sndOvApply()}catch(e){}}
 fetch('sfx/baked.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(b=>{SND_BAKED=b||{};musOvApply();sndOvApply()}).catch(()=>{});setTimeout(sndOvApply,1200);setTimeout(sndOvFetch,1500);setInterval(()=>{if(phase!=='play')sndOvFetch()},300000);
 // Admin preview: admin.html loads the game with ?board=1 and plays sounds through it
-if(/[?&]board=1/.test(location.search)){window.__board={play:(k)=>{sound=true;const a=A();a&&a.resume&&a.resume();
+if(/[?&]board=1/.test(location.search)){window.__board={play:(k)=>{sound=true;const a=A();if(a)acWake(a);
   if(k==='spin_click')return ovPlay(k,()=>{});if(k==='tap')return sfx.tick();if(k==='combo')return ovPlay(k,()=>osc(760,1220,.16,'square',.06),.8);if(k==='boss_hit')return ovPlay(k,()=>osc(300,120,.18,'square',.07),.8);if(k==='death'){dirgeLoad();setTimeout(()=>dirgePlay(),dirge.buf?0:900);return}if(k==='tread'){const ob=SND_OVB.tread&&SND_OVB.tread.buf,c=custom.tread||(ob?{buf:ob}:null)||defBuf.tread;if(c&&c.buf){const a2=A(),s2=a2.createBufferSource(),g2=a2.createGain();s2.buffer=c.buf;g2.gain.value=.6*sndOvVol('tread');s2.connect(g2);g2.connect(master);s2.start();s2.stop(a2.currentTime+Math.min(2,c.buf.duration))}return}if(k==='spin_pair')return ovPlay(k,()=>play('life',.6),.6);if(SND_FILES.includes(k))return sp(k,1);if(SFX_CLIPS[k])return playSfx(k);return play(k)},reload:sndOvFetch,stop:()=>{try{dirgeStop(.2)}catch(e){}}}}
 
 // ---- No accidental zooming on phone browsers (iPhone ignores user-scalable=no) ----
@@ -6650,7 +6655,7 @@ function jtNetUI(){const el=$('jtNet'),o=$('jetov');if(!el)return;if(!o.classLis
 
 // a partner joins while the host is already in an Apex run: the partner picks a vehicle, then that level starts again for both
 
-if(window.__board){const _bp=window.__board.play;window.__board.play=function(k){sound=true;const a=A();a&&a.resume&&a.resume();
+if(window.__board){const _bp=window.__board.play;window.__board.play=function(k){sound=true;const a=A();if(a)acWake(a);
   if(OVFB[k])return ovPlay(k,()=>OVFB[k](1)); // Apex sounds: same fallbacks the game uses
   if(k==='heli_rotor'){const ob=SND_OVB.heli_rotor&&SND_OVB.heli_rotor.buf,v=sndOvVol(k);if(!a||v<=0||!ob){toast('No helicopter sound uploaded yet');return}const g=a.createGain();g.connect(master);const s2=a.createBufferSource();s2.buffer=ob;g.gain.value=.6*v;s2.connect(g);s2.start();s2.stop(a.currentTime+Math.min(2.5,ob.duration));return}
   if(k==='jet_engine'){const ob=SND_OVB.jet_engine&&SND_OVB.jet_engine.buf,v=sndOvVol(k);if(!a||v<=0)return;const g=a.createGain();g.connect(master);
@@ -6873,10 +6878,10 @@ function g2Nearest(){const t=g2.tank,T=g2.T;let best=null,bd=1e9;
   for(const it of ROOM.items){const f=FUR[it.id];if(!f||!(f.use||f.kind==='bed'))continue;const {w,h}=fdim(it),wall=f.kind==='wall';
     const cx=g2.ox+(it.x+w/2)*T,cy=wall?g2.oy:g2.oy+(it.y+h/2)*T,d=Math.hypot(cx-t.x,cy-t.y)-Math.max(w,h)*T/2;if(d<bd){bd=d;best=it}}
   return bd<T*2.1?best:null}
-addEventListener('keydown',e=>{if(!g2KeysOn()||typingIn(e))return;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(!g2KeysOn()||typingIn(e))return;const k=keyOf(e);
   if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){if(g2.edit)return;G2K[k]=1;g2KeyVec();e.preventDefault();e.stopImmediatePropagation();return}
   if((k==='e'||k==='enter'||k===' ')&&!g2.edit&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();A();const it=g2Nearest();if(it)g2GoItem(it);else openPet()}},true);
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in G2K){G2K[k]=0;g2KeyVec()}});
+addEventListener('keyup',e=>{const k=keyOf(e);if(k in G2K){G2K[k]=0;g2KeyVec()}});
 /* on a computer, show what E will use when the tank is close to something */
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const L=document.createElement('div');L.id='g2near';L.setAttribute('aria-live','polite');
   L.style.cssText='position:fixed;left:50%;bottom:calc(76px + var(--sab));transform:translateX(-50%);z-index:30;padding:7px 14px;border-radius:999px;background:rgba(16,48,58,.92);border:1px solid #3DBCCA;color:#eaf6f8;font:700 14px Outfit,system-ui,sans-serif;pointer-events:none;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)';
@@ -6921,7 +6926,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.20';
+const BUILD='2026.12.30.21';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7549,6 +7554,8 @@ function ttRunStage(S,i){const cv=$('ttcv'),J=TT.job,pk='ttPrac_'+J.job+'_'+i,fx
       const r=cv.getBoundingClientRect();if(Math.abs(r.width-run.W)>1||Math.abs(r.height-run.H)>1)fit();run.step&&run.step(dt);
       for(const f of fx){f.t+=dt;if(f.k==='spark'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=500*dt}}for(let k=fx.length-1;k>=0;k--)if(fx[k].t>(fx[k].life||.9))fx.splice(k,1);
       $('ttClock').textContent=run.limit?Math.max(0,Math.ceil(run.limit-run.t))+'s':Math.floor(run.t)+'s'}
+    /* nothing to draw until the canvas has a real size (it can be 0 for a moment while the screen opens) */
+    if(run.W<20||run.H<20){requestAnimationFrame(loop);return}
     const g=run.ctx;g.save();if(run.shake&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.translate((Math.random()-.5)*6*run.shake/.22,0);run.draw&&run.draw(g);g.restore();
     for(const f of fx){if(f.k==='spark'){g.globalAlpha=1-f.t/f.life;g.fillStyle=f.color;g.fillRect(f.x-2,f.y-2,4,4)}else{const k=f.t/.9;g.globalAlpha=1-k*k;g.font='800 18px Outfit,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(f.text,f.x,f.y-k*34);g.fillStyle=f.color;g.fillText(f.text,f.x,f.y-k*34)}}g.globalAlpha=1;
     if(co){if(!run.paused)co.t+=dt;if(co.t>1.2)co=null;else{const k=co.t,sc=k<.12?.6+.55*k/.12:k<.2?1.15-.15*(k-.12)/.08:1;g.save();g.globalAlpha=k>.95?Math.max(0,(1.2-k)/.25):1;g.translate(run.W/2,Math.max(36,run.H*.13));g.scale(sc,sc);
@@ -8233,7 +8240,7 @@ const matchStage=R=>{const waves=2;let w=0,P=[],links=[],drag=null,back=null,sel
   R.down=p=>{const i=hitL(p);if(i>=0){drag={i,x:p.x,y:p.y,ox:p.x,oy:p.y,over:-1,lift:0};back=null;sel=i;try{osc(520,640,.05,'sine',.03)}catch(e){}return}const j=hitR(p);if(j>=0&&sel>=0)tryLink(sel,j)};
   R.move=p=>{if(drag){drag.x=p.x;drag.y=p.y;drag.over=hitR(p)}};
   R.up=p=>{if(!drag)return;const j=hitR(p),moved=Math.hypot(p.x-drag.ox,p.y-drag.oy)>12,n=links.length;if(j>=0&&moved)tryLink(drag.i,j);if(links.length===n&&moved)back={i:drag.i,dx:drag.x-drag.ox,dy:drag.y-drag.oy,t:0};drag=null};
-  R.key=e=>{const n=+e.key;if(n>=1&&n<=P.length){sel=n-1;return true}const c='abcde'.indexOf(e.key.toLowerCase());if(c>=0&&c<P.length&&sel>=0){tryLink(sel,c);return true}};
+  R.key=e=>{const n=+e.key;if(n>=1&&n<=P.length){sel=n-1;return true}const c='abcde'.indexOf(keyOf(e));if(c>=0&&c<P.length&&sel>=0){tryLink(sel,c);return true}};
   R.step=dt=>{for(const s of stamps)s.t+=dt;if(drag)drag.lift=Math.min(1,drag.lift+dt*8);if(back){back.t+=dt;if(back.t>=.22)back=null}if(R.limit&&R.t>R.limit&&links.length<P.length){R.bad(P.length-links.length);R.say('Time! Those invoices go to the late pile.');R.score();w++;R.limit=0;if(w>=waves)R.end();else deal()}};
   const order=(g,a,x,y,w2,h)=>{paper(g,x,y,w2,h,{fill:'#fffdf6'});px(g,'ORDER',x+12,y+13,9,INK2,'left');const cs=Math.max(2,Math.floor(Math.min(h*.42,w2*.3)/ART.PT_W));ART.pixTank(g,x+10,y+h/2-ART.PT_H*cs/2+6,cs,{hull:a.c,turret:a.c,track:'#2a2f33',barrel:'#55666d'});
     tx(g,`${a.q} crates`,x+ART.PT_W*cs+20,y+h/2-2,16,INK,'left',800);tx(g,`${a.p} BC each`,x+ART.PT_W*cs+20,y+h/2+18,12,INK2,'left',700)};
@@ -8326,7 +8333,7 @@ const weldStage=R=>{const seams=3;let si=0,prog=0,down=false,last=null,lastT=0,b
 const STAR={4:[0,2,1,3],5:[0,2,4,1,3],6:[0,3,4,1,2,5],8:[0,4,2,6,1,5,3,7]},TQ_LO=.84,TQ_HI=.96;
 const boltStage=R=>{const parts=[{name:'Road wheel',n:5},{name:R.rank>=3?'Turret ring':'Drive hub',n:R.rank>=3?8:6}];let pi=0,step=0,bolts=[],hold=-1,tq=0,ended=false,wob=0;R.m.total=parts.length;R.m.par=60;R.limit=R.t+90;
   const setup=()=>{const n=parts[pi].n;bolts=[...Array(n)].map((_,k)=>({a:-Math.PI/2+k*2*Math.PI/n,st:0}));step=0;hold=-1;tq=0;const p=pos(STAR[n][0]);R.ghost={pts:[p],tap:true}};
-  const geo=()=>({cx:R.W/2-24,cy:R.H*.5,r:Math.min(R.W-110,R.H)*.4});const pos=k=>{const {cx,cy,r}=geo(),a=bolts[k].a;return [cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68]};
+  const geo=()=>({cx:R.W/2-24,cy:R.H*.5,r:Math.max(20,Math.min(R.W-110,R.H)*.4)});const pos=k=>{const {cx,cy,r}=geo(),a=bolts[k].a;return [cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68]};
   setup();$('ttCtl').innerHTML='';R.say('Tighten bolts across from each other, like a star, so the part sits flat. Hold a bolt until the gauge is green, then let go before it goes red.');
   R.down=p=>{if(ended)return;const k=bolts.findIndex((b,i)=>Math.hypot(p.x-pos(i)[0],p.y-pos(i)[1])<30);if(k<0)return;if(bolts[k].st===1)return;const want=STAR[parts[pi].n][step];
     if(k!==want){const [x,y]=pos(k);R.bad(1,x,y);wob=.5;R.say('Wobble! Tighten the bolt across from the last one.');R.score();return}hold=k;tq=0};
