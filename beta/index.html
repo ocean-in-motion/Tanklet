@@ -947,6 +947,8 @@ input,textarea,select{font-size:max(16px,1em)!important}
 #lifeov .ltank{filter:drop-shadow(0 0 28px rgba(61,188,202,.6)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 #lifeov .ltank svg{display:block;margin:0 auto;width:min(56vw,220px);height:auto}
 #lifeov .ltitle{margin:18px 0 4px;font-size:clamp(48px,15vw,76px);font-weight:800;line-height:1;letter-spacing:.06em;background:linear-gradient(180deg,#fff 20%,#9ee8f1 60%,#3DBCCA);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(61,188,202,.55))}
+/* two fixed lines that never re-wrap while they animate in */
+#lifeov .ltitle span{display:block;white-space:nowrap}
 #lifeov .lsub{margin:6px 0 18px;font-size:17px;color:#cfe9ee}
 #lifeov .lrow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 #lifeov .lrow i{width:35px;height:30px;background:#ff2d95;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%207%206%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%207%206%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated}
@@ -959,7 +961,7 @@ input,textarea,select{font-size:max(16px,1em)!important}
 #powov{background:radial-gradient(circle at 50% 38%,#0e4450 0%,#081a20 45%,#04080a 80%);overflow:hidden;z-index:26;cursor:pointer}
 #powov .rays{position:absolute;left:50%;top:34%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(61,188,202,.16) 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 40%);mask:radial-gradient(circle,#000 4%,transparent 40%);animation:lspin 18s linear infinite reverse}
 #powov .lw{position:relative;text-align:center;padding:22px;max-width:380px}
-.pwk{font-size:14px;font-weight:800;letter-spacing:.22em;color:#8fe9f2;margin:0 0 18px}
+.pwk{font-size:14px;font-weight:800;letter-spacing:.22em;color:#8fe9f2;margin:0 0 18px;white-space:nowrap}
 .pwic{width:150px;height:150px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#1f5560,#0b2228);border:3px solid #3DBCCA;box-shadow:0 0 40px rgba(61,188,202,.6),inset 0 0 30px rgba(0,0,0,.5)}
 #pwName{margin:20px 0 6px;font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.05;color:#fff}
 #pwNum{margin:0 0 14px;font-size:14px;color:#8fe9f2}
@@ -1252,23 +1254,21 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttji b{display:block}
 .ttji small{display:block;color:#9fb3ba;font-size:12px}
 .ttpay{margin-top:12px}
-.ttchk{position:relative;color:#23322e;border-radius:10px;padding:12px 14px 10px;border:1px solid #9cb8a4;box-shadow:0 4px 14px rgba(0,0,0,.35);
-  background:repeating-linear-gradient(135deg,rgba(120,160,130,.10) 0 2px,transparent 2px 9px),linear-gradient(180deg,#eef6ea,#dcebd9)}
-.ttchk::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(60,100,75,.35);border-radius:7px;pointer-events:none}
-.ttchd{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(60,100,75,.3);padding-bottom:7px}
+.ttchk{position:relative;color:#1f2d3d;border-radius:10px;padding:12px 14px 10px;border:1px solid #9fb6d4;box-shadow:0 4px 14px rgba(0,0,0,.35);
+  background:repeating-linear-gradient(135deg,rgba(110,140,190,.11) 0 2px,transparent 2px 9px),linear-gradient(180deg,#eef4fc,#d9e6f5)}
+.ttchk::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(60,85,130,.35);border-radius:7px;pointer-events:none}
+.ttchd{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(60,85,130,.3);padding-bottom:7px}
 .ttchd .ttjic{transform:scale(.9)}
-.ttco{flex:1;min-width:0}.ttco b{display:block;font:900 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1d4d3a}.ttco small{display:block;font-size:11px;color:#4d6b5c}
-.ttno{text-align:right;font:700 11px Outfit,sans-serif;color:#4d6b5c;line-height:1.35}.ttno small{display:block}
+.ttco{flex:1;min-width:0}.ttco b{display:block;font:900 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1d3a66}.ttco small{display:block;font-size:11px;color:#4d6380}
+.ttno{text-align:right;font:700 11px Outfit,sans-serif;color:#4d6380;line-height:1.35}.ttno small{display:block}
 .ttpto{display:flex;align-items:flex-end;gap:8px;margin-top:9px}
-.ttpto>small{font-size:9px;line-height:1.1;color:#4d6b5c;text-transform:uppercase;font-weight:800;flex:none}
-.ttpto>b{flex:1;min-width:0;font:700 16px Outfit,sans-serif;border-bottom:1px solid #6f8f7c;padding:0 2px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ttchk .ttamt{border:1.5px solid #6f8f7c;background:#fbfdf8;border-radius:5px;padding:2px 7px}.ttchk .ttamt b{font-size:16px;color:#1d4d3a}
-.ttwords{margin-top:7px;font:italic 600 12px Outfit,sans-serif;border-bottom:1px solid #6f8f7c;padding-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttmemo{display:flex;align-items:flex-end;gap:10px;margin-top:9px;font-size:11px}
-.ttmemo>span:first-child{flex:1;min-width:0;border-bottom:1px solid #6f8f7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttmemo small{font-size:9px;text-transform:uppercase;font-weight:800;color:#4d6b5c;margin-right:6px}
-.ttsig{text-align:center;flex:none;width:38%}.ttsig i{display:block;font:italic 500 17px 'Brush Script MT','Segoe Script','Snell Roundhand',cursive;color:#1f3f8a;border-bottom:1px solid #6f8f7c;line-height:1.1}.ttsig small{display:block;margin:2px 0 0}
-.ttmicr{margin-top:8px;font:700 12px ui-monospace,'Courier New',monospace;letter-spacing:.12em;color:#3b4a44}
+.ttpto>small{font-size:9px;line-height:1.1;color:#4d6380;text-transform:uppercase;font-weight:800;flex:none}
+.ttpto>b{flex:1;min-width:0;font:700 16px Outfit,sans-serif;border-bottom:1px solid #7590b4;padding:0 2px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttchk .ttamt{border:1.5px solid #7590b4;background:#f8fbff;border-radius:5px;padding:2px 7px}.ttchk .ttamt b{font-size:16px;color:#1d3a66}
+.ttwords{margin-top:7px;font:italic 600 12px Outfit,sans-serif;border-bottom:1px solid #7590b4;padding-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttmemo{display:flex;justify-content:flex-end;margin-top:9px;font-size:11px}
+.ttsig{text-align:center;flex:none;width:38%}.ttsig i{display:block;font:italic 500 17px 'Brush Script MT','Segoe Script','Snell Roundhand',cursive;color:#1f3f8a;border-bottom:1px solid #7590b4;line-height:1.1}.ttsig small{display:block;margin:2px 0 0;font-size:9px;text-transform:uppercase;font-weight:800;color:#4d6380}
+.ttmicr{margin-top:8px;font:700 12px ui-monospace,'Courier New',monospace;letter-spacing:.12em;color:#3a4658}
 .ttpay.ready .ttchk{box-shadow:0 0 0 2px #ffd34d,0 4px 18px rgba(255,211,77,.35)}
 .ttpay.ready{border-color:#c58a12;box-shadow:0 0 0 1px rgba(255,207,63,.25) inset}
 .ttpr{display:flex;align-items:center;gap:10px}
@@ -1323,7 +1323,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttcb{display:flex;gap:12px;align-items:center;margin:10px 0 8px}
 .ttcpic{flex:none;padding:4px;border-radius:50%;background:rgba(255,255,255,.22)}
 .ttci{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ttcn{font-size:20px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttcn{font-family:var(--px);font-size:19px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ttct{font-size:13px;font-weight:700;opacity:.9}
 .ttcf{margin-top:4px}
 .ttcf small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
@@ -1723,7 +1723,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 </div></div>
 <div class="ov" id="lifeov" role="button" aria-label="Extra life earned. Tap to continue"><div class="rays"></div><div class="lw">
   <div class="ltank"><svg viewBox="-8 -2 54 36" width="206" height="138"><rect x="3" y="2" width="36" height="8" rx="3" fill="#1b2226"/><rect x="3" y="22" width="36" height="8" rx="3" fill="#1b2226"/><g fill="#3a464c"><rect x="6" y="2" width="1.4" height="8"/><rect x="11" y="2" width="1.4" height="8"/><rect x="16" y="2" width="1.4" height="8"/><rect x="21" y="2" width="1.4" height="8"/><rect x="26" y="2" width="1.4" height="8"/><rect x="31" y="2" width="1.4" height="8"/><rect x="6" y="22" width="1.4" height="8"/><rect x="11" y="22" width="1.4" height="8"/><rect x="16" y="22" width="1.4" height="8"/><rect x="21" y="22" width="1.4" height="8"/><rect x="26" y="22" width="1.4" height="8"/><rect x="31" y="22" width="1.4" height="8"/></g><rect x="6" y="7" width="30" height="18" rx="4" fill="#ff2d95" stroke="#6b1240" stroke-width="1.2"/><rect x="8" y="8.5" width="26" height="4" rx="2" fill="#fff" opacity=".22"/><rect x="15" y="9" width="14" height="14" rx="3" fill="#ff6db3" stroke="#6b1240" stroke-width="1.2"/><rect x="17" y="10.5" width="10" height="3" rx="1.5" fill="#fff" opacity=".35"/><rect x="28" y="13.5" width="14" height="5" rx="2" fill="#d11f78" stroke="#6b1240" stroke-width="1"/><g transform="translate(5.5 16) rotate(90) scale(.42)" stroke="#9e0f55" stroke-width="2" stroke-linejoin="round"><path d="M-2.5 3 L-16.5 23 L-11 19.5 L-6.5 25.5 L2 4 Z M2.5 3 L16.5 23 L11 19.5 L6.5 25.5 L-2 4 Z" fill="#ffb3d6"/><path d="M-4 -3 C-9 -10 -19 -14 -21 -9 C-23 -4 -22 4 -18 6 C-13 8 -8 4 -4 3 Z M4 -3 C9 -10 19 -14 21 -9 C23 -4 22 4 18 6 C13 8 8 4 4 3 Z" fill="#ffc4de"/><path d="M-2.5 -4.5 L2.5 -4.5 Q5 -4.5 5 -2 L5 2 Q5 4.5 2.5 4.5 L-2.5 4.5 Q-5 4.5 -5 2 L-5 -2 Q-5 -4.5 -2.5 -4.5 Z" fill="#ff5fa8"/></g></svg></div>
-  <div class="ltitle">+1 LIFE</div>
+  <div class="ltitle"><span>+1</span><span>LIFE</span></div>
   <p class="lsub" id="lsub">Mission 5 complete</p>
   <div class="lrow" id="lrow"></div>
   <p class="rtap" id="ltap">Tap to continue</p>
@@ -2570,7 +2570,7 @@ function lifeScreen(next){lifeGot=NET.mode==='guest';
   o.classList.add('show');
   const tk=o.querySelector('.ltank'),tt=o.querySelector('.ltitle'),nw=o.querySelector('.lrow .new');
   tk.animate([{transform:'scale(0) rotate(-25deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'scale(.95) rotate(-2deg)',offset:.8},{transform:'none',opacity:1}],{duration:900,delay:250,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'both'});
-  tt.animate([{transform:'translateY(40px) scale(.6)',opacity:0,letterSpacing:'.5em'},{transform:'none',opacity:1,letterSpacing:'.06em'}],{duration:700,delay:650,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'both'});
+  tt.animate([{transform:'translateY(40px) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:650,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'both'});
   o.querySelectorAll('.lsub,.lrow').forEach((e,k)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,delay:1000+k*150,fill:'both'}));
   nw.classList.add('off');
   lifeT.push(setTimeout(()=>{play('life');buzz([30,40,60]);lifeBurst(tk)},420));
@@ -5551,10 +5551,22 @@ AFTER.showOv.push(function(_r,mode){const cu=chal&&chal.custom&&mode==='pause';
 const QUICK=['Hi! 👋','GG!','Nice one! 🔥','Wanna play?','Play my map! 🗺️','Beat my time! ⏱️','Good luck! 🍀','Haha 😂','Thanks! 💙','See you later! 👋'];
 const CH={f:null,poll:0,msgs:[],threads:[],unread:0};
 const chatOff=()=>LS.get('chatoff','0')==='1';
-const BADW=['fuck','shit','bitch','cunt','dick','pussy','asshole','bastard','slut','whore','nigger','nigga','faggot','retard','cock','damn','crap'];
+/* Bad-word filter for chat. Catches look-alike letters (sh1t, $hit, f@ck), stretched letters (fuuuck), dots or dashes
+   between letters (f.u.c.k), letters spaced out one by one (f u c k) and stars typed in place of a letter (f*ck).
+   Short words that hide inside normal words (ass, cock, hoe...) only count as whole words, so "class" and "shoe" are fine.
+   The server runs the same check before saving a message (tk_chat_send), so a changed game can't get around it. */
+const BADW=['fuck','fuk','fck','shit','bitch','biatch','cunt','pussy','asshole','arsehole','bastard','slut','whore','nigger','nigga','niger','faggot','retard','motherf','dildo','jizz','twat','wank','porn','penis','vagina','damn','crap','piss','douche','boob'],
+  BADW_WORD=['ass','asses','cock','dick','dicks','fag','fags','hoe','hoes','tit','tits','titty','cum','sex','sexy','rape','kys','thot','spic','chink','kike','nazi','hitler','kkk','anal','puss','sht','dam'],
+  BADW_LEET={a:'a@4',b:'b8',c:'ck(',e:'e3',g:'g96',i:'i1!l|',k:'kc',l:'l1|i',o:'o0',s:'s$5z',t:'t7+',u:'uv',z:'zs'};
+const badwRe=(w,whole)=>{const body=w.split('').map(c=>'['+(BADW_LEET[c]||c).replace(/[\]\\^-]/g,'\\$&')+'*]+').join('[._~\\-]*');
+  return whole?new RegExp('(^|[^a-z0-9])('+body+')(?=[^a-z0-9]|$)','gi'):new RegExp('()('+body+')','gi')};
+const BADW_RES=[...BADW.map(w=>badwRe(w,false)),...BADW_WORD.map(w=>badwRe(w,true))];
 function cleanText(t){t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);
   t=t.replace(/https?:\/\/\S+|www\.\S+/gi,'***').replace(/\S+@\S+\.\S+/g,'***').replace(/(\+?\d[\d\s().-]{6,}\d)/g,'***');
-  for(const w of BADW)t=t.replace(new RegExp(w.split('').join('[^a-z]?'),'gi'),m=>'*'.repeat(m.length));return t}
+  const mask=s=>{for(const re of BADW_RES)s=s.replace(re,(m,pre,w)=>pre+'*'.repeat(w.length));return s};
+  /* letters typed one at a time with spaces ("f u c k"): check them joined together */
+  t=t.replace(/(^|\s)((?:\S ){2,}\S)(?=\s|$)/g,(m,pre,s)=>{const j=s.replace(/ /g,'');return mask(j)!==j?pre+'*'.repeat(s.length):m});
+  return mask(t)}
 function chTime(d){const t=new Date(d),n=new Date();return t.toDateString()===n.toDateString()?t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):t.toLocaleDateString([],{month:'short',day:'numeric'})}
 /* ---------- "I did this today" snapshot ---------- */
 function daySnap(){const d=new Date().toDateString();let S=LS.json('daysnap',null);if(!S||S.d!==d){S={d,kills:STATS.kills||0,stars:starTotal(),best,ach:ACH.filter(a=>owns('ach:'+a.id)).map(a=>a.id)};LS.put('daysnap',S)}return S}
@@ -5588,6 +5600,8 @@ function openChat(f){$('frov').classList.remove('show');CH.f=f;$('chatL').classL
 function chatInputUI(){const off=chatOff();$('chIn').hidden=off;$('chSend').hidden=off;$('chOffNote').hidden=!off}
 function renderQuick(){const Q=$('chQuick');Q.innerHTML='';for(const q of QUICK){const b=document.createElement('button');b.textContent=q;b.addEventListener('click',()=>{A();sendChat('quick',q)});Q.appendChild(b)}}
 async function loadChat(scroll){if(CH.f&&CH.f.ocean)return loadOceanChat(scroll);if(!CH.f)return;let m=[];try{m=await rpcSB('tk_chat_with',{p_code:CH.f.friend_code})||[]}catch(e){if(scroll)$('chMsgs').innerHTML='<p class="spd">Could not load messages.</p>';return}
+  /* older messages, or ones from an old version of the game, get the bad-word filter too before they show */
+  for(const x of m)if(x.kind==='text'&&!x.mine&&x.body)x.body=cleanText(x.body);
   const key=m.map(x=>x.id+(x.my_r||'')+(x.their_r||'')).join(',');if(!scroll&&key===CH.key)return;CH.key=key;CH.msgs=m;const B=$('chMsgs'),atEnd=B.scrollHeight-B.scrollTop-B.clientHeight<60;B.innerHTML='';
   if(!m.length)B.innerHTML=`<p class="spd">No messages yet. Send ${CH.f.name} a quick hello or share something!</p>`;
   let lastDay='';for(const x of m){const day=new Date(x.created_at).toDateString();if(day!==lastDay){lastDay=day;const h=document.createElement('p');h.className='chday';h.textContent=chTime(x.created_at).includes(':')?'Today':new Date(x.created_at).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});B.appendChild(h)}
@@ -6988,7 +7002,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.4';
+const BUILD='2026.12.31.5';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7154,9 +7168,12 @@ function ttScreen(){let s=$('tthub');if(s)return s;s=document.createElement('div
   s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="tth"><b>ThinkTank Inc.</b></div><button class="g2b" id="ttSet" aria-label="ThinkTank settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="ttbody" id="ttBody"></div>`;
   document.querySelector('.app').appendChild(s);
   $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttSet').addEventListener('click',()=>{A();openTTSettings()});return s}
-function openThinkTank(){if(!ttUnlocked()){ttKeepCheck().then(ok=>{if(ok)openThinkTank();else toast(`ThinkTank unlocks at Mission ${TT_UNLOCK}. You've reached Mission ${best+1}.`)});return}
+function openThinkTank(){TT.editCard=false;if(!ttUnlocked()){ttKeepCheck().then(ok=>{if(ok)openThinkTank();else toast(`ThinkTank unlocks at Mission ${TT_UNLOCK}. You've reached Mission ${best+1}.`)});return}
   hideScr();ttScreen().classList.add('show');ttLoad(true)}
-function closeThinkTank(){closeTTSettings();clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
+function closeThinkTank(){
+  /* backing out of editing an existing company card goes back to the card, not home (and never reopens the editor next time) */
+  if(TT.editCard){TT.editCard=false;if(TT.S&&TT.S.card&&$('tthub').classList.contains('show')){ttRender();$('ttBody').scrollTop=0;return}}
+  closeTTSettings();clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
 async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<div class="shp"><p class="spd">ThinkTank pays you in BotCoin for doing jobs. Sign in so your career and paychecks are saved.</p><button class="cta" id="ttSign">Sign in or create an account</button></div>`;$('ttSign').addEventListener('click',()=>{A();openProfile('home')});return}
   if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
   try{const [st,fin]=await Promise.all([rpcSB('tt_state'),rpcSB('tt_fin_state').catch(()=>null)]);TT.S=st;TT.F=fin}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
@@ -7185,7 +7202,7 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
       r.innerHTML=`<div class="ttchk"><div class="ttchd"><span class="ttjic">${ttIcon(j.id,30)}</span><span class="ttco"><b>ThinkTank Incorporated</b><small>${j.name} department</small></span><span class="ttno"><small>No. ${String(p.id).padStart(4,'0').slice(-4)}</small><small>${when.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</small></span></div>
         <div class="ttpto"><small>Pay to the<br>order of</small><b>${esc((me&&me.name)||'You')}</b><span class="ttamt">${BC_SVG(16)}<b>${amt}</b></span></div>
         <div class="ttwords">${ttWords(Math.floor((+p.bc_c||0)/100))} and ${String(cents).padStart(2,'0')}/100 BotCoin</div>
-        <div class="ttmemo"><span><small>Memo</small>${j.name} shift · score ${p.score} · +${p.xp} XP</span><span class="ttsig"><i>T. Tank</i><small>Authorized signature</small></span></div>
+        <div class="ttmemo"><span class="ttsig"><i>T. Tank</i><small>Authorized signature</small></span></div>
         <div class="ttmicr">⑆${String(p.id).padStart(6,'0')}⑆ 2026${String(p.score).padStart(3,'0')}⑈ ${amt.replace(/\D/g,'').padStart(6,'0')}</div></div>
         <div class="ttwait"><i class="ttprog"><i></i></i><span></span></div>`;
       const b=document.createElement('button');b.className='cta ttclaim';b.type='button';b.hidden=true;b.innerHTML=`Claim ${BC_SVG(18)} ${ttBC(p.bc_c)}`;b.addEventListener('click',()=>{A();ttClaim(p.id,b)});r.appendChild(b);c.appendChild(r)}
