@@ -93,8 +93,8 @@
  },
  "music_job": {
   "file": false,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/music_job/20261231-193056-62d87e8179.mp3",
-  "vol": 0.9
+  "src": null,
+  "vol": 0.75
  },
  "music_thinktank": {
   "file": false,
