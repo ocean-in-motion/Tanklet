@@ -97,8 +97,8 @@
   "vol": 0.52
  },
  "oneup": {
-  "file": false,
-  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/oneup/20261231-172428-11844787de.wav",
+  "file": true,
+  "src": null,
   "vol": 1.0
  },
  "reel_stop": {

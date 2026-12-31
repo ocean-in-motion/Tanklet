@@ -660,11 +660,18 @@ document.querySelectorAll('#atabs button').forEach(b=>b.addEventListener('click'
 let SM=null,SOV={},SB0={},sac=null,cur=null,board=null;const sbuf={};
 const sndAc=()=>{if(!sac)sac=new (window.AudioContext||window.webkitAudioContext)();if(sac.state!=='running')sac.resume();return sac};
 const fileUrl=s=>SOV[s.key]&&SOV[s.key].url?SOV[s.key].url:(s.kind==='file'||s.kind==='music'&&!s.empty||SB0[s.key]&&SB0[s.key].file)?'sfx/'+s.key+'.mp3?v='+((SB0[s.key]&&SB0[s.key].vol)||0):null;
-function stopAll(){try{board&&board.contentWindow.__board.stop()}catch(e){}if(cur){try{cur.src.stop()}catch(e){}if(cur.btn){cur.btn.classList.remove('on');cur.btn.textContent='▶'};cur=null}}
+function stopAll(){lreq++;try{board&&board.contentWindow.__board.stop()}catch(e){}if(cur){try{cur.src&&cur.src.stop()}catch(e){}if(cur.btn){cur.btn.classList.remove('on');cur.btn.textContent='▶'}cur=null}}
 function getBoard(){if(board)return board;board=document.createElement('iframe');board.src='index.html?board=1';board.setAttribute('aria-hidden','true');board.tabIndex=-1;board.style.cssText='position:fixed;width:2px;height:2px;left:-10px;top:-10px;opacity:0;border:0;pointer-events:none';document.body.appendChild(board);return board}
+/* one sound plays at a time. A song takes a moment to load: tapping again while it loads cancels it instead of starting a second copy. */
+let lreq=0;
 async function listen(s,btn){if(cur&&cur.btn===btn){stopAll();return}stopAll();const v=SOV[s.key]?+SOV[s.key].vol:1,u=fileUrl(s);
   if(!u&&s.empty){smsg('Nothing uploaded here yet. Upload a song and it will play in that spot.');return}
-  if(u){btn.textContent='…';try{const a=sndAc();if(!sbuf[u])sbuf[u]=await a.decodeAudioData(await (await fetch(u)).arrayBuffer());const src=a.createBufferSource(),g=a.createGain();src.buffer=sbuf[u];g.gain.value=v*(s.kind==='music'?.6:1);src.connect(g).connect(a.destination);src.start();cur={src,btn};btn.classList.add('on');btn.textContent='■';src.onended=()=>{if(cur&&cur.src===src)stopAll()}}catch(e){btn.textContent='▶';smsg('Could not play that file.','bad')}return}
+  if(u){const my=++lreq;cur={btn,key:s.key,loading:true};btn.classList.add('on');btn.textContent='…';
+    try{const a=sndAc();if(!sbuf[u])sbuf[u]=await a.decodeAudioData(await (await fetch(u)).arrayBuffer());
+      if(my!==lreq||!cur||cur.btn!==btn)return;   // stopped or another sound picked while this one loaded
+      const src=a.createBufferSource(),g=a.createGain();src.buffer=sbuf[u];g.gain.value=v*(s.kind==='music'?.6:1);src.connect(g).connect(a.destination);src.start();
+      cur={src,g,btn,key:s.key,mul:s.kind==='music'?.6:1};btn.textContent='■';src.onended=()=>{if(cur&&cur.src===src)stopAll()}}
+    catch(e){if(my===lreq){cur=null;btn.classList.remove('on');btn.textContent='▶';smsg('Could not play that file.','bad')}}return}
   const f=getBoard();const go=()=>{try{f.contentWindow.__board.play(s.key)}catch(e){smsg('The game is still loading. Tap ▶ again in a second.','bad')}};if(f.contentWindow&&f.contentWindow.__board)go();else f.addEventListener('load',()=>setTimeout(go,1200),{once:true})}
 function smsg(t,c){const m=$('sndMsg');m.textContent=t;m.className='msg '+(c||'')}
 async function save(k,url,vol,name){await rpc('tk_admin_sound_set',{p_secret:KEY,p_key:k,p_url:url,p_vol:vol,p_name:name});if(url==null&&vol===1)delete SOV[k];else SOV[k]={url,vol,name,at:new Date().toISOString()};try{board&&board.contentWindow.__board.reload()}catch(e){}}
@@ -679,7 +686,7 @@ function draw(){const L=$('sndList');L.innerHTML='';if(!SM)return;
       row.querySelector('b').textContent=s.name;const sm=row.querySelector('small');sm.textContent=s.where;
       if(o&&o.url){const c=document.createElement('small');c.className='chg';c.textContent='Your file: '+(o.name||'uploaded')+(o.at?' · '+new Date(o.at).toLocaleDateString():'');sm.after(c)}
       const r=row.querySelector('input[type=range]'),vv=row.querySelector('.vv');r.value=v;vv.textContent=v+'%';r.setAttribute('aria-label',s.name+' volume');
-      let t=0;r.addEventListener('input',()=>{vv.textContent=r.value+'%';clearTimeout(t);t=setTimeout(async()=>{try{let now=SOV[s.key];try{const fresh=await rpc('tk_admin_sound_list',{p_secret:KEY})||{};SOV=fresh;now=fresh[s.key]}catch(e){}await save(s.key,now&&now.url||null,+r.value/100,now&&now.name||null);smsg('✓ '+s.name+' volume '+r.value+'%.','good');bakeBar();row.querySelector('.rs').hidden=!SOV[s.key]}catch(e){smsg('Could not save: '+(e.message||e),'bad')}},500)});
+      let t=0;r.addEventListener('input',()=>{vv.textContent=r.value+'%';if(cur&&cur.g&&cur.key===s.key)cur.g.gain.value=r.value/100*cur.mul;clearTimeout(t);t=setTimeout(async()=>{try{let now=SOV[s.key];try{const fresh=await rpc('tk_admin_sound_list',{p_secret:KEY})||{};SOV=fresh;now=fresh[s.key]}catch(e){}await save(s.key,now&&now.url||null,+r.value/100,now&&now.name||null);smsg('✓ '+s.name+' volume '+r.value+'%.','good');bakeBar();row.querySelector('.rs').hidden=!SOV[s.key]}catch(e){smsg('Could not save: '+(e.message||e),'bad')}},500)});
       row.querySelector('.pl').addEventListener('click',e=>listen(s,e.currentTarget));
       const fi=row.querySelector('input[type=file]');row.querySelector('.rp').addEventListener('click',()=>fi.click());fi.addEventListener('change',()=>replace(s,fi.files[0],row));
       const rs=row.querySelector('.rs');rs.hidden=!o;rs.addEventListener('click',async()=>{if(rs.dataset.sure!=='1'){rs.dataset.sure='1';rs.textContent='Sure?';return}try{await save(s.key,null,1,null);smsg('✓ '+s.name+' is back to the original.','good');draw();bakeBar()}catch(e){smsg('Could not reset: '+(e.message||e),'bad')}});

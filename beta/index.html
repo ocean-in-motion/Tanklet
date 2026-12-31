@@ -940,18 +940,19 @@ input,textarea,select{font-size:max(16px,1em)!important}
 .rtap{margin:16px 0 0!important;color:var(--muted)!important;font-size:14px;opacity:0;transition:opacity .4s}
 .rtap.on{opacity:1;animation:rtap 1.4s ease-in-out infinite}
 @keyframes rtap{50%{opacity:.4}}
-#lifeov{background:radial-gradient(circle at 50% 42%,#4a0c2e 0%,#1a0611 45%,#05080a 80%);overflow:hidden;z-index:25;cursor:pointer}
-#lifeov .rays{position:absolute;left:50%;top:42%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,45,149,.16) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 42%);mask:radial-gradient(circle,#000 4%,transparent 42%);animation:lspin 16s linear infinite}
+#lifeov{background:radial-gradient(circle at 50% 42%,#123845 0%,#0a1c24 45%,#05080a 80%);overflow:hidden;z-index:25;cursor:pointer}
+#lifeov .rays{position:absolute;left:50%;top:42%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(61,188,202,.15) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 42%);mask:radial-gradient(circle,#000 4%,transparent 42%);animation:lspin 16s linear infinite}
 @keyframes lspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 #lifeov .lw{position:relative;text-align:center;padding:20px}
-#lifeov .ltank{filter:drop-shadow(0 0 28px rgba(255,45,149,.75)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+#lifeov .ltank{filter:drop-shadow(0 0 28px rgba(61,188,202,.6)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 #lifeov .ltank svg{display:block;margin:0 auto;width:min(56vw,220px);height:auto}
-#lifeov .ltitle{margin:18px 0 4px;font-size:clamp(48px,15vw,76px);font-weight:800;line-height:1;letter-spacing:.06em;background:linear-gradient(180deg,#fff 20%,#ff8cc6 60%,#ff2d95);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,45,149,.6))}
-#lifeov .lsub{margin:6px 0 18px;font-size:17px;color:#ffd1e6}
+#lifeov .ltitle{margin:18px 0 4px;font-size:clamp(48px,15vw,76px);font-weight:800;line-height:1;letter-spacing:.06em;background:linear-gradient(180deg,#fff 20%,#9ee8f1 60%,#3DBCCA);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(61,188,202,.55))}
+#lifeov .lsub{margin:6px 0 18px;font-size:17px;color:#cfe9ee}
 #lifeov .lrow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 #lifeov .lrow i{width:35px;height:30px;background:#ff2d95;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%207%206%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%207%206%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated}
 #lifeov .lrow i.new{background:#ff2d95}
-.lrow{filter:drop-shadow(0 0 6px rgba(255,45,149,.75))}
+#lifeov .lrow i.off{background:#2c3f47;transition:background .25s}
+.lrow{filter:drop-shadow(0 0 5px rgba(255,45,149,.45))}
 #lifeov .lrow b{color:#fff;font-size:18px}
 #lifeov .rtap{margin-top:22px!important}
 .lspark{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:2}
@@ -1250,7 +1251,25 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttic{width:40px;flex:none}
 .ttji b{display:block}
 .ttji small{display:block;color:#9fb3ba;font-size:12px}
-.ttpay{background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:12px;margin-top:10px}
+.ttpay{margin-top:12px}
+.ttchk{position:relative;color:#23322e;border-radius:10px;padding:12px 14px 10px;border:1px solid #9cb8a4;box-shadow:0 4px 14px rgba(0,0,0,.35);
+  background:repeating-linear-gradient(135deg,rgba(120,160,130,.10) 0 2px,transparent 2px 9px),linear-gradient(180deg,#eef6ea,#dcebd9)}
+.ttchk::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(60,100,75,.35);border-radius:7px;pointer-events:none}
+.ttchd{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(60,100,75,.3);padding-bottom:7px}
+.ttchd .ttjic{transform:scale(.9)}
+.ttco{flex:1;min-width:0}.ttco b{display:block;font:900 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1d4d3a}.ttco small{display:block;font-size:11px;color:#4d6b5c}
+.ttno{text-align:right;font:700 11px Outfit,sans-serif;color:#4d6b5c;line-height:1.35}.ttno small{display:block}
+.ttpto{display:flex;align-items:flex-end;gap:8px;margin-top:9px}
+.ttpto>small{font-size:9px;line-height:1.1;color:#4d6b5c;text-transform:uppercase;font-weight:800;flex:none}
+.ttpto>b{flex:1;min-width:0;font:700 16px Outfit,sans-serif;border-bottom:1px solid #6f8f7c;padding:0 2px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttchk .ttamt{border:1.5px solid #6f8f7c;background:#fbfdf8;border-radius:5px;padding:2px 7px}.ttchk .ttamt b{font-size:16px;color:#1d4d3a}
+.ttwords{margin-top:7px;font:italic 600 12px Outfit,sans-serif;border-bottom:1px solid #6f8f7c;padding-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttmemo{display:flex;align-items:flex-end;gap:10px;margin-top:9px;font-size:11px}
+.ttmemo>span:first-child{flex:1;min-width:0;border-bottom:1px solid #6f8f7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttmemo small{font-size:9px;text-transform:uppercase;font-weight:800;color:#4d6b5c;margin-right:6px}
+.ttsig{text-align:center;flex:none;width:38%}.ttsig i{display:block;font:italic 500 17px 'Brush Script MT','Segoe Script','Snell Roundhand',cursive;color:#1f3f8a;border-bottom:1px solid #6f8f7c;line-height:1.1}.ttsig small{display:block;margin:2px 0 0}
+.ttmicr{margin-top:8px;font:700 12px ui-monospace,'Courier New',monospace;letter-spacing:.12em;color:#3b4a44}
+.ttpay.ready .ttchk{box-shadow:0 0 0 2px #ffd34d,0 4px 18px rgba(255,211,77,.35)}
 .ttpay.ready{border-color:#c58a12;box-shadow:0 0 0 1px rgba(255,207,63,.25) inset}
 .ttpr{display:flex;align-items:center;gap:10px}
 .ttjic{display:block;width:40px;height:40px;flex:none}
@@ -2545,16 +2564,17 @@ function lifeScreen(next){lifeGot=NET.mode==='guest';
   if(NET.mode==='host')netFlush({e:'life'});paused=true;lifeDone=()=>{lifeT.forEach(clearTimeout);lifeT=[];lifeDone=null;const o=$('lifeov');
     paused=false;last=performance.now();try{o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in'})}catch(e){}setTimeout(()=>o.classList.remove('show'),370);try{next()}catch(e){console.error(e);o.classList.remove('show');try{advance()}catch(_){showMap()}}};
   const o=$('lifeov');$('lsub').textContent=`Mission ${mission+1} complete`;$('ltap').classList.remove('on');
-  const old=Math.max(0,lives),show=Math.min(old,7);
-  $('lrow').innerHTML='<i></i>'.repeat(show)+(old>7?`<b>×${old}</b>`:'')+'<i class="new"></i>';
+  /* always the full row of hearts, empty ones in gray, so nothing moves: the earned heart just fills in */
+  const old=Math.max(0,Math.min(LIVES_MAX-1,lives));
+  $('lrow').innerHTML=[...Array(LIVES_MAX)].map((_,k)=>k<old?'<i></i>':k===old?'<i class="new"></i>':'<i class="off"></i>').join('');
   o.classList.add('show');
   const tk=o.querySelector('.ltank'),tt=o.querySelector('.ltitle'),nw=o.querySelector('.lrow .new');
   tk.animate([{transform:'scale(0) rotate(-25deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'scale(.95) rotate(-2deg)',offset:.8},{transform:'none',opacity:1}],{duration:900,delay:250,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'both'});
   tt.animate([{transform:'translateY(40px) scale(.6)',opacity:0,letterSpacing:'.5em'},{transform:'none',opacity:1,letterSpacing:'.06em'}],{duration:700,delay:650,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'both'});
   o.querySelectorAll('.lsub,.lrow').forEach((e,k)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,delay:1000+k*150,fill:'both'}));
-  nw.style.opacity=0;
+  nw.classList.add('off');
   lifeT.push(setTimeout(()=>{play('life');buzz([30,40,60]);lifeBurst(tk)},420));
-  lifeT.push(setTimeout(()=>{nw.style.opacity=1;nw.animate([{transform:'translateY(-120px) scale(2.2)',opacity:0},{transform:'translateY(8px) scale(.9)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.5,0,.5,1)'});lifeT.push(setTimeout(()=>{lifeBurst(nw,14);play('thud',.4);giveLife()},560))},1700));
+  lifeT.push(setTimeout(()=>{nw.classList.remove('off');nw.animate([{transform:'scale(1)'},{transform:'scale(1.45)',offset:.45},{transform:'scale(.92)',offset:.75},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});lifeBurst(nw,14);play('thud',.4);giveLife()},1700));
   lifeT.push(setTimeout(()=>{$('ltap').classList.add('on')},2300));
   lifeT.push(setTimeout(()=>{lifeDone&&lifeDone()},4400));
 }
@@ -2574,12 +2594,15 @@ function powerScreen(p,next){
   powT.push(setTimeout(()=>$('ptap').classList.add('on'),1800));
 }
 function lifeBurst(el,n=34){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,o=el.closest('.ov')||$('lifeov');
-  for(let k=0;k<n;k++){const d=document.createElement('i');d.className='lspark';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=['#ff2d95','#ffc4de','#ffffff','#ffd38a'][k%4];o.appendChild(d);
+  for(let k=0;k<n;k++){const d=document.createElement('i');d.className='lspark';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=['#3DBCCA','#9ee8f1','#ffffff','#ff2d95'][k%4];o.appendChild(d);
     const a=Math.random()*6.28,dist=(n>20?120:50)+Math.random()*(n>20?160:60);
     d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist}px)) scale(.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.15,.8,.3,1)'}).finished.then(()=>d.remove()).catch(()=>d.remove())}}
 let buzzLast=0;
 function buzz(ms){if(!settings.vib)return;const m=Array.isArray(ms)?Math.max(...ms):ms,now=performance.now();if(now-buzzLast<(m>=30?60:110))return;buzzLast=now;
-  try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H){H.impact({style:m>=50?'HEAVY':m>=20?'MEDIUM':'LIGHT'});return}navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+  /* stronger than before: small taps are a medium bump, big hits are heavy, and a pattern like [20,40,20] plays each bump in turn */
+  try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;
+    if(H){const hit=v=>{try{H.impact({style:v>=28?'HEAVY':'MEDIUM'})}catch(e){}};if(Array.isArray(ms)){let at=0;ms.forEach((v,i)=>{if(i%2===0)setTimeout(()=>hit(v),at);at+=v})}else{hit(m);if(m>=60)setTimeout(()=>hit(m),90)}return}
+    navigator.vibrate&&navigator.vibrate(Array.isArray(ms)?ms.map((v,i)=>i%2?v:Math.round(v*1.6)):Math.round(ms*1.6))}catch(e){}}
 // Funeral music after your tank is destroyed (death.mp3 sits next to this page).
 const dirge={buf:null,src:null,g:null,loading:false};
 function dirgeLoad(){if(dirge.buf||dirge.loading)return;const a=ensureAc();if(!a)return;dirge.loading=true;
@@ -2739,11 +2762,14 @@ function explode(m){
 const joy={x:0,y:0,id:null};const keys={};
 {const rel=()=>{for(const k in keys)keys[k]=0};addEventListener('blur',rel);document.addEventListener('visibilitychange',()=>{if(document.hidden)rel()});addEventListener('pagehide',rel)}
 const stick=$('stick'),knob=$('knob');
-function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2-20;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy);if(m>max){dx*=max/m;dy*=max/m}joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}
+function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2-20;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy);if(m>max){dx*=max/m;dy*=max/m}const dead=m<max*.14;joy.x=dead?0:dx/max;joy.y=dead?0:dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}
 stick.addEventListener('pointerdown',e=>{e.preventDefault();A();joy.id=e.pointerId;stick.setPointerCapture(e.pointerId);stickMove(e)});
 stick.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)stickMove(e)});
 const stickEnd=e=>{if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;knob.style.transform=''};
 stick.addEventListener('pointerup',stickEnd);stick.addEventListener('pointercancel',stickEnd);
+/* never leave the stick held down: a finger that lifts somewhere else, a lost touch, or the app going to the background all let go of it */
+stick.addEventListener('lostpointercapture',stickEnd);document.addEventListener('pointerup',stickEnd,true);document.addEventListener('pointercancel',stickEnd,true);
+const stickRelease=()=>{joy.id=null;joy.x=joy.y=0;knob.style.transform=''};addEventListener('blur',stickRelease);addEventListener('pagehide',stickRelease);document.addEventListener('visibilitychange',()=>{if(document.hidden)stickRelease()});
 
 function press(el,down,up){el.addEventListener('pointerdown',e=>{e.preventDefault();A();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}down()});const u=()=>{el.classList.remove('on');up&&up()};el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u);el.addEventListener('contextmenu',e=>e.preventDefault());/* keyboard (Enter/Space on a focused button) works too */el.addEventListener('click',e=>{if(e.detail!==0)return;A();down();up&&up()})}
 let aimPt=null;
@@ -3186,7 +3212,7 @@ $('rep').addEventListener('click',()=>{A();
 $('lifeov').addEventListener('click',()=>{A();if(!lifeDone)return;if($('ltap').classList.contains('on')){lifeDone();return}
   lifeT.forEach(clearTimeout);lifeT=[];try{giveLife()}catch(e){}
   try{$('lifeov').querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>{try{const et=a.effect&&a.effect.getComputedTiming().endTime;if(isFinite(et))a.finish()}catch(_){}}))}catch(e){}
-  const nw=$('lrow').querySelector('.new');if(nw)nw.style.opacity=1;$('ltap').classList.add('on');lifeT.push(setTimeout(()=>{lifeDone&&lifeDone()},5000))});
+  const nw=$('lrow').querySelector('.new');if(nw)nw.classList.remove('off');$('ltap').classList.add('on');lifeT.push(setTimeout(()=>{lifeDone&&lifeDone()},5000))});
 $('powov').addEventListener('click',()=>{A();if(powDone&&$('ptap').classList.contains('on'))powDone()});
 function gameOver(){if(JET){if(NET.mode==='host')netFlush({e:'jgo',m:mission,c:JET.c2||'jet'});apexOver();return}if(NET.mode==='host')netFlush({e:'go',k:kills,m:mission});showReport()}
 $('pause').addEventListener('click',()=>{A();togglePause()});
@@ -3927,13 +3953,21 @@ function boomFx(x,y){const id=hasBoom(boomSel)?boomSel:'classic';if(id==='classi
   else if(id==='frost'){burst(24,k=>({sh:'star',r:4+Math.random()*3,c:k%2?'#ffffff':'#9fe3ff',rot:Math.random()*3}));parts.push({x,y,vx:0,vy:0,life:.6,max:.6,r:90,c:'#bfefff',ring:1})}}
 
 /* ---------- Tanklet Pass (season 1) ---------- */
-const PASS={id:'s1',name:'Frost Season',ends:'2027-01-31',per:3,tiers:[
+const PASS={id:'s1',name:'Frost Season',ends:'2027-01-31',costs:[4,5,6,7,8,9,10,11,12,13],tiers:[
   {premium:'trail:snow'},{},{free:'trail:bubbles'},{premium:'boom:frost'},{},{free:'boom:pixel'},{premium:'b:snowball'},{},{free:'emb:snow'},{premium:'k:frosty'}]};
 const passOn=()=>new Date()<=new Date(PASS.ends+'T23:59:59');
-let passPts=+LS.get('pass_'+PASS.id,'0')||0;
-const passTier=()=>Math.min(PASS.tiers.length,Math.floor(passPts/PASS.per));
+/* Each tier costs more missions than the last (4, 5, 6 ... 13: 85 missions for all ten), so the pass lasts the whole season.
+   Points live under their own key. The first time, a player's old points (3 missions per tier) are carried over so they keep
+   every tier they already reached, plus their progress toward the next one. */
+const PASS_CUM=PASS.costs.reduce((a,c)=>(a.push(a[a.length-1]+c),a),[0]),PASS_KEY='pass_'+PASS.id+'x';
+function passLoad(){const v=LS.get(PASS_KEY,null);if(v!=null)return +v||0;const old=+LS.get('pass_'+PASS.id,'0')||0,t=Math.min(PASS.tiers.length,Math.floor(old/3)),
+    pts=PASS_CUM[t]+(t>=PASS.tiers.length?0:Math.min(old%3,PASS.costs[t]-1));LS.set(PASS_KEY,String(pts));return pts}
+let passPts=passLoad();
+const passTier=()=>{let t=0;while(t<PASS.tiers.length&&passPts>=PASS_CUM[t+1])t++;return t};
+/* progress toward the next tier: missions done and missions needed */
+const passProg=()=>{const t=passTier();return t>=PASS.tiers.length?{have:0,need:1}:{have:passPts-PASS_CUM[t],need:PASS.costs[t]}};
 function passGrant(){const t=passTier(),g=[];for(let i=0;i<t;i++){const r=PASS.tiers[i];if(r.free)g.push(r.free);if(r.premium&&owns('pass:'+PASS.id)){g.push(r.premium);if(r.premium==='b:snowball')g.push('s:snowball')}}return grant(g)}
-function addPass(n){if(!passOn())return;const before=passTier();passPts+=n;LS.set('pass_'+PASS.id,String(passPts));const n2=passGrant();if(passTier()>before)toast(`Tanklet Pass: tier ${passTier()} reached!`+(n2?' New reward unlocked.':''))}
+function addPass(n){if(!passOn())return;const before=passTier();passPts+=n;LS.set(PASS_KEY,String(passPts));const n2=passGrant();if(passTier()>before)toast(`Tanklet Pass: tier ${passTier()} reached!`+(n2?' New reward unlocked.':''))}
 
 /* ---------- trial (loadout test drive) ---------- */
 let trial=LS.json('trial',null);
@@ -4017,11 +4051,11 @@ const SHOP_ITEMS=()=>{const L=[];const first=+LS.get('first',Date.now()),wk=Date
 const have=i=>i.startsWith('k:')?ownedSkins.includes(i.slice(2)):i.startsWith('b:')?ownedBul.includes(i.slice(2)):i.startsWith('s:')?ownedSnd.includes(i.slice(2)):owns(i);
 let shopArm='';
 
-function passCard(){const d=document.createElement('div');d.className='shp pass';const prem=owns('pass:'+PASS.id),t=passTier(),pts=passPts%PASS.per,maxed=t>=PASS.tiers.length;
+function passCard(){const d=document.createElement('div');d.className='shp pass';const prem=owns('pass:'+PASS.id),t=passTier(),pp=passProg(),maxed=t>=PASS.tiers.length;
   const ends=Math.max(0,Math.ceil((new Date(PASS.ends+'T23:59:59')-Date.now())/864e5));
   d.innerHTML=`<div class="sph"><b>Tanklet Pass · ${PASS.name}</b><small>${passOn()?'Ends in '+ends+' days':'Season over'}</small></div>
     <p class="spd">Clear missions to climb 10 tiers. Free rewards for everyone. Premium adds the Frosty tank, Snowball bullets, the Snowfall trail, the Frost explosion and extra T Bucks.</p>
-    <div class="pbar"><i style="width:${(t+(maxed?0:pts/PASS.per))/PASS.tiers.length*100}%"></i></div><div class="pmeta">Tier ${t} of ${PASS.tiers.length}${maxed?'':` · ${PASS.per-pts} more mission${PASS.per-pts===1?'':'s'} to tier ${t+1}`}</div>
+    <div class="pbar"><i style="width:${(t+(maxed?0:pp.have/pp.need))/PASS.tiers.length*100}%"></i></div><div class="pmeta">Tier ${t} of ${PASS.tiers.length}${maxed?'':` · ${pp.need-pp.have} more mission${pp.need-pp.have===1?'':'s'} to tier ${t+1}`}</div>
     <div class="ptrack2"><div class="plab"><span></span><span>Free</span><span>Premium</span></div></div>`;
   const tr=d.querySelector('.ptrack2');PASS.tiers.forEach((r,i)=>{const c=document.createElement('div');c.className='pt2'+(i<t?' got':'')+(i===t?' next':'');c.innerHTML=`<em>${i+1}</em>`;
     for(const [k] of [['free'],['premium']]){const s=document.createElement('button');s.type='button';s.className='pr '+k+(r[k]?'':' none')+(k==='premium'&&!prem?' lock':'')+(i<t&&r[k]&&(k==='free'||prem)?' have':'');
@@ -4249,9 +4283,9 @@ AFTER.showOv.push(function(_r,mode){const b=$('ovAd');if(b)b.hidden=!(adsOn()&&m
 
 AFTER.renderSkins.push(function(_r){renderExtras();const st=$('trialNote');if(st){st.hidden=!trial;if(trial){const bd=LOADOUTS.find(b=>b.id===trial.b);st.textContent=`Test driving ${bd?bd.name:''}: ${trial.left} mission${trial.left===1?'':'s'} left`}}});
 // keep the new things in the cloud save
-SAVE_KEYS.push('owned','trail','boom','icon','crates','pass_'+PASS.id);
-AFTER.mergeSaves.push(function(o,loc,cl,top){o.owned=unionJSON(loc.owned,cl.owned,'[]');o['pass_'+PASS.id]=String(Math.max(+(loc['pass_'+PASS.id]||0),+(cl['pass_'+PASS.id]||0)));});
-AFTER.applySave.push(function(_r,d){owned=new Set(LS.json('owned',[]));passPts=+LS.get('pass_'+PASS.id,'0')||0;trailSel=LS.get('trail','classic');boomSel=LS.get('boom','classic');myIcon=LS.get('icon',myIcon);crates=+LS.get('crates','0')||0;trialApply()});
+SAVE_KEYS.push('owned','trail','boom','icon','crates','pass_'+PASS.id,PASS_KEY);
+AFTER.mergeSaves.push(function(o,loc,cl,top){o.owned=unionJSON(loc.owned,cl.owned,'[]');o['pass_'+PASS.id]=String(Math.max(+(loc['pass_'+PASS.id]||0),+(cl['pass_'+PASS.id]||0)));if(loc[PASS_KEY]!=null||cl[PASS_KEY]!=null)o[PASS_KEY]=String(Math.max(+(loc[PASS_KEY]||0),+(cl[PASS_KEY]||0)));});
+AFTER.applySave.push(function(_r,d){owned=new Set(LS.json('owned',[]));passPts=passLoad();trailSel=LS.get('trail','classic');boomSel=LS.get('boom','classic');myIcon=LS.get('icon',myIcon);crates=+LS.get('crates','0')||0;trialApply()});
 trialApply();passGrant();
 // pass items explain themselves when tapped
 
@@ -4721,7 +4755,7 @@ AFTER.applySave.push(function(_r,d){TBC=Object.assign({b:0,w:0,s:0},LS.json('tbc
 // home pill
 (function(){try{const h=$('home');if(!h||!h.appendChild)return;const b=document.createElement('button');b.className='htb';b.id='hTB';b.setAttribute('aria-label','T Bucks');b.innerHTML=coinSVG(22)+'<b id="hTBn">0</b>';h.appendChild(b);
   b.addEventListener('click',()=>{A();openShop('tbucks')})}catch(e){}})();
-AFTER.homeExtras.push(function(_r){tbUI();const f=$('hFrostBar');if(f)f.style.width=Math.min(100,(passTier()+(passTier()>=PASS.tiers.length?0:(passPts%PASS.per)/PASS.per))/PASS.tiers.length*100)+'%'});
+AFTER.homeExtras.push(function(_r){tbUI();const f=$('hFrostBar');if(f)f.style.width=Math.min(100,(passTier()+passProg().have/passProg().need)/PASS.tiers.length*100)+'%'});
 // Pass: T Bucks on the empty tiers
 Object.assign(PASS.tiers[1],{free:'tb:40:s1a',premium:'tb:60:s1b'});Object.assign(PASS.tiers[4],{free:'tb:40:s1c',premium:'tb:100:s1d'});Object.assign(PASS.tiers[7],{free:'tb:40:s1e',premium:'tb:100:s1f'});
 
@@ -5974,7 +6008,7 @@ setInterval(()=>{if(PET.sleep)petTick()},400);
 setTimeout(sndAll,1200);addEventListener('pointerdown',sndAll,{once:true});
 // ---- Music: menu music on menus, battle (or boss) music in missions starting right after the jingle ----
 const MUS={el:null,g:null,cur:null,cue:0,cueDone:0,t:0,ready:false};
-const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx/music_boss.mp3',thinktank:''},MUS_LVL={menu:.34,battle:.42,boss:.44,thinktank:.34};
+const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx/music_boss.mp3',thinktank:'',job:''},MUS_LVL={menu:.34,battle:.42,boss:.44,thinktank:.34,job:.34};
 function musInit(){if(MUS.el)return;const a=ensureAc();const el=new Audio();el.crossOrigin='anonymous';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');MUS.el=el;
   try{if(a){const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;src.connect(g).connect(master);MUS.g=g}}catch(e){MUS.g=null}}
 function musVol(v,fade=.5){if(MUS.slowIn&&v>0){fade=Math.max(fade,1.8);MUS.slowIn=false}const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
@@ -5989,7 +6023,8 @@ addEventListener('introdone',()=>{MUS.slowIn=true;if(IN_APP||navigator.userActiv
 addEventListener('pointerup',()=>{if(MUS.ready)return;MUS.ready=true;musInit();const el=MUS.el;if(!el.getAttribute('src'))el.src=MUS_SRC.menu;const p=el.play();if(p&&p.then)p.then(()=>{if(!MUS.cur)el.pause()}).catch(()=>{})},{capture:true});
 const SND_OVR={start:['jingle',1],life:['oneup',1],beep:['beep',.9]};
 
-function musTick(){if(document.getElementById('oimIntro')){if(MUS.cur)musSet(null);return}if(!MUS.ready)return;const scr=document.querySelector('.scr.show,.ov.show:not(#ov):not(#rep):not(#pwlistov):not(#lifeov):not(#powov):not(#setov):not(#adov)')||(phase!=='play'&&document.querySelector('#setov.show'))||(subFrom!=='pause'&&document.querySelector('#pwlistov.show')),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
+const SND_BOARD=/[?&]board=1/.test(location.search);   // Admin's hidden sound player: never plays songs on its own
+function musTick(){if(SND_BOARD||document.getElementById('oimIntro')){if(MUS.cur)musSet(null);return}if(!MUS.ready)return;const scr=document.querySelector('.scr.show,.ov.show:not(#ov):not(#rep):not(#pwlistov):not(#lifeov):not(#powov):not(#setov):not(#adov)')||(phase!=='play'&&document.querySelector('#setov.show'))||(subFrom!=='pause'&&document.querySelector('#pwlistov.show')),inMission=!scr&&['intro','play','won','dead'].includes(phase),now=performance.now();
   const was=MUS.lastPh;MUS.lastPh=inMission?phase:'menu';
   if(!sound||dirge.src||ownMusic()){if(MUS.cur)musSet(null);clearTimeout(MUS.t);MUS.pending=false;return}
   if(inMission){const trk=isBossM()?'boss':'battle';
@@ -6002,8 +6037,10 @@ function musTick(){if(document.getElementById('oimIntro')){if(MUS.cur)musSet(nul
       if(MUS.pending)return;
       if(MUS.cur!==trk){musSet(trk);musVol(musLevel(),.4)}else musVol(musLevel(),.3);return}
     clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur){musSet(null);MUS.fadeAt=now}return}
-  /* menus: ThinkTank screens have their own music once it's uploaded in Admin */
-  const mk=MUS_SRC.thinktank&&document.querySelector('#tthub.show,#ttjob.show')?'thinktank':'menu';
+  /* menus: the ThinkTank lobby and the job shifts each have their own song once it's uploaded in Admin.
+     A job with no song of its own yet keeps the ThinkTank song; with neither, the menu song plays. */
+  const inJob=!!document.querySelector('#ttjob.show'),inTT=inJob||!!document.querySelector('#tthub.show');
+  const mk=inJob&&MUS_SRC.job?'job':inTT&&MUS_SRC.thinktank?'thinktank':'menu';
   MUS.prep=null;clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur!==mk){if(MUS.cur&&now-(MUS.fadeAt||0)<700)return;if(MUS.cur){musSet(null);MUS.fadeAt=now;return}
     /* let the old song fade all the way out before the next one starts */
     if(now-(MUS.fadeAt||0)<650)return;musSet(mk,{fresh:true});musVol(musLevel(),.8)}else musVol(musLevel(),.3)}
@@ -6156,8 +6193,12 @@ let profAfter='';
 function profBtn(){const ic=$('hProfIc');if(!ic)return;ic.innerHTML='';
   if(acct.user){ic.appendChild(avatar(myIcon,40));$('hProfDot').hidden=true;$('hProf').setAttribute('aria-label','Profile')}
   else{ic.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';$('hProfDot').hidden=isKid();$('hProf').setAttribute('aria-label','Profile: sign in or create an account')}}
-async function renderProfMe(){const B=$('acMe');if(!B)return;B.innerHTML='';if(!acct.user)return;
-  try{me=me||await rpcSB('tk_me')}catch(e){return}if(!me||!acct.user)return;if(me.icon&&LS.get('icon','')==='')myIcon=me.icon;
+/* The profile card. It can be asked to draw several times in a row (opening Profile, sign-in, a sync), so only the newest
+   request draws, and an open name & icon editor is left alone unless something on the card changed. */
+let profGen=0;
+async function renderProfMe(){const B=$('acMe');if(!B)return;const gen=++profGen;if(!acct.user){B.innerHTML='';return}
+  try{me=me||await rpcSB('tk_me')}catch(e){return}if(gen!==profGen||!me||!acct.user)return;if(me.icon&&LS.get('icon','')==='')myIcon=me.icon;
+  const sig=[me.name,me.friend_code,myIcon].join('|');if(B.dataset.sig===sig&&B.querySelector('.frme'))return;B.dataset.sig=sig;B.innerHTML='';
   const card=document.createElement('div');card.className='frme';card.appendChild(avatar(myIcon,64));
   const info=document.createElement('div');info.innerHTML='<b class="frname"></b><span class="frcode">Friend code: <code></code></span><div class="frbtns"><button class="mini" type="button" data-k="copy">Copy code</button><button class="mini" type="button" data-k="edit">Edit name &amp; icon</button></div>';
   info.querySelector('.frname').textContent=me.name;info.querySelector('code').textContent=me.friend_code;card.appendChild(info);B.appendChild(card);
@@ -6947,7 +6988,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.3';
+const BUILD='2026.12.31.4';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7077,6 +7118,10 @@ const TT_ICONS={
 function ttIcon(job,s=24){const d=TT_ICONS[job]||TT_ICONS.minting,id='tti'+job;return `<svg class="ttjicon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[0]}"/><stop offset="1" stop-color="${d[1]}"/></linearGradient></defs><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="5.5" fill="url(#${id})" stroke="#0b171b" stroke-width="1.2"/>${d[2]}</svg>`}
 const TT_RANKS=['Intern','Trainee','Junior Associate','Associate','Senior Associate','Specialist','Supervisor','Manager','Department Director','Executive'];
 const TT_XP=[0,150,400,800,1400,2200,3300,4700,6500,9000];
+/* a whole number in words, the way it's written on a check */
+function ttWords(n){n=Math.floor(n);if(!n)return 'Zero';const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],
+  te=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'],h=x=>{let s='';if(x>=100){s=o[Math.floor(x/100)]+' Hundred';x%=100;if(x)s+=' '}if(x>=20){s+=te[Math.floor(x/10)];if(x%10)s+='-'+o[x%10]}else if(x)s+=o[x];return s};
+  const parts=[];for(const [v,w] of [[1e6,' Million'],[1e3,' Thousand'],[1,'']])if(n>=v){parts.push(h(Math.floor(n/v)%1000)+w);n%=v}return parts.join(' ')}
 const ttBC=c=>{c=Math.floor(+c||0);return (c/100).toLocaleString(undefined,{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
 const ttJob=id=>TT_JOBS.find(j=>j.id===id)||{id,name:id};
 const ttLeft=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
@@ -7136,7 +7181,12 @@ function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
   const P=S.paychecks||[];if(P.length){const c=document.createElement('div');c.className='shp';
     c.innerHTML=`<div class="sph"><b>Paychecks</b><small id="ttPayN"></small></div>`;
     for(const p of P){const r=document.createElement('div'),j=ttJob(p.job);r.className='ttpay';r.dataset.ready=p.ready_at;r.dataset.from=p.completed_at||'';
-      r.innerHTML=`<div class="ttpr"><span class="ttjic">${ttIcon(j.id,40)}</span><span class="ttpi"><b>${j.name} paycheck</b><small>Score ${p.score} · +${p.xp} XP</small></span><span class="ttamt">${BC_SVG(20)}<b>${ttBC(p.bc_c)}</b></span></div>
+      const amt=ttBC(p.bc_c),when=new Date(p.completed_at||Date.now()),cents=Math.floor(+p.bc_c||0)%100;
+      r.innerHTML=`<div class="ttchk"><div class="ttchd"><span class="ttjic">${ttIcon(j.id,30)}</span><span class="ttco"><b>ThinkTank Incorporated</b><small>${j.name} department</small></span><span class="ttno"><small>No. ${String(p.id).padStart(4,'0').slice(-4)}</small><small>${when.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</small></span></div>
+        <div class="ttpto"><small>Pay to the<br>order of</small><b>${esc((me&&me.name)||'You')}</b><span class="ttamt">${BC_SVG(16)}<b>${amt}</b></span></div>
+        <div class="ttwords">${ttWords(Math.floor((+p.bc_c||0)/100))} and ${String(cents).padStart(2,'0')}/100 BotCoin</div>
+        <div class="ttmemo"><span><small>Memo</small>${j.name} shift · score ${p.score} · +${p.xp} XP</span><span class="ttsig"><i>T. Tank</i><small>Authorized signature</small></span></div>
+        <div class="ttmicr">⑆${String(p.id).padStart(6,'0')}⑆ 2026${String(p.score).padStart(3,'0')}⑈ ${amt.replace(/\D/g,'').padStart(6,'0')}</div></div>
         <div class="ttwait"><i class="ttprog"><i></i></i><span></span></div>`;
       const b=document.createElement('button');b.className='cta ttclaim';b.type='button';b.hidden=true;b.innerHTML=`Claim ${BC_SVG(18)} ${ttBC(p.bc_c)}`;b.addEventListener('click',()=>{A();ttClaim(p.id,b)});r.appendChild(b);c.appendChild(r)}
     const a=document.createElement('button');a.className='cta alt';a.id='ttClaimAll';a.hidden=true;a.addEventListener('click',()=>{A();ttClaimAll(a)});c.appendChild(a);
@@ -7750,7 +7800,8 @@ TTK.swipe=o=>R=>{const Z=o.zones(R),N=o.count(R),items=[];if(R.practice)items.pu
 TTK.quiz=o=>R=>{const N=o.count(R);let i=0,Q=null,phase='',wait=0,bs=[];R.m.total=N;R.m.par=N*(o.par||8);
   /* optional pocket calculator under the question (o.calc): works left to right like a cheap desk calculator */
   const C={d:'0',acc:null,op:null,fresh:true,hit:-1,ht:0},KEYS=['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'];
-  const cgeo=()=>{const w=Math.min(R.W-40,300),kh=Math.min(46,(R.H*.46-50)/4),h=kh*4+50;return {w,kh,h,x:(R.W-w)/2,y:R.H-h-8}};
+  /* the receipt and the calculator sit together as one group, centered in the space (no big empty gap between them) */
+  const cgeo=()=>{const w=Math.min(R.W-40,320),kh=Math.min(50,(R.H*.5-50)/4),h=kh*4+50,top=Math.max(0,(R.H-(32+150+22+h))/2),y=Math.min(R.H-h-8,top+32+150+22);return {w,kh,h,x:(R.W-w)/2,y,top}};
   const calc=k=>{const f=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b?a/b:0):b,v=parseFloat(C.d);
     if(/\d/.test(k)){C.d=C.fresh||C.d==='0'?k:(C.d.length<9?C.d+k:C.d);C.fresh=false}
     else if(k==='C'){C.d='0';C.acc=null;C.op=null;C.fresh=true}
@@ -7763,7 +7814,7 @@ TTK.quiz=o=>R=>{const N=o.count(R);let i=0,Q=null,phase='',wait=0,bs=[];R.m.tota
   R.key=e=>{const n=+e.key;if(n>=1&&n<=bs.length){answer(n-1,bs[n-1]);return true}};
   R.step=dt=>{C.ht=Math.max(0,C.ht-dt);if(phase==='ask'&&R.limit&&R.t>R.limit){R.bad(1);R.say(Q.no||'Out of time.');if(bs[Q.ans])bs[Q.ans].classList.add('ttright');R.score();phase='show';R.limit=0;wait=1.6}
     else if(phase==='show'){wait-=dt;if(wait<=0){i++;if(i>=N){phase='end';R.end()}else ask()}}};
-  R.draw=g=>{const th=o.theme||['#13262d','#0a1418'];bg(g,R.W,R.H,th[0],th[1]);if(Q&&phase!=='end'){Q.draw(g,R.W,o.calc?cgeo().y:R.H,R);tx(g,`Question ${Math.min(i+1,N)} of ${N}`,R.W/2,14,12,'#9fb3ba','center',600)}
+  R.draw=g=>{const th=o.theme||['#13262d','#0a1418'];bg(g,R.W,R.H,th[0],th[1]);if(Q&&phase!=='end'){if(o.calc){const G=cgeo();g.save();g.translate(0,G.top);Q.draw(g,R.W,G.y-G.top+70,R);g.restore()}else Q.draw(g,R.W,R.H,R);tx(g,`Question ${Math.min(i+1,N)} of ${N}`,R.W/2,14,12,'#9fb3ba','center',600)}
     /* the calculator is a soft, see-through panel that sits on the desk instead of a gray box on top of it */
     if(o.calc){const G=cgeo();rr(g,G.x-6,G.y-6,G.w+12,G.h+12,16);g.fillStyle='rgba(0,0,0,.22)';g.fill();g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;g.stroke();
       rr(g,G.x+4,G.y+4,G.w-8,36,10);g.fillStyle='rgba(0,0,0,.28)';g.fill();px(g,C.d,G.x+G.w-16,G.y+23,18,'#f3e7cf','right');
@@ -7798,9 +7849,11 @@ const digStage=R=>{const C=9,rows=46+R.rank*4,G=[],needCu=5+Math.min(5,R.rank),n
   let hold=null,rep=0;R.down=p=>{const [dx0,dy0]=cellXY(D.x,D.y),ax=p.x-dx0,ay=p.y-dy0;hold=Math.abs(ax)>Math.abs(ay)?[Math.sign(ax),0]:[0,Math.sign(ay)];tryMove(...hold);rep=.28};
   R.move=p=>{if(!hold)return;const [dx0,dy0]=cellXY(D.x,D.y),ax=p.x-dx0,ay=p.y-dy0;if(Math.hypot(ax,ay)>20)hold=Math.abs(ax)>Math.abs(ay)?[Math.sign(ax),0]:[0,Math.sign(ay)]};R.up=()=>{hold=null};
   R.key=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1],a:[-1,0],d:[1,0],s:[0,1],w:[0,-1]}[e.key];if(m){tryMove(...m);return true}};
-  const ARW=a=>`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 5l7 9h-4.5v5h-5v-5H5z" fill="#eaf6f8" transform="rotate(${a} 12 12)"/></svg>`;
-  btnRow([{html:ARW(-90),label:'Dig left',key:'←',dir:[-1,0]},{html:ARW(180),label:'Dig down',key:'↓',dir:[0,1]},{html:ARW(90),label:'Dig right',key:'→',dir:[1,0]},{html:ARW(0),label:'Drive up',key:'↑',dir:[0,-1]}].map(b=>({...b,hold:true})),
-    (k,el,ev)=>{const dir=[[-1,0],[0,1],[1,0],[0,-1]][k];if(ev==='down'){hold=dir;tryMove(...dir);rep=.28}else if(hold===dir||(hold&&hold[0]===dir[0]&&hold[1]===dir[1]))hold=null},'ttpad');
+  /* arrow points are turned here (not with an SVG transform, which some iPhones drew pointing the wrong way) */
+  const ARW=a=>{const r=a*Math.PI/180,P=[[12,5],[19,14],[14.5,14],[14.5,19],[9.5,19],[9.5,14],[5,14]].map(([x,y])=>{const dx=x-12,dy=y-12;return (12+dx*Math.cos(r)-dy*Math.sin(r)).toFixed(2)+' '+(12+dx*Math.sin(r)+dy*Math.cos(r)).toFixed(2)});
+    return `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M${P.join('L')}Z" fill="#eaf6f8"/></svg>`};
+  btnRow([{html:ARW(-90),label:'Dig left',key:'←',dir:[-1,0]},{html:ARW(180),label:'Dig down',key:'↓',dir:[0,1]},{html:ARW(0),label:'Drive up',key:'↑',dir:[0,-1]},{html:ARW(90),label:'Dig right',key:'→',dir:[1,0]}].map(b=>({...b,hold:true})),
+    (k,el,ev)=>{const dir=[[-1,0],[0,1],[0,-1],[1,0]][k];if(ev==='down'){hold=dir;tryMove(...dir);rep=.28}else if(hold===dir||(hold&&hold[0]===dir[0]&&hold[1]===dir[1]))hold=null},'ttpad');
   if(R.hint)R.say('Hold an arrow to dig that way (or tap the ground next to the drill). Grab copper and nickel ore.');
   R.ghost={pts:[[R.W*.375,R.H+40]],tap:true};
   R.step=dt=>{if(D.busy>0)D.busy-=dt;if(hold&&!finished){rep-=dt;if(rep<=0){tryMove(...hold);rep=.15}}
@@ -7832,7 +7885,7 @@ const digStage=R=>{const C=9,rows=46+R.rank*4,G=[],needCu=5+Math.min(5,R.rank),n
 
 /* 2. smelt + alloy: keep the furnace needle in the melt zone, then pour copper and nickel to the recipe line */
 const RECIPES=[{cu:75,ni:25,name:'T Buck alloy',note:'the same mix as a real US nickel'},{cu:90,ni:10,name:'Marine alloy',note:'used for ship pipes because salt water barely rusts it'},{cu:80,ni:20,name:'Mint-grade alloy',note:'a classic coin metal'}];
-const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R.rnd,RECIPES.slice(1))).slice(0,batches);let b=0,puffs=[],phase='heat',heat=.15,needle=.15,zone=.5,zt=0,prog=0,squeeze=0,autoT=0,holding=false,cu=0,ni=0,pouring=null,doneT=0,glow=0;
+const smeltStage=R=>{const batches=2,recs=[RECIPES[0]].concat(shuf(R.rnd,RECIPES.slice(1))).slice(0,batches);let b=0,puffs=[],phase='heat',heat=.15,needle=.15,zone=.5,zt=0,prog=0,squeeze=0,autoT=0,holding=false,cu=0,ni=0,pouring=null,doneT=0,glow=0;
   /* one pump of the bellows: a puff of air that makes the fire hotter. Holding keeps pumping on its own. */
   const pump=()=>{if(phase!=='heat')return;heat=Math.min(1,heat+.1);squeeze=.22;for(let k=0;k<3;k++)puffs.push({t:-k*.06,dy:(k-1)*5});try{osc(160,90,.12,'sine',.03)}catch(e){}};
   R.m.total=batches;R.m.par=batches*20;R.limit=R.t+40*batches;
@@ -7841,7 +7894,7 @@ const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R
   const scoreBatch=()=>{const r=recs[b],err=Math.abs(cu-r.cu)+Math.abs(ni-r.ni);const [cx,cy]=[R.W/2,R.H*.55];
     if(err<4){R.ok(2,cx,cy);R.done();R.pop(cx,cy-30,'Perfect alloy!','#7ee0a8')}else if(err<10){R.ok(1,cx,cy);R.done();R.pop(cx,cy-30,'Close enough','#ffd34d')}else{R.bad(1,cx,cy);R.pop(cx,cy-30,'Off recipe','#ff5a5f')}
     R.say(`${recs[b].name}: you poured ${Math.round(cu)}% copper and ${Math.round(ni)}% nickel. Recipe was ${r.cu}/${r.ni}, ${r.note}.`);R.score();phase='done';doneT=2.2};
-  const fgeo=()=>{const cw=Math.min(R.W*.4,200),ch=Math.min(R.H*.38,220),cx=R.W*.44,cy=R.H*.5;return {cw,ch,cx,cy,bx:Math.min(R.W-46,cx+cw/2+70),by:cy+ch*.15}};
+  const fgeo=()=>{const cw=Math.min(R.W*.4,200),ch=Math.min(R.H*.38,220),cx=R.W*.44,cy=R.H*.5;return {cw,ch,cx,cy,bx:Math.min(R.W-46,cx+cw/2+70),by:cy+ch/2+26}};
   startBatch();{const F=fgeo();R.ghost={pts:[[F.bx,F.by]],tap:true}}
   /* the copper and nickel buckets over the crucible: press and hold one to pour it */
   const ladXY=k=>{const F=fgeo();return [F.cx+(k==='cu'?-1:1)*F.cw*.32,F.cy-F.ch/2-64]};
@@ -7890,7 +7943,7 @@ const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R
       const zy=gy+gh*(1-zone)-gh*zh/2;g.fillStyle='rgba(63,191,111,.55)';rr(g,gx+3,zy,28,gh*zh,6);g.fill();
       const ny=gy+gh*(1-needle);g.fillStyle=Math.abs(needle-zone)<zh/2?'#7ee0a8':'#ff8a3d';rr(g,gx-6,ny-5,46,10,5);g.fill();px(g,'HEAT',gx+17,gy+gh+14,9,'#9fb3ba');
       bar(g,cx-cw/2,cy+ch/2+58,cw,10,prog,'#ff8a3d');px(g,prog<1?'MELTING':'MELTED!',cx,cy+ch/2+78,10,'#ffd34d');
-      /* bellows: two wooden boards and leather folds that squash on each pump, blowing into the fire */
+      /* bellows: two wooden boards and leather folds that squash on each pump, its nozzle aimed at the fire under the crucible */
       const sq=squeeze/.22,bw=54,bh=lerp(64,30,sq);g.save();g.translate(bx,by);g.strokeStyle='#0b0705';g.lineWidth=2;
       g.fillStyle='#55666d';g.fillRect(-bw*.62-26,-5,30,10);g.strokeRect(-bw*.62-26,-5,30,10);
       g.fillStyle='#7a4a2a';g.beginPath();g.moveTo(-bw*.6,-bh*.32);g.lineTo(bw*.5,-bh/2);g.lineTo(bw*.5,bh/2);g.lineTo(-bw*.6,bh*.32);g.closePath();g.fill();g.stroke();
@@ -7898,24 +7951,21 @@ const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R
       g.fillStyle='#b07a44';g.strokeStyle='#0b0705';rr(g,-bw*.62,-bh/2-8,bw*1.2,8,3);g.fill();g.stroke();rr(g,-bw*.62,bh/2,bw*1.2,8,3);g.fill();g.stroke();
       g.fillStyle='#b07a44';rr(g,bw*.5,-6,22,12,5);g.fill();g.stroke();g.restore();px(g,'TAP TO PUMP',bx,by+60,8,'#ffd34d');
       /* each pump blows a soft puff of air out of the nozzle toward the fire */
-      const nx=bx-bw*.62-28;for(const p of puffs){if(p.t<0)continue;const k=p.t,x=nx-k*70,y=by+p.dy*(1+k*2),r=3+k*13;g.fillStyle=`rgba(225,240,255,${.45*(1-k)})`;g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.8,y-r*.3,r*.7,0,7);g.fill();
+      const nx=bx-bw*.62-28;for(const p of puffs){if(p.t<0)continue;const k=p.t,x=nx-k*Math.max(70,nx-(cx+cw*.3)),y=by+p.dy*(1+k*2),r=3+k*13;g.fillStyle=`rgba(225,240,255,${.45*(1-k)})`;g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.8,y-r*.3,r*.7,0,7);g.fill();
         g.strokeStyle=`rgba(255,255,255,${.5*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.moveTo(x+r+6,y);g.lineTo(x+r+16,y);g.stroke()}
       const fl=heat;for(let k=0;k<5;k++){const fx=cx-cw*.36+k*cw*.18,fh=10+fl*26+Math.sin(glow*18+k*2)*4;g.fillStyle=`rgba(255,${110+k*20},40,.85)`;g.beginPath();g.moveTo(fx-7,cy+ch/2+40);g.quadraticCurveTo(fx,cy+ch/2+40-fh*1.6,fx+7,cy+ch/2+40);g.fill()}}}};
 
 /* 3. punch blanks: the metal strip slides under the press. A spacing meter fills after each punch:
-   tap in the green to punch the next blank right beside the last one. Skip dark flaws in the metal. */
-const punchStage=R=>{const d=40,need=10+R.rank,speed=95+R.rank*10,flawP=R.rank>=2?.16:0;let off=0,last=-1e9,holes=[],slam=0,ended=false,drops=[],made=0,flaws=[];
+   tap in the green to punch the next blank right beside the last one. */
+const punchStage=R=>{const d=40,need=10+R.rank,speed=95+R.rank*10;let off=0,last=-1e9,holes=[],slam=0,ended=false,drops=[],made=0;
   R.m.total=need;R.m.par=Math.round(need*d*1.3/speed)+6;
-  /* flaws ride on the strip: a punch that lands on one makes a bad blank */
-  for(let x=d*3;x<need*d*2.4;x+=d*rint(R.rnd,2,5))if(R.rnd()<flawP*3)flaws.push(x);
   const dieX=()=>R.W*.5,rowY=()=>R.H*.42;
   /* how far the strip moved since the last punch, in blank widths: under 1 = overlap, 1-1.35 = tight (green), more = scrap */
   const gap=()=>(off-last)/d;
   const punch=()=>{if(ended)return;slam=.18;try{osc(90,40,.08,'square',.05)}catch(e){}const g0=gap(),x=dieX(),y=rowY(),at=off;
     if(g0<1){R.bad(1,x,y);R.call('Too soon! Overlap','#ff5a5f');R.say('The meter was still red: that cut into the last hole. Wait for green.');R.score();return}
-    const flaw=flaws.some(f=>Math.abs(f-at)<d*.6);holes.push({x:at,bad:flaw});last=at;drops.push({x,y,vy:0,bad:flaw});
-    if(flaw){R.bad(1,x,y);R.call('Flawed blank','#ff8a3d');R.say('That spot had a flaw in the metal. Skip the dark spots.')}
-    else if(g0<=1.35||holes.length===1){R.ok(1,x,y);R.done();made++;R.call('Perfect','#7ee0a8')}
+    holes.push({x:at});last=at;drops.push({x,y,vy:0});
+    if(g0<=1.35||holes.length===1){R.ok(1,x,y);R.done();made++;R.call('Perfect','#7ee0a8')}
     else{R.ok(1,x,y);R.done();made++;R.m.misses+=.5;R.call('Wasted metal','#ffd34d');R.say('That left a gap of scrap metal. Punch as soon as the meter turns green.')}
     R.score();if(made>=need){ended=true;R.say(`Strip done: ${made} good blanks.`);setTimeout(()=>R.end(),800)}};
   btnRow([{html:'<b>PUNCH</b>',label:'Punch',key:'␣'}],()=>punch(),'ttlanes');R.down=()=>punch();
@@ -7927,7 +7977,6 @@ const punchStage=R=>{const d=40,need=10+R.rank,speed=95+R.rank*10,flawP=R.rank>=
     /* rollers and strip */
     const gr=g.createLinearGradient(0,top,0,bot);gr.addColorStop(0,'#eef1ea');gr.addColorStop(.5,'#c7cdc0');gr.addColorStop(1,'#8b9384');g.fillStyle=gr;g.fillRect(0,top,W,bot-top);
     g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,top+3,W,2);
-    for(const f of flaws){const fx=sx+f;if(fx<-30||fx>W+30)continue;g.fillStyle='rgba(60,40,30,.55)';g.beginPath();g.ellipse(fx,y+4,d*.36,d*.22,.4,0,7);g.fill();g.fillStyle='rgba(60,40,30,.35)';g.beginPath();g.arc(fx-8,y-8,5,0,7);g.fill()}
     for(const h of holes){const hx=sx+h.x;if(hx<-d||hx>W+d)continue;ART.octo(g,hx,y,d/2);g.fillStyle='#120d0a';g.fill()}
     for(let x=(-(off%44)+44)%44-44;x<W;x+=44){g.fillStyle='#3a2a20';g.beginPath();g.arc(x,top-10,8,0,7);g.arc(x,bot+10,8,0,7);g.fill()}
     /* the press head */
@@ -7941,7 +7990,7 @@ const punchStage=R=>{const d=40,need=10+R.rank,speed=95+R.rank*10,flawP=R.rank>=
     if(holes.length){const nx=zx(G0);g.fillStyle='rgba(0,0,0,.35)';rr(g,nx-5,my-6,10,mh+14,5);g.fill();g.fillStyle='#fff';g.strokeStyle='#0b171b';g.lineWidth=2;rr(g,nx-4,my-8,8,mh+14,4);g.fill();g.stroke()}
     else{px(g,'PUNCH THE FIRST BLANK',W/2,my+mh/2,9,'#eaf6f8')}
     px(g,'TOO SOON',mx+ (zx(1)-mx)/2,my+mh+14,8,'#ff8a8d');px(g,'GO',(zx(1)+zx(1.35))/2,my+mh+14,8,'#7ee0a8');px(g,'WASTEFUL',(zx(1.35)+mx+mw)/2,my+mh+14,8,'#ffd34d');
-    for(const b of drops)ART.tbuck(g,b.x,b.y,d*.42,{blank:true,crack:b.bad});
+    for(const b of drops)ART.tbuck(g,b.x,b.y,d*.42,{blank:true});
     px(g,`GOOD BLANKS ${made} / ${need}`,W/2,18,11,'#ffd34d')}};
 
 /* 4. strike: blanks fly down 3 lanes; tap the lane as each reaches the press line. Leave cracked blanks alone. */
@@ -7951,7 +8000,7 @@ const strikeStage=R=>{const lanes=3,N=34+R.rank*4,notes=[];let tm=1.2;for(let i=
   const travel=Math.max(1.05,1.6-R.rank*.05),lineY=()=>R.H*.74,laneX=k=>R.W*(.2+k*.3),win=.12;
   const press=k=>{if(ended)return;slam[k]=.15;const cand=notes.filter(n=>n.lane===k&&!n.hit&&!n.gone).sort((a,b)=>Math.abs(a.t-clock)-Math.abs(b.t-clock))[0];
     if(!cand||Math.abs(cand.t-clock)>win*2.2){try{osc(120,80,.05,'square',.02)}catch(e){}return}
-    cand.hit=true;const x=laneX(k),y=lineY();
+    cand.hit=true;cand.at=clock;const x=laneX(k),y=lineY();
     if(cand.crack){R.bad(1,x,y);combo=0;R.say('That blank was cracked! Let cracked ones pass.');R.score();return}
     const dt=Math.abs(cand.t-clock);if(cand.practice){R.ok(1,x,y);return}
     if(dt<=win){R.ok(1,x,y);R.done();combo++;stack++;const pf=dt<win*.4;if(pf){perfect++;R.pop(x,y-36,'PERFECT','#7ee0a8')}else R.pop(x,y-36,'GOOD','#ffd34d');try{osc(pf?880:660,pf?1320:880,.07,'triangle',.05)}catch(e){}}
@@ -7960,18 +8009,20 @@ const strikeStage=R=>{const lanes=3,N=34+R.rank*4,notes=[];let tm=1.2;for(let i=
   R.down=p=>press(cl(Math.floor((p.x/R.W-.05)/.3),0,2));
   R.key=e=>{const m={ArrowLeft:0,ArrowDown:1,ArrowRight:2,'1':0,'2':1,'3':2,j:0,k:1,l:2,a:0,s:1,d:2}[e.key];if(m!=null){press(m);return true}};
   R.say(R.practice?'Tap the lane right as the blank reaches the press line.':'Strike each blank as it hits the line. Let cracked blanks pass!');if(R.practice)R.ghost={pts:[[laneX(1),lineY()]],tap:true};
-  R.step=dt=>{if(ended)return;clock+=dt;slam=slam.map(v=>Math.max(0,v-dt));const b=Math.floor(clock/.5);if(b!==beat&&clock>0){beat=b;try{osc(70,50,.04,'sine',.03)}catch(e){}}
+  R.step=dt=>{clock+=dt;if(ended)return;slam=slam.map(v=>Math.max(0,v-dt));const b=Math.floor(clock/.5);if(b!==beat&&clock>0){beat=b;try{osc(70,50,.04,'sine',.03)}catch(e){}}
     for(const n of notes)if(!n.hit&&!n.gone&&clock-n.t>win*2.2){n.gone=true;if(!n.crack&&!n.practice){R.bad(1,laneX(n.lane),lineY());combo=0;R.pop(laneX(n.lane),lineY()-30,'MISS','#ff5a5f');R.score()}}
-    if(notes.every(n=>n.hit||n.gone)){ended=true;R.say(`Shift run done: ${stack} T Bucks, best combo ${best}.`);setTimeout(()=>R.end(),800)}};
+    if(notes.every(n=>n.hit||n.gone)){ended=true;R.say(`Shift run done: ${stack} T Bucks, best combo ${best}.`);setTimeout(()=>R.end(),900)}};
   R.draw=g=>{bg(g,R.W,R.H,'#16120e','#070504');const W=R.W,H=R.H,ly=lineY();
     for(let k=0;k<lanes;k++){const x=laneX(k);g.fillStyle='#211a14';g.fillRect(x-W*.12,0,W*.24,H);g.fillStyle='rgba(255,255,255,.05)';for(let y=(clock*220)%30;y<H;y+=30)g.fillRect(x-W*.12,y,W*.24,3)}
     g.fillStyle='rgba(255,211,77,.18)';g.fillRect(0,ly-18,W,36);g.strokeStyle='#ffd34d';g.lineWidth=2;g.beginPath();g.moveTo(0,ly);g.lineTo(W,ly);g.stroke();
     /* each press sits on the line and is its own big button: tap it as the blank arrives */
     for(let k=0;k<lanes;k++){const x=laneX(k),s=slam[k]/.15,pw=Math.min(W*.26,120),ph=Math.min(70,H-ly-14);g.fillStyle='rgba(255,211,77,.07)';rr(g,x-pw/2,ly-30,pw,ph+30,12);g.fill();
       card(g,x-pw/2+6,ly+8+s*-10,pw-12,ph-10,s>0?'#ffd34d':'#55666d','#0b171b',10,true);g.fillStyle=s>0?'#b8860b':'#8a949a';g.fillRect(x-pw/2+12,ly+8+s*-10,pw-24,6);px(g,'PRESS',x,ly+8+s*-10+(ph-10)/2+3,11,s>0?'#0b171b':'#eaf6f8')}
-    for(const n of notes){if(n.gone&&!n.hit)continue;const y=ly-(n.t-clock)/travel*(ly+40);if(y<-40||y>H+40)continue;
-      if(n.hit&&!n.crack){const k=Math.min(1,(clock-n.t)*3);ART.tbuck(g,lerp(laneX(n.lane),W-30,k),lerp(ly,40,k),20*(1-k*.4))}
-      else if(!n.hit)ART.tbuck(g,laneX(n.lane),y,20,{blank:true,crack:n.crack})}
+    for(const n of notes){if(n.gone&&!n.hit)continue;
+      /* a struck coin flies from its press into the T Bucks pile (about a third of a second), then it's counted there */
+      if(n.hit){if(n.crack||n.practice)continue;const k=(clock-n.at)*3;if(k<1)ART.tbuck(g,lerp(laneX(n.lane),W-30,k),lerp(ly,40,k),20*(1-k*.4));continue}
+      const y=ly-(n.t-clock)/travel*(ly+40);if(y<-40||y>H+40)continue;
+      ART.tbuck(g,laneX(n.lane),y,20,{blank:true,crack:n.crack})}
     tx(g,`${stack}`,W-30,70,22,'#ffd34d','center',800);px(g,'T BUCKS',W-30,92,8,'#9fb3ba');if(combo>2){px(g,`COMBO ${combo}`,16,20,12,'#7ee0a8','left')}}};
 
 TT_GAMES.minting={stages:[
@@ -7980,7 +8031,7 @@ TT_GAMES.minting={stages:[
   {name:'Smelt and mix',noPractice:true,fact:'Real coins are an alloy, a mix of metals. A US nickel is 75% copper and 25% nickel.',
    brief:r=>`First melt the metal: hold to heat and keep the needle in the green zone. Then pour copper and nickel to hit the recipe line.`,run:smeltStage},
   {name:'Punch the blanks',fact:'Mints roll alloy into long strips, then punch out plain discs called blanks. Leftover metal (scrap) gets melted again.',
-   brief:r=>`A metal strip slides under the press. After each punch the meter fills: tap PUNCH when it's green, so blanks sit tight without overlapping.${r>=2?' Skip the dark flaws in the metal.':''}`,run:punchStage},
+   brief:r=>`A metal strip slides under the press. After each punch the meter fills: tap PUNCH when it's green, so blanks sit tight without overlapping.`,run:punchStage},
   {name:'Strike T Bucks',fact:'The coining press stamps both sides of a blank at once with tons of force, faster than you can count.',
    brief:r=>`Blanks race down three lanes. Tap a lane's press as a blank reaches it to strike a T Buck. Perfect timing makes a perfect coin.${r>=2?' Let cracked blanks pass!':''}`,run:strikeStage}]};
 /* ---------------- TANK PAINTING: a real paint shop ---------------- */
@@ -8381,7 +8432,7 @@ const boltStage=R=>{const parts=[{name:'Road wheel',n:5},{name:R.rank>=3?'Turret
     g.fillStyle='#3a4248';g.beginPath();g.arc(cx,cy,r*.28,0,7);g.fill();
     const order=STAR[n];if(step>0){g.strokeStyle='rgba(255,211,77,.5)';g.lineWidth=2;g.beginPath();for(let k=0;k<step;k++){const [x,y]=pos(order[k]);k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
     bolts.forEach((b,k)=>{const [x,y]=pos(k);g.save();g.translate(x,y);if(hold===k)g.rotate(tq*6);g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;g.lineTo(Math.cos(a)*15,Math.sin(a)*15)}g.closePath();g.fillStyle=b.st?'#7ee0a8':'#c3cdd2';g.fill();g.strokeStyle='#0b171b';g.lineWidth=2;g.stroke();g.restore();
-      if(R.hint&&!b.st){const ord=order.indexOf(k)+1;tx(g,String(ord),x,y,12,'#0b171b','center',900)}else if(!b.st&&k===order[0]&&step===0)tx(g,'1',x,y,12,'#0b171b','center',900)});
+      if(!b.st)tx(g,String(order.indexOf(k)+1),x,y,12,'#0b171b','center',900)});
     g.restore();/* torque gauge, always shown: loose (yellow), right (green), over-tightened (red) */
     {const gx=R.W-50,gy=R.H*.18,gh=R.H*.6,M=1.3,Y=v=>gy+gh*(1-v/M);card(g,gx,gy,30,gh,'#0b171b','#2a5260',8,false);
       g.fillStyle='rgba(255,90,95,.45)';g.fillRect(gx+3,Y(M),24,Y(TQ_HI)-Y(M));g.fillStyle='rgba(63,191,111,.7)';g.fillRect(gx+3,Y(TQ_HI),24,Y(TQ_LO)-Y(TQ_HI));g.fillStyle='rgba(255,211,77,.2)';g.fillRect(gx+3,Y(TQ_LO),24,Y(0)-Y(TQ_LO));
@@ -8484,7 +8535,7 @@ const driveStage=R=>{const B=R.brief,len=36+R.rank*3,objs=[];for(let i=4;i<len;i
     bar(g,16,12,W-32,8,dist/(len+1),'#7ee0a8');px(g,`GATES ${R.m.done}/${gates}`,16,30,10,'#eaf6f8','left')}};
 TT_GAMES.building={brief:buildBrief,stages:[
   {name:'Weld the hull',noPractice:true,fact:'Welders melt metal pieces together. A steady hand makes an even bead; rushing leaves weak gaps.',brief:(r,B)=>`Today's build: a ${B.cname} ${B.model}. Trace each glowing seam at a steady speed to weld the hull together.`,run:weldStage},
-  {name:'Bolt it together',noPractice:true,fact:'Mechanics tighten bolts in a star pattern, across from each other, so parts sit flat and evenly.',brief:r=>`Tighten each part's bolts in a star pattern: always go across from the last bolt. Hold each one until the torque gauge is green.${r<=2?' The numbers show the order.':''}`,run:boltStage},
+  {name:'Bolt it together',noPractice:true,fact:'Mechanics tighten bolts in a star pattern, across from each other, so parts sit flat and evenly.',brief:r=>`Tighten each part's bolts in a star pattern: always go across from the last bolt. Hold each one until the torque gauge is green. The numbers show the order.`,run:boltStage},
   {name:'Wire it up',noPractice:true,fact:'Wires are color-coded so every connection goes to the right place. A wrong plug can short out a circuit.',brief:r=>`Drag each wire to the plug with the same color and shape. Every three wires you connect light up in a color: flip the breaker of that color on the right, then keep going until the red light comes on.`,run:wireStage},
   {name:'Test drive',noPractice:true,fact:'Every new vehicle gets a test drive before it ships, to check steering, brakes and handling.',brief:(r,B)=>`Take the new ${B.model} around the test track. Drive between the yellow posts, following the arrows, and dodge the cones. Watch out for oil!`,run:driveStage}]};
 /* ---------------- OIL REFINERY: pipes, heat, pour, ship ---------------- */
@@ -8528,7 +8579,7 @@ const flowStage=R=>{const waves=3;let w=0,n=5,pairs=[],paths=[],drag=-1,solved=f
         ART.pixTank(g,x-ART.PT_W*cs/2,y-ART.PT_H*cs/2+bob,cs,{hull:p.c,turret:p.c,track:'#2a2f33',barrel:'#55666d'})}})}};
 /* 2. distillation tower: heat the crude; tap each tray as its product rises to it */
 const TOWER=['Heat the crude','Catch each fuel','Drain the tar'];
-const towerStage=R=>{const batches=R.rank>=4?4:3,tower=PRODUCTS.slice(0,4);let b=0,T=20,heating=false,bubbles=[],boiled=new Set(),phase='heat',ended=false,keyHeat=0,trayFlash=[-1,0,0];R.m.total=batches*5;R.m.par=batches*25;R.limit=R.t+45*batches;
+const towerStage=R=>{const batches=2,tower=PRODUCTS.slice(0,4);let b=0,T=20,heating=false,bubbles=[],boiled=new Set(),phase='heat',ended=false,keyHeat=0,trayFlash=[-1,0,0];R.m.total=batches*5;R.m.par=batches*25;R.limit=R.t+45*batches;
   const geo=()=>{const W=R.W,H=R.H,tx0=W*.3,tw=Math.min(W*.22,110),top=H*.14,bot=H*.88;return {tx0,tw,top,bot,trayY:k=>top+(k+.5)*(bot-top-60)/4,drainY:bot-22}};
   const newBatch=()=>{T=20;boiled=new Set();bubbles=[];phase='heat';R.say(`Batch ${b+1}: hold the Heat button. Each fuel bubbles up when it's hot enough. Tap its matching box when the bubble reaches it.`)};
   btnRow([{html:'<b>Hold to heat</b>',label:'Hold to heat',key:'␣',hold:true}],(k,el,ev)=>{heating=ev==='down'});
@@ -8561,6 +8612,11 @@ const sortSolve=(st,cap,limit=25000)=>{const seen=new Set(),key=s=>s.slice().sor
   const dfs=(s,d)=>{if(solved(s))return d;if(++nodes>limit||d>60)return -1;const k=key(s);if(seen.has(k))return -1;seen.add(k);
     for(let i=0;i<s.length;i++){if(!s[i].length)continue;const top=s[i][s[i].length-1];let run=1;while(run<s[i].length&&s[i][s[i].length-1-run]===top)run++;if(run===s[i].length&&run===cap)continue;
       for(let j=0;j<s.length;j++){if(i===j||s[j].length>=cap)continue;if(s[j].length&&s[j][s[j].length-1]!==top)continue;if(!s[j].length&&run===s[i].length)continue;const mv=Math.min(run,cap-s[j].length),ns=s.slice();ns[i]=s[i].slice(0,s[i].length-mv);ns[j]=s[j]+top.repeat(mv);const r=dfs(ns,d+1);if(r>=0)return r}}return -1};return dfs(st,0)};
+/* a tidy color key: each item is a dot and its name, centered, evenly spaced, two rows if it doesn't fit */
+function ttLegend(g,items,W,y){g.font='700 12px Outfit,sans-serif';const w=items.map(p=>18+g.measureText(p.n).width),gap=18,rows=[[]];let rw=0;
+  for(let k=0;k<items.length;k++){if(rows[rows.length-1].length&&rw+gap+w[k]>W-24){rows.push([]);rw=0}rw+=(rows[rows.length-1].length?gap:0)+w[k];rows[rows.length-1].push(k)}
+  rows.forEach((r,ri)=>{const tot=r.reduce((s,k,n)=>s+w[k]+(n?gap:0),0);let x=(W-tot)/2;const yy=y-(rows.length-1-ri)*20;
+    for(const k of r){g.fillStyle=items[k].c;g.beginPath();g.arc(x+6,yy,6,0,7);g.fill();tx(g,items[k].n,x+18,yy,12,'#c8d6db','left',700);x+=w[k]+gap}})}
 const pourStage=R=>{const waves=2,cap=4;let w=0,tubes=[],sel=-1,moves=0,par=0,hist=[],done=false,anims=[],lift=[];R.m.total=waves;R.m.par=waves*30;
   /* every blend has at least four products (diesel joins from the start); five from rank 4 */
   const nColors=()=>R.rank>=4?5:4;
@@ -8597,12 +8653,12 @@ const pourStage=R=>{const waves=2,cap=4;let w=0,tubes=[],sel=-1,moves=0,par=0,hi
       const x=lerp(lerp(sx,txp,go),sx,back),y=lerp(lerp(sy,typ,go),G.y,back),tilt=(toRight?1:-1)*1.15*Math.min(go,1-back);
       g.save();g.translate(x+G.tw/2,y+G.th/2);g.rotate(tilt);g.translate(-G.tw/2,-G.th/2);tank(0,0,A.src.slice(0,A.src.length-A.mv),A.c,A.mv*(1-pk),true);g.restore();
       if(pk>0&&pk<1){const mx=G.x(A.j)+G.tw/2;g.strokeStyle=col(A.c);g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(mx,typ+G.th*.18);g.lineTo(mx,G.y+G.th-(A.dst.length+A.mv*pk)*unit);g.stroke()}}
-    let ly=R.H-22,lx=16;PRODUCTS.slice(0,nColors()).forEach(p=>{g.fillStyle=p.c;g.beginPath();g.arc(lx+6,ly,6,0,7);g.fill();tx(g,p.n,lx+16,ly,11,'#9fb3ba','left',700);lx+=86})}};
+    ttLegend(g,PRODUCTS.slice(0,nColors()),R.W,R.H-20)}};
 /* 4. ship: drag from a storage tank to the station that wants that product before its timer runs out */
-const shipStage=R=>{const prods=PRODUCTS.slice(0,R.rank>=3?4:3),N=13+R.rank;let made=0,stations=[],trucks=[],drag=null,spawnT=.3,ended=false,selTank=-1;R.m.total=N;R.m.par=Math.round(N*2.8);
+const shipStage=R=>{const prods=PRODUCTS.slice(0,R.rank>=3?4:3),N=20;let made=0,stations=[],trucks=[],drag=null,spawnT=.3,ended=false,selTank=-1;R.m.total=N;R.m.par=Math.round(N*2.8);
   const tankXY=k=>[R.W*.12,R.H*(.18+k*(.66/(prods.length-1||1)))];
   const SLOTS=[[.5,.22],[.82,.18],[.62,.5],[.88,.5],[.5,.8],[.82,.82],[.66,.33],[.7,.68]];
-  const spawn=()=>{const free=SLOTS.filter(s=>!stations.some(t=>t.s===s));if(!free.length||made>=N)return;stations.push({s:pick(R.rnd,free),p:rint(R.rnd,0,prods.length-1),t:0,life:Math.max(5.5,9.5-R.rank*.4)});made++;
+  const spawn=()=>{const free=SLOTS.filter(s=>!stations.some(t=>t.s===s));if(!free.length||made>=N)return;stations.push({s:pick(R.rnd,free),p:rint(R.rnd,0,prods.length-1),t:0,life:Math.max(6,9-R.rank*.3)});made++;
     if(made===1)R.ghost={pts:[tankXY(stations[0].p),[R.W*stations[0].s[0],R.H*stations[0].s[1]]]}};
   const send=(k,st)=>{const [ax,ay]=tankXY(k);trucks.push({k,st,x:ax,y:ay,tx:R.W*st.s[0],ty:R.H*st.s[1],t:0});st.coming=true};
   R.down=p=>{const k=prods.findIndex((_,k)=>Math.hypot(p.x-tankXY(k)[0],p.y-tankXY(k)[1])<36);if(k>=0){drag={k,x:p.x,y:p.y};selTank=k;try{sfx.tick()}catch(e){}return}
@@ -8610,7 +8666,7 @@ const shipStage=R=>{const prods=PRODUCTS.slice(0,R.rank>=3?4:3),N=13+R.rank;let 
   R.move=p=>{if(drag){drag.x=p.x;drag.y=p.y}};R.up=p=>{if(!drag)return;const st=stations.find(s=>!s.coming&&Math.hypot(p.x-R.W*s.s[0],p.y-R.H*s.s[1])<40);if(st)send(drag.k,st);drag=null};
   R.key=e=>{const n=+e.key;if(n>=1&&n<=prods.length){selTank=n-1;return true}if(e.key==='Enter'&&selTank>=0){const st=stations.filter(s=>!s.coming).sort((a,b)=>(b.t/b.life)-(a.t/a.life))[0];if(st)send(selTank,st);return true}};
   $('ttCtl').innerHTML='';R.say('Tap a storage tank to pick it (or drag from it), then tap a station that wants that fuel before its timer runs out.');
-  R.step=dt=>{if(ended)return;spawnT-=dt;if(spawnT<=0&&made<N){spawn();spawnT=Math.max(1,2.1-R.rank*.1)}
+  R.step=dt=>{if(ended)return;spawnT-=dt;if(spawnT<=0&&made<N){spawn();if(made===1)spawn();spawnT=Math.max(.8,1.3-R.rank*.06)}
     for(const s of stations){s.t+=dt;if(s.t>=s.life&&!s.coming){s.dead=true;R.bad(1,R.W*s.s[0],R.H*s.s[1]);R.say(`A station ran dry waiting for ${prods[s.p].n}!`);R.score()}}stations=stations.filter(s=>!s.dead);
     for(const t of trucks){t.t+=dt/.6;if(t.t>=1&&!t.arr){t.arr=true;const ok=t.k===t.st.p,x=t.tx,y=t.ty;if(ok){R.ok(1,x,y);R.done();R.pop(x,y-20,'Delivered','#7ee0a8')}else{R.bad(1,x,y);R.say(`Wrong product! That station wanted ${prods[t.st.p].n}.`)}stations=stations.filter(s=>s!==t.st);R.score()}}
     trucks=trucks.filter(t=>t.t<1.3);if(made>=N&&!stations.length&&!trucks.length){ended=true;R.say('All orders handled!');setTimeout(()=>R.end(),500)}};
@@ -8618,7 +8674,7 @@ const shipStage=R=>{const prods=PRODUCTS.slice(0,R.rank>=3?4:3),N=13+R.rank;let 
     /* storage tanks: the one you picked lifts up, glows and says SELECTED */
     prods.forEach((p,k)=>{const [x,y0]=tankXY(k),on=selTank===k,y=y0-(on?6:0);if(on){g.save();g.globalAlpha=.35+.25*Math.sin(R.t*8);g.fillStyle=p.c;rr(g,x-38,y-34,76,68,16);g.fill();g.restore()}
       card(g,x-30,y-26,60,52,on?'#2a3340':'#1a2228',on?'#ffffff':p.c,12);g.fillStyle=p.c;rr(g,x-22,y-6,44,24,6);g.fill();tx(g,p.n,x,y-15,10,'#eaf6f8','center',800,56);if(on)chip(g,'SELECTED',x,y+38,'#ffffff','#0b171b',9)});
-    for(const s of stations){const x=W*s.s[0],y=H*s.s[1],f=1-s.t/s.life,p=prods[s.p];card(g,x-26,y-22,52,44,'#1a2228','#3a4550',10);ART.drop(g,x,y+2,11,p.c);g.strokeStyle=f<.3?'#ff5a5f':'#ffd34d';g.lineWidth=4;g.beginPath();g.arc(x,y,32,-Math.PI/2,-Math.PI/2+Math.PI*2*f);g.stroke()}
+    for(const s of stations){const x=W*s.s[0],y=H*s.s[1],f=1-s.t/s.life,p=prods[s.p];card(g,x-26,y-22,52,44,'#1a2228','#3a4550',10);ART.drop(g,x,y+2,11,p.c);g.strokeStyle=f<.3?'#ff5a5f':'#9aa5ab';g.lineWidth=4;g.beginPath();g.arc(x,y,32,-Math.PI/2,-Math.PI/2+Math.PI*2*f);g.stroke()}
     if(drag){const [ax,ay]=tankXY(drag.k);g.strokeStyle=prods[drag.k].c;g.lineWidth=5;g.setLineDash([8,6]);g.beginPath();g.moveTo(ax,ay);g.lineTo(drag.x,drag.y);g.stroke();g.setLineDash([])}
     for(const t of trucks){const k=Math.min(1,t.t),x=lerp(t.x,t.tx,k),y=lerp(t.y,t.ty,k);g.save();g.translate(x,y);g.rotate(Math.atan2(t.ty-t.y,t.tx-t.x));card(g,-16,-9,24,18,prods[t.k].c,'#0b171b',4,false);g.fillStyle='#e6eef2';g.fillRect(8,-8,10,16);g.strokeRect(8,-8,10,16);g.restore()}
     px(g,`DELIVERED ${R.m.done}/${N}`,W/2,16,10,'#b6e3a4')}};
@@ -8678,10 +8734,10 @@ const rushSolve=(P,limit=40000)=>{const N=6,enc=s=>s.join(','),start=P.map(p=>p.
   while(head<q.length&&seen.size<limit){const s=q[head++],d=seen.get(enc(s));if(s[0]===4)return d;const gr=grid(s);
     P.forEach((p,i)=>{for(const dd of [-1,1]){const v=s[i]+dd;if(v<0||v+p.len>N)continue;const cx=p.dir==='h'?(dd<0?v:v+p.len-1):p.x,cy=p.dir==='v'?(dd<0?v:v+p.len-1):p.y;if(gr[cy*6+cx]!==-1)continue;const ns=s.slice();ns[i]=v;const k=enc(ns);if(!seen.has(k)){seen.set(k,d+1);q.push(ns)}}})}return -1};
 const rushStage=R=>{const puzzles=3;let pz=0,P=[],min=0,moves=0,drag=null,solved=false,exitT=0;R.m.total=puzzles;R.m.par=puzzles*40;
-  /* medium: a solution of about 5-9 slides, a little longer at higher ranks */
-  const gen=()=>{const want=6+Math.min(2,Math.floor(R.rank/3));let best=null;for(let t=0;t<120;t++){const Q=[{x:rint(R.rnd,0,1),y:2,len:2,dir:'h',target:true}];const occ=new Set();const mark=p=>{for(let k=0;k<p.len;k++)occ.add(p.dir==='h'?(p.x+k)+','+p.y:p.x+','+(p.y+k))};mark(Q[0]);
-      for(let a=0;a<80&&Q.length<8+Math.min(2,R.rank>>1);a++){const dir=R.rnd()<.55?'v':'h',len=R.rnd()<.25?3:2,x=rint(R.rnd,0,dir==='h'?6-len:5),y=rint(R.rnd,0,dir==='v'?6-len:5);if(dir==='h'&&y===2)continue;const p={x,y,len,dir};let free=true;for(let k=0;k<len;k++)if(occ.has(dir==='h'?(x+k)+','+y:x+','+(y+k)))free=false;if(free){Q.push(p);mark(p)}}
-      const d=rushSolve(Q);if(d>=5&&d<=9&&(!best||Math.abs(d-want)<Math.abs(best.d-want))){best={Q,d};if(d===want)break}if(!best&&d>0&&t>100)best={Q,d}}
+  /* hard: the best solution takes about 10-12 slides, with more pallets in the way */
+  const gen=()=>{const want=11;let best=null;for(let t=0;t<300;t++){const Q=[{x:rint(R.rnd,0,1),y:2,len:2,dir:'h',target:true}];const occ=new Set();const mark=p=>{for(let k=0;k<p.len;k++)occ.add(p.dir==='h'?(p.x+k)+','+p.y:p.x+','+(p.y+k))};mark(Q[0]);
+      for(let a=0;a<80&&Q.length<11;a++){const dir=R.rnd()<.55?'v':'h',len=R.rnd()<.25?3:2,x=rint(R.rnd,0,dir==='h'?6-len:5),y=rint(R.rnd,0,dir==='v'?6-len:5);if(dir==='h'&&y===2)continue;const p={x,y,len,dir};let free=true;for(let k=0;k<len;k++)if(occ.has(dir==='h'?(x+k)+','+y:x+','+(y+k)))free=false;if(free){Q.push(p);mark(p)}}
+      const d=rushSolve(Q);if(d>=9&&d<=16&&(!best||Math.abs(d-want)<Math.abs(best.d-want))){best={Q,d};if(Math.abs(d-want)<=1)break}if(d>0&&t>200&&(!best||d>best.d))best={Q,d}}
     P=best.Q.map(p=>({...p,f:p.dir==='h'?p.x:p.y}));min=best.d;moves=0;solved=false;exitT=0;R.limit=R.t+80;
     const G=geo(),t=P[0];R.ghost=pz===0?{pts:[[G.x0+(t.x+1)*G.s,G.y0+2.5*G.s],[G.x0+(t.x+2.4)*G.s,G.y0+2.5*G.s]]}:null};
   const geo=()=>{const s=Math.floor(Math.min((R.W-70)/6,(R.H-80)/6));return {s,x0:(R.W-s*6)/2-14,y0:(R.H-s*6)/2+10}};
@@ -8722,7 +8778,11 @@ const packStage=R=>{const C=R.rank>=3?6:5,Rw=R.rank>=3?5:4;let pieces=[],placed=
   /* when nothing left fits anywhere, say so and offer to ship it as it is (or rearrange) */
   const checkStuck=()=>{const now=queue.length>0&&!queue.some(canFitAny);if(now&&!stuck){stuck=true;R.call('No room left','#ffd34d');R.say('Nothing else fits. Drag a packed part back out to rearrange, or ship it as is.');shipBtn()}else if(!now&&stuck){stuck=false;$('ttCtl').innerHTML=''}};
   const finish=full=>{if(ended)return;ended=true;R.limit=0;if(full){R.ok(2);R.done();R.call('Packed tight!','#7ee0a8');R.say('No wasted space. Nice packing!')}else{R.bad(Math.ceil(queue.length/2));R.say(`Shipped with ${queue.length} part${queue.length===1?'':'s'} left over.`)}R.score();$('ttCtl').innerHTML='';setTimeout(()=>R.end(),900)};
-  const drop=(p,x,y)=>{const {s,x0,y0}=geo(),gx=Math.round((x-x0)/s-drag.ax-.5),gy=Math.round((y-y0)/s-drag.ay-.5);if(fits(p,gx,gy)){p.c.forEach(([a,b])=>box[gy+b][gx+a]=p);p.gx=gx;p.gy=gy;placed.push(p);queue.splice(queue.indexOf(p),1);try{sfx.tick()}catch(e){}R.ok(1);
+  /* where a dragged part lands: the nearest spot it fits, within about one square of where you let go (forgiving on small phones) */
+  const snap=(p,x,y)=>{const {s,x0,y0}=geo(),fx=(x-x0)/s-drag.ax-.5,fy=(y-y0)/s-drag.ay-.5,rx=Math.round(fx),ry=Math.round(fy);let best=null;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const gx=rx+dx,gy=ry+dy;if(!fits(p,gx,gy))continue;const d=Math.hypot(gx-fx,gy-fy);if(d<1.05&&(!best||d<best.d))best={gx,gy,d}}
+    return best?{gx:best.gx,gy:best.gy,ok:true}:{gx:rx,gy:ry,ok:false}};
+  const drop=(p,x,y)=>{const {gx,gy,ok}=snap(p,x,y);if(ok){p.c.forEach(([a,b])=>box[gy+b][gx+a]=p);p.gx=gx;p.gy=gy;placed.push(p);queue.splice(queue.indexOf(p),1);try{sfx.tick()}catch(e){}R.ok(1);
       if(!queue.length)finish(true);else checkStuck();return true}return false};
   $('ttCtl').innerHTML='';R.say('Drag the parts into the box so it fills up with no gaps. Tap a part to turn it. Drag a packed part out to move it.');
   {const G=geo();R.ghost={pts:[[trayX(0),G.ty+40],[G.x0+G.s,G.y0+G.s]]}}
@@ -8740,7 +8800,7 @@ const packStage=R=>{const C=R.rank>=3?6:5,Rw=R.rank>=3?5:4;let pieces=[],placed=
     placed.forEach(pc=>drawPiece(g,pc,G.x0+pc.gx*G.s,G.y0+pc.gy*G.s,G.s));
     tray().forEach((pc,i)=>{if(drag&&drag.p===pc)return;const w=Math.max(...pc.c.map(a=>a[0]))+1;drawPiece(g,pc,trayX(i)-w*G.ts/2,G.ty,G.ts)});
     if(queue.length>3)px(g,`+${queue.length-3} MORE`,R.W/2,G.ty+G.ts*4+18,9,'#9fb3ba');
-    if(drag){const {s,x0,y0}=G,dy=drag.y-s*.6,gx=Math.round((drag.x-x0)/s-drag.ax-.5),gy=Math.round((dy-y0)/s-drag.ay-.5),ok=fits(drag.p,gx,gy);
+    if(drag){const {s,x0,y0}=G,dy=drag.y-s*.6,{gx,gy,ok}=snap(drag.p,drag.x,dy);
       if(gx>-3&&gy>-3&&gx<C&&gy<Rw){g.fillStyle=ok?'rgba(126,224,168,.4)':'rgba(255,90,95,.3)';drag.p.c.forEach(([a,b])=>{const X=gx+a,Y=gy+b;if(X>=0&&Y>=0&&X<C&&Y<Rw)g.fillRect(x0+X*s,y0+Y*s,s,s)})}
       g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=14;g.shadowOffsetY=8;drawPiece(g,drag.p,drag.x-(drag.ax+.5)*s,dy-(drag.ay+.5)*s,s,.92);g.restore()}}};
 TT_GAMES.inventory={brief:invBrief,stages:[
@@ -8803,38 +8863,42 @@ const audStage=TTK.swipe({theme:MKT,count:()=>10,panelH:118,cardH:180,
 /* 2. focus group: build the ad from four choices and test it. Like Wordle, each choice comes back green (they loved it) or gray (try another).
    The brief gives clues: match the product's color, speak to the audience, and pick the sticker for the goal. The background is up to the focus group. */
 const MK_SL=['Background','Tank color','Slogan','Sticker'],COLN=['Orange','Pink','Yellow','Green','Purple','Sky blue'];
-const designStage=R=>{const B=R.brief,maxTry=6;
+const designStage=R=>{const B=R.brief,maxTry=5;
   const opts=[[0,1,2,3],shuf(R.rnd,[AD.color.indexOf(B.prod.c)].concat(shuf(R.rnd,[0,1,2,3,4,5].filter(i=>AD.color[i]!==B.prod.c)).slice(0,3))),shuf(R.rnd,[B.aud.i].concat(shuf(R.rnd,[0,1,2,3,4].filter(i=>i!==B.aud.i)).slice(0,3))),[0,1,2,3]];
   const secret=[rint(R.rnd,0,3),AD.color.indexOf(B.prod.c),B.aud.i,AD.sticker.indexOf(B.goal.sticker)];
   const label=(k,v)=>k===0?AD.bg[v][0]:k===1?COLN[v]:k===2?AUD[v].slogan:AD.sticker[v];
-  let cur=[0,1,2,3].map(k=>opts[k][0]),rows=[],won=false,ended=false,flip=-1,flipT=0,known=[null,null,null,null];R.m.total=1;R.m.par=50;R.limit=R.t+120;
+  /* the focus group only says HOW MANY parts they loved, not which ones, so the clues matter and guessing can run out of tests */
+  let cur=[0,1,2,3].map(k=>opts[k][0]),rows=[],won=false,ended=false,reveal=-1;R.m.total=1;R.m.par=50;R.limit=R.t+120;
   const adOf=v=>({bg:v[0],color:v[1],slogan:v[2],st:v[3],sx:.82,sy:.55,big:false});
-  const geo=()=>{const W=R.W,H=R.H,pw0=Math.min(W*.42,170,(H-110-6*30)/.8),rh=Math.min(40,(H-pw0*.8-110)/maxTry-6),gw=Math.min(W-20,460),x0=(W-gw)/2,pw=pw0,ph=pw*.8;return {rh,gw,x0,pw,ph,py:70,ry:i=>94+ph+i*(rh+6),cw:gw/4}};
-  const test=()=>{if(ended||flip>=0)return;const res=cur.map((v,k)=>v===secret[k]);rows.push({v:cur.slice(),res});flip=0;flipT=0;res.forEach((ok,k)=>{if(ok)known[k]=cur[k]});try{osc(400,600,.06,'triangle',.04)}catch(e){}
-    if(res.every(Boolean)){won=true;ended=true;const t=rows.length;R.ok(Math.max(1,maxTry+1-t));if(t>3)R.bad(t>4?2:1);R.done();R.carry.ad=adOf(cur);R.call(t<=2?'Nailed it!':'They love it!','#7ee0a8');R.say(`The focus group loved your ad after ${t} test${t>1?'s':''}.`);R.score();R.limit=0;setTimeout(()=>R.end(),1800)}
-    else if(rows.length>=maxTry){ended=true;R.bad(3);R.carry.ad=adOf(secret);R.say('Out of tests. Here is the ad they wanted.');R.score();setTimeout(()=>R.end(),2200)}
-    else R.say(res.filter(Boolean).length===3?'So close! One more to fix.':'Green = they loved it, keep it. Gray = try a different one.')};
+  const geo=()=>{const W=R.W,H=R.H,pw0=Math.min(W*.42,170,(H-110-maxTry*34)/.8),rh=Math.min(40,(H-pw0*.8-110)/maxTry-6),gw=Math.min(W-20,460),x0=(W-gw)/2,pw=pw0,ph=pw*.8,sw=46;return {rh,gw,x0,pw,ph,py:70,ry:i=>94+ph+i*(rh+6),cw:(gw-sw)/4,sw}};
+  const test=()=>{if(ended||reveal>=0)return;const n=cur.filter((v,k)=>v===secret[k]).length;rows.push({v:cur.slice(),n});reveal=.45;try{osc(400,600,.06,'triangle',.04)}catch(e){}};
+  const verdict=()=>{const r=rows[rows.length-1],t=rows.length;try{osc(r.n===4?880:300+r.n*90,0,.08,'sine',.04)}catch(e){}
+    if(r.n===4){won=true;ended=true;R.ok(Math.max(1,maxTry+1-t));if(t>3)R.bad(1);R.done();R.carry.ad=adOf(cur);R.call(t<=2?'Nailed it!':'They love it!','#7ee0a8');R.say(`The focus group loved your ad after ${t} test${t>1?'s':''}.`);R.score();R.limit=0;$('ttCtl').innerHTML='';setTimeout(()=>R.end(),1800)}
+    else if(t>=maxTry){ended=true;R.bad(4);R.carry.ad=adOf(secret);R.call('Ad flopped','#ff5a5f');R.say('Out of tests. Here is the ad they wanted.');R.score();$('ttCtl').innerHTML='';setTimeout(()=>R.end(),2200)}
+    else{if(t>1)R.bad(1);R.score();R.say(`They loved ${r.n} of the 4 parts, but not which ones. ${r.n===3?'One part is off.':'Use the clues and change something.'}`)}};
   oneBtn('Test with the focus group',test);
-  R.down=p=>{if(ended)return;const G=geo(),y=G.ry(rows.length);if(p.y<y||p.y>y+G.rh)return;const k=Math.floor((p.x-G.x0)/G.cw);if(k<0||k>3)return;if(known[k]!=null){cur[k]=known[k];return}
+  R.down=p=>{if(ended||reveal>=0)return;const G=geo(),y=G.ry(rows.length);if(p.y<y||p.y>y+G.rh)return;const k=Math.floor((p.x-G.x0)/G.cw);if(k<0||k>3)return;
     const o=opts[k];cur[k]=o[(o.indexOf(cur[k])+1)%o.length];try{sfx.tick()}catch(e){}};
   R.key=e=>{const n=+e.key;if(n>=1&&n<=4){R.down({x:geo().x0+geo().cw*(n-.5),y:geo().ry(rows.length)+5});return true}if(e.key==='Enter'){test();return true}};
   R.say('Tap a box to change it, then test your ad. Clues: match the product color, talk to the audience, pick the sticker for the goal.');
   {const G=geo();R.ghost={pts:[[G.x0+G.cw*.5,G.ry(0)+G.rh/2]],tap:true}}
-  R.step=dt=>{if(flip>=0){flipT+=dt;if(flipT>.18){flipT=0;flip++;try{osc(flip>0&&rows[rows.length-1].res[flip-1]?660:220,0,.05,'sine',.03)}catch(e){}if(flip>3)flip=-1}}if(R.limit&&R.t>R.limit&&!ended){ended=true;R.bad(3);R.carry.ad=adOf(cur);R.say("Time's up!");R.score();R.end()}};
+  R.step=dt=>{if(reveal>=0){reveal-=dt;if(reveal<0)verdict()}if(R.limit&&R.t>R.limit&&!ended){ended=true;R.bad(4);R.carry.ad=adOf(cur);R.say("Time's up!");R.score();R.end()}};
   R.draw=g=>{bg(g,R.W,R.H,...MKT);const G=geo(),W=R.W;
     card(g,10,6,W-20,52,'#fffdf6','#b9ad92',10);tx(g,`${B.prod.name} · for ${B.aud.name} · goal: ${B.goal.name}`,W/2,22,13,'#1f1530','center',800,W-40);tx(g,`Color clue: match the product · Tests left: ${maxTry-rows.length}`,W/2,42,11,'#5b4a70','center',700,W-40);
     drawAd(g,(W-G.pw)/2,G.py,G.pw,G.ph,adOf(won?secret:cur),B);
-    for(let i=0;i<maxTry;i++){const y=G.ry(i),row=rows[i],live=i===rows.length&&!ended;
-      for(let k=0;k<4;k++){const x=G.x0+k*G.cw+3,w=G.cw-6,shown=row&&!(i===rows.length-1&&flip>=0&&k>=flip);let fill='rgba(255,255,255,.06)',stroke='rgba(255,255,255,.12)',txt='',tc='#eaf6f8';
-        if(row&&shown){fill=row.res[k]?'#3fbf6f':'#4a4458';stroke=fill;txt=label(k,row.v[k])}else if(row){fill='#2e2540';txt=''}
-        else if(live){fill='#2e2540';stroke=known[k]!=null?'#3fbf6f':'#ff8fc2';txt=label(k,cur[k])}
+    for(let i=0;i<maxTry;i++){const y=G.ry(i),row=rows[i],live=i===rows.length&&!ended&&reveal<0,waiting=row&&i===rows.length-1&&reveal>=0;
+      for(let k=0;k<4;k++){const x=G.x0+k*G.cw+3,w=G.cw-6;let fill='rgba(255,255,255,.06)',stroke='rgba(255,255,255,.12)',txt='';
+        if(row){fill=row.n===4&&!waiting?'#3fbf6f':'#4a4458';stroke=fill;txt=label(k,row.v[k])}
+        else if(live){fill='#2e2540';stroke='#ff8fc2';txt=label(k,cur[k])}
         rr(g,x,y,w,G.rh,8);g.fillStyle=fill;g.fill();g.lineWidth=2;g.strokeStyle=stroke;g.stroke();
-        if(live&&k===1){g.fillStyle=AD.color[cur[1]];g.beginPath();g.arc(x+12,y+G.rh/2,6,0,7);g.fill()}
-        if(txt)tx(g,txt,x+w/2+(live&&k===1?6:0),y+G.rh/2,11,tc,'center',800,w-(live&&k===1?26:10))}}
-    MK_SL.forEach((n,k)=>px(g,n.toUpperCase(),G.x0+k*G.cw+G.cw/2,G.ry(0)-8,7,'#b9a8d6'))}};
+        const dot=(live&&k===1)||(row&&k===1);if(dot){g.fillStyle=AD.color[row?row.v[1]:cur[1]];g.beginPath();g.arc(x+12,y+G.rh/2,6,0,7);g.fill()}
+        if(txt)tx(g,txt,x+w/2+(dot?6:0),y+G.rh/2,11,'#eaf6f8','center',800,w-(dot?26:10))}
+      /* the score for that test: how many parts they loved */
+      const sx=G.x0+4*G.cw+3,sw=G.sw-3;rr(g,sx,y,sw,G.rh,8);
+      if(row&&!waiting){g.fillStyle=row.n===4?'#3fbf6f':row.n>=2?'#d9a23a':'#6b3a4a';g.fill();tx(g,`${row.n}/4`,sx+sw/2,y+G.rh/2,13,'#fff','center',900)}
+      else{g.fillStyle='rgba(255,255,255,.06)';g.fill();if(waiting)tx(g,'...',sx+sw/2,y+G.rh/2,13,'#eaf6f8','center',900)}}
+    MK_SL.forEach((n,k)=>px(g,n.toUpperCase(),G.x0+k*G.cw+G.cw/2,G.ry(0)-8,7,'#b9a8d6'));px(g,'LOVED',G.x0+4*G.cw+G.sw/2,G.ry(0)-8,7,'#b9a8d6')}};
 
-/* 3. budget: every channel card says who it reaches. Spend your tokens on channels your audience actually uses.
-   Each shift deals five of the eight channels (at least two that suit the audience), in a new order, with slightly different prices and budget. */
 const budgetStage=R=>{const B=R.brief,ai=B.aud.i,budget=rint(R.rnd,10,13);let played=[],ended=false;R.m.total=1;R.m.par=40;R.limit=R.t+70;
   const pool=CHANNELS.map((c,id)=>({...c,id})),fit=shuf(R.rnd,pool.filter(c=>c.aud[ai]>=1.4)),rest=shuf(R.rnd,pool.filter(c=>c.aud[ai]<1.4));
   const CH=shuf(R.rnd,fit.slice(0,2).concat(shuf(R.rnd,fit.slice(2).concat(rest)).slice(0,3))).map(c=>({...c,cost:cl(c.cost+rint(R.rnd,-1,1),1,5)}));
@@ -8859,10 +8923,10 @@ const budgetStage=R=>{const B=R.brief,ai=B.aud.i,budget=rint(R.rnd,10,13);let pl
 /* 4. launch day: the feed scrolls up, one post under another. Tap TRENDING posts to boost them, tap SPAM posts to report them,
    answer comments kindly, and keep the hype meter from running dry. */
 const REPLIES=[['Does it work on old tanks?','Yes! It fits every tank model.','Read the manual.'],['Is it worth it?','Players say it helped a lot. Try it!','Buy it or don\'t.'],['When is the sale over?','This Sunday at midnight.','Soon, probably.'],['My order is late :(','Sorry! Message us and we\'ll fix it today.','Be patient.']];
-const launchStage=R=>{const dur=40;let posts=[],cm=null,cmT=4,ended=false,boosts=0,hype=.6,fizz=0;R.m.total=0;R.m.par=dur;
-  const ph=()=>Math.min(84,R.H*.15),gap=10,top=()=>cm?118:44,speed=()=>62+R.rank*4;
+const launchStage=R=>{const dur=45;let posts=[],cm=null,cmT=4,ended=false,boosts=0,hype=.6,fizz=0;R.m.total=0;R.m.par=dur;
+  const ph=()=>Math.min(70,R.H*.12),gap=8,top=()=>cm?118:44,speed=()=>(118+R.rank*6)*(1+R.t/dur*.5);
   const pump=v=>{hype=Math.min(1,hype+v)};
-  const addPost=y=>{const hot=R.rnd()<.38,spam=!hot&&R.rnd()<.28;posts.push({y,hot,spam,who:pick(R.rnd,NAMES)+rint(R.rnd,10,99),likes:rint(R.rnd,3,60),boosted:false,col:pick(R.rnd,['#ff8a3d','#3fbf6f','#4fc3f7','#9b5de5','#ffd34d'])});if(hot||spam)R.m.total++};
+  const addPost=y=>{const hot=R.rnd()<.36,spam=!hot&&R.rnd()<.34;posts.push({y,hot,spam,who:pick(R.rnd,NAMES)+rint(R.rnd,10,99),likes:rint(R.rnd,3,60),boosted:false,col:pick(R.rnd,['#ff8a3d','#3fbf6f','#4fc3f7','#9b5de5','#ffd34d'])});if(hot||spam)R.m.total++};
   R.say('Tap TRENDING posts to boost them and SPAM posts to report them. Leave the plain ones. Answer comments kindly, and keep the hype meter up.');
   const comment=()=>{const r=pick(R.rnd,REPLIES),good=R.rnd()<.5?0:1,ch=good===0?[r[1],r[2]]:[r[2],r[1]];cm={q:r[0],ans:good,t:0};R.m.total++;R.call('New comment!','#ff8fc2');
     const bs=btnRow(ch.map(c=>({html:`<b>${c}</b>`,label:c})),k=>{if(!cm)return;const ok=k===cm.ans;if(ok){R.ok(1,R.W/2,80);R.done();pump(.14);R.call('Great reply!','#7ee0a8')}else{R.bad(1,R.W/2,80);R.call('Ouch','#ff5a5f');R.say('That reply could upset people. Kind and helpful wins.')}flash(bs[k],ok);cm=null;setTimeout(()=>{$('ttCtl').innerHTML=''},400);R.score()},'ttq')};
@@ -8875,8 +8939,8 @@ const launchStage=R=>{const dur=40;let posts=[],cm=null,cmT=4,ended=false,boosts
     const last=posts[posts.length-1],next=last?last.y+ph()+gap:R.H+4;if(R.t<dur-4&&next<=R.H+4)addPost(next);
     const gone=posts.filter(p=>p.y<top()-ph());gone.forEach(p=>{if(p.boosted)return;if(p.hot){R.bad(1);R.say('A trending post scrolled away without a boost!');R.score()}else if(p.spam){R.bad(1);hype=Math.max(0,hype-.1);R.say('Spam slipped through! Report posts marked SPAM.');R.score()}});
     /* the hype meter drains on its own; boosts, reports and good replies fill it */
-    hype-=dt*(.045+R.rank*.004);if(fizz)fizz=Math.max(0,fizz-dt);if(hype<=0){hype=.5;fizz=1;R.bad(1);R.call('Hype fizzled!','#ff5a5f');R.say('The hype ran dry. Boost trending posts to keep it up!');R.score()}posts=posts.filter(p=>p.y>=top()-ph());
-    if(!cm){cmT-=dt;if(cmT<=0&&R.t<dur-6){comment();cmT=6}}else{cm.t+=dt;if(cm.t>6.5){R.bad(1);R.say('That comment went unanswered.');cm=null;$('ttCtl').innerHTML='';R.score()}}
+    hype-=dt*(.085+R.rank*.006);if(fizz)fizz=Math.max(0,fizz-dt);if(hype<=0){hype=.5;fizz=1;R.bad(1);R.call('Hype fizzled!','#ff5a5f');R.say('The hype ran dry. Boost trending posts to keep it up!');R.score()}posts=posts.filter(p=>p.y>=top()-ph());
+    if(!cm){cmT-=dt;if(cmT<=0&&R.t<dur-5){comment();cmT=3}}else{cm.t+=dt;if(cm.t>4){R.bad(1);R.say('That comment went unanswered.');cm=null;$('ttCtl').innerHTML='';R.score()}}
     if(!R._gh&&R.hint){const P=posts.find(p=>p.hot&&p.y<R.H*.7&&p.y>top());if(P){R._gh=1;R.ghost={pts:[[R.W/2,P.y+ph()/2]],tap:true}}}
     if(R.t>=dur&&!ended){ended=true;R.carry.boosts=boosts;R.say('Launch day is over!');setTimeout(()=>R.end(),500)}};
   R.draw=g=>{bg(g,R.W,R.H,...MKT);const h=ph(),T=top();g.save();g.beginPath();g.rect(0,T,R.W,R.H-T);g.clip();
@@ -8886,11 +8950,11 @@ const launchStage=R=>{const dur=40;let posts=[],cm=null,cmT=4,ended=false,boosts
       if(p.boosted)chip(g,p.spam?'REPORTED':'BOOSTED',x+w-(p.spam?70:60),p.y+h/2,p.spam?'#7ee0a8':'#ffd34d','#1f1530',10)}
     g.restore();g.fillStyle='rgba(15,10,26,.96)';g.fillRect(0,0,R.W,T);px(g,`LAUNCH DAY ${Math.max(0,Math.ceil(dur-R.t))}s · BOOSTS ${boosts}`,R.W/2,12,10,'#ff8fc2');
     {const bw=Math.min(R.W-90,280),bx=(R.W-bw)/2+18;px(g,'HYPE',bx-8,30,9,'#ffd34d','right');bar(g,bx,25,bw,10,hype,fizz&&Math.sin(R.t*20)>0?'#ff5a5f':hype<.25?'#ff8a3d':'#ffd34d');if(hype<.25&&Math.sin(R.t*8)>0){g.strokeStyle='#ff5a5f';g.lineWidth=2;rr(g,bx-2,23,bw+4,14,7);g.stroke()}}
-    if(cm){card(g,16,42,R.W-32,68,'#fffdf6','#b9a8d6',12,false);px(g,'COMMENT',R.W/2,54,8,'#8a7aa0');tx(g,'"'+cm.q+'"',R.W/2,74,15,'#1f1530','center',800,R.W-50);bar(g,30,96,R.W-60,5,1-cm.t/6.5,'#ff8fc2')}}};
+    if(cm){card(g,16,42,R.W-32,68,'#fffdf6','#b9a8d6',12,false);px(g,'COMMENT',R.W/2,54,8,'#8a7aa0');tx(g,'"'+cm.q+'"',R.W/2,74,15,'#1f1530','center',800,R.W-50);bar(g,30,96,R.W-60,5,1-cm.t/4,'#ff8fc2')}}};
 
 TT_GAMES.marketing={brief:mktBrief,stages:[
   {name:'Find your audience',fact:'Marketers pick a target audience: the people most likely to want the product. Ads aimed at everyone usually reach no one.',brief:(r,B)=>`We're selling ${B.prod.name} to ${B.aud.name.toLowerCase()}. The list at the top shows what they're into. Swipe right on players whose interests are on that list, left on everyone else.`,run:audStage},
-  {name:'Focus group',noPractice:true,fact:'Before an ad goes out, companies test it on a small group of real people and change it until it works.',brief:(r,B)=>`Build an ad for ${B.prod.name}: background, tank color, slogan and sticker. Test it on the focus group: green means they loved that part, gray means try another. You get 6 tests.`,run:designStage},
+  {name:'Focus group',noPractice:true,fact:'Before an ad goes out, companies test it on a small group of real people and change it until it works.',brief:(r,B)=>`Build an ad for ${B.prod.name}: background, tank color, slogan and sticker. Test it on the focus group: they only say how many of the 4 parts they loved, not which ones, so use the clues. You get 5 tests, and each extra test costs points.`,run:designStage},
   {name:'Spend the budget',noPractice:true,fact:'Ad budgets are limited, so marketers spend more on channels their audience actually uses.',brief:(r,B)=>`You have a small budget of tokens. Each channel card says who it reaches. Spend them on channels that reach ${B.aud.name.toLowerCase()} to get past the goal line.`,run:budgetStage},
   {name:'Launch day',noPractice:true,fact:'On launch day, social teams boost posts that take off and answer comments quickly and kindly.',brief:r=>'Your ad is live and the feed moves fast! Tap TRENDING posts to boost them, tap SPAM posts to report them, pick the kind reply when comments come in, and keep the hype meter from running dry.',run:launchStage}],
   /* after the shift: preview and save the ad. Sharing is optional and never needed for pay. */
