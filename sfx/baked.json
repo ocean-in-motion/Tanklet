@@ -102,9 +102,9 @@
   "vol": 0.52
  },
  "oneup": {
-  "file": true,
-  "src": null,
-  "vol": 1.0
+  "file": false,
+  "src": "https://ecdtrsffsqnlykwesond.supabase.co/storage/v1/object/public/sounds/oneup/20261231-193401-a1e2d6577f.wav",
+  "vol": 1.65
  },
  "reel_stop": {
   "file": false,
