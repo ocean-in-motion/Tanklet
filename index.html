@@ -1543,7 +1543,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttsum div{background:#0b171b;border:1px solid #24414c;border-radius:12px;padding:8px 4px}
 .ttsum b{display:block;font-size:20px;color:#ffd34d}
 .ttsum small{color:#9fb3ba;font-size:11px}
-#home .htt svg{flex:none}
+#home .htt svg{flex:none}.htt.locked .dot{display:none}
 @media (prefers-reduced-motion: reduce){.ttkey.ok,.ttkey.no{animation:none}}
 </style>
 </head>
@@ -3097,7 +3097,7 @@ let ovMode='pause';
 let crtP=null,crtV=null,crtWH='';function crt(){if(!settings.crt)return;try{if(!crtP){const c=document.createElement('canvas');c.width=1;c.height=3;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,.075)';x.fillRect(0,0,1,1);crtP=ctx.createPattern(c,'repeat')}
   if(crtWH!==W+'x'+H){crtWH=W+'x'+H;crtV=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.58);crtV.addColorStop(0,'rgba(0,0,0,0)');crtV.addColorStop(1,'rgba(0,0,0,.26)')}
   ctx.save();ctx.fillStyle=crtP;ctx.fillRect(0,0,W,H);ctx.fillStyle=crtV;ctx.fillRect(0,0,W,H);ctx.restore()}catch(e){}}
-function advance(){for(const t of[P,P2])if(t&&t.koWin){t.koWin=0;t.alive=1;t.inv=1.2;t.hurt=0}onClear();mission++;if(!(JET))best=Math.max(best,mission);save();
+function advance(){for(const t of[P,P2])if(t&&t.koWin){t.koWin=0;t.alive=1;t.inv=1.2;t.hurt=0}onClear();mission++;if(!(JET))best=Math.max(best,mission);save();if(best===TT_UNLOCK-1&&!JET&&!chal)try{ttGateUI();cloudPush()}catch(e){}
   if(tut||/[?&]play=1/.test(location.search)||NET.mode==='guest'){loadMission();return}
   nextChoice()}
 // after a win: next mission or back to the map (solo and co-op host); the co-op partner waits for the host's pick
@@ -3606,7 +3606,7 @@ function drawHomeTank(t){const cv=$('homeTank'),d=Math.min(2,window.devicePixelR
 function homeLoop(ts){if(!homeAnim)return;const dt=Math.min(.05,(ts-(HB.last||ts))/1000);HB.last=ts;stepHome(dt);drawHomeTank(ts/1000);drawHomeFx();requestAnimationFrame(homeLoop)}
 function showHome(){if(JET)apexEnd();['jetov','mmed','gar2'].forEach(id=>$(id).classList.remove('show'));if(chal)chalQuit();['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].forEach(id=>$(id).classList.remove('show'));$('mapov').classList.remove('show');paused=true;
   const m=mission+1;$('homeTag').textContent=mission>=100?`Endless mission ${m}`:`Mission ${m} · ${zoneOf(m).n}`;$('hPlay').textContent=best>0||mission>0?'Continue':'Play';
-  homeExtras();$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)};if(UPD.newest)setTimeout(()=>updShow(),300)}
+  homeExtras();ttGateUI();$('home').classList.add('show');if(!homeAnim){homeAnim=true;requestAnimationFrame(homeLoop)};if(UPD.newest)setTimeout(()=>updShow(),300)}
 
 /* map */
 const GAP=92,ZGAP=40,TOPPAD=230,BOTPAD=110,ENDY=TOPPAD-110;
@@ -4358,13 +4358,15 @@ function localNotes(){const L=[],w=tkWeek(),now=new Date();
   try{petTick();const d=today();
     for(const[k,v,t]of[['gas',PET.gas,'⛽ Your tank is almost out of gas. Fill it up in the Garage!'],['rest',PET.rest,'💤 Your tank is sleepy. Put it to bed in the Garage.'],['cond',PET.cond,'🔧 Your tank needs a tune-up at the workbench.']])
       if(v<25)L.push({id:'pet:'+k+':'+d,kind:'pet',title:t,at:new Date()})}catch(e){}
+  /* ThinkTank unlock alert (TT is set up later in the file, so this waits until it exists) */
+  try{if(TT.on&&LS.get('ttKeep')!=='1'&&+LS.get('ttUnlockAt',0)&&ttUnlocked())L.push({id:'tt:unlock',kind:'work',title:'🏭 ThinkTank is unlocked! You reached Mission '+TT_UNLOCK+'. Tap here to get your first job.',at:new Date(+LS.get('ttUnlockAt'))});}catch(e){}
   const rd=new Set(LS.json('notes_read',[]));return L.map(n=>({...n,read:rd.has(n.id)}))}
 function allNotes(){const rd=new Set(LS.json('notes_read',[]));const srv=serverNotes.map(n=>({id:'s:'+n.id,kind:n.kind,title:n.title,at:new Date(n.created_at),read:n.read||rd.has('s:'+n.id)}));
   return [...srv,...localNotes()].filter(n=>settings.notif[KIND_PREF[n.kind]]!==false).sort((a,b)=>b.at-a.at)}
 function bellUI(){const b=$('hBellN');if(!b)return;const n=allNotes().filter(x=>!x.read).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('hBell').classList.toggle('bring',n>0)}
 async function pullNotes(){if(!acct.user){serverNotes=[];bellUI();return}try{serverNotes=await rpcSB('tk_my_notes')||[]}catch(e){}bellUI()}
 const ago=d=>{const s=(Date.now()-d)/1000;return s<3600?Math.max(1,Math.round(s/60))+'m ago':s<86400?Math.round(s/3600)+'h ago':Math.round(s/86400)+'d ago'};
-const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰',friend:'🤝',chat:'💬',map:'🗺️',ocean:'💌',pet:'🔧'};
+const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰',friend:'🤝',chat:'💬',map:'🗺️',ocean:'💌',pet:'🔧',work:'🏭'};
 function openNoteKind(k){if(TT.on&&['work','promo','coin','market','trade'].includes(k)){TT.tab=k==='coin'?'wallet':k==='market'||k==='trade'?'exchange':'work';openThinkTank();return}
   if(k==='gift'||k==='invite'||k==='friend')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='idea')openIdeaBox();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()}
 function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes();L.innerHTML='';
@@ -6932,7 +6934,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.22';
+const BUILD='2026.12.31.2';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7072,24 +7074,37 @@ const BC_SVG=s=>{const big=s>=24;return `<svg class="bcsvg" viewBox="0 0 24 24" 
 const FACTORY_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1" stroke="#ffd34d" stroke-linecap="round"/></svg>';
 
 /* ---------- home: Garage · ThinkTank · Mini Games ---------- */
+const TT_UNLOCK=30; /* ThinkTank opens at this mission */
 (function(){if(!TT.on)return;try{const soon=$('hSoon'),mini=$('hMini');if(!soon||!mini)return;
   const b=document.createElement('button');b.className='hchal htt';b.id='hTT';b.type='button';b.setAttribute('aria-label','ThinkTank Incorporated');
-  b.innerHTML=FACTORY_SVG+'<span><b>ThinkTank</b><small>Incorporated</small></span><i class="dot" id="hTTDot" hidden></i>';
-  mini.parentNode.insertBefore(b,mini);soon.remove();b.addEventListener('click',()=>{A();openThinkTank()})}catch(e){}})();
+  b.innerHTML=FACTORY_SVG+'<span><b>ThinkTank</b><small id="hTTSub">Incorporated</small></span><i class="dot" id="hTTDot" hidden></i>';
+  mini.parentNode.insertBefore(b,mini);soon.remove();b.addEventListener('click',()=>{A();openThinkTank()});ttGateUI()}catch(e){}})();
 setTimeout(async()=>{try{const r=await fetch(SB_URL+'/rest/v1/rpc/tt_open',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;
-  const open=(await r.json())!==false;LS.set('ttOpen',open?'1':'0');if(!open){const b=$('hTT');if(b)b.hidden=true}}catch(e){}},2000);
+  const open=(await r.json())!==false;LS.set('ttOpen',open?'1':'0');if(!open){const b=$('hTT');if(b)b.hidden=true}else ttKeepCheck()}catch(e){}},2000);
+
+/* ---------- unlock: ThinkTank opens once the player reaches Mission 30 ----------
+   Players who already started a company, and testers, keep it (ttKeep). */
+function ttUnlocked(){return best>=TT_UNLOCK-1||LS.get('ttKeep')==='1'}
+function ttGateUI(){const b=$('hTT'),s=$('hTTSub');if(!b||!s)return;const ok=ttUnlocked();b.classList.toggle('locked',!ok);
+  if(ok&&!LS.get('ttUnlockAt')){LS.set('ttUnlockAt',String(Date.now()));if(LS.get('ttKeep')!=='1'){toast('🏭 ThinkTank is unlocked! Tap it on the home screen to get a job.');try{bellUI()}catch(e){}}}
+  s.textContent=ok?'Incorporated':`🔒 Mission ${TT_UNLOCK}`;b.setAttribute('aria-label',ok?'ThinkTank Incorporated':`ThinkTank, unlocks at Mission ${TT_UNLOCK}`)}
+async function ttKeepCheck(){if(ttUnlocked()||!acct.user)return false;
+  try{const st=await rpcSB('tt_state');if(st&&(st.card||st.tester)){LS.set('ttKeep','1');ttGateUI();return true}}catch(e){}return false}
 
 /* ---------- hub ---------- */
 function ttScreen(){let s=$('tthub');if(s)return s;s=document.createElement('div');s.className='scr tt';s.id='tthub';
   s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="tth"><b>ThinkTank Inc.</b></div><button class="g2b" id="ttSet" aria-label="ThinkTank settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="ttbody" id="ttBody"></div>`;
   document.querySelector('.app').appendChild(s);
   $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttSet').addEventListener('click',()=>{A();openTTSettings()});return s}
-function openThinkTank(){hideScr();ttScreen().classList.add('show');ttLoad(true)}
+function openThinkTank(){if(!ttUnlocked()){ttKeepCheck().then(ok=>{if(ok)openThinkTank();else toast(`ThinkTank unlocks at Mission ${TT_UNLOCK}. You've reached Mission ${best+1}.`)});return}
+  hideScr();ttScreen().classList.add('show');ttLoad(true)}
 function closeThinkTank(){closeTTSettings();clearInterval(TT.timer);$('tthub').classList.remove('show');showHome()}
 async function ttLoad(first){const B=$('ttBody');if(!acct.user){B.innerHTML=`<div class="shp"><p class="spd">ThinkTank pays you in BotCoin for doing jobs. Sign in so your career and paychecks are saved.</p><button class="cta" id="ttSign">Sign in or create an account</button></div>`;$('ttSign').addEventListener('click',()=>{A();openProfile('home')});return}
   if(first)B.innerHTML='<p class="spd">Opening the factory…</p>';
   try{const [st,fin]=await Promise.all([rpcSB('tt_state'),rpcSB('tt_fin_state').catch(()=>null)]);TT.S=st;TT.F=fin}catch(e){B.innerHTML='<p class="note bad">Could not reach ThinkTank. Check your connection.</p>';return}
   if(!TT.S||TT.S.off){B.innerHTML='<p class="spd">ThinkTank is closed right now. Check back soon!</p>';return}
+  if(TT.S.locked){if(first&&ttUnlocked()){try{await cloudPushNow();return ttLoad(false)}catch(e){}}
+    B.innerHTML=`<p class="spd">ThinkTank unlocks at Mission ${TT_UNLOCK}. Keep playing to get there!</p>`;return}
   TT.skew=Date.now()-new Date(TT.S.now).getTime();ttSyncConverts(TT.S);ttRender();clearInterval(TT.timer);TT.timer=setInterval(ttTick,1000);if(first&&TT.S.card)ttGuide()}
 const ttNow=()=>Date.now()-(TT.skew||0);
 function ttRender(){const S=TT.S,B=$('ttBody');B.innerHTML='';
@@ -8024,14 +8039,13 @@ const washStage=R=>{const S=paintSurface(R);let down=false,last=null,pt=null,spr
     else if(tool===1){let fresh=0;S.each(p,r,c=>{if(!c.v)fresh++;c.v=1;c.w=1});
       for(const cv of [grime,suds]){const g=cv.getContext('2d');g.globalCompositeOperation='destination-out';g.beginPath();g.arc(p.x-S.ox,p.y-S.oy,r,0,7);g.fill();g.globalCompositeOperation='source-over'}
       for(let k=0;k<4;k++)spray.push({tx:p.x+(R.rnd()-.5)*r,ty:p.y+(R.rnd()-.5)*r,t:R.rnd()*.3});if(fresh>6&&R.rnd()<.3)R.burst(p.x,p.y,'#bfe9ff',3);scrub(400);F.set(frac(c=>c.v)/.95)}
-    else if(tool===2){let on=false;
-      for(const s of rust){if(s.n>=s.need)continue;const [x,y]=S.cellXY(s.c);if(Math.hypot(p.x-x,p.y-y)<s.r+12){on=true;if(last){const d=Math.sign(p.x-last.x);if(d&&d!==s.dir){s.dir=d;s.n++;R.burst(p.x,p.y,'#d9814a',4);scrub(240);if(s.n>=s.need){R.ok(1,x,y);R.done();R.pop(x,y-20,'Rust gone','#7ee0a8');R.score()}}}}}
-      if(!on&&last&&!R._scr&&!F.ready){R._scr=true;R.bad(1,p.x,p.y);R.call('Scratch!','#ff5a5f');R.say('Only sand the orange rust. Sanding clean metal scratches it.')}
+    else if(tool===2){
+      for(const s of rust){if(s.n>=s.need)continue;const [x,y]=S.cellXY(s.c);if(Math.hypot(p.x-x,p.y-y)<s.r+12&&last){const d=Math.sign(p.x-last.x);if(d&&d!==s.dir){s.dir=d;s.n++;R.burst(p.x,p.y,'#d9814a',4);scrub(240);if(s.n>=s.need){R.ok(1,x,y);R.done();R.pop(x,y-20,'Rust gone','#7ee0a8');R.score()}}}}
       F.set(rust.length?rust.filter(s=>s.n>=s.need).length/rust.length:1)}
     else{S.each(p,r*1.2,c=>c.w=0);scrub(900);F.set((1-frac(c=>c.w)/wet0)/.94)}
     last=p};
   const finish=()=>{if(ended)return;ended=true;const miss=(F.last?0:4-F.cur)+rust.filter(s=>s.n<s.need).length;if(miss>0)R.bad(miss);R.say(miss>0?'Time! Some steps were left.':'Squeaky clean and dry!');R.limit=0;R.score();setTimeout(()=>R.end(),500)};
-  R.down=p=>{down=true;last=null;pt=p;R._scr=false;apply(p)};R.move=p=>{pt=p;if(down)apply(p)};R.up=()=>{down=false;last=null};
+  R.down=p=>{down=true;last=null;pt=p;apply(p)};R.move=p=>{pt=p;if(down)apply(p)};R.up=()=>{down=false;last=null};
   R.key=e=>F.key(e);
   R.say('Drag the soap all over the tank to cover it in suds.');R.ghost={pts:[[S.ox+S.w*.2,S.oy+S.h*.5],[S.ox+S.w*.8,S.oy+S.h*.55]]};
   R.step=dt=>{S.fit();F.step(dt);for(const s of spray)s.t+=dt*3.5;spray=spray.filter(s=>s.t<1);for(const b of bubbles){b.t+=dt;b.y-=dt*30}bubbles=bubbles.filter(b=>b.t<.8);if(R.limit&&R.t>R.limit)finish()};
