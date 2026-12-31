@@ -1496,7 +1496,8 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .ttstage{flex:1;position:relative;min-height:0;width:100%;max-width:760px;margin:0 auto}
 .ttstage canvas{position:absolute;top:0;left:0;width:100%;height:calc(100% - 54px);touch-action:none}
 .tthint{position:absolute;left:0;right:0;bottom:0;height:54px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.3;color:#cfe9ee;pointer-events:none;padding:0 12px;overflow:hidden}
-.ttctl{display:flex;gap:8px;padding:8px 12px calc(var(--sab) + 12px);justify-content:center;flex-wrap:wrap}
+/* the control bar keeps one button-row of height even when it is empty or holds one button, so the game canvas above never jumps in size mid-stage */
+.ttctl{display:flex;gap:8px;padding:8px 12px calc(var(--sab) + 12px);justify-content:center;flex-wrap:wrap;min-height:72px}
 .ttkey{flex:1;max-width:170px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;border:2px solid #2a5260;background:#0f2228;color:#eaf6f8;font:700 13px Outfit,sans-serif;cursor:pointer;position:relative;touch-action:manipulation}
 .ttkey small{position:absolute;top:3px;right:6px;font-size:10px;color:#6f8a92;display:none}
 @media (hover:hover) and (pointer:fine){.ttkey small{display:block}}
@@ -5744,10 +5745,13 @@ AFTER.renderSkins.push(function(_r){try{const d=document.querySelector('.idea');
 const OCEAN={friend_code:'__ocean',name:'Ocean',icon:'tankie|pink|heart',ocean:true};
 const OCEAN_HELLO="Hi! I'm Ocean, I made Tanklet 💙 Let me know if you have any issues or edits with the game, I'm always trying to improve Tanklet.";
 let oceanFeed=[],oceanUnread=0;
-async function loadOcean(){if(!acct.user)return [];try{oceanFeed=(await rpcSB('tk_ocean_feed')||[]).slice().reverse()}catch(e){}const seen=+LS.get('oceanSeen','0');oceanUnread=oceanFeed.filter(m=>!m.mine&&m.id>seen).length;
+async function loadOcean(){if(!acct.user)return [];try{oceanFeed=(await rpcSB('tk_ocean_feed')||[]).slice().reverse()}catch(e){}const seen=+LS.get('oceanSeen','0')||0;oceanUnread=oceanFeed.filter(m=>!m.mine&&m.id>seen).length;
   const T=LS.json('oceanTips',[]);if(T.length)oceanFeed=[...oceanFeed.filter(m=>!m.tip),...T.map((t,i)=>({id:'tip'+i,mine:false,tip:true,created_at:t}))].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   return oceanFeed}
-function oceanMarkSeen(){const ids=oceanFeed.filter(m=>!m.mine).map(m=>m.id);if(ids.length)LS.set('oceanSeen',String(Math.max(+LS.get('oceanSeen','0'),...ids)));oceanUnread=0;chatBadge()}
+/* reading Ocean's chat marks her messages seen (only real message ids count; tips have none) and clears the matching Ocean alerts in the bell */
+function oceanMarkSeen(){const ids=oceanFeed.filter(m=>!m.mine&&Number.isFinite(+m.id)).map(m=>+m.id);if(ids.length)LS.set('oceanSeen',String(Math.max(+LS.get('oceanSeen','0')||0,...ids)));oceanUnread=0;
+  const oc=serverNotes.filter(n=>n.kind==='ocean').map(n=>'s:'+n.id);if(oc.length){LS.put('notes_read',[...new Set([...LS.json('notes_read',[]),...oc])].slice(-120));bellUI()}chatBadge()}
+SAVE_KEYS.push('oceanSeen');AFTER.mergeSaves.push(function(o,loc,cl){o.oceanSeen=String(Math.max(+loc.oceanSeen||0,+cl.oceanSeen||0))});
 function oceanRow(){const last=oceanFeed[oceanFeed.length-1];const r=document.createElement('button');r.className='chrow ocean';r.appendChild(avatar(OCEAN.icon,44));const d=document.createElement('div');d.innerHTML='<b>Ocean <span class="ocb">Tanklet</span></b><small></small>';
   d.lastChild.textContent=last?(last.mine?'You: ':'')+last.body:'Questions or ideas? Message me!';r.appendChild(d);const m=document.createElement('span');m.className='chmeta';m.innerHTML=(last?`<small>${chTime(last.created_at)}</small>`:'')+(oceanUnread?`<i>${oceanUnread}</i>`:'');r.appendChild(m);
   r.addEventListener('click',()=>{A();openChat(OCEAN)});return r}
@@ -5932,7 +5936,7 @@ const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx
 function musInit(){if(MUS.el)return;const a=ensureAc();const el=new Audio();el.crossOrigin='anonymous';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');MUS.el=el;
   try{if(a){const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;src.connect(g).connect(master);MUS.g=g}}catch(e){MUS.g=null}}
 function musVol(v,fade=.5){if(MUS.slowIn&&v>0){fade=Math.max(fade,1.8);MUS.slowIn=false}const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
-function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);const c=MUS.cur;setTimeout(()=>{if(MUS.cur===null||MUS.cur!==c)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
+function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);const c=MUS.cur;setTimeout(()=>{if(MUS.cur===null)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
   if(MUS.cur!==k||fresh){if(el.getAttribute('src')!==MUS_SRC[k]){el.src=MUS_SRC[k];try{el.load()}catch(e){}}else if(fresh){try{el.currentTime=0}catch(e){}}MUS.cur=k}
   if(play){const p=el.play();if(p&&p.catch)p.catch(()=>{})}}
 function musLevel(){const base=MUS_LVL[MUS.cur]||0;const ducked=document.querySelector('#ov.show,#setov.show,#gasov.show,#slotov.show,#fixov.show,#pwlistov.show');return base*((settings.mus??85)/85)*(ducked?.45:1)}
@@ -5958,7 +5962,9 @@ function musTick(){if(document.getElementById('oimIntro')){if(MUS.cur)musSet(nul
     clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur){musSet(null);MUS.fadeAt=now}return}
   /* menus: ThinkTank screens have their own music once it's uploaded in Admin */
   const mk=MUS_SRC.thinktank&&document.querySelector('#tthub.show,#ttjob.show')?'thinktank':'menu';
-  MUS.prep=null;clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur!==mk){if(MUS.cur&&now-(MUS.fadeAt||0)<700)return;if(MUS.cur){musSet(null);MUS.fadeAt=now;return}musSet(mk,{fresh:true});musVol(musLevel(),.8)}else musVol(musLevel(),.3)}
+  MUS.prep=null;clearTimeout(MUS.t);MUS.pending=false;if(MUS.cur!==mk){if(MUS.cur&&now-(MUS.fadeAt||0)<700)return;if(MUS.cur){musSet(null);MUS.fadeAt=now;return}
+    /* let the old song fade all the way out before the next one starts */
+    if(now-(MUS.fadeAt||0)<650)return;musSet(mk,{fresh:true});musVol(musLevel(),.8)}else musVol(musLevel(),.3)}
 setInterval(musTick,250);
 document.addEventListener('visibilitychange',()=>{if(!MUS.el)return;if(document.hidden){try{MUS.el.pause()}catch(e){}}else if(MUS.cur){const p=MUS.el.play();if(p&&p.catch)p.catch(()=>{})}});
 // warm the cache so battle music can start the instant the jingle ends
@@ -6899,7 +6905,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.16';
+const BUILD='2026.12.30.17';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7764,9 +7770,9 @@ const digStage=R=>{const C=9,rows=46+R.rank*4,G=[],needCu=5+Math.min(5,R.rank),n
 
 /* 2. smelt + alloy: keep the furnace needle in the melt zone, then pour copper and nickel to the recipe line */
 const RECIPES=[{cu:75,ni:25,name:'T Buck alloy',note:'the same mix as a real US nickel'},{cu:90,ni:10,name:'Marine alloy',note:'used for ship pipes because salt water barely rusts it'},{cu:80,ni:20,name:'Mint-grade alloy',note:'a classic coin metal'}];
-const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R.rnd,RECIPES.slice(1))).slice(0,batches);let b=0,phase='heat',heat=.15,needle=.15,zone=.5,zt=0,prog=0,squeeze=0,autoT=0,holding=false,cu=0,ni=0,pouring=null,doneT=0,glow=0;
+const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R.rnd,RECIPES.slice(1))).slice(0,batches);let b=0,puffs=[],phase='heat',heat=.15,needle=.15,zone=.5,zt=0,prog=0,squeeze=0,autoT=0,holding=false,cu=0,ni=0,pouring=null,doneT=0,glow=0;
   /* one pump of the bellows: a puff of air that makes the fire hotter. Holding keeps pumping on its own. */
-  const pump=()=>{if(phase!=='heat')return;heat=Math.min(1,heat+.1);squeeze=.22;try{osc(160,90,.12,'sine',.03)}catch(e){}};
+  const pump=()=>{if(phase!=='heat')return;heat=Math.min(1,heat+.1);squeeze=.22;for(let k=0;k<3;k++)puffs.push({t:-k*.06,dy:(k-1)*5});try{osc(160,90,.12,'sine',.03)}catch(e){}};
   R.m.total=batches;R.m.par=batches*20;R.limit=R.t+40*batches;
   const startBatch=()=>{phase='heat';heat=needle=.15;prog=0;cu=0;ni=0;pouring=null;R.say(`Batch ${b+1}: pump the bellows to heat the fire. Keep the needle in the green zone.`)};
   const toPour=()=>{phase='pour';holding=false;pourBtn();const r=recs[b];R.say(`Pour ${r.cu}% copper, then ${r.ni}% nickel. Press and hold a bucket to pour it.`);{const [x,y]=ladXY('cu');R.ghost={pts:[[x,y]],tap:true}}try{sp('upgrade',.4)}catch(e){}};
@@ -7784,7 +7790,7 @@ const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R
     if(phase==='pour'&&(e.key==='ArrowRight'||e.key==='d')){pouring='ni';clearTimeout(R._k);R._k=setTimeout(()=>{pouring=null;if(cu+ni>=99.5)scoreBatch()},130);return true}};
   const pourBtn=()=>oneBtn('Done pouring',()=>{if(phase==='pour'&&cu+ni>5)scoreBatch()},true);
   const pumpBtn=()=>btnRow([{html:'<b>Pump the bellows</b>',label:'Pump the bellows',key:'␣',hold:true}],(k,el,ev)=>{if(ev==='down'){pump();holding=true;autoT=.3}else holding=false});pumpBtn();
-  R.step=dt=>{glow+=dt;squeeze=Math.max(0,squeeze-dt);if(phase==='heat'){zt+=dt;zone=.52+Math.sin(zt*(.55+R.rank*.08))*.2+Math.sin(zt*1.7)*.05;const zh=Math.max(.15,.26-R.rank*.01);
+  R.step=dt=>{glow+=dt;squeeze=Math.max(0,squeeze-dt);for(const p of puffs)p.t+=dt*1.8;puffs=puffs.filter(p=>p.t<1);if(phase==='heat'){zt+=dt;zone=.52+Math.sin(zt*(.55+R.rank*.08))*.2+Math.sin(zt*1.7)*.05;const zh=Math.max(.15,.26-R.rank*.01);
       if(holding){autoT-=dt;if(autoT<=0){pump();autoT=.3}}
       heat=Math.max(0,heat-(.24+R.rank*.008)*dt);needle=lerp(needle,heat,Math.min(1,dt*10));const inZ=Math.abs(needle-zone)<zh/2;prog=cl(prog+(inZ?.17:-.05)*dt);
       if(prog>=1)toPour()}
@@ -7829,7 +7835,9 @@ const smeltStage=R=>{const batches=R.rank>=3?3:2,recs=[RECIPES[0]].concat(shuf(R
       g.strokeStyle='rgba(0,0,0,.35)';for(let k=1;k<4;k++){const x=lerp(-bw*.6,bw*.5,k/4);g.beginPath();g.moveTo(x,-lerp(bh*.32,bh/2,k/4));g.lineTo(x,lerp(bh*.32,bh/2,k/4));g.stroke()}
       g.fillStyle='#b07a44';g.strokeStyle='#0b0705';rr(g,-bw*.62,-bh/2-8,bw*1.2,8,3);g.fill();g.stroke();rr(g,-bw*.62,bh/2,bw*1.2,8,3);g.fill();g.stroke();
       g.fillStyle='#b07a44';rr(g,bw*.5,-6,22,12,5);g.fill();g.stroke();g.restore();px(g,'TAP TO PUMP',bx,by+60,8,'#ffd34d');
-      if(sq>0){for(let k=0;k<4;k++){g.fillStyle=`rgba(220,240,255,${.5*sq})`;g.beginPath();g.arc(bx-bw*.62-30-k*12*(1-sq),by+(k-1.5)*5,3,0,7);g.fill()}}
+      /* each pump blows a soft puff of air out of the nozzle toward the fire */
+      const nx=bx-bw*.62-28;for(const p of puffs){if(p.t<0)continue;const k=p.t,x=nx-k*70,y=by+p.dy*(1+k*2),r=3+k*13;g.fillStyle=`rgba(225,240,255,${.45*(1-k)})`;g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.8,y-r*.3,r*.7,0,7);g.fill();
+        g.strokeStyle=`rgba(255,255,255,${.5*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.moveTo(x+r+6,y);g.lineTo(x+r+16,y);g.stroke()}
       const fl=heat;for(let k=0;k<5;k++){const fx=cx-cw*.36+k*cw*.18,fh=10+fl*26+Math.sin(glow*18+k*2)*4;g.fillStyle=`rgba(255,${110+k*20},40,.85)`;g.beginPath();g.moveTo(fx-7,cy+ch/2+40);g.quadraticCurveTo(fx,cy+ch/2+40-fh*1.6,fx+7,cy+ch/2+40);g.fill()}}}};
 
 /* 3. punch blanks: the metal strip slides under the press. A spacing meter fills after each punch:
@@ -7926,9 +7934,13 @@ const hueName=c=>{const [r,g2,b]=c.map(v=>v/255),mx=Math.max(r,g2,b),mn=Math.min
 const paintBrief=(rnd,rank)=>{const pairs=[['r','y'],['y','b'],['r','b'],['r','y'],['y','b']],pr=pick(rnd,pairs),rec={r:0,y:0,b:0,w:0};rec[pr[0]]=rint(rnd,1,5);rec[pr[1]]=rint(rnd,1,5);if(rank>=2&&rnd()<.6)rec.w=rint(rnd,1,3);
   const col=mixRGB(rec);return {rec,col,name:hueName(col),two:rank>=3?pick(rnd,['Black','White','Gray']):null,decal:pick(rnd,['star','bolt','gear']),who:pick(rnd,['Sgt. Sprocket','Major Gearbox','Lady Lugnut','Captain Cog','Turbo Tina','Axle Andy'])}};
 /* the tank on screen and a grid of little cells over it (each cell knows which part it is on) */
-function paintSurface(R){const S={};S.fit=()=>{const w=Math.min(R.W*.9,(R.H-110)/.56*.92,620),h=w*.56;if(S.w===w)return;S.w=w;S.h=h;S.ox=(R.W-w)/2;S.oy=Math.max(60,(R.H-h)/2);S.P=ART.tankPaths(w);
+/* the surface keeps its size once a stage starts: the buttons under the canvas change between steps (which nudges its height),
+   and rebuilding the grid then would wipe out the work. Only a real resize (turning the phone, resizing the window a lot) rebuilds it. */
+function paintSurface(R){const S={};S.fit=()=>{const w=Math.min(R.W*.9,(R.H-110)/.56*.92,620),h=w*.56;if(S.w&&Math.abs(w-S.w)<S.w*.3&&S.ox+S.w<=R.W&&S.oy+S.h<=R.H)return;const old=S.cells&&{cells:S.cells,cols:S.cols,rows:S.rows};S.w=w;S.h=h;S.ox=(R.W-w)/2;S.oy=Math.max(60,(R.H-h)/2);S.P=ART.tankPaths(w);
     const c=document.createElement('canvas').getContext('2d'),cs=Math.max(5,Math.round(w/70));S.cs=cs;S.cols=Math.ceil(w/cs);S.rows=Math.ceil(h/cs);S.cells=[];
     for(let j=0;j<S.rows;j++)for(let i=0;i<S.cols;i++){const x=i*cs+cs/2,y=j*cs+cs/2;let reg=null;for(const k of ['barrel','turret','hull','track'])if(c.isPointInPath(S.P[k],x,y)){reg=k;break}S.cells.push(reg?{i,j,reg,v:0,a:0,c:null}:null)}
+    /* after a rebuild, each new cell takes the work done on the old cell at the same spot */
+    if(old)for(const n of S.cells){if(!n)continue;const o=old.cells[Math.min(old.rows-1,Math.floor(n.j*old.rows/S.rows))*old.cols+Math.min(old.cols-1,Math.floor(n.i*old.cols/S.cols))];if(o)for(const k of ['v','a','c','s','w','g','drip'])if(o[k]!=null)n[k]=o[k]}
     S.list=S.cells.filter(Boolean);S.body=new Path2D();for(const k of ['hull','turret','barrel'])S.body.addPath(S.P[k]);S.onFit&&S.onFit()};
   S.each=(p,r,fn)=>{const lx=p.x-S.ox,ly=p.y-S.oy,cs=S.cs,i0=Math.max(0,Math.floor((lx-r)/cs)),i1=Math.min(S.cols-1,Math.floor((lx+r)/cs)),j0=Math.max(0,Math.floor((ly-r)/cs)),j1=Math.min(S.rows-1,Math.floor((ly+r)/cs));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const c=S.cells[j*S.cols+i];if(c&&Math.hypot(i*cs+cs/2-lx,j*cs+cs/2-ly)<=r)fn(c)}};
@@ -7955,12 +7967,15 @@ function stepFlow(R,names,{onStep,finish,finishLabel='Finish'}){const F={cur:0,p
 /* 1. wash: soap it, rinse with the hose, sand the rust, squeegee it dry */
 const WASH=['Soap','Rinse','Sand rust','Squeegee'];
 const washStage=R=>{const S=paintSurface(R);let down=false,last=null,pt=null,spray=[],bubbles=[],rust=[],grime=null,suds=null,U=null,ended=false,wet0=1,scrubT=0;R.limit=R.t+180;
+  /* a canvas the size of the tank, copying an older one scaled when the surface is rebuilt after a big resize */
+  const layer=prev=>{const c=document.createElement('canvas');c.width=Math.ceil(S.w);c.height=Math.ceil(S.h);if(prev)c.getContext('2d').drawImage(prev,0,0,c.width,c.height);return c};
   const build=()=>{U=new Path2D();for(const k of ['track','hull','turret','barrel'])U.addPath(S.P[k]);
-    grime=document.createElement('canvas');grime.width=Math.ceil(S.w);grime.height=Math.ceil(S.h);const g=grime.getContext('2d');g.fillStyle='#6b5333';g.fill(U);
+    if(grime){grime=layer(grime);suds=layer(suds);for(const s of rust){s.c=S.list.reduce((b,c)=>Math.hypot(c.i/S.cols-s.u,c.j/S.rows-s.v)<Math.hypot(b.i/S.cols-s.u,b.j/S.rows-s.v)?c:b);s.r=S.w*.04}return}
+    grime=layer();const g=grime.getContext('2d');g.fillStyle='#6b5333';g.fill(U);
     g.globalCompositeOperation='source-atop';for(let k=0;k<90;k++){g.fillStyle=pick(R.rnd,['#5a4429','#7a6040','#4c3a22','#806848']);g.beginPath();g.arc(R.rnd()*S.w,R.rnd()*S.h,4+R.rnd()*S.w*.05,0,7);g.fill()}
-    suds=document.createElement('canvas');suds.width=grime.width;suds.height=grime.height;
+    suds=layer();
     /* rust patches are jagged, like real corrosion */
-    rust=[];const pool=S.list.filter(c=>c.reg==='hull'||c.reg==='turret');for(let k=0;k<3+Math.floor(R.rank/2);k++){const c=pick(R.rnd,pool),r=S.w*.04,pts=[];for(let i=0;i<11;i++){const a=i/11*Math.PI*2,rr2=r*(.55+R.rnd()*.6);pts.push([Math.cos(a)*rr2,Math.sin(a)*rr2*.8])}rust.push({c,need:6,n:0,dir:0,r,pts})}};
+    rust=[];const pool=S.list.filter(c=>c.reg==='hull'||c.reg==='turret');for(let k=0;k<3+Math.floor(R.rank/2);k++){const c=pick(R.rnd,pool),r=S.w*.04,pts=[];for(let i=0;i<11;i++){const a=i/11*Math.PI*2,rr2=r*(.55+R.rnd()*.6);pts.push([Math.cos(a)*rr2,Math.sin(a)*rr2*.8])}rust.push({c,u:c.i/S.cols,v:c.j/S.rows,need:6,n:0,dir:0,r,pts})}};
   S.onFit=build;build();R.m.total=4+rust.length;R.m.par=70;
   const frac=f=>S.list.filter(f).length/S.list.length;
   const F=stepFlow(R,WASH,{finish:()=>finish(),onStep:k=>{
@@ -8114,7 +8129,8 @@ const mixStage=R=>{const B=R.brief,S=paintSurface(R);let amt={r:0,y:0,b:0,w:0},d
 const FIN=['Stencil','Spray','Peel','Clear coat','UV check'];
 const finishStage=R=>{const B=R.brief,S=paintSurface(R);let sx=0,sy=0,drag=null,peel=0,ended=false,spots=[],light={x:-99,y:-99},rev=-1,down=false,mist=[],stars=[];R.m.total=FIN.length;R.m.par=70;R.limit=R.t+180;
   const tgt=()=>[S.ox+S.w*.48,S.oy+S.h*.56],ds=()=>S.h*.16;const sheet=()=>({w:ds()*2.6,h:ds()*2.6});
-  const resetSheet=()=>{sx=R.W*.5;sy=S.oy+S.h+Math.min(70,(R.H-S.oy-S.h)/2)};resetSheet();
+  /* the stencil waits under the tank, always fully on screen (on short windows it tucks up over the tracks) */
+  const resetSheet=()=>{sx=R.W*.5;sy=Math.min(S.oy+S.h+Math.min(70,(R.H-S.oy-S.h)/2),R.H-sheet().h/2-6)};resetSheet();
   const hullCol=B.col,col2=B.two?STOCK[B.two]:B.col,cols={hull:rgbS(hullCol),turret:rgbS(col2),barrel:rgbS(col2),track:'#3a3f44'};
   /* the decal paint stands out from the hull: gold on dark or colorful hulls, near-black on light or yellow ones */
   const lum=hullCol[0]*.3+hullCol[1]*.59+hullCol[2]*.11,DEC=lum>165||(hullCol[0]>200&&hullCol[1]>170)?'#1f2a30':'#ffd34d';
@@ -8122,16 +8138,17 @@ const finishStage=R=>{const B=R.brief,S=paintSurface(R);let sx=0,sy=0,drag=null,
   const decalPath=(x,y)=>{const p=new Path2D(),s=ds();const d=B.decal;if(d==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.4:s*.9;i?p.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r):p.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}p.closePath()}
     else if(d==='bolt'){[[.15,-.9],[-.45,.1],[0,.1],[-.15,.9],[.5,-.15],[.05,-.15]].forEach(([a,b],i)=>i?p.lineTo(x+a*s,y+b*s):p.moveTo(x+a*s,y+b*s));p.closePath()}
     else{p.arc(x,y,s*.75,0,7)}return p};
-  let dcells=[];const buildD=()=>{const c=document.createElement('canvas').getContext('2d'),P=decalPath(sx,sy);dcells=[];const s=ds();for(let y=sy-s;y<=sy+s;y+=4)for(let x=sx-s;x<=sx+s;x+=4)if(c.isPointInPath(P,x,y))dcells.push({x,y,v:0})};
-  const body=S.list.filter(c=>c.reg!=='track');
+  /* sprayed: where the paint went through the stencil, drawn as soft round strokes clipped to the cut-out so it fills edge to edge */
+  let dcells=[],sprayed=[];const buildD=()=>{const c=document.createElement('canvas').getContext('2d'),P=decalPath(sx,sy);dcells=[];const s=ds();for(let y=sy-s;y<=sy+s;y+=4)for(let x=sx-s;x<=sx+s;x+=4)if(c.isPointInPath(P,x,y))dcells.push({x,y,v:0})};
+  const body=()=>S.list.filter(c=>c.reg!=='track');
   const F=stepFlow(R,FIN,{finishLabel:'Reveal',finish:()=>reveal(),onStep:k=>{drag=null;
     if(k===1){buildD();R.say('Drag across the cut-out shape to spray paint through the stencil.');R.ghost={pts:[[sx-ds(),sy],[sx+ds(),sy]]}}
     else if(k===2){R.say('Swipe up on the stencil to peel it off.');R.ghost={pts:[[sx,sy+20],[sx,sy-90]]}}
     else if(k===3){R.burst(sx,sy,'#ffffff',16);R.say('Sweep the clear coat over the whole tank. It is see-through and protects the paint with a shine.');R.ghost={pts:[[S.ox+S.w*.15,S.oy+S.h*.5],[S.ox+S.w*.85,S.oy+S.h*.5]]}}
     else{R.call('UV check','#d2a8ff');R.say('Lights off! Drag the UV light around. Thin paint glows purple: tap each glowing spot to touch it up.');R.ghost=null}}});
   R.ghost={pts:[[sx,sy],tgt()]};R.say(`Drag the ${B.decal} stencil onto the dashed outline on the hull.`);
-  const work=p=>{if(F.cur===1){for(const c of dcells)if(Math.hypot(c.x-p.x,c.y-p.y)<ds()*.5)c.v=1;for(let k=0;k<2;k++)mist.push({x:p.x+(R.rnd()-.5)*20,y:p.y+(R.rnd()-.5)*20,t:0,c:DEC});F.set(dcells.filter(c=>c.v).length/dcells.length/.92)}
-    else if(F.cur===3){S.each(p,S.w*.07,c=>{if(!c.g&&R.rnd()<.08)stars.push({x:S.ox+c.i*S.cs,y:S.oy+c.j*S.cs,t:0});c.g=1});F.set(body.filter(c=>c.g).length/body.length/.9)}};
+  const work=p=>{if(F.cur===1){const l=sprayed[sprayed.length-1];if(!l||Math.hypot(l.x-p.x,l.y-p.y)>3)sprayed.push({x:p.x,y:p.y});for(const c of dcells)if(Math.hypot(c.x-p.x,c.y-p.y)<ds()*.5)c.v=1;for(let k=0;k<2;k++)mist.push({x:p.x+(R.rnd()-.5)*20,y:p.y+(R.rnd()-.5)*20,t:0,c:DEC});F.set(dcells.filter(c=>c.v).length/dcells.length/.92)}
+    else if(F.cur===3){S.each(p,S.w*.07,c=>{if(!c.g&&R.rnd()<.08)stars.push({x:S.ox+c.i*S.cs,y:S.oy+c.j*S.cs,t:0});c.g=1});{const B=body();F.set(B.filter(c=>c.g).length/B.length/.9)}}};
   R.down=p=>{light=p;down=true;
     if(F.cur===0){if(!F.ready&&Math.abs(p.x-sx)<sheet().w/2&&Math.abs(p.y-sy)<sheet().h/2)drag={dx:p.x-sx,dy:p.y-sy}}
     else if(F.cur===2){if(!F.ready)drag={y:p.y}}
@@ -8154,14 +8171,14 @@ const finishStage=R=>{const B=R.brief,S=paintSurface(R);let sx=0,sy=0,drag=null,
     if(rev>=0){const k=Math.min(1,rev/.6),y=S.oy+S.h+10;g.fillStyle='rgba(255,211,77,.12)';g.beginPath();g.ellipse(W/2,y,S.w*.55*k,14,0,0,7);g.fill()}
     ART.tankSide(g,S.ox,S.oy,S.w,cols,{paths:S.P});
     if(F.cur>=2||rev>=0){g.fillStyle=DEC;g.fill(decalPath(sx,sy))}
-    else if(F.cur===1){g.fillStyle=DEC;for(const c of dcells)if(c.v)g.fillRect(c.x-2.5,c.y-2.5,5,5)}
+    else if(F.cur===1){g.save();g.clip(decalPath(sx,sy));g.fillStyle=DEC;g.beginPath();for(const d of sprayed){g.moveTo(d.x+ds()*.5,d.y);g.arc(d.x,d.y,ds()*.5,0,7)}g.fill();g.restore()}
     if(F.cur===0&&!F.ready){const [tx2,ty2]=tgt();g.setLineDash([5,5]);g.strokeStyle='#ffd34d';g.lineWidth=2;g.stroke(decalPath(tx2,ty2));g.setLineDash([])}
     /* the stencil sheet with the shape cut out of it (drawn with a hole, so the paint under it shows through) */
     if(rev<0&&F.cur<=2&&!(F.cur===2&&F.ready)){const sh=sheet(),P=new Path2D();P.rect(sx-sh.w/2,sy-sh.h/2,sh.w,sh.h);P.addPath(decalPath(sx,sy));
       g.save();g.translate(0,-peel*90);g.globalAlpha=1-peel*.6;g.fillStyle='rgba(60,170,190,.85)';g.fill(P,'evenodd');g.globalAlpha=1;g.strokeStyle='#0b171b';g.lineWidth=2;g.strokeRect(sx-sh.w/2,sy-sh.h/2,sh.w,sh.h);g.stroke(decalPath(sx,sy));g.restore()}
     for(const m of mist){g.fillStyle=m.c;g.globalAlpha=.5*(1-m.t);g.beginPath();g.arc(m.x,m.y,2+m.t*6,0,7);g.fill()}g.globalAlpha=1;
     /* clear coat shows as a gloss; once most of it is on, the spots still missing flash */
-    if(F.cur>=3&&rev<0){const hunt=F.cur===3&&!F.ready&&F.prog>.7&&Math.sin(R.t*6)>0;g.save();g.translate(S.ox,S.oy);g.clip(S.body);for(const c of body){if(c.g){g.fillStyle='rgba(255,255,255,.2)';g.fillRect(c.i*S.cs,c.j*S.cs,S.cs,S.cs)}else if(hunt){g.fillStyle='rgba(255,211,77,.45)';g.fillRect(c.i*S.cs,c.j*S.cs,S.cs,S.cs)}}g.restore()}
+    if(F.cur>=3&&rev<0){const hunt=F.cur===3&&!F.ready&&F.prog>.7&&Math.sin(R.t*6)>0;g.save();g.translate(S.ox,S.oy);g.clip(S.body);for(const c of body()){if(c.g){g.fillStyle='rgba(255,255,255,.2)';g.fillRect(c.i*S.cs,c.j*S.cs,S.cs,S.cs)}else if(hunt){g.fillStyle='rgba(255,211,77,.45)';g.fillRect(c.i*S.cs,c.j*S.cs,S.cs,S.cs)}}g.restore()}
     for(const s of stars){g.fillStyle=`rgba(255,255,255,${1-s.t})`;g.fillRect(s.x-1,s.y-4,2,8);g.fillRect(s.x-4,s.y-1,8,2)}
     g.save();g.translate(S.ox,S.oy);F.gleam(g,S.body,0,0,S.w,S.h);g.restore();
     if(F.cur===4&&rev<0){g.fillStyle='rgba(4,6,20,.88)';g.fillRect(0,48,W,R.H);g.save();g.globalCompositeOperation='lighter';const lg=g.createRadialGradient(light.x,light.y,4,light.x,light.y,90);lg.addColorStop(0,'rgba(150,90,255,.55)');lg.addColorStop(1,'rgba(150,90,255,0)');g.fillStyle=lg;g.beginPath();g.arc(light.x,light.y,90,0,7);g.fill();g.restore();
@@ -8202,7 +8219,7 @@ const matchStage=R=>{const waves=2;let w=0,P=[],links=[],drag=null,back=null,sel
     tx(g,`${a.q} crates`,x+ART.PT_W*cs+20,y+h/2-2,16,INK,'left',800);tx(g,`${a.p} BC each`,x+ART.PT_W*cs+20,y+h/2+18,12,INK2,'left',700)};
   R.draw=g=>{bg(g,R.W,R.H,...DESK);const G=geo();px(g,`BATCH ${Math.min(w+1,waves)} OF ${waves}`,R.W/2,18,10,'#f6e7c8');
     for(let i=0;i<G.n;i++){const j=i,inv=P[R.Rt[j]];if(drag&&drag.over===j){g.fillStyle='rgba(255,211,77,.35)';rr(g,G.rx-6,G.y(j)-6,G.cw+12,G.h+12,12);g.fill()}paper(g,G.rx,G.y(j),G.cw,G.h,{lines:true});px(g,`INVOICE #${inv.no}`,G.rx+10,G.y(j)+13,9,INK2,'left');tx(g,inv.name,G.rx+10,G.y(j)+G.h/2,13,INK,'left',700,G.cw-20);
-      tx(g,R.rank>=3?`Total ${inv.tot} BC`:`${inv.q} × ${inv.p} = ${inv.tot} BC`,G.rx+10,G.y(j)+G.h-16,14,INK,'left',800,G.cw-20);tx(g,'abcde'[j],G.rx+G.cw-12,G.y(j)+12,10,INK2)}
+      tx(g,`${inv.q} × ${inv.p} = ${inv.tot} BC`,G.rx+10,G.y(j)+G.h-16,14,INK,'left',800,G.cw-20);tx(g,'abcde'[j],G.rx+G.cw-12,G.y(j)+12,10,INK2)}
     for(let i=0;i<G.n;i++){if(links.some(l=>l.a===i)||drag&&drag.i===i||back&&back.i===i)continue;order(g,P[i],G.lx,G.y(i),G.cw,G.h);if(sel===i){g.strokeStyle='#ffd34d';g.lineWidth=3;rr(g,G.lx-3,G.y(i)-3,G.cw+6,G.h+6,8);g.stroke()}tx(g,String(i+1),G.lx+G.cw-12,G.y(i)+12,10,INK2)}
     for(const l of links){g.globalAlpha=.55;order(g,P[l.a],G.rx+8,G.y(l.b)+6,G.cw-16,G.h-12);g.globalAlpha=1}
     for(const s of stamps){const k=Math.min(1,s.t*5);if(s.j<G.n)stamp(g,G.rx+G.cw*.62,G.y(s.j)+G.h/2,'APPROVED','#2f9e5a',-.2,2.2-k*1.2)}
@@ -8213,30 +8230,24 @@ const matchStage=R=>{const waves=2;let w=0,P=[],links=[],drag=null,back=null,sel
     if(drag)lifted(drag.i,drag.x-drag.ox,drag.y-drag.oy,drag.lift)}};
 /* 2. sort tickets into trays */
 const TICKETS=[['Revenue','money coming in',['Sold 3 tanks','Paint job paid','Garage rental paid to us','Sold spare treads','Customer paid an invoice','Sold a Loadout'],'#3fbf6f'],
-  ['Expense','money spent and gone',['Paid the electric bill','Bought lunch for the crew','Paid the workers','Fixed a leaky roof','Used up paint supplies','Paid for ads'],'#e5484d'],
-  ['Asset','something we own',['Bought a forklift','Bought a paint booth','Built a new warehouse','Bought a delivery truck','Bought a stamping press'],'#4fc3f7'],
-  ['Liability','money we owe',['Took a bank loan','Owe the parts supplier','Bought parts, pay later','Unpaid tax bill','Borrowed from a partner'],'#ffd34d']];
+  ['Expense','money spent and gone',['Paid the electric bill','Bought lunch for the crew','Paid the workers','Fixed a leaky roof','Used up paint supplies','Paid for ads'],'#e5484d']];
 const trayIcon=(k)=>(g,x,y,s)=>{g.save();g.translate(x,y);const S=s/40;g.scale(S,S);g.lineWidth=2.5;g.strokeStyle='#0b171b';
   if(k===0){g.fillStyle='#c9a46a';g.beginPath();g.moveTo(-12,-8);g.lineTo(12,-8);g.lineTo(16,14);g.lineTo(-16,14);g.closePath();g.fill();g.stroke();g.fillStyle='#ffd34d';g.beginPath();g.arc(0,3,7,0,7);g.fill();g.stroke();g.fillStyle='#0b171b';g.font='900 10px Outfit';g.textAlign='center';g.textBaseline='middle';g.fillText('+',0,3.5)}
-  else if(k===1){g.fillStyle='#fff';g.beginPath();g.moveTo(-11,-16);g.lineTo(11,-16);g.lineTo(11,16);for(let i=0;i<5;i++)g.lineTo(11-(i+.5)*4.4,i%2?16:12);g.lineTo(-11,16);g.closePath();g.fill();g.stroke();g.strokeStyle='#e5484d';g.lineWidth=3;g.beginPath();g.moveTo(-6,0);g.lineTo(6,0);g.stroke()}
-  else if(k===2){g.fillStyle='#4fc3f7';g.beginPath();g.moveTo(-15,15);g.lineTo(-15,-2);g.lineTo(0,-14);g.lineTo(15,-2);g.lineTo(15,15);g.closePath();g.fill();g.stroke();g.fillStyle='#0b171b';g.fillRect(-4,4,8,11)}
-  else{g.fillStyle='#ffd34d';g.beginPath();g.moveTo(-16,-4);g.lineTo(0,-15);g.lineTo(16,-4);g.closePath();g.fill();g.stroke();g.fillStyle='#e6eef2';for(const xx of [-10,-2,6])g.fillRect(xx,-2,5,13);g.fillRect(-16,12,32,4);g.strokeRect(-16,12,32,4)}g.restore()};
-const ticketStage=TTK.swipe({zones:R=>TICKETS.slice(0,R.rank>=3?4:2).map((t,k)=>({label:t[0],sub:t[1],color:t[3],icon:trayIcon(k)})),count:R=>12+Math.min(6,R.rank),theme:DESK,
-  make:R=>{const k=rint(R.rnd,0,R.rank>=3?3:1);return {ans:k,t:pick(R.rnd,TICKETS[k][2]),amt:rint(R.rnd,2,60)*5,no:rint(R.rnd,1000,9999)}},
+  else if(k===1){g.fillStyle='#fff';g.beginPath();g.moveTo(-11,-16);g.lineTo(11,-16);g.lineTo(11,16);for(let i=0;i<5;i++)g.lineTo(11-(i+.5)*4.4,i%2?16:12);g.lineTo(-11,16);g.closePath();g.fill();g.stroke();g.strokeStyle='#e5484d';g.lineWidth=3;g.beginPath();g.moveTo(-6,0);g.lineTo(6,0);g.stroke()}g.restore()};
+/* accounting stays at its first-rank difficulty at every rank: two trays, plain totals and change */
+const ticketStage=TTK.swipe({zones:()=>TICKETS.map((t,k)=>({label:t[0],sub:t[1],color:t[3],icon:trayIcon(k)})),count:()=>12,theme:DESK,
+  make:R=>{const k=rint(R.rnd,0,1);return {ans:k,t:pick(R.rnd,TICKETS[k][2]),amt:rint(R.rnd,2,60)*5,no:rint(R.rnd,1000,9999)}},
   drawCard:(g,it,x,y,w,h)=>{paper(g,x,y,w,h,{lines:true,edge:true});px(g,`TICKET ${it.no}`,x+w/2,y+16,9,INK2);tx(g,it.t,x+w/2,y+h*.44,17,INK,'center',800,w-24);tx(g,`${it.amt} BC`,x+w/2,y+h*.72,20,INK,'center',900)},
   tip:'Ask: did money come in, or go out?',why:(it,Z)=>`"${it.t}" is ${/^[AEIOU]/.test(TICKETS[it.ans][0])?'an':'a'} ${TICKETS[it.ans][0]}: ${TICKETS[it.ans][1]}.`});
 /* 3. quick math on receipt paper */
 const receipt=(g,W,H,lines,q)=>{const w=Math.min(W-60,300),x=(W-w)/2,h=Math.min(H-70,40+lines.length*30+50);paper(g,x,32,w,h,{edge:true,fill:'#fbfaf4'});px(g,'THINKTANK INC.',W/2,50,10,INK2);
   lines.forEach((l,i)=>{const y=82+i*30;if(Array.isArray(l)){tx(g,l[0],x+18,y,15,INK,'left',600);tx(g,l[1],x+w-18,y,15,INK,'right',800)}else tx(g,l,W/2,y,15,INK,'center',700,w-30)});
   g.setLineDash([4,4]);g.strokeStyle=INK2;g.beginPath();g.moveTo(x+14,82+lines.length*30-10);g.lineTo(x+w-14,82+lines.length*30-10);g.stroke();g.setLineDash([]);tx(g,q,W/2,82+lines.length*30+12,15,'#b3313a','center',800,w-30)};
-const mathStage=TTK.quiz({count:()=>8,calc:true,theme:DESK,time:R=>Math.max(14,22-R.rank*.7),par:10,make:(R,i)=>{
-  const kinds=['total','change'].concat(R.rank>=3?['discount','dup']:[]).concat(R.rank>=5?['wrong']:[]),k=kinds[i%kinds.length],opts=(ans,near)=>{const s=new Set([ans]);while(s.size<4)s.add(Math.max(0,ans+pick(R.rnd,near)));const a=shuf(R.rnd,[...s]);return {choices:a.map(v=>v+' BC'),ans:a.indexOf(ans)}};
-  if(k==='total'){const q=rint(R.rnd,2,9),p=pick(R.rnd,[5,10,12,15,20,25]);return {...opts(q*p,[-10,-5,5,10,p,-p]),draw:(g,W,H)=>receipt(g,W,H,[[`Treads × ${q}`,`${p} BC ea`]],'TOTAL = ?')}}
-  if(k==='change'){const c=rint(R.rnd,6,90),paid=c<20?20:c<50?50:100;return {...opts(paid-c,[-10,-5,-1,1,5,10]),draw:(g,W,H)=>receipt(g,W,H,[['Cost',`${c} BC`],['Paid',`${paid} BC`]],'CHANGE = ?')}}
-  if(k==='discount'){const p=pick(R.rnd,[40,60,80,100,120,200]),d=pick(R.rnd,[10,25,50]);return {...opts(p-p*d/100,[-10,-5,5,10,p*d/100]),draw:(g,W,H)=>receipt(g,W,H,[['Price',`${p} BC`],['Sale',`${d}% off`]],'THEY PAY = ?')}}
-  const inv=[...Array(4)].map(()=>({no:rint(R.rnd,100,999),q:rint(R.rnd,2,8),p:pick(R.rnd,[5,10,15,20])}));
-  if(k==='dup'){const d=rint(R.rnd,1,3);inv[d]={...inv[0]};const ch=[...new Set(inv.map(v=>'#'+v.no))];while(ch.length<4)ch.push('#'+rint(R.rnd,100,999));const sh=shuf(R.rnd,ch);return {choices:sh,ans:sh.indexOf('#'+inv[0].no),draw:(g,W,H)=>receipt(g,W,H,inv.map(v=>[`#${v.no}`,`${v.q} × ${v.p} = ${v.q*v.p}`]),'WHICH IS A DUPLICATE?')}}
-  const bad=rint(R.rnd,0,3);inv.forEach((v,j)=>{v.tot=v.q*v.p+(j===bad?pick(R.rnd,[5,10,-5,20]):0)});return {choices:inv.map(v=>'#'+v.no),ans:bad,draw:(g,W,H)=>receipt(g,W,H,inv.map(v=>[`#${v.no}`,`${v.q} × ${v.p} = ${v.tot}`]),'WHICH MATH IS WRONG?')}}});
+const mathStage=TTK.quiz({count:()=>8,calc:true,theme:DESK,time:()=>22,par:10,make:(R,i)=>{
+  /* every other question is a total, the rest are change */
+  const opts=(ans,near)=>{const s=new Set([ans]);while(s.size<4)s.add(Math.max(0,ans+pick(R.rnd,near)));const a=shuf(R.rnd,[...s]);return {choices:a.map(v=>v+' BC'),ans:a.indexOf(ans)}};
+  if(i%2===0){const q=rint(R.rnd,2,9),p=pick(R.rnd,[5,10,12,15,20,25]);return {...opts(q*p,[-10,-5,5,10,p,-p]),draw:(g,W,H)=>receipt(g,W,H,[[`Treads × ${q}`,`${p} BC ea`]],'TOTAL = ?')}}
+  const c=rint(R.rnd,6,90),paid=c<20?20:c<50?50:100;return {...opts(paid-c,[-10,-5,-1,1,5,10]),draw:(g,W,H)=>receipt(g,W,H,[['Cost',`${c} BC`],['Paid',`${paid} BC`]],'CHANGE = ?')}}});
 /* 4. balance the books: tiles drop; tap a scale to add the tile there until it levels exactly */
 const balanceStage=R=>{const vals=R.rank>=4?[2,5,10,25]:[5,10,25],mk=()=>({t:pick(R.rnd,[30,40,45,50,60,75,80,100].slice(0,4+Math.min(4,R.rank))),v:0,tilt:0,tiles:[]}),T=[mk(),mk(),mk()],goal=5+Math.min(3,Math.floor(R.rank/3));let sealed=0,c=null,y=0,lvl=[0,0,0];R.m.total=goal;R.m.par=goal*18;
   const next=()=>{const need=Math.min(...T.map(t=>t.t-t.v).filter(n=>n>0)),fit=vals.filter(p=>p<=need);c={v:fit.length&&R.rnd()<.7?pick(R.rnd,fit):pick(R.rnd,vals)};y=0};next();
@@ -8259,9 +8270,9 @@ const balanceStage=R=>{const vals=R.rank>=4?[2,5,10,25]:[5,10,25],mk=()=>({t:pic
       tx(g,`${t.v}/${t.t}`,cx,top-38,14,'#f6e7c8','center',800)});
     px(g,`${sealed} OF ${goal} BALANCED`,W/2,18,10,'#f6e7c8')}};
 TT_GAMES.accounting={stages:[
-  {name:'Match the invoices',fact:'Bookkeepers match every invoice to its order before paying it. That is how they catch billing mistakes.',brief:r=>`Drag each order onto the invoice with the same crate count and price${r>=3?'. Invoices only show totals now, so do the math':''}. Correct matches get stamped.`,run:matchStage},
-  {name:'Sort the tickets',fact:'Every transaction lands in a category. Revenue and expenses show if you made a profit; assets and liabilities show what you own and owe.',brief:r=>r>=3?'Swipe each ticket into its tray: Revenue (money in), Expense (money spent), Asset (something we own) or Liability (money we owe).':'Swipe each ticket into its tray: Revenue for money coming in, Expense for money going out.',run:ticketStage},
-  {name:'Check the math',noPractice:true,fact:'Accountants double-check totals, change, discounts and duplicates. One wrong number can throw off a whole report.',brief:r=>`8 quick money questions on receipts: totals, change${r>=3?', discounts and duplicate invoices':''}${r>=5?', and invoices with wrong math':''}. Use the calculator if you need it.`,run:mathStage},
+  {name:'Match the invoices',fact:'Bookkeepers match every invoice to its order before paying it. That is how they catch billing mistakes.',brief:()=>'Drag each order onto the invoice with the same crate count and price. Correct matches get stamped.',run:matchStage},
+  {name:'Sort the tickets',fact:'Every transaction lands in a category. Revenue and expenses show if you made a profit; assets and liabilities show what you own and owe.',brief:()=>'Swipe each ticket into its tray: Revenue for money coming in, Expense for money going out.',run:ticketStage},
+  {name:'Check the math',noPractice:true,fact:'Accountants double-check totals and change. One wrong number can throw off a whole report.',brief:()=>'8 quick money questions on receipts: totals and change. Use the calculator if you need it.',run:mathStage},
   {name:'Balance the books',fact:'Books must balance: what comes in has to match what goes out plus what is left. If they don\'t, something is wrong.',brief:r=>'Transaction tiles drop from the top. Tap a scale to put the tile on it. Fill each scale exactly to what it needs, without going over.',run:balanceStage}]};
 
 /* ---------------- TANK BUILDING: weld, bolt, wire, drive ---------------- */
@@ -8293,7 +8304,7 @@ const weldStage=R=>{const seams=3;let si=0,prog=0,down=false,last=null,lastT=0,b
     px(g,`SEAM ${Math.min(si+1,seams)} OF ${seams}`,W/2,16,10,'#ffd34d')}};
 /* 2. star-pattern bolts: tap the right bolt, hold until the torque gauge is green, let go */
 const STAR={4:[0,2,1,3],5:[0,2,4,1,3],6:[0,3,4,1,2,5],8:[0,4,2,6,1,5,3,7]},TQ_LO=.84,TQ_HI=.96;
-const boltStage=R=>{const parts=[{name:'Road wheel',n:5},{name:'Hatch',n:4},{name:R.rank>=3?'Turret ring':'Drive hub',n:R.rank>=3?8:6}];let pi=0,step=0,bolts=[],hold=-1,tq=0,ended=false,wob=0;R.m.total=parts.length;R.m.par=60;R.limit=R.t+90;
+const boltStage=R=>{const parts=[{name:'Road wheel',n:5},{name:R.rank>=3?'Turret ring':'Drive hub',n:R.rank>=3?8:6}];let pi=0,step=0,bolts=[],hold=-1,tq=0,ended=false,wob=0;R.m.total=parts.length;R.m.par=60;R.limit=R.t+90;
   const setup=()=>{const n=parts[pi].n;bolts=[...Array(n)].map((_,k)=>({a:-Math.PI/2+k*2*Math.PI/n,st:0}));step=0;hold=-1;tq=0;const p=pos(STAR[n][0]);R.ghost={pts:[p],tap:true}};
   const geo=()=>({cx:R.W/2-24,cy:R.H*.5,r:Math.min(R.W-110,R.H)*.4});const pos=k=>{const {cx,cy,r}=geo(),a=bolts[k].a;return [cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68]};
   setup();$('ttCtl').innerHTML='';R.say('Tighten bolts across from each other, like a star, so the part sits flat. Hold a bolt until the gauge is green, then let go before it goes red.');
@@ -8363,18 +8374,18 @@ const wireStage=R=>{const n=R.rank>=4?12:9,groups=n/3,combos=shuf(R.rnd,WCOL.fla
       card(g,x-bw/2,y-26,bw,52,'#0b171b',want?c[1]:'#3a4550',10,false);if(want){g.globalAlpha=.3+.3*Math.sin(R.t*8);rr(g,x-bw/2,y-26,bw,52,10);g.fillStyle=c[1];g.fill();g.globalAlpha=1}
       g.fillStyle=c[1];g.beginPath();g.arc(x-bw/2+12,y-14,5,0,7);g.fill();g.save();g.translate(x,y+4);g.rotate(on?.5:-.5);g.fillStyle=on?c[1]:'#8a949a';rr(g,-5,-18,10,20,4);g.fill();g.restore();px(g,on?'ON':'OFF',x+bw/2-14,y-14,7,on?c[1]:'#6f7a88')}
     /* the red light at the bottom: on when the whole board is done */
-    const ls=34,lx2=W/2-ls/2,ly2=H-ls-18;card(g,lx2-8,ly2-8,ls+16,ls+16,'#0b171b','#3a4550',8,false);g.fillStyle=lit?`rgba(255,40,40,${.4+lit*.6})`:'#3a1416';g.fillRect(lx2,ly2,ls,ls);
+    const ls=34,lx2=W/2-ls/2,ly2=H-ls-8;card(g,lx2-8,ly2-8,ls+16,ls+16,'#0b171b','#3a4550',8,false);g.fillStyle=lit?`rgba(255,40,40,${.4+lit*.6})`:'#3a1416';g.fillRect(lx2,ly2,ls,ls);
     if(lit){g.save();g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(W/2,ly2+ls/2,4,W/2,ly2+ls/2,70);gl.addColorStop(0,`rgba(255,60,60,${.6*lit})`);gl.addColorStop(1,'rgba(255,60,60,0)');g.fillStyle=gl;g.fillRect(W/2-70,ly2-50,140,140);g.restore()}
     px(g,'ALL DONE',W/2+ls/2+16,ly2+ls/2,8,lit?'#ff8a8a':'#6f7a88','left')}};
 /* the test track, scrolled by `off` pixels: grass verges, red and white curbs, asphalt with grit, patches, cracks and lane paint */
 const testRoad=(g,W,H,off)=>{off=Math.round(off);const L=W*.06,Rr=W*.94,hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
   g.fillStyle='#3f6b35';g.fillRect(0,0,W,H);
   /* grass tufts on the verges */
-  const tile=48,first=Math.floor((off-H)/tile)-1;for(let r=first;r<first+H/tile+3;r++){const y=H-(r*tile-off)-tile;for(const side of [0,1]){const h=hash(r*3+side),x=side?Rr+(W-Rr)*h:L*h;g.fillStyle=h>.5?'#4f8a43':'#355b2d';g.beginPath();g.moveTo(x-4,y+8);g.lineTo(x,y-2);g.lineTo(x+4,y+8);g.closePath();g.fill()}}
+  const tile=48;for(let r=Math.floor(off/tile)-1;r<=Math.ceil((off+H)/tile)+1;r++){const y=H-(r*tile-off)-tile;for(const side of [0,1]){const h=hash(r*3+side),x=side?Rr+(W-Rr)*h:L*h;g.fillStyle=h>.5?'#4f8a43':'#355b2d';g.beginPath();g.moveTo(x-4,y+8);g.lineTo(x,y-2);g.lineTo(x+4,y+8);g.closePath();g.fill()}}
   /* asphalt, a little darker at the edges */
   const ag=g.createLinearGradient(L,0,Rr,0);ag.addColorStop(0,'#3b4248');ag.addColorStop(.12,'#4a5258');ag.addColorStop(.88,'#4a5258');ag.addColorStop(1,'#3b4248');g.fillStyle=ag;g.fillRect(L,0,Rr-L,H);
-  const row=22,f0=Math.floor((off-H)/row)-1;
-  for(let r=f0;r<f0+H/row+3;r++){const y=H-(r*row-off)-row;
+  const row=22;
+  for(let r=Math.floor(off/row)-1;r<=Math.ceil((off+H)/row)+1;r++){const y=H-(r*row-off)-row;
     /* grit */
     for(let k=0;k<5;k++){const h=hash(r*7+k),x=L+(Rr-L)*h,s=hash(r*11+k);g.fillStyle=s>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.18)';g.fillRect(x,y+row*s,2,2)}
     /* now and then a repaired patch, a crack or a tire mark */
@@ -8383,14 +8394,14 @@ const testRoad=(g,W,H,off)=>{off=Math.round(off);const L=W*.06,Rr=W*.94,hash=n=>
     else if(ev>.86){const x=L+(Rr-L)*hash(r+.3);g.strokeStyle='rgba(15,18,20,.55)';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+6,y+row*.4);g.lineTo(x-3,y+row*.7);g.lineTo(x+4,y+row);g.stroke()}
     else if(ev>.82){const x=L+(Rr-L)*(.2+.6*hash(r+.7));g.strokeStyle='rgba(20,22,24,.35)';g.lineWidth=7;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+14,y+row,x+6,y+row*2.2);g.stroke()}}
   /* curbs */
-  const cb=44,cw=Math.round(W*.025),c0=Math.floor((off-H)/cb)-1;for(let r=c0;r<c0+H/cb+3;r++){const y=H-(r*cb-off)-cb;g.fillStyle=r%2?'#d9534f':'#e6e9e6';g.fillRect(Math.round(L)-cw,y,cw,cb);g.fillRect(Math.round(Rr),y,cw,cb)}
+  const cb=44,cw=Math.round(W*.025);for(let r=Math.floor(off/cb)-1;r<=Math.ceil((off+H)/cb)+1;r++){const y=H-(r*cb-off)-cb;g.fillStyle=r%2?'#d9534f':'#e6e9e6';g.fillRect(Math.round(L)-cw,y,cw,cb);g.fillRect(Math.round(Rr),y,cw,cb)}
   g.fillStyle='rgba(0,0,0,.25)';g.fillRect(L,0,3,H);g.fillRect(Rr-3,0,3,H);
   /* solid edge lines and dashed lane lines */
   g.fillStyle='rgba(255,255,255,.7)';g.fillRect(L+8,0,3,H);g.fillRect(Rr-11,0,3,H);
   g.strokeStyle='rgba(255,211,77,.75)';g.lineWidth=4;g.setLineDash([26,22]);g.lineDashOffset=-off;g.beginPath();for(const f of [1/3,2/3]){const x=L+(Rr-L)*f;g.moveTo(x,0);g.lineTo(x,H)}g.stroke();g.setLineDash([])};
 /* 4. test drive: steer through the gates, miss the cones */
 const driveStage=R=>{const B=R.brief,len=36+R.rank*3,objs=[];for(let i=4;i<len;i+=1.6+R.rnd()*.8){const t=R.rnd();if(t<.42)objs.push({d:i,k:'gate',x:.2+R.rnd()*.6,w:.32-R.rank*.012});else if(t<.85)objs.push({d:i,k:'cone',x:.1+R.rnd()*.8});else objs.push({d:i,k:'oil',x:.15+R.rnd()*.7})}
-  const gates=objs.filter(o=>o.k==='gate').length;R.m.total=gates;R.m.par=Math.round(len*.9);let dist=0,tx2=.5,x=.5,vx=0,slide=0,down=false,ended=false;const speed=()=>1.9+R.rank*.1;
+  const gates=objs.filter(o=>o.k==='gate').length;R.m.total=gates;R.m.par=Math.round(len*.9);let dist=0,tx2=.5,x=.5,vx=0,slide=0,down=false,ended=false;const speed=()=>2.6+R.rank*.12;
   R.down=p=>{down=true;tx2=cl(p.x/R.W,.06,.94)};R.move=p=>{if(down)tx2=cl(p.x/R.W,.06,.94)};R.up=()=>{down=false};
   R.key=e=>{if(e.key==='ArrowLeft'||e.key==='a'){tx2=cl(x-.12,.06,.94);return true}if(e.key==='ArrowRight'||e.key==='d'){tx2=cl(x+.12,.06,.94);return true}};
   $('ttCtl').innerHTML='';R.say('Drag left and right to steer. Drive between the yellow posts where the arrows point. Dodge the cones, careful on oil.');R.ghost={pts:[[R.W*.3,R.H*.8],[R.W*.7,R.H*.8]]};
@@ -8489,11 +8500,12 @@ const sortSolve=(st,cap,limit=25000)=>{const seen=new Set(),key=s=>s.slice().sor
   const dfs=(s,d)=>{if(solved(s))return d;if(++nodes>limit||d>60)return -1;const k=key(s);if(seen.has(k))return -1;seen.add(k);
     for(let i=0;i<s.length;i++){if(!s[i].length)continue;const top=s[i][s[i].length-1];let run=1;while(run<s[i].length&&s[i][s[i].length-1-run]===top)run++;if(run===s[i].length&&run===cap)continue;
       for(let j=0;j<s.length;j++){if(i===j||s[j].length>=cap)continue;if(s[j].length&&s[j][s[j].length-1]!==top)continue;if(!s[j].length&&run===s[i].length)continue;const mv=Math.min(run,cap-s[j].length),ns=s.slice();ns[i]=s[i].slice(0,s[i].length-mv);ns[j]=s[j]+top.repeat(mv);const r=dfs(ns,d+1);if(r>=0)return r}}return -1};return dfs(st,0)};
-const pourStage=R=>{const waves=R.rank>=3?3:2,cap=4;let w=0,tubes=[],sel=-1,moves=0,par=0,hist=[],done=false,anims=[],lift=[];R.m.total=waves;R.m.par=waves*30;
+const pourStage=R=>{const waves=2,cap=4;let w=0,tubes=[],sel=-1,moves=0,par=0,hist=[],done=false,anims=[],lift=[];R.m.total=waves;R.m.par=waves*30;
   /* every blend has at least four products (diesel joins from the start); five from rank 4 */
   const nColors=()=>R.rank>=4?5:4;
-  /* pours run side by side: only the two tanks in a pour are busy until it lands */
-  const busy=i=>anims.some(a=>a.i===i||a.j===i);
+  /* pours run side by side. A pour that uses a tank still busy with another pour waits its turn, so taps are never ignored.
+     Each pour remembers both tanks as they were before it, which is what the screen shows until that pour plays. */
+  const after=i=>anims.reduce((m,a)=>a.i===i||a.j===i?Math.max(m,1-a.t):m,0);
   const gen=()=>{const nc=nColors(),letters='abcde'.slice(0,nc);for(let t=0;t<60;t++){const units=shuf(R.rnd,letters.repeat(cap).split('')),T=[];for(let i=0;i<nc;i++)T.push(units.slice(i*cap,i*cap+cap).join(''));T.push('','');
       if(T.some(s=>s.split('').every(c=>c===s[0])&&s.length===cap))continue;const sol=sortSolve(T,cap);if(sol>0){tubes=T;par=Math.round(sol*1.4)+2;moves=0;hist=[];sel=-1;done=false;anims=[];R.limit=R.t+60;return}}};
   const col=c=>PRODUCTS['abcde'.indexOf(c)].c;
@@ -8501,28 +8513,29 @@ const pourStage=R=>{const waves=R.rank>=3?3:2,cap=4;let w=0,tubes=[],sel=-1,move
   const geo=()=>{const n=tubes.length,tw=Math.min(54,(R.W-20)/n-12),th=tw*3.6,gap=(R.W-n*tw)/(n+1);return {tw,th,x:i=>gap+i*(tw+gap),y:R.H*.55-th/2}};
   const tryPour=(i,j)=>{const a=tubes[i],b=tubes[j];if(!a.length)return;const top=a[a.length-1];let run=1;while(run<a.length&&a[a.length-1-run]===top)run++;
     if(b.length>=cap||(b.length&&b[b.length-1]!==top)){const G=geo();R.bad(1,G.x(j)+G.tw/2,G.y);R.say(`You can only pour onto the same product (${PRODUCTS['abcde'.indexOf(top)].n}) or into an empty tank.`);R.score();return}
-    const mv=Math.min(run,cap-b.length);hist.push(tubes.slice());tubes[i]=a.slice(0,a.length-mv);tubes[j]=b+top.repeat(mv);moves++;anims.push({i,j,t:0,c:top,mv});try{osc(300,200,.12,'sine',.03)}catch(e){}
+    const mv=Math.min(run,cap-b.length);hist.push(tubes.slice());tubes[i]=a.slice(0,a.length-mv);tubes[j]=b+top.repeat(mv);moves++;anims.push({i,j,t:-Math.max(after(i),after(j)),c:top,mv,src:a,dst:b});try{osc(300,200,.12,'sine',.03)}catch(e){}
     if(tubes[j].length===cap&&tubes[j].split('').every(c=>c===top)){const G=geo();R.ok(1,G.x(j)+G.tw/2,G.y);R.pop(G.x(j)+G.tw/2,G.y-20,PRODUCTS['abcde'.indexOf(top)].n,col(top))}
     if(isDone()){done=true;R.done();const extra=Math.max(0,moves-par);if(extra)R.bad(Math.ceil(extra/3));else R.m.bonus+=1/waves;R.say(extra?`Blended in ${moves} pours (target ${par}).`:`Blended in ${moves} pours. Efficient!`);R.score();R.limit=0;setTimeout(()=>{w++;if(w>=waves)R.end();else gen()},900)}};
   gen();R.say('Tap a tank to pick it up, then tap another to pour. Get each product into its own tank.');{const G=geo();R.ghost={pts:[[G.x(0)+G.tw/2,G.y+G.th*.5],[G.x(tubes.length-1)+G.tw/2,G.y+G.th*.5]]}}
   btnRow([{html:'<b>Undo</b>',label:'Undo',key:'U'},{html:'<b>Restart</b>',label:'Restart',key:'R'}],k=>{if(done||anims.length)return;if(k===0&&hist.length){tubes=hist.pop();moves++}else if(k===1&&hist.length){tubes=hist[0];hist=[];moves+=2}sel=-1});
-  R.down=p=>{if(done)return;const G=geo();const i=tubes.findIndex((_,i)=>p.x>G.x(i)-8&&p.x<G.x(i)+G.tw+8&&p.y>G.y-40&&p.y<G.y+G.th+20);if(i<0){sel=-1;return}if(busy(i))return;if(sel<0){if(tubes[i].length)sel=i}else if(sel===i)sel=-1;else{tryPour(sel,i);sel=-1}};
+  R.down=p=>{if(done)return;const G=geo();const i=tubes.findIndex((_,i)=>p.x>G.x(i)-8&&p.x<G.x(i)+G.tw+8&&p.y>G.y-40&&p.y<G.y+G.th+20);if(i<0){sel=-1;return}if(sel<0){if(tubes[i].length)sel=i}else if(sel===i)sel=-1;else{tryPour(sel,i);sel=-1}};
   R.key=e=>{const n=+e.key;if(n>=1&&n<=tubes.length){const G=geo();R.down({x:G.x(n-1)+G.tw/2,y:G.y+G.th/2});return true}if(/^u$/i.test(e.key)&&hist.length&&!anims.length){tubes=hist.pop();moves++;return true}};
-  R.step=dt=>{for(const a of anims)a.t+=dt/.55;anims=anims.filter(a=>a.t<1);tubes.forEach((_,i)=>{lift[i]=lerp(lift[i]||0,sel===i?1:0,Math.min(1,dt*18))});if(R.limit&&R.t>R.limit&&!done){done=true;R.bad(2);R.say("Time's up on that blend.");R.score();setTimeout(()=>{w++;if(w>=waves)R.end();else gen()},500)}};
+  R.step=dt=>{for(const a of anims)a.t+=dt/.45;anims=anims.filter(a=>a.t<1);tubes.forEach((_,i)=>{lift[i]=lerp(lift[i]||0,sel===i?1:0,Math.min(1,dt*18))});if(R.limit&&R.t>R.limit&&!done){done=true;R.bad(2);R.say("Time's up on that blend.");R.score();setTimeout(()=>{w++;if(w>=waves)R.end();else gen()},500)}};
   R.draw=g=>{bg(g,R.W,R.H,...REF);const G=geo();px(g,`BLEND ${Math.min(w+1,waves)} OF ${waves} · POURS ${moves} · TARGET ${par}`,R.W/2,16,10,'#7ec8ff');
     /* a tank and its liquid. extra = a part-layer of color c (used while pouring, so levels move smoothly) */
     const unit=G.th/cap,tank=(x,y,str,c,extra,hi)=>{g.fillStyle='rgba(255,255,255,.08)';rr(g,x,y,G.tw,G.th,G.tw*.3);g.fill();g.save();rr(g,x,y,G.tw,G.th,G.tw*.3);g.clip();
       for(let k=0;k<str.length;k++){g.fillStyle=col(str[k]);g.fillRect(x,y+G.th-(k+1)*unit,G.tw,unit+1);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x+3,y+G.th-(k+1)*unit+2,4,unit-4)}
       if(extra>0){g.fillStyle=col(c);g.fillRect(x,y+G.th-str.length*unit-extra*unit,G.tw,extra*unit+1)}g.restore();g.strokeStyle=hi?'#ffd34d':'#9aa5ab';g.lineWidth=3;rr(g,x,y,G.tw,G.th,G.tw*.3);g.stroke()};
     const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-    tubes.forEach((t,i)=>{tx(g,String(i+1),G.x(i)+G.tw/2,G.y+G.th+16,11,'#6f7a88','center',700);if(anims.some(a=>a.i===i))return;
-      const A=anims.find(a=>a.j===i);if(A){const pk=cl((A.t-.3)/.45);tank(G.x(i),G.y,t.slice(0,t.length-A.mv),A.c,A.mv*pk,false);return}
-      tank(G.x(i),G.y-22*(lift[i]||0),t,null,0,sel===i)});
+    tubes.forEach((t,i)=>{tx(g,String(i+1),G.x(i)+G.tw/2,G.y+G.th+16,11,'#6f7a88','center',700);const A=anims.find(a=>a.i===i||a.j===i);
+      if(!A){tank(G.x(i),G.y-22*(lift[i]||0),t,null,0,sel===i);return}
+      if(A.t<0){tank(G.x(i),G.y-22*(lift[i]||0),A.i===i?A.src:A.dst,null,0,sel===i);return}
+      if(A.j===i)tank(G.x(i),G.y,A.dst,A.c,A.mv*cl((A.t-.3)/.45),false)});
     /* each pouring tank: slides over its target, tips, pours, and slides back */
-    for(const A of anims){const k=A.t,go=ease(cl(k/.3)),back=ease(cl((k-.8)/.2)),pk=cl((k-.3)/.45),toRight=A.j>A.i,sx=G.x(A.i),sy=G.y-22,txp=G.x(A.j)+(toRight?-G.tw*.55:G.tw*.55),typ=G.y-G.th*.62;
+    for(const A of anims){if(A.t<0)continue;const k=A.t,go=ease(cl(k/.3)),back=ease(cl((k-.8)/.2)),pk=cl((k-.3)/.45),toRight=A.j>A.i,sx=G.x(A.i),sy=G.y-22,txp=G.x(A.j)+(toRight?-G.tw*.55:G.tw*.55),typ=G.y-G.th*.62;
       const x=lerp(lerp(sx,txp,go),sx,back),y=lerp(lerp(sy,typ,go),G.y,back),tilt=(toRight?1:-1)*1.15*Math.min(go,1-back);
-      g.save();g.translate(x+G.tw/2,y+G.th/2);g.rotate(tilt);g.translate(-G.tw/2,-G.th/2);tank(0,0,tubes[A.i],A.c,A.mv*(1-pk),true);g.restore();
-      if(pk>0&&pk<1){const mx=G.x(A.j)+G.tw/2;g.strokeStyle=col(A.c);g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(mx,typ+G.th*.18);g.lineTo(mx,G.y+G.th-(tubes[A.j].length-A.mv+A.mv*pk)*unit);g.stroke()}}
+      g.save();g.translate(x+G.tw/2,y+G.th/2);g.rotate(tilt);g.translate(-G.tw/2,-G.th/2);tank(0,0,A.src.slice(0,A.src.length-A.mv),A.c,A.mv*(1-pk),true);g.restore();
+      if(pk>0&&pk<1){const mx=G.x(A.j)+G.tw/2;g.strokeStyle=col(A.c);g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(mx,typ+G.th*.18);g.lineTo(mx,G.y+G.th-(A.dst.length+A.mv*pk)*unit);g.stroke()}}
     let ly=R.H-22,lx=16;PRODUCTS.slice(0,nColors()).forEach(p=>{g.fillStyle=p.c;g.beginPath();g.arc(lx+6,ly,6,0,7);g.fill();tx(g,p.n,lx+16,ly,11,'#9fb3ba','left',700);lx+=86})}};
 /* 4. ship: drag from a storage tank to the station that wants that product before its timer runs out */
 const shipStage=R=>{const prods=PRODUCTS.slice(0,R.rank>=3?4:3),N=13+R.rank;let made=0,stations=[],trucks=[],drag=null,spawnT=.3,ended=false,selTank=-1;R.m.total=N;R.m.par=Math.round(N*2.8);
@@ -8788,7 +8801,7 @@ const REPLIES=[['Does it work on old tanks?','Yes! It fits every tank model.','R
 const launchStage=R=>{const dur=40;let posts=[],cm=null,cmT=4,ended=false,boosts=0,hype=.6,fizz=0;R.m.total=0;R.m.par=dur;
   const ph=()=>Math.min(84,R.H*.15),gap=10,top=()=>cm?118:44,speed=()=>62+R.rank*4;
   const pump=v=>{hype=Math.min(1,hype+v)};
-  const addPost=()=>{const hot=R.rnd()<.38,spam=!hot&&R.rnd()<.28;posts.push({y:R.H+4,hot,spam,who:pick(R.rnd,NAMES)+rint(R.rnd,10,99),likes:rint(R.rnd,3,60),boosted:false,col:pick(R.rnd,['#ff8a3d','#3fbf6f','#4fc3f7','#9b5de5','#ffd34d'])});if(hot||spam)R.m.total++};
+  const addPost=y=>{const hot=R.rnd()<.38,spam=!hot&&R.rnd()<.28;posts.push({y,hot,spam,who:pick(R.rnd,NAMES)+rint(R.rnd,10,99),likes:rint(R.rnd,3,60),boosted:false,col:pick(R.rnd,['#ff8a3d','#3fbf6f','#4fc3f7','#9b5de5','#ffd34d'])});if(hot||spam)R.m.total++};
   R.say('Tap TRENDING posts to boost them and SPAM posts to report them. Leave the plain ones. Answer comments kindly, and keep the hype meter up.');
   const comment=()=>{const r=pick(R.rnd,REPLIES),good=R.rnd()<.5?0:1,ch=good===0?[r[1],r[2]]:[r[2],r[1]];cm={q:r[0],ans:good,t:0};R.m.total++;R.call('New comment!','#ff8fc2');
     const bs=btnRow(ch.map(c=>({html:`<b>${c}</b>`,label:c})),k=>{if(!cm)return;const ok=k===cm.ans;if(ok){R.ok(1,R.W/2,80);R.done();pump(.14);R.call('Great reply!','#7ee0a8')}else{R.bad(1,R.W/2,80);R.call('Ouch','#ff5a5f');R.say('That reply could upset people. Kind and helpful wins.')}flash(bs[k],ok);cm=null;setTimeout(()=>{$('ttCtl').innerHTML=''},400);R.score()},'ttq')};
@@ -8797,8 +8810,8 @@ const launchStage=R=>{const dur=40;let posts=[],cm=null,cmT=4,ended=false,boosts
   R.key=e=>{const want=e.key===' '?'hot':e.key==='r'?'spam':'';if(want){const P=posts.filter(q=>q[want]&&!q.boosted&&q.y>top()).sort((a,b)=>a.y-b.y)[0];if(P)R.down({x:R.W/2,y:P.y+ph()/2});return true}};
   R.ghost=null;
   R.step=dt=>{if(ended)return;for(const p of posts){p.y-=speed()*dt;if(p.hot&&!p.boosted)p.likes+=dt*8}
-    /* a new post only appears once the last one has moved up a full post, so they never overlap */
-    const last=posts[posts.length-1];if(R.t<dur-4&&(!last||last.y<R.H-ph()-gap))addPost();
+    /* each new post lines up right under the last one, the same gap every time */
+    const last=posts[posts.length-1],next=last?last.y+ph()+gap:R.H+4;if(R.t<dur-4&&next<=R.H+4)addPost(next);
     const gone=posts.filter(p=>p.y<top()-ph());gone.forEach(p=>{if(p.boosted)return;if(p.hot){R.bad(1);R.say('A trending post scrolled away without a boost!');R.score()}else if(p.spam){R.bad(1);hype=Math.max(0,hype-.1);R.say('Spam slipped through! Report posts marked SPAM.');R.score()}});
     /* the hype meter drains on its own; boosts, reports and good replies fill it */
     hype-=dt*(.045+R.rank*.004);if(fizz)fizz=Math.max(0,fizz-dt);if(hype<=0){hype=.5;fizz=1;R.bad(1);R.call('Hype fizzled!','#ff5a5f');R.say('The hype ran dry. Boost trending posts to keep it up!');R.score()}posts=posts.filter(p=>p.y>=top()-ph());
