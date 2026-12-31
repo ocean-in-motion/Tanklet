@@ -354,6 +354,12 @@
           "where": "Trash Can shot sound"
         },
         {
+          "key": "meow",
+          "kind": "pack",
+          "name": "Meow",
+          "where": "Olivia Twist shot sound"
+        },
+        {
           "key": "crunch",
           "kind": "pack",
           "name": "Crunch",
