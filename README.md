@@ -91,5 +91,5 @@ Admin > Sounds lists every sound from `sfx/sounds.json`. When a new sound is add
 Sounds Ocean replaces in Admin are stored in the Supabase `sounds` bucket and the `tk_sounds` table; the game loads them at start.
 "Save as originals" in Admin > Sounds runs the GitHub workflow `.github/workflows/save-sounds.yml`, which copies the changed sounds into `sfx/` (volume built in) and lists built-in replacements in `sfx/baked.json`. Admin then clears the saved changes the next time the Sounds tab opens.
 
-## ThinkTank Inc. (beta only)
-Jobs that pay BotCoin (seven job mini-games, ranks, two shifts a day), a Wallet (BotCoin to T Bucks at 5:1, up to 200 T Bucks a day; send and request BotCoin with friends) and TankExchange (six simulated coins with live prices, charts, orders and alerts). Only on the beta copy (`window.TANKLET_BETA`).
+## ThinkTank Inc.
+Jobs that pay BotCoin (seven job mini-games, ranks, two shifts a day), a Wallet (BotCoin to T Bucks at 5:1, up to 200 T Bucks a day; send and request BotCoin with friends) and TankExchange (six simulated coins with live prices, charts, orders and alerts). Live in the main game. The server's `tt_flags` switches turn each part on or off for everyone (`thinktank` hides the home tile on the next launch; `conversion`, `transfer`, `exchange`, `stars` and each `job_*` switch off their own part right away).

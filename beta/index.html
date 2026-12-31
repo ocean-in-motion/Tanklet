@@ -1235,7 +1235,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 .tt{background:radial-gradient(120% 80% at 50% 0%,#16303a,#081114)}
 .tt .tth{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
 .tt .tth b{font-family:var(--px);font-size:18px;font-weight:400;letter-spacing:.02em;white-space:nowrap}
-.ttbeta{font:800 10px Outfit,sans-serif;letter-spacing:.14em;color:#041417;background:#ffd34d;border-radius:6px;padding:2px 6px}
+
 .ttbody{flex:1;overflow-y:auto;padding:8px 14px calc(var(--sab) + 18px);-webkit-overflow-scrolling:touch;width:100%;max-width:560px;margin:0 auto}
 .ttbal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ttbal>div{display:flex;align-items:center;gap:8px;background:#0b171b;border:1px solid #24414c;border-radius:14px;padding:12px;min-width:0}
@@ -6905,7 +6905,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.30.17';
+const BUILD='2026.12.30.18';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7012,7 +7012,9 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    the server owns time, slots, scores, XP, pay and every wallet change; this file only plays the games.
    Money from the server is in centi-BotCoin (bc_c): 1 BC = 100.
    ===================================================================== */
-const TT={on:!!window.TANKLET_BETA,S:null,timer:0,busy:false,job:null,tab:'work'};
+/* TT.on: ThinkTank is open. The server's 'thinktank' switch decides; the last answer is remembered so the home screen
+   draws right away, and a new answer takes effect on the next launch (turning it off also hides the tile at once). */
+const TT={on:LS.get('ttOpen','1')==='1',S:null,timer:0,busy:false,job:null,tab:'work'};
 const TT_JOBS=[
   {id:'minting',name:'Minting',desc:'Sort metals, stamp coins, catch defects, pack rolls.'},
   {id:'accounting',name:'Accounting',desc:'Match invoices, sort tickets, balance the books.'},
@@ -7042,15 +7044,17 @@ const BC_SYM='<path d="M16.3 7.7H10.3a3.1 3.1 0 0 0-3.1 3.1v2.6a3.1 3.1 0 0 0 3.
 const BC_SVG=s=>{const big=s>=24;return `<svg class="bcsvg" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="bcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#ffcc33"/><stop offset="1" stop-color="#b9780a"/></linearGradient><linearGradient id="bcf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a14"/></linearGradient></defs><path d="M8 1.5h8l6.5 6.5v8L16 22.5H8L1.5 16V8z" fill="url(#bcg)" stroke="#7a4f05" stroke-width="1"/><path d="M8.7 3.4h6.6l5.3 5.3v6.6l-5.3 5.3H8.7l-5.3-5.3V8.7z" fill="url(#bcf)" stroke="#a86d08" stroke-width=".7"/>${big?'<path d="M8.9 3.9h6.2l2.6 2.6" fill="none" stroke="#fff3b8" stroke-width=".6" stroke-linecap="round" opacity=".9"/>':''}<g transform="translate(12 12) scale(${big?.78:.86}) translate(-12 -12)" stroke-linecap="round">${big?`<g transform="translate(.45 .45)" fill="#fff0a8" stroke="#fff0a8" opacity=".75">${BC_SYM}</g>`:''}<g fill="#6b4300" stroke="#6b4300">${BC_SYM}</g></g></svg>`};
 const FACTORY_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1" stroke="#ffd34d" stroke-linecap="round"/></svg>';
 
-/* ---------- home: Garage · ThinkTank · Mini Games (beta only; the live game keeps its tiles) ---------- */
+/* ---------- home: Garage · ThinkTank · Mini Games ---------- */
 (function(){if(!TT.on)return;try{const soon=$('hSoon'),mini=$('hMini');if(!soon||!mini)return;
   const b=document.createElement('button');b.className='hchal htt';b.id='hTT';b.type='button';b.setAttribute('aria-label','ThinkTank Incorporated');
   b.innerHTML=FACTORY_SVG+'<span><b>ThinkTank</b><small>Incorporated</small></span><i class="dot" id="hTTDot" hidden></i>';
   mini.parentNode.insertBefore(b,mini);soon.remove();b.addEventListener('click',()=>{A();openThinkTank()})}catch(e){}})();
+setTimeout(async()=>{try{const r=await fetch(SB_URL+'/rest/v1/rpc/tt_open',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;
+  const open=(await r.json())!==false;LS.set('ttOpen',open?'1':'0');if(!open){const b=$('hTT');if(b)b.hidden=true}}catch(e){}},2000);
 
 /* ---------- hub ---------- */
 function ttScreen(){let s=$('tthub');if(s)return s;s=document.createElement('div');s.className='scr tt';s.id='tthub';
-  s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="tth"><b>ThinkTank Inc.</b><span class="ttbeta">BETA</span></div><button class="g2b" id="ttSet" aria-label="ThinkTank settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="ttbody" id="ttBody"></div>`;
+  s.innerHTML=`<div class="g2top"><button class="g2b" id="ttBack" aria-label="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="tth"><b>ThinkTank Inc.</b></div><button class="g2b" id="ttSet" aria-label="ThinkTank settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="ttbody" id="ttBody"></div>`;
   document.querySelector('.app').appendChild(s);
   $('ttBack').addEventListener('click',()=>{A();closeThinkTank()});$('ttSet').addEventListener('click',()=>{A();openTTSettings()});return s}
 function openThinkTank(){hideScr();ttScreen().classList.add('show');ttLoad(true)}
