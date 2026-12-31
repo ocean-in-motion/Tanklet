@@ -3522,8 +3522,16 @@ $('acUp').addEventListener('click',()=>{A();acctGo(true)});
 $('acPw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('acIn').click()}});
 $('acSync').addEventListener('click',async()=>{A();acMsg('Syncing…');try{const r=await cloudPull();acMsg(r==='loaded'?`Loaded your newer save: mission ${mission+1}.`:'All synced.','good')}catch(e){acMsg(acErr(e),'bad')}});
 $('acOut').addEventListener('click',async()=>{A();let saved=true;try{await cloudPushNow()}catch(e){saved=false}
-  if(!saved&&!await confirmBox("Couldn't save to your account",'Your newest progress hasn\'t reached your account yet (no connection?). It stays on this device and saves the next time you sign in here. Sign out anyway?','Sign out',true))return;
-  await pushForget();try{if(IAP.P&&IAP.ready)await IAP.P.logOut()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;acctView();acMsg(saved?'Signed out. Your progress is saved in your account.':'Signed out. Your newest progress is kept on this device and will save next time you sign in here.','good')});
+  if(!saved&&!await confirmBox("Couldn't save to your account",'Your newest progress hasn\'t reached your account yet (no connection?). It stays safe on this device and saves the next time you sign in here. Sign out anyway?','Sign out',true))return;
+  const me=acct.user&&acct.user.id;await pushForget();try{if(IAP.P&&IAP.ready)await IAP.P.logOut()}catch(e){}try{const sb=await getSB();await sb.auth.signOut()}catch(e){}acct.user=null;
+  signedOutReset(me,saved)});
+/* Signing out leaves the device as a fresh guest: the account's progress lives in the cloud and comes back on sign-in.
+   If the newest progress couldn't be saved, it's set aside for that account on this device and merged back in when it signs in here. */
+const ACCOUNT_ONLY=['owner','ttKeep','ttUnlockAt','ttGuide','ttTips','notes_read','oceanSentOnce','oceanTips','ideaSent','ideaMonth','invite','invite_done','jetRun','endRun','apexCraft','loSeen','podSeen','mapbest','gotmaps'];
+function signedOutReset(me,saved){try{if(me&&!saved)localStorage.setItem('treads.bak_'+me,JSON.stringify(localSave()));
+    for(const k of [...SAVE_KEYS,...ACCOUNT_ONLY])if(k!=='tut')localStorage.removeItem('treads.'+k);
+    for(const k of Object.keys(localStorage))if(k.startsWith('treads.chal_'))localStorage.removeItem(k)}catch(e){}
+  location.reload()}
 let delArm=0;
 $('acDel').addEventListener('click',async()=>{A();const b=$('acDel');
   if(Date.now()-delArm>6000){delArm=Date.now();b.textContent='Tap again to delete for good';acMsg('This deletes your account and its cloud save. Your progress on this device stays.','bad');setTimeout(()=>{if(Date.now()-delArm>=6000)b.textContent='Delete my account'},6100);return}
@@ -6934,7 +6942,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.2';
+const BUILD='2026.12.31.3';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
