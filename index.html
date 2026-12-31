@@ -4286,8 +4286,9 @@ const SLOT_PRIZES=[{id:'trail:rainbow',kind:'trail',k:'rainbow',name:'Rainbow tr
   {id:'trail:sparkle',kind:'trail',k:'sparkle',name:'Sparkles trail'},{id:'trail:flame',kind:'trail',k:'flame',name:'Flames trail'},{id:'trail:heart',kind:'trail',k:'heart',name:'Hearts trail'},
   {id:'boom:confetti',kind:'boom',k:'confetti',name:'Confetti explosion'},{id:'boom:hearts',kind:'boom',k:'hearts',name:'Hearts explosion'}];
 /* ---------- Daily Supply Crate ----------
-   A crate parachutes in. Tap it three times to bust it open: wood chips fly, the cracks grow, and on the last hits light
-   leaks out in the color of what's inside (green Common, blue Rare, gold Legendary). Then the lid blows off.
+   A cargo plane flies over and drops a crate; its chute pops open and it swings down onto the pad next to a smoke flare.
+   Tap it three times to bust it open: wood chips and nails fly, each hit leaves dents and scuffs and knocks a steel corner loose, the lid pries up,
+   and from the second hit light leaks out under the lid in the color of what's inside (green Common, blue Rare, gold Legendary). Then the lid blows off.
    One free crate a day, bonus crates from ads. Crates can't be bought. (Saved under the old "slot" names so nobody loses a day.) */
 /* the Legendary prize's own picture (badge, trail, explosion or decor), turned into an image the canvas can draw */
 function crPrizeImg(p){try{let h=p.kind==='emb'?`<svg viewBox="0 0 24 24" fill="#eaf6f8">${EMBLEMS[p.k]}</svg>`:fxIcon(p.kind,p.k);const im=new Image();
@@ -4305,8 +4306,9 @@ function slotSave(v){LS.put('slot',v)}
 const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay().ads);
 let slotBusy=false,slotCredit=0;
 const crateAvail=()=>slotFree()||slotCredit>0||owns('test:spins');
+const CR_DROP=2.2,CR_POP=.8;   // seconds: the whole drop, and when the chute opens
 const CR_TIER={com:{c:'#9fe6b8',n:'Common'},rare:{c:'#4fc3f7',n:'Rare'},leg:{c:'#ffd34d',n:'Legendary'}};
-const CR={st:'empty',hits:0,need:3,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,cracks:[],raf:0,last:0,chute:null};
+const CR={st:'empty',hits:0,need:3,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,raf:0,last:0,chute:null,wear:[],smoke:[],quake:0,ring:null,eng:null};
 function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft'),mid=CR.st==='drop'||CR.st==='ready'||CR.st==='burst';
   go.disabled=CR.st==='burst'||(!mid&&!crateAvail());
   go.textContent=CR.st==='drop'?'Incoming…':CR.st==='ready'?(CR.hits?`Hit it! (${CR.need-CR.hits} more)`:'Bust it open!'):CR.st==='burst'?'Opening…':crateAvail()?(CR.st==='reveal'?'Next crate':'Drop a crate'):'No crates left';
@@ -4320,14 +4322,17 @@ function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_P
 function crGeo(){const cv=$('crateCv'),r=cv.getBoundingClientRect(),W=r.width||300,H=r.height||290,d=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const s=Math.min(W*.46,150);return {cv,W,H,d,s,cx:W/2,gy:H-40}}
 /* a new crate drops in on its parachute */
-function crateDrop(){Object.assign(CR,{st:'drop',hits:0,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,cracks:[],chute:null});$('slMsg').textContent='';$('slMsg').className='note';slotUI()}
-/* random crack lines for one hit, starting at a point on the crate face */
-function crateCrack(k){const out=[];for(let n=0;n<2+k;n++){let x=.2+Math.random()*.6,y=.32+Math.random()*.55,a=Math.random()*6.28;const p=[[x,y]];for(let s=0;s<4+k;s++){a+=(Math.random()-.5)*1.4;x+=Math.cos(a)*.09;y+=Math.sin(a)*.09;p.push([Math.max(.04,Math.min(.96,x)),Math.max(.26,Math.min(.97,y))])}out.push({p,k})}return out}
+function crateDrop(){Object.assign(CR,{st:'drop',hits:0,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,chute:null,wear:[],smoke:[],quake:0,ring:null});try{if(CR.eng)CR.eng.stop(.1)}catch(e){}CR.eng=sp('jet_engine',.22);setTimeout(()=>{try{CR.eng&&CR.eng.stop(.4);CR.eng=null}catch(e){}},1300);$('slMsg').textContent='';$('slMsg').className='note';slotUI()}
 function crateHit(){if(CR.st!=='ready')return;
   if(CR.hits===0){/* the crate is used up on the first hit (like the old spin), and what's inside is decided now */
     if(!owns('test:spins')){const v=slotDay();if(!v.free){v.free=true;slotSave(v)}else if(slotCredit>0)slotCredit--;else return}
     const r=Math.random();CR.tier=r<SLOT_ODDS?'leg':r<SLOT_ODDS+.55?'rare':'com';slotBusy=true}
-  CR.hits++;CR.shake=1;CR.cracks.push(...crateCrack(CR.hits));const G=crGeo(),cy=G.gy-G.s/2;
+  CR.hits++;CR.shake=1;const G=crGeo(),cy=G.gy-G.s/2;
+  /* every hit leaves its mark: two dents, a few scuffs, and one steel corner knocked loose */
+  for(let k=0;k<2;k++)CR.wear.push({k:'dent',x:.15+Math.random()*.7,y:.35+Math.random()*.55,r:.05+Math.random()*.05});
+  for(let k=0;k<3;k++)CR.wear.push({k:'scuff',x:.1+Math.random()*.8,y:.3+Math.random()*.6,a:(Math.random()-.5)*1.2,l:.08+Math.random()*.12});
+  /* a nail pops out of the lid on each hit */
+  for(const sd of [-1,1])CR.chips.push({x:G.cx+sd*G.s*.44,y:G.gy-G.s*.92,vx:sd*(80+Math.random()*120),vy:-260-Math.random()*160,r:0,va:sd*16,w:9,h:2.4,c:'#c3cdd2',t:0});
   for(let k=0;k<14;k++)CR.chips.push({x:G.cx+(Math.random()-.5)*G.s*.7,y:cy+(Math.random()-.5)*G.s*.5,vx:(Math.random()-.5)*340,vy:-120-Math.random()*260,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#b07a44':'#8a5a2e',t:0});
   sp('reel_stop',.95)||play('thud',.45);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
   if(CR.hits>=CR.need){CR.st='burst';CR.t=0;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.7,1,true)}
@@ -4344,7 +4349,12 @@ function crateGive(quiet){if(CR.given||!CR.tier)return;CR.given=true;slotBusy=fa
 function crateLoop(now){const ov=$('slotov');if(!ov.classList.contains('show')){CR.raf=0;return}CR.raf=requestAnimationFrame(crateLoop);
   const dt=Math.min(.05,(now-(CR.last||now))/1000);CR.last=now;CR.t+=dt;crateStep(dt);crateDraw()}
 function crateStep(dt){const G=crGeo();CR.shake=Math.max(0,CR.shake-dt*4);
-  if(CR.st==='drop'&&CR.t>=1.15){CR.st='ready';CR.t=0;CR.chute={x:G.cx,y:G.gy-G.s-G.s*.55,vx:150,vy:-140,a:0};play('thud',.6);buzz(25);
+  CR.quake=Math.max(0,CR.quake-dt*3.5);if(CR.ring)CR.ring.t+=dt;
+  if(CR.st==='drop'&&!CR.popped&&CR.t>=CR_POP){CR.popped=true;try{osc(180,90,.22,'triangle',.05)}catch(e){}}
+  /* the flare on the pad keeps puffing smoke while the crate comes in, and a little after */
+  if((CR.st==='drop'||(CR.st==='ready'&&CR.t<2.5))&&Math.random()<dt*14)CR.smoke.push({x:G.cx+G.s*.78,y:G.gy-6,vx:-8+Math.random()*16,vy:-26-Math.random()*22,r:5+Math.random()*4,t:0,l:1.6+Math.random()*.8});
+  for(const p of CR.smoke){p.t+=dt;p.x+=p.vx*dt+Math.sin(p.t*2+p.r)*8*dt;p.y+=p.vy*dt;p.r+=dt*9}CR.smoke=CR.smoke.filter(p=>p.t<p.l);
+  if(CR.st==='drop'&&CR.t>=CR_DROP){CR.st='ready';CR.t=0;CR.popped=false;CR.chute={x:G.cx,y:G.gy-G.s-G.s*.55,vx:150,vy:-140,a:0};play('thud',.6);buzz(35);CR.quake=1;CR.ring={t:0};
     for(let k=0;k<18;k++)CR.dust.push({x:G.cx+(Math.random()-.5)*G.s,y:G.gy,vx:(Math.random()-.5)*220,vy:-Math.random()*50,r:6+Math.random()*10,t:0});slotUI()}
   if(CR.st==='burst'){CR.shake=Math.min(1.4,.35+CR.t*1.4);if(CR.t>=.85&&!CR.lidV){CR.lidV={x:(Math.random()<.5?-1:1)*120,y:-520,a:(Math.random()<.5?-1:1)*7,ox:0,oy:0};CR.shake=0;
       for(let k=0;k<40;k++){const a=Math.random()*6.28,v=120+Math.random()*320;CR.sparks.push({x:G.cx,y:G.gy-G.s,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,t:0,l:.7+Math.random()*.7})}
@@ -4356,6 +4366,7 @@ function crateStep(dt){const G=crGeo();CR.shake=Math.max(0,CR.shake-dt*4);
   for(const d of CR.dust){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94}CR.dust=CR.dust.filter(d=>d.t<.9);
   for(const s of CR.sparks){s.t+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=420*dt}CR.sparks=CR.sparks.filter(s=>s.t<s.l)}
 function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.setTransform(G.d,0,0,G.d,0,0);
+  if(CR.quake>0)g.translate((Math.random()-.5)*10*CR.quake,(Math.random()-.5)*8*CR.quake);
   const tc=CR.tier?CR_TIER[CR.tier].c:'#ffd34d',open=CR.st==='reveal'||(CR.st==='burst'&&CR.lidV);
   /* backdrop: dark hangar with a spotlight on the landing pad */
   let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0d1d24');gr.addColorStop(1,'#071116');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -4363,6 +4374,11 @@ function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.s
   g.strokeStyle='rgba(61,188,202,.08)';g.lineWidth=1;for(let x=(W/2)%22;x<W;x+=22){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=8;y<H;y+=22){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   /* landing pad */
   g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(cx,gy+4,s*.75,14,0,0,7);g.fill();g.strokeStyle='rgba(255,211,77,.35)';g.setLineDash([8,6]);g.lineWidth=2;g.beginPath();g.ellipse(cx,gy+4,s*.82,17,0,0,7);g.stroke();g.setLineDash([]);
+  /* the signal flare on the pad and its smoke */
+  if(CR.st!=='empty'&&CR.st!=='reveal'){const fx=cx+s*.78;g.fillStyle='#55666d';g.fillRect(fx-4,gy-10,8,12);g.fillStyle='#ff5a3d';g.beginPath();g.arc(fx,gy-11,3+Math.sin(CR.t*30),0,7);g.fill()}
+  for(const p of CR.smoke){const a=.32*(1-p.t/p.l);g.fillStyle=`rgba(255,120,90,${a})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+  /* landing shockwave */
+  if(CR.ring&&CR.ring.t<.6){const k=CR.ring.t/.6;g.strokeStyle=`rgba(234,246,248,${.6*(1-k)})`;g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(cx,gy+4,s*(.5+k*1.1),14+k*16,0,0,7);g.stroke()}
   /* light pouring out of an open crate */
   if(open){const k=CR.st==='reveal'?1:Math.min(1,CR.t/.85),top=gy-s;g.save();g.globalCompositeOperation='lighter';
     for(let n=0;n<12;n++){const a=-Math.PI/2+(n-5.5)*.16+Math.sin(CR.t*.9+n)*.03,L=H*1.1*k;g.fillStyle=tc+(n%2?'22':'38');g.beginPath();g.moveTo(cx-s*.34,top);g.lineTo(cx+Math.cos(a-.05)*L,top+Math.sin(a-.05)*L);g.lineTo(cx+Math.cos(a+.05)*L,top+Math.sin(a+.05)*L);g.lineTo(cx+s*.34,top);g.fill()}
@@ -4371,11 +4387,16 @@ function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.s
     crTx(g,'NEXT CRATE',cx,gy-s*.75,13,'#6f8a92','center',800);crTx(g,'arrives tomorrow',cx,gy-s*.5,13,'#6f8a92','center',700)}
   else if(CR.st!=='empty'){
     /* where the crate is: falling in on its chute, then shaking as you hit it */
-    let y=gy,sx=1,sy=1,ox=0;if(CR.st==='drop'){const k=Math.min(1,CR.t/1.15),e=1-Math.pow(1-k,2);y=crLerp(s*.15,gy,e)+Math.sin(k*Math.PI*3)*6*(1-k)}
+    let y=gy,sx=1,sy=1,ox=0,rot=0,show=true,chute=0;
+    if(CR.st==='drop'){const t=CR.t,rel=.5,top=56;
+      /* still in the plane, then a short free fall, then the chute pops and it swings down to the pad */
+      if(t<rel)show=false;
+      else if(t<CR_POP){const k=(t-rel)/(CR_POP-rel);y=top+s+k*k*70;rot=k*.25}
+      else{const k=Math.min(1,(t-CR_POP)/(CR_DROP-CR_POP)),e=1-Math.pow(1-k,1.6);y=crLerp(top+s+70,gy,e);rot=Math.sin(t*3.2)*.12*(1-k)+.25*Math.max(0,1-(t-CR_POP)*4);chute=Math.min(1,(t-CR_POP)/.18)}}
     if(CR.st==='ready'&&CR.t<.25){const k=CR.t/.25;sy=1-.12*Math.sin(k*Math.PI);sx=1+.08*Math.sin(k*Math.PI)}
     if(CR.shake>0){ox=Math.sin(CR.t*70)*CR.shake*7;sy*=1-CR.shake*.05;sx*=1+CR.shake*.04}
-    if(CR.st==='drop')crateChute(g,cx,y-s,s,1);
-    g.save();g.translate(cx+ox,y);g.scale(sx,sy);crateBody(g,s,tc,open);g.restore();
+    if(show){if(chute>0){g.save();g.translate(cx,y-s/2);g.rotate(rot);g.translate(-cx,-(y-s/2));g.translate(cx,y-s);g.scale(.3+.7*chute,chute);g.translate(-cx,-(y-s));crateChute(g,cx,y-s,s,1);g.restore()}
+      g.save();g.translate(cx+ox,y);g.rotate(rot);g.scale(sx,sy);crateBody(g,s,tc,open);g.restore()}
     if(CR.chute&&CR.chute.a<1.6){g.save();g.globalAlpha=Math.max(0,1-CR.chute.a/1.6);crateChute(g,CR.chute.x,CR.chute.y+s*.55,s,0);g.restore()}}
   /* the lid flying off */
   if(CR.lidV&&CR.lidV.oy<H){g.save();g.translate(cx+CR.lidV.ox,gy-s*.92+CR.lidV.oy);g.rotate(CR.lidA);crateLid(g,s);g.restore()}
@@ -4384,12 +4405,21 @@ function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.s
     g.font='800 15px Outfit,sans-serif';const nw=Math.min(W-24,g.measureText(CR.prize.n).width+34);g.fillStyle='rgba(5,12,15,.82)';g.beginPath();g.roundRect(cx-nw/2,12,nw,46,14);g.fill();g.strokeStyle=tc;g.lineWidth=1.5;g.stroke();
     crTx(g,CR_TIER[CR.tier].n.toUpperCase(),cx,25,10,tc,'center',900);crTx(g,CR.prize.n,cx,44,15,'#eaf6f8','center',800,W-44)}
   for(const d of CR.dust){g.fillStyle=`rgba(200,190,170,${.35*(1-d.t/.9)})`;g.beginPath();g.arc(d.x,d.y,d.r*(1+d.t),0,7);g.fill()}
-  for(const c of CR.chips){g.save();g.translate(c.x,c.y);g.rotate(c.r);g.globalAlpha=Math.max(0,1-c.t/1.4);g.fillStyle=c.c;g.fillRect(-c.w/2,-2,c.w,4);g.restore()}
+  for(const c of CR.chips){g.save();g.translate(c.x,c.y);g.rotate(c.r);g.globalAlpha=Math.max(0,1-c.t/1.4);g.fillStyle=c.c;g.fillRect(-c.w/2,-(c.h||4)/2,c.w,c.h||4);g.restore()}
   g.save();g.globalCompositeOperation='lighter';for(const p of CR.sparks){g.globalAlpha=Math.max(0,1-p.t/p.l);g.fillStyle=p.t<.15?'#ffffff':tc;g.beginPath();g.arc(p.x,p.y,2.4,0,7);g.fill()}g.restore();
   /* tap prompt with three hit pips */
   if(CR.st==='ready'){const pulse=.6+.4*Math.sin(CR.t*6);g.globalAlpha=pulse;crTx(g,CR.hits?'KEEP HITTING!':'TAP THE CRATE!',cx,24,14,'#ffd34d','center',900);g.globalAlpha=1;
     for(let k=0;k<CR.need;k++){g.fillStyle=k<CR.hits?'#ffd34d':'rgba(255,255,255,.15)';g.beginPath();g.arc(cx+(k-1)*18,44,5,0,7);g.fill()}}
-  else if(CR.st==='drop')crTx(g,'INCOMING!',cx,24,14,'#7ec8ff','center',900)}
+  else if(CR.st==='drop'){crTx(g,'INCOMING!',cx,H-14,13,'#7ec8ff','center',900);if(CR.t<1.4)crPlane(g,crLerp(-90,W+90,CR.t/1.4),30,CR.t)}}
+/* the cargo plane that drops the crate: dark body, wings, tail, spinning props and blinking lights */
+function crPlane(g,x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(6,10,56,6,0,0,7);g.fill();
+  g.fillStyle='#24414c';g.strokeStyle='#0b1519';g.lineWidth=2;g.beginPath();g.moveTo(-58,-4);g.quadraticCurveTo(-60,4,-48,6);g.lineTo(48,6);g.quadraticCurveTo(62,4,60,-2);g.quadraticCurveTo(54,-10,40,-10);g.lineTo(-44,-10);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#2f5866';g.beginPath();g.moveTo(-18,-2);g.lineTo(-30,-26);g.lineTo(-12,-26);g.lineTo(10,-2);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(-18,2);g.lineTo(-30,22);g.lineTo(-12,22);g.lineTo(10,2);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.moveTo(-50,-8);g.lineTo(-58,-22);g.lineTo(-48,-22);g.lineTo(-40,-8);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#9ee8f1';g.fillRect(40,-7,10,5);
+  for(const py of [-18,16]){g.fillStyle='rgba(234,246,248,.35)';g.beginPath();g.ellipse(-4,py,3,9+Math.sin(t*60)*2,0,0,7);g.fill()}
+  g.fillStyle=Math.sin(t*14)>0?'#ff5a5f':'#3a1010';g.beginPath();g.arc(-28,-25,2.4,0,7);g.fill();g.fillStyle=Math.sin(t*14)>0?'#7ee0a8':'#103a20';g.beginPath();g.arc(-28,22,2.4,0,7);g.fill();
+  crPx(g,'TANKLET AIR',0,-2,7,'#9fb3ba');g.restore()}
 /* parachute: striped canopy and lines down to the crate's top corners */
 function crateChute(g,x,y,s,lines){const w=s*1.15,cy=y-s*.55;g.save();if(lines){g.strokeStyle='rgba(234,246,248,.55)';g.lineWidth=1.2;for(const f of [-.5,-.2,.2,.5]){g.beginPath();g.moveTo(x+w*f,cy+4);g.lineTo(x+s*(f<0?-.42:.42),y+4);g.stroke()}}
   g.beginPath();g.moveTo(x-w/2,cy+6);g.quadraticCurveTo(x,cy-s*.62,x+w/2,cy+6);g.closePath();g.save();g.clip();for(let k=0;k<6;k++){g.fillStyle=k%2?'#eaf6f8':'#3DBCCA';g.fillRect(x-w/2+k*w/6,cy-s,w/6+1,s*1.2)}g.restore();
@@ -4402,15 +4432,26 @@ function crateBody(g,s,tc,open){const x=-s/2,y=-s,lt=s*.2;
   g.strokeStyle='rgba(255,230,190,.12)';g.lineWidth=1;for(let k=0;k<9;k++){const yy=y+lt+6+k*(s-lt)/9;g.beginPath();g.moveTo(x+8,yy);g.bezierCurveTo(x+s*.3,yy-3,x+s*.6,yy+3,x+s-8,yy);g.stroke()}
   g.fillStyle='#7a4a22';g.save();g.beginPath();g.rect(x,y+lt,s,s-lt);g.clip();g.translate(0,y+lt+(s-lt)/2);g.rotate(Math.atan2(s-lt,s));g.fillRect(-s*.8,-s*.06,s*1.6,s*.12);g.restore();
   /* stencil band */
-  g.fillStyle='rgba(20,12,4,.55)';g.fillRect(x+s*.12,y+lt+(s-lt)*.36,s*.76,s*.2);crPx(g,'TANKLET',0,y+lt+(s-lt)*.36+s*.1,Math.max(9,s*.1),'#f3e0b8');
-  /* cracks: dark at first, then glowing with what's inside */
-  for(const c of CR.cracks){const glow=CR.hits>=2&&CR.tier;g.save();g.translate(x,y);if(glow){g.shadowColor=tc;g.shadowBlur=10+CR.shake*10;g.strokeStyle=tc}else g.strokeStyle='#2a1607';g.lineWidth=glow?2.6:2;g.lineJoin='round';
-    g.beginPath();c.p.forEach(([a,b],n)=>n?g.lineTo(a*s,b*s):g.moveTo(a*s,b*s));g.stroke();g.restore()}
-  if(CR.st==='burst'&&!CR.lidV){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(.8,CR.t);g.fillStyle=tc;g.fillRect(x,y+lt-2,s,4);g.restore()}
-  /* steel corners and rivets */
-  g.fillStyle='#55666d';g.strokeStyle='#0b1519';g.lineWidth=1.5;for(const [cx2,cy2] of [[x,y+lt],[x+s-14,y+lt],[x,-14],[x+s-14,-14]]){g.fillRect(cx2,cy2,14,14);g.strokeRect(cx2,cy2,14,14);g.fillStyle='#c3cdd2';g.beginPath();g.arc(cx2+7,cy2+7,2,0,7);g.fill();g.fillStyle='#55666d'}
+  const worn=Math.min(CR.hits,3);g.globalAlpha=1-worn*.18;g.fillStyle='rgba(20,12,4,.55)';g.fillRect(x+s*.12,y+lt+(s-lt)*.36,s*.76,s*.2);crPx(g,'TANKLET',0,y+lt+(s-lt)*.36+s*.1,Math.max(9,s*.1),'#f3e0b8');g.globalAlpha=1;
+  /* wear from your hits: dents (dark hollow with a lit rim) and scuffs (pale scratches) */
+  g.save();g.beginPath();g.rect(x,y+lt,s,s-lt);g.clip();
+  for(const w of CR.wear){const wx=x+w.x*s,wy=y+w.y*s;
+    if(w.k==='dent'){const r=w.r*s,dg=g.createRadialGradient(wx+r*.2,wy+r*.2,1,wx,wy,r);dg.addColorStop(0,'rgba(40,18,4,.55)');dg.addColorStop(.7,'rgba(40,18,4,.25)');dg.addColorStop(1,'rgba(40,18,4,0)');g.fillStyle=dg;g.beginPath();g.ellipse(wx,wy,r,r*.75,0,0,7);g.fill();
+      g.strokeStyle='rgba(255,226,180,.35)';g.lineWidth=1.5;g.beginPath();g.ellipse(wx,wy,r*.8,r*.6,0,Math.PI*1.1,Math.PI*1.8);g.stroke()}
+    else{const l=w.l*s;g.save();g.translate(wx,wy);g.rotate(w.a);g.strokeStyle='rgba(255,236,205,.45)';g.lineWidth=1.3;for(let n=0;n<3;n++){g.beginPath();g.moveTo(-l/2,n*2.2);g.lineTo(l/2,n*2.2+(n-1)*.6);g.stroke()}g.restore()}}
+  g.restore();
+  /* steel corners: each hit knocks one loose so it hangs from a single rivet */
+  const corners=[[x,y+lt,1],[x+s-14,y+lt,-1],[x,-14,1],[x+s-14,-14,-1]],order=[2,1,3,0];
+  corners.forEach(([cx2,cy2,sd],i)=>{const loose=order.indexOf(i)<worn,ang=loose?sd*(.5+Math.sin(CR.t*6+i)*.06):0;if(loose){g.fillStyle='rgba(30,14,4,.55)';g.fillRect(cx2+1,cy2+1,12,12)}g.save();g.translate(cx2+7,cy2+7);g.rotate(ang);if(loose)g.translate(0,3);
+    g.fillStyle='#55666d';g.strokeStyle='#0b1519';g.lineWidth=1.5;g.fillRect(-7,-7,14,14);g.strokeRect(-7,-7,14,14);g.fillStyle='#c3cdd2';g.beginPath();g.arc(0,0,2,0,7);g.fill();g.restore()});
   g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(x,y+lt,s,s-lt);
-  if(open){g.fillStyle='#2a1607';g.fillRect(x+4,y+lt-4,s-8,8)}else{g.save();g.translate(0,y+lt*.4);crateLid(g,s);g.restore()}}
+  if(open){g.fillStyle='#2a1607';g.fillRect(x+4,y+lt-4,s-8,8);return}
+  /* the lid pries up a little more with every hit; from the second hit light spills out of the gap in the prize's color */
+  const pry=Math.min(CR.hits,CR.need)*3+(CR.st==='burst'?2+Math.sin(CR.t*40)*2:0),glow=CR.hits>=2&&CR.tier;
+  if(glow){g.save();g.globalCompositeOperation='lighter';const gl=Math.min(1,.55+CR.shake*.4+(CR.st==='burst'?CR.t:0));
+    const gg=g.createLinearGradient(0,y+lt-pry-14,0,y+lt+6);gg.addColorStop(0,tc+'00');gg.addColorStop(.6,tc);gg.addColorStop(1,tc+'00');g.globalAlpha=gl;g.fillStyle=gg;g.fillRect(x-10,y+lt-pry-14,s+20,pry+20);
+    g.shadowColor=tc;g.shadowBlur=18;g.fillStyle='#ffffff';g.fillRect(x+6,y+lt-pry*.5-1,s-12,2);g.restore()}
+  g.save();g.translate(0,y+lt*.4-pry);g.rotate((CR.hits%2?1:-1)*Math.min(CR.hits,2)*.025);crateLid(g,s);g.restore()}
 function crateLid(g,s){const lt=s*.22;const wood=g.createLinearGradient(0,-lt/2,0,lt/2);wood.addColorStop(0,'#d39a5e');wood.addColorStop(1,'#a06a36');g.fillStyle=wood;g.fillRect(-s/2-5,-lt/2,s+10,lt);
   g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(-s/2-5,-lt/2,s+10,lt);g.fillStyle='#55666d';g.fillRect(-s/2-5,-lt/2,16,lt);g.fillRect(s/2-11,-lt/2,16,lt);g.fillStyle='#c3cdd2';for(const xx of [-s/2+3,s/2-3]){g.beginPath();g.arc(xx,0,2,0,7);g.fill()}}
 /* what came out */
@@ -7082,7 +7123,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.6';
+const BUILD='2026.12.31.7';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
