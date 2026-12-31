@@ -267,38 +267,38 @@
     {
      "key": "reel_tick",
      "kind": "file",
-     "name": "Lucky Spin spinning",
-     "where": "Loops while the reels spin"
+     "name": "Supply Crate rumble",
+     "where": "Loops while the crate shakes, right before it bursts open"
     },
     {
      "key": "spin_click",
      "kind": "code",
-     "name": "Lucky Spin clicks",
-     "where": "Clicks as symbols pass while the reels spin. Silent until you give it a sound"
+     "name": "Supply Crate hit (extra)",
+     "where": "Plays with each hit on the crate. Silent until you give it a sound"
     },
     {
      "key": "reel_stop",
      "kind": "file",
-     "name": "Reel stop",
-     "where": "Each reel stops"
+     "name": "Supply Crate hit",
+     "where": "Each tap that cracks the crate"
     },
     {
      "key": "thud",
      "kind": "code",
      "name": "Thud",
-     "where": "Report rows landing, nozzle docking, extra life, mini games"
+     "where": "Report rows landing, nozzle docking, extra life, mini games, the Supply Crate landing"
     },
     {
      "key": "spin_pair",
      "kind": "code",
-     "name": "Two of a kind",
-     "where": "Lucky Spin two of a kind (+5 T Bucks). Uses the 1-up sound until you give it its own"
+     "name": "Supply Crate: Rare",
+     "where": "A Rare crate (+5 T Bucks). Uses the 1-up sound until you give it its own"
     },
     {
      "key": "jackpot",
      "kind": "file",
-     "name": "Jackpot",
-     "where": "Winning a Lucky Spin prize"
+     "name": "Supply Crate: Legendary",
+     "where": "A Legendary crate prize"
     }
    ]
   },

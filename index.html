@@ -773,20 +773,10 @@ input,textarea,select{font-size:max(16px,1em)!important}
 .hspin b{color:#ff9ccc!important}
 .hchal .dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff2d95;border:2px solid #0b1519}
 #slotov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,8,10,.93)}
-.slot{margin:12px auto 4px;width:min(100%,300px);border-radius:22px;padding:12px 12px 10px;background:linear-gradient(180deg,#ff4fa3,#b80f62);box-shadow:0 6px 0 #6d0a3a,inset 0 2px 0 rgba(255,255,255,.35)}
-.slotTop{font-family:var(--px);font-size:15px;letter-spacing:.12em;color:#fff3c2;text-shadow:0 2px 0 #6d0a3a;margin-bottom:8px}
-.reels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#2a0718;border-radius:14px;padding:6px}
-.reel{height:84px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#cfd8dc,#fff 30%,#fff 70%,#cfd8dc)}
-.strip{display:flex;flex-direction:column;will-change:transform}
-.strip div{height:84px;display:grid;place-items:center}
-.strip svg{width:54px;height:54px}
-.payline{position:absolute;left:2px;right:2px;top:50%;height:2px;background:rgba(255,45,149,.55);pointer-events:none}
-.slotLights{display:flex;justify-content:space-between;padding:8px 6px 0}
-.slotLights i{width:10px;height:10px;border-radius:50%;background:#ffd34d;box-shadow:0 0 8px #ffd34d;opacity:.45}
-.slot.spinning .slotLights i{animation:sl .5s steps(2) infinite}
-.slot.spinning .slotLights i:nth-child(2n){animation-delay:.25s}
-.slot.won .slotLights i{animation:sl .18s steps(2) infinite;opacity:1}
-@keyframes sl{0%{opacity:.25}100%{opacity:1}}
+.cratecv{display:block;width:min(100%,330px);height:340px;margin:6px auto 2px;border-radius:20px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.crtiers{display:grid;gap:5px;margin:8px 0 4px;font-size:12.5px;color:#cfe3e6}
+.crtiers span{display:flex;align-items:center;gap:7px}
+.crtiers i{width:10px;height:10px;border-radius:3px;background:var(--tc);box-shadow:0 0 8px var(--tc);flex:none}
 .slLeft{font-size:13px;color:var(--muted);margin:8px 0 0!important}
 .slPrizes{margin-top:14px;padding:12px;border-radius:14px;border:1px dashed #2f5866;text-align:left}
 .slPrizes b{font-size:14px}
@@ -1801,7 +1791,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     <button class="big" id="hPlay">Play</button>
     <div class="hrow">
     <button class="hchal" id="hChal"><svg viewBox="0 0 24 24" width="22" height="22" fill="#ffd34d"><path d="M7 3h10v3a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4" fill="none" stroke="#ffd34d" stroke-width="2"/><path d="M10 13h4v3h-4zM8 18h8v3H8z"/></svg><span><b>Challenge</b><small id="hChalT"></small></span></button>
-    <button class="hchal hspin" id="hSpin"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="16" height="15" rx="3" fill="#ff2d95"/><rect x="5.5" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="9.4" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><rect x="13.3" y="8.5" width="3.2" height="7" rx="1" fill="#fff"/><path d="M20 7v6" stroke="#cfe3e6" stroke-width="1.6"/><circle cx="20" cy="6" r="1.8" fill="#ffd34d"/></svg><span><b>Lucky Spin</b><small id="hSpinT"></small></span><i class="dot" id="hSpinDot" hidden></i></button>
+    <button class="hchal hspin" id="hSpin"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="8" width="18" height="13" rx="1.5" fill="#b07a44" stroke="#3a1f0a" stroke-width="1.2"/><rect x="2" y="5.5" width="20" height="4" rx="1" fill="#d39a5e" stroke="#3a1f0a" stroke-width="1.2"/><path d="M3.6 9.5 20.4 20" stroke="#7a4a22" stroke-width="2"/><rect x="2" y="5.5" width="3.4" height="4" fill="#55666d"/><rect x="18.6" y="5.5" width="3.4" height="4" fill="#55666d"/><path d="M12 1.5v3" stroke="#ffd34d" stroke-width="1.6" stroke-linecap="round"/><path d="M8.6 2.6l1.2 2M15.4 2.6l-1.2 2" stroke="#ffd34d" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Supply Crate</b><small id="hSpinT"></small></span><i class="dot" id="hSpinDot" hidden></i></button>
     </div>
     <button class="hfrost" id="hFrost" hidden><span class="flake">❄</span><span><b>Frost Season</b><small id="hFrostT"></small><i class="hfbar"><b id="hFrostBar"></b></i></span><em>›</em></button>
     <button class="hdrop" id="hDrop" hidden>🎁 Daily supply drop: watch an ad for a free crate</button>
@@ -1859,15 +1849,15 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
 </div></div>
 <div class="ov" id="slotov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="slDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2>Lucky Spin</h2><p class="chsub">Match three to win a prize. Two of a kind pays 5 T Bucks!</p>
-  <div class="slot"><div class="slotTop">★ TANKLET ★</div>
-    <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline"></div></div>
-    <div class="slotLights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <h2>Daily Supply Crate</h2><p class="chsub">A crate drops in every day. Tap it to bust it open!</p>
+  <canvas id="crateCv" class="cratecv" role="button" aria-label="Supply crate. Tap to break it open"></canvas>
   <p class="note" id="slMsg"></p>
-  <button class="big chgo" id="slGo">Spin</button>
-  <button class="cta adb" id="slAd" hidden>▶ Watch an ad for another spin</button>
+  <button class="big chgo" id="slGo">Open crate</button>
+  <button class="cta adb" id="slAd" hidden>▶ Watch an ad for another crate</button>
   <p class="slLeft" id="slLeft"></p>
-  <div class="slPrizes"><b>Prizes you can win</b><div class="sgrid" id="slPrizes"></div><small>About 1 in 14 spins wins. Spins are free and can't be bought.</small></div>
+  <div class="slPrizes"><b>What's inside</b>
+    <div class="crtiers"><span style="--tc:#9fe6b8"><i></i>Common: armour plating for your next mission</span><span style="--tc:#4fc3f7"><i></i>Rare: 5 T Bucks</span><span style="--tc:#ffd34d"><i></i>Legendary: one of these prizes</span></div>
+    <div class="sgrid" id="slPrizes"></div><small>About 1 in 14 crates is Legendary. Crates are free and can't be bought.</small></div>
   <button class="cta alt" id="slDone">Done</button>
 </div></div>
 <div class="ov" id="garov"><div class="card wide">
@@ -2011,7 +2001,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <label class="srow tg"><span>Garage tank needs gas or rest</span><input type="checkbox" id="stN_garage"><i></i></label>
   <label class="srow tg"><span>Weekly Challenge</span><input type="checkbox" id="stN_challenge"><i></i></label>
   <label class="srow tg"><span>Invites</span><input type="checkbox" id="stN_invites"><i></i></label>
-  <label class="srow tg"><span>Daily spin reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
+  <label class="srow tg"><span>Daily crate reminder</span><input type="checkbox" id="stN_spin"><i></i></label>
   <label class="srow tg ttnrow" style="display:none"><span>ThinkTank paychecks and shifts</span><input type="checkbox" id="stN_work"><i></i></label>
       <label class="srow tg ttnrow" style="display:none"><span>ThinkTank promotions</span><input type="checkbox" id="stN_promo"><i></i></label>
       <label class="srow tg ttnrow" style="display:none"><span>BotCoin from friends</span><input type="checkbox" id="stN_coin"><i></i></label>
@@ -3980,7 +3970,7 @@ function useCrate(){if(JET)return false;if(crates<=0)return false;crates--;LS.se
 
 /* ---------- ads ----------
    Phone app: real AdMob ads. Website: ads only in test mode, as a 5-second pretend ad.
-   Rewarded ads are always the player's choice (extra life, supply drop, test drive, bonus spin), 5 a day.
+   Rewarded ads are always the player's choice (extra life, supply drop, test drive, bonus crate), 5 a day.
    The gas pump plays a full-screen ad while the tank fills. No-ads rewards skips every ad. */
 const AD_CAP=5;
 const ADMOB=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.isPluginAvailable&&C.isPluginAvailable('AdMob')?C.Plugins.AdMob:null}catch(e){return null}})();
@@ -4082,7 +4072,7 @@ function renderShop()/* the shop sells T Bucks, the Season Pass, coffee and gift
     for(const pk of TB_PACKS){const t=document.createElement('div');t.className='stile pack';t.innerHTML='<span class="pkc">'+coinSVG(pk.n>=2800?48:pk.n>=1100?42:36)+`</span><b>${fmtTB(pk.n)}</b><small>${pk.tag||'Starter'}</small>`;const b=document.createElement('button');b.className='spb';b.textContent=iapPrice('tb'+pk.n,pk.p);b.addEventListener('click',()=>{A();realBuy({id:'tb'+pk.n,name:fmtTB(pk.n)+' T Bucks',tb:pk.n},b)});t.appendChild(b);g.appendChild(t)}
     d.appendChild(g);L.appendChild(d);
     const e=shpCard('Earn free T Bucks','Just by playing');const ul=document.createElement('ul');ul.className='earn';
-    for(const[a,b]of[['Clear a mission for the first time','5'],['Every star you earn','2'],['Beat a boss for the first time','20'],['Every trophy','25'],['Two of a kind in the Lucky Spin','5'],['Tanklet Pass tiers','40–100']]){const li=document.createElement('li');li.innerHTML=`<span></span><em>${coinSVG(16)} ${b}</em>`;li.firstChild.textContent=a;ul.appendChild(li)}
+    for(const[a,b]of[['Clear a mission for the first time','5'],['Every star you earn','2'],['Beat a boss for the first time','20'],['Every trophy','25'],['A Rare from the Daily Supply Crate','5'],['Tanklet Pass tiers','40–100']]){const li=document.createElement('li');li.innerHTML=`<span></span><em>${coinSVG(16)} ${b}</em>`;li.firstChild.textContent=a;ul.appendChild(li)}
     e.appendChild(ul);L.appendChild(e)}
   if(shopTab==='pstars'){
   const d=shpCard('Purple Stars','Endless levels 101+','Trade purple stars for T Bucks. Each one is worth '+PS_RATE+' T Bucks.');d.classList.add('feat','psc');
@@ -4115,7 +4105,7 @@ function renderExtras(){const L=$('bxlist');if(!L)return;
     const d=document.createElement('div');d.className='bx xbx';d.innerHTML=`<div class="bxh"></div><div class="sgrid"></div>`;d.firstChild.textContent=label;const g=d.lastChild;
     for(const it of list){const ok=hasF(it.id),b=document.createElement('button');b.className='schip'+(sel===it.id?' on':'')+(ok?'':' locked');b.innerHTML=fxIcon(kind,it.id)+'<span></span>'+(ok?'':'<i class="lk2">'+LOCK_SVG+'</i>');b.querySelector('span').textContent=it.name;
       b.setAttribute('aria-label',(ok?'Use ':'Locked: ')+it.name+(kind==='trail'?' trail':' explosion'));
-      b.addEventListener('click',()=>{A();const m=$('skMsg');if(!ok){m.className='note';m.textContent=it.ach?`Earn the ${achName(it.ach)} trophy to unlock it. See Trophies in the Garage.`:it.slot?`Win the ${it.name} ${kind==='trail'?'trail':'explosion'} from the Lucky Spin on the home screen.`:it.champ?'Finish in the top 10 of a Weekly Challenge to earn the Champion trail.':it.pass?`Unlocks in the Tanklet Pass (${it.pass==='free'?'free':'premium'} track). Clear missions to climb tiers.`:`${it.name} is in the Shop.`;sfx.tick();return}
+      b.addEventListener('click',()=>{A();const m=$('skMsg');if(!ok){m.className='note';m.textContent=it.ach?`Earn the ${achName(it.ach)} trophy to unlock it. See Trophies in the Garage.`:it.slot?`Win the ${it.name} ${kind==='trail'?'trail':'explosion'} from the Daily Supply Crate on the home screen.`:it.champ?'Finish in the top 10 of a Weekly Challenge to earn the Champion trail.':it.pass?`Unlocks in the Tanklet Pass (${it.pass==='free'?'free':'premium'} track). Clear missions to climb tiers.`:`${it.name} is in the Shop.`;sfx.tick();return}
         if(kind==='trail'){trailSel=it.id;LS.set('trail',it.id)}else{boomSel=it.id;LS.set('boom',it.id)}cloudPush();sfx.tick();renderSkins()});g.appendChild(b)}
     L.appendChild(d)}}
 
@@ -4138,7 +4128,7 @@ const EMBLEMS={none:'',star:'<path d="M12 3 L14.2 9.3 L21 9.5 L15.6 13.5 L17.6 2
 Object.assign(EMBLEMS,{cherry:'<circle cx="8" cy="16" r="4.5" fill="#ff4d6d"/><circle cx="16" cy="17" r="4.5" fill="#ff4d6d"/><path d="M8 12 C9 7 12 4 17 3 M16 13 C15 9 15 6 17 3" fill="none" stroke="#7ee07e" stroke-width="1.8"/>',
   seven:'<path d="M5 4h14v3l-7 14H8l7-14H5z"/>',clover:'<circle cx="9" cy="9" r="3.6"/><circle cx="15" cy="9" r="3.6"/><circle cx="9" cy="15" r="3.6"/><circle cx="15" cy="15" r="3.6"/><path d="M12 13l3 8" stroke="#fff" stroke-width="1.8" fill="none"/>',
   diamond:'<path d="M7 4h10l4 5-9 12L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 9v12" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'});
-const EMB_LOCK={snow:'The Snowflake badge is a Tanklet Pass reward.',cherry:'Win the Cherry badge from the Lucky Spin.',seven:'Win the Lucky 7 badge from the Lucky Spin.',clover:'Win the Clover badge from the Lucky Spin.',diamond:'Win the Diamond badge from the Lucky Spin.'};
+const EMB_LOCK={snow:'The Snowflake badge is a Tanklet Pass reward.',cherry:'Win the Cherry badge from the Daily Supply Crate.',seven:'Win the Lucky 7 badge from the Daily Supply Crate.',clover:'Win the Clover badge from the Daily Supply Crate.',diamond:'Win the Diamond badge from the Daily Supply Crate.'};
 const embOk=e=>!EMB_LOCK[e]||owns('emb:'+e);
 let myIcon=LS.get('icon','tankie|teal|star');
 function iconParts(ic){const [k,bg,em]=String(ic||'tankie|teal|star').split('|');return {k:SKINS.some(s=>s.id===k)?k:'tankie',bg:ICON_BG[bg]?bg:'teal',em:EMBLEMS[em]!=null?em:'star'}}
@@ -4289,62 +4279,158 @@ setInterval(()=>{if(chal&&!paused&&phase==='play'){const h=$('hm');if(h)h.textCo
 // friends features start once the player is signed in
 setInterval(()=>{if(acct.user&&!me)socialBoot()},4000);
 
-/* ---------- Lucky Spin (daily slot machine) ---------- */
-const SLOT_ODDS=1/14,SLOT_ADS=3,CELL=84;
+/* ---------- Daily Supply Crate: prizes ---------- */
+const SLOT_ODDS=1/14,SLOT_ADS=3;
 const SLOT_PRIZES=[{id:'trail:rainbow',kind:'trail',k:'rainbow',name:'Rainbow trail'},{id:'boom:fireworks',kind:'boom',k:'fireworks',name:'Fireworks explosion'},
   {id:'emb:cherry',kind:'emb',k:'cherry',name:'Cherry badge'},{id:'emb:seven',kind:'emb',k:'seven',name:'Lucky 7 badge'},{id:'emb:clover',kind:'emb',k:'clover',name:'Clover badge'},{id:'emb:diamond',kind:'emb',k:'diamond',name:'Diamond badge'},
   {id:'trail:sparkle',kind:'trail',k:'sparkle',name:'Sparkles trail'},{id:'trail:flame',kind:'trail',k:'flame',name:'Flames trail'},{id:'trail:heart',kind:'trail',k:'heart',name:'Hearts trail'},
   {id:'boom:confetti',kind:'boom',k:'confetti',name:'Confetti explosion'},{id:'boom:hearts',kind:'boom',k:'hearts',name:'Hearts explosion'}];
-const SYM={tank:'<rect x="3" y="6" width="18" height="12" rx="3" fill="#ff2d95"/><rect x="2" y="4" width="20" height="3" rx="1.5" fill="#1b2226"/><rect x="2" y="17" width="20" height="3" rx="1.5" fill="#1b2226"/><rect x="8" y="8" width="8" height="8" rx="2" fill="#ff8cc4"/><rect x="14" y="10.5" width="8" height="3" rx="1" fill="#c41a72"/>',
-  cherry:EMBLEMS.cherry,seven:'<path d="M5 4h14v3l-7 14H8l7-14H5z" fill="#e0453a" stroke="#7a1a12" stroke-width="1"/>',star:'<path d="M12 3 L14.2 9.3 L21 9.5 L15.6 13.5 L17.6 20 L12 16.2 L6.4 20 L8.4 13.5 L3 9.5 L9.8 9.3Z" fill="#ffd34d" stroke="#b8860b" stroke-width="1"/>',
-  heart:'<path d="M12 20 C4 14 4 8 8.5 7 C10.5 6.6 11.6 7.8 12 9 C12.4 7.8 13.5 6.6 15.5 7 C20 8 20 14 12 20Z" fill="#ff5fa8" stroke="#9e0f55" stroke-width="1"/>',
-  diamond:'<path d="M7 4h10l4 5-9 12L3 9z" fill="#4dd2ff" stroke="#0b6b7a" stroke-width="1"/><path d="M3 9h18M9 4l3 5 3-5" fill="none" stroke="#0b6b7a" stroke-width=".8"/>'};
-const SYMS=Object.keys(SYM);
-const symSVG=k=>`<svg viewBox="0 0 24 24">${SYM[k]}</svg>`;
+/* ---------- Daily Supply Crate ----------
+   A crate parachutes in. Tap it three times to bust it open: wood chips fly, the cracks grow, and on the last hits light
+   leaks out in the color of what's inside (green Common, blue Rare, gold Legendary). Then the lid blows off.
+   One free crate a day, bonus crates from ads. Crates can't be bought. (Saved under the old "slot" names so nobody loses a day.) */
+/* the Legendary prize's own picture (badge, trail, explosion or decor), turned into an image the canvas can draw */
+function crPrizeImg(p){try{let h=p.kind==='emb'?`<svg viewBox="0 0 24 24" fill="#eaf6f8">${EMBLEMS[p.k]}</svg>`:fxIcon(p.kind,p.k);const im=new Image();
+    const m=/<img[^>]+src="([^"]+)"/.exec(h);if(m){im.src=m[1];return im}
+    h=h.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ width="\d+"/,' width="96"').replace(/ height="\d+"/,' height="96"');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(h);return im}catch(e){return null}}
+/* small drawing helpers for the crate screen */
+const crLerp=(a,b,k)=>a+(b-a)*k;
+function crTx(g,s,x,y,sz,c,al='center',wt=700,maxW){g.font=`${wt} ${sz}px Outfit,sans-serif`;if(maxW){let z=sz;while(z>9&&g.measureText(s).width>maxW){z--;g.font=`${wt} ${z}px Outfit,sans-serif`}}g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)}
+function crPx(g,s,x,y,sz,c){g.font=`${sz}px Silkscreen,monospace`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+/* a silver T Buck coin (octagon with a T) */
+function crCoin(g,x,y,r){g.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath();const gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.5,'#c3cdd2');gr.addColorStop(1,'#7b878e');g.fillStyle=gr;g.fill();g.lineWidth=2;g.strokeStyle='#56636a';g.stroke();
+  g.strokeStyle='#56636a';g.lineWidth=r*.16;g.lineCap='round';g.beginPath();g.moveTo(x-r*.4,y-r*.35);g.lineTo(x+r*.4,y-r*.35);g.moveTo(x,y-r*.35);g.lineTo(x,y+r*.45);g.stroke();g.lineCap='butt'}
 function slotDay(){if(owns('test:spins'))return {d:today(),free:false,ads:0};const v=LS.json('slot',{d:'',free:false,ads:0});return v.d===today()?v:{d:today(),free:false,ads:0}}
 function slotSave(v){LS.put('slot',v)}
 const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay().ads);
 let slotBusy=false,slotCredit=0;
-function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft');
-  go.disabled=slotBusy||!(free||slotCredit>0);go.textContent=slotBusy?'Spinning…':free?'Free spin':slotCredit>0?'Bonus spin':'No spins left';
-  const canAd=(adsOn()||owns('noads'))&&!free&&slotCredit<=0&&slotAdsLeft()>0&&!slotBusy;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus spin (${slotAdsLeft()} left today)`:`▶ Watch an ad for another spin (${slotAdsLeft()} left)`;
-  left.textContent=owns('test:spins')?'Tester: unlimited spins are on.':free?'You have 1 free spin today.':slotCredit>0?'Bonus spin ready!':slotAdsLeft()>0?(adsOn()||owns('noads')?`Free spin used. ${slotAdsLeft()} bonus spin${slotAdsLeft()===1?'':'s'} left today.`:'Free spin used. Come back tomorrow! Bonus spins with ads arrive in the app.'):'All spins used today. Come back tomorrow!';
+const crateAvail=()=>slotFree()||slotCredit>0||owns('test:spins');
+const CR_TIER={com:{c:'#9fe6b8',n:'Common'},rare:{c:'#4fc3f7',n:'Rare'},leg:{c:'#ffd34d',n:'Legendary'}};
+const CR={st:'empty',hits:0,need:3,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,cracks:[],raf:0,last:0,chute:null};
+function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft'),mid=CR.st==='drop'||CR.st==='ready'||CR.st==='burst';
+  go.disabled=CR.st==='burst'||(!mid&&!crateAvail());
+  go.textContent=CR.st==='drop'?'Incoming…':CR.st==='ready'?(CR.hits?`Hit it! (${CR.need-CR.hits} more)`:'Bust it open!'):CR.st==='burst'?'Opening…':crateAvail()?(CR.st==='reveal'?'Next crate':'Drop a crate'):'No crates left';
+  const canAd=(adsOn()||owns('noads'))&&!mid&&!crateAvail()&&slotAdsLeft()>0;ad.hidden=!canAd;ad.textContent=owns('noads')?`Bonus crate (${slotAdsLeft()} left today)`:`▶ Watch an ad for another crate (${slotAdsLeft()} left)`;
+  left.textContent=owns('test:spins')?'Tester: unlimited crates are on.':free?'Your free crate for today is here.':slotCredit>0?'Bonus crate ready!':slotAdsLeft()>0?(adsOn()||owns('noads')?`Free crate opened. ${slotAdsLeft()} bonus crate${slotAdsLeft()===1?'':'s'} left today.`:'Free crate opened. Come back tomorrow! Bonus crates with ads arrive in the app.'):'All crates opened today. Come back tomorrow!';
   homeSpin()}
-function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free spin':(adsOn()||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
+function homeSpin(){const t=$('hSpinT'),d=$('hSpinDot');if(!t)return;const free=slotFree();t.textContent=free?'1 free crate':(adsOn()||owns('noads'))&&slotAdsLeft()>0?`${slotAdsLeft()} bonus left`:'Back tomorrow';if(d)d.hidden=!free}
 function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_PRIZES){const b=document.createElement('div');b.className='schip'+(have(p.id)?' on':'');
   b.innerHTML=(p.kind==='emb'?`<svg viewBox="0 0 24 24" width="28" height="28" fill="#eaf6f8">${EMBLEMS[p.k]}</svg>`:fxIcon(p.kind,p.k))+'<span></span>';b.querySelector('span').textContent=have(p.id)?'Owned':p.name;b.title=p.name;g.appendChild(b)}}
-function slotFill(strip,final,n){const cells=[];for(let i=0;i<n;i++)cells.push(SYMS[Math.random()*SYMS.length|0]);cells.push(final);strip.innerHTML=cells.map(k=>`<div>${symSVG(k)}</div>`).join('');return cells.length}
-function slotIdle(){document.querySelectorAll('#slotov .strip').forEach((st,i)=>{st.style.transition='none';st.style.transform='none';st.innerHTML=`<div>${symSVG(SYMS[(i*2+1)%SYMS.length])}</div>`})}
-function openSlot(){hideScr();subFrom='home';$('slMsg').textContent='';$('slMsg').className='note';$('slotov').classList.add('show');document.querySelector('.slot').classList.remove('won','spinning');if(!slotBusy)slotIdle();slotPrizes();slotUI()}
-function slotSpin(){if(slotBusy)return;try{slotSpin2()}catch(e){console.error(e);slotBusy=false;try{slotUI()}catch(_){}}}
-function slotSpin2(){const v=slotDay();if(!v.free){v.free=true}else if(slotCredit>0){slotCredit--}else return;slotSave(v);
-  slotBusy=true;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.75,1,true);const machine=document.querySelector('.slot');machine.classList.remove('won');machine.classList.add('spinning');$('slMsg').textContent='';slotUI();
-  const win=Math.random()<SLOT_ODDS;let res;
-  if(win){const k=SYMS[Math.random()*SYMS.length|0];res=[k,k,k]}
-  else{do{res=[0,1,2].map(()=>SYMS[Math.random()*SYMS.length|0]);if(Math.random()<.35)res[1]=res[0]}while(res[0]===res[1]&&res[1]===res[2])}
-  // Reels are moved frame by frame by the game itself (no CSS transitions), so they spin the same on iPhone, Android and PC.
-  const strips=[...document.querySelectorAll('#slotov .strip')];let done=0;const t0=performance.now();
-  const ease=t=>1-Math.pow(1-t,3)*(1-t*.15);
-  const R=strips.map((st,i)=>{const n=slotFill(st,res[i],12+i*4);st.style.transition='none';st.style.transform='translate3d(0,0,0)';
-    const cell=(st.firstElementChild&&st.firstElementChild.getBoundingClientRect().height)||CELL;
-    return {st,dist:(n-1)*cell,dur:(1.3+i*.55)*1000,cell,last:-1,end:false}});
-  const finish=r=>{if(r.end)return;r.end=true;r.st.style.transform=`translate3d(0,${-r.dist}px,0)`;buzz(12);sp('reel_stop',.9)||play('thud',.35);if(++done===3){if(slotTick){slotTick.stop(.08);slotTick=null}slotDone(win)}};
-  const step=now=>{let live=false;for(const r of R){if(r.end)continue;const t=Math.min(1,(now-t0)/r.dur),y=r.dist*ease(t);r.st.style.transform=`translate3d(0,${-y}px,0)`;
-      const c=Math.floor(y/r.cell);if(c!==r.last&&t<.97){r.last=c;if(r===R[R.length-1]||Math.random()<.5)ovPlay('spin_click',()=>{},.8)}if(t>=1)finish(r);else live=true}
-    if(live)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
-  R.forEach(r=>setTimeout(()=>finish(r),r.dur+400))}
-function slotDone(win){slotBusy=false;const machine=document.querySelector('.slot'),m=$('slMsg');machine.classList.remove('spinning');
-  if(win){const pool=SLOT_PRIZES.filter(p=>!have(p.id));machine.classList.add('won');sp('jackpot',.8)||play('win');buzz([30,40,30,40,80]);try{lifeBurst($('slGo'),40)}catch(e){}
-    if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);m.className='note good';m.textContent=`JACKPOT! You won the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':'Pick it in Loadouts.'}`}
-    else{addPass(3);m.className='note good';m.textContent='JACKPOT! You already own every prize, so here are 3 Tanklet Pass points.'}slotPrizes()}
-  else{const r=[...document.querySelectorAll('#slotov .strip')].map(st=>st.lastElementChild.innerHTML);if(r[0]===r[1]||r[1]===r[2]||r[0]===r[2]){tbAdd(5,'w');m.className='note good';m.innerHTML='Two of a kind! +5 '+coinSVG(16)+' T Bucks';ovPlay('spin_pair',()=>play('life',.6),.6)}else{m.className='note';m.textContent='No match this time.'}}
+/* canvas size (CSS pixels) */
+function crGeo(){const cv=$('crateCv'),r=cv.getBoundingClientRect(),W=r.width||300,H=r.height||290,d=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const s=Math.min(W*.46,150);return {cv,W,H,d,s,cx:W/2,gy:H-40}}
+/* a new crate drops in on its parachute */
+function crateDrop(){Object.assign(CR,{st:'drop',hits:0,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,cracks:[],chute:null});$('slMsg').textContent='';$('slMsg').className='note';slotUI()}
+/* random crack lines for one hit, starting at a point on the crate face */
+function crateCrack(k){const out=[];for(let n=0;n<2+k;n++){let x=.2+Math.random()*.6,y=.32+Math.random()*.55,a=Math.random()*6.28;const p=[[x,y]];for(let s=0;s<4+k;s++){a+=(Math.random()-.5)*1.4;x+=Math.cos(a)*.09;y+=Math.sin(a)*.09;p.push([Math.max(.04,Math.min(.96,x)),Math.max(.26,Math.min(.97,y))])}out.push({p,k})}return out}
+function crateHit(){if(CR.st!=='ready')return;
+  if(CR.hits===0){/* the crate is used up on the first hit (like the old spin), and what's inside is decided now */
+    if(!owns('test:spins')){const v=slotDay();if(!v.free){v.free=true;slotSave(v)}else if(slotCredit>0)slotCredit--;else return}
+    const r=Math.random();CR.tier=r<SLOT_ODDS?'leg':r<SLOT_ODDS+.55?'rare':'com';slotBusy=true}
+  CR.hits++;CR.shake=1;CR.cracks.push(...crateCrack(CR.hits));const G=crGeo(),cy=G.gy-G.s/2;
+  for(let k=0;k<14;k++)CR.chips.push({x:G.cx+(Math.random()-.5)*G.s*.7,y:cy+(Math.random()-.5)*G.s*.5,vx:(Math.random()-.5)*340,vy:-120-Math.random()*260,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#b07a44':'#8a5a2e',t:0});
+  sp('reel_stop',.95)||play('thud',.45);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
+  if(CR.hits>=CR.need){CR.st='burst';CR.t=0;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.7,1,true)}
   slotUI()}
+/* the lid's off: hand out the prize */
+function crateGive(quiet){if(CR.given||!CR.tier)return;CR.given=true;slotBusy=false;if(slotTick){slotTick.stop(.08);slotTick=null}const m=$('slMsg');
+  if(CR.tier==='leg'){const pool=SLOT_PRIZES.filter(p=>!have(p.id));
+    if(pool.length){const p=pool[Math.random()*pool.length|0];grant(p.id);CR.prize={n:p.name,p,img:crPrizeImg(p)};m.className='note good';m.textContent=`LEGENDARY! You got the ${p.name}! ${p.kind==='emb'?'Use it in Friends › Edit icon.':p.kind==='dec'?'Place it in your Garage.':'Pick it in Loadouts.'}`}
+    else{addPass(3);CR.prize={n:'+3 Tanklet Pass points'};m.className='note good';m.textContent='LEGENDARY! You already own every prize, so here are 3 Tanklet Pass points.'}
+    if(!quiet){sp('jackpot',.8)||play('win');buzz([30,40,30,40,80])}slotPrizes()}
+  else if(CR.tier==='rare'){tbAdd(5,'w');CR.prize={n:'+5 T Bucks'};m.className='note good';m.innerHTML='Rare! +5 '+coinSVG(16)+' T Bucks';if(!quiet){ovPlay('spin_pair',()=>play('life',.6),.6);buzz([20,30,40])}}
+  else{addCrate();CR.prize={n:'Armour plating'};m.className='note good';m.textContent='Common: armour plating! Your tank starts your next mission with extra armour.';if(!quiet){sp('upgrade',.6)||play('life',.5);buzz(30)}}
+  slotUI()}
+function crateLoop(now){const ov=$('slotov');if(!ov.classList.contains('show')){CR.raf=0;return}CR.raf=requestAnimationFrame(crateLoop);
+  const dt=Math.min(.05,(now-(CR.last||now))/1000);CR.last=now;CR.t+=dt;crateStep(dt);crateDraw()}
+function crateStep(dt){const G=crGeo();CR.shake=Math.max(0,CR.shake-dt*4);
+  if(CR.st==='drop'&&CR.t>=1.15){CR.st='ready';CR.t=0;CR.chute={x:G.cx,y:G.gy-G.s-G.s*.55,vx:150,vy:-140,a:0};play('thud',.6);buzz(25);
+    for(let k=0;k<18;k++)CR.dust.push({x:G.cx+(Math.random()-.5)*G.s,y:G.gy,vx:(Math.random()-.5)*220,vy:-Math.random()*50,r:6+Math.random()*10,t:0});slotUI()}
+  if(CR.st==='burst'){CR.shake=Math.min(1.4,.35+CR.t*1.4);if(CR.t>=.85&&!CR.lidV){CR.lidV={x:(Math.random()<.5?-1:1)*120,y:-520,a:(Math.random()<.5?-1:1)*7,ox:0,oy:0};CR.shake=0;
+      for(let k=0;k<40;k++){const a=Math.random()*6.28,v=120+Math.random()*320;CR.sparks.push({x:G.cx,y:G.gy-G.s,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,t:0,l:.7+Math.random()*.7})}
+      crateGive(false);if(CR.tier==='leg')try{lifeBurst($('crateCv'),46)}catch(e){}}
+    if(CR.t>=1.25){CR.st='reveal';CR.t=0;slotUI()}}
+  if(CR.lidV){CR.lidV.ox+=CR.lidV.x*dt;CR.lidV.oy+=CR.lidV.y*dt;CR.lidV.y+=900*dt;CR.lidA+=CR.lidV.a*dt}
+  if(CR.chute){CR.chute.x+=CR.chute.vx*dt;CR.chute.y+=CR.chute.vy*dt;CR.chute.vy-=60*dt;CR.chute.a+=dt*1.6}
+  for(const c of CR.chips){c.t+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=900*dt;c.r+=c.va*dt}CR.chips=CR.chips.filter(c=>c.t<1.4&&c.y<G.H+20);
+  for(const d of CR.dust){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94}CR.dust=CR.dust.filter(d=>d.t<.9);
+  for(const s of CR.sparks){s.t+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=420*dt}CR.sparks=CR.sparks.filter(s=>s.t<s.l)}
+function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.setTransform(G.d,0,0,G.d,0,0);
+  const tc=CR.tier?CR_TIER[CR.tier].c:'#ffd34d',open=CR.st==='reveal'||(CR.st==='burst'&&CR.lidV);
+  /* backdrop: dark hangar with a spotlight on the landing pad */
+  let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0d1d24');gr.addColorStop(1,'#071116');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  gr=g.createRadialGradient(cx,gy-s*.4,10,cx,gy-s*.4,W*.75);gr.addColorStop(0,'rgba(61,188,202,.20)');gr.addColorStop(1,'rgba(61,188,202,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(61,188,202,.08)';g.lineWidth=1;for(let x=(W/2)%22;x<W;x+=22){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=8;y<H;y+=22){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  /* landing pad */
+  g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(cx,gy+4,s*.75,14,0,0,7);g.fill();g.strokeStyle='rgba(255,211,77,.35)';g.setLineDash([8,6]);g.lineWidth=2;g.beginPath();g.ellipse(cx,gy+4,s*.82,17,0,0,7);g.stroke();g.setLineDash([]);
+  /* light pouring out of an open crate */
+  if(open){const k=CR.st==='reveal'?1:Math.min(1,CR.t/.85),top=gy-s;g.save();g.globalCompositeOperation='lighter';
+    for(let n=0;n<12;n++){const a=-Math.PI/2+(n-5.5)*.16+Math.sin(CR.t*.9+n)*.03,L=H*1.1*k;g.fillStyle=tc+(n%2?'22':'38');g.beginPath();g.moveTo(cx-s*.34,top);g.lineTo(cx+Math.cos(a-.05)*L,top+Math.sin(a-.05)*L);g.lineTo(cx+Math.cos(a+.05)*L,top+Math.sin(a+.05)*L);g.lineTo(cx+s*.34,top);g.fill()}
+    gr=g.createRadialGradient(cx,top,4,cx,top,s*1.1);gr.addColorStop(0,tc+'aa');gr.addColorStop(1,tc+'00');g.fillStyle=gr;g.fillRect(cx-s*1.2,top-s*1.2,s*2.4,s*1.6);g.restore()}
+  if(CR.st==='empty'&&!crateAvail()){/* nothing today: an empty pad */
+    crTx(g,'NEXT CRATE',cx,gy-s*.75,13,'#6f8a92','center',800);crTx(g,'arrives tomorrow',cx,gy-s*.5,13,'#6f8a92','center',700)}
+  else if(CR.st!=='empty'){
+    /* where the crate is: falling in on its chute, then shaking as you hit it */
+    let y=gy,sx=1,sy=1,ox=0;if(CR.st==='drop'){const k=Math.min(1,CR.t/1.15),e=1-Math.pow(1-k,2);y=crLerp(s*.15,gy,e)+Math.sin(k*Math.PI*3)*6*(1-k)}
+    if(CR.st==='ready'&&CR.t<.25){const k=CR.t/.25;sy=1-.12*Math.sin(k*Math.PI);sx=1+.08*Math.sin(k*Math.PI)}
+    if(CR.shake>0){ox=Math.sin(CR.t*70)*CR.shake*7;sy*=1-CR.shake*.05;sx*=1+CR.shake*.04}
+    if(CR.st==='drop')crateChute(g,cx,y-s,s,1);
+    g.save();g.translate(cx+ox,y);g.scale(sx,sy);crateBody(g,s,tc,open);g.restore();
+    if(CR.chute&&CR.chute.a<1.6){g.save();g.globalAlpha=Math.max(0,1-CR.chute.a/1.6);crateChute(g,CR.chute.x,CR.chute.y+s*.55,s,0);g.restore()}}
+  /* the lid flying off */
+  if(CR.lidV&&CR.lidV.oy<H){g.save();g.translate(cx+CR.lidV.ox,gy-s*.92+CR.lidV.oy);g.rotate(CR.lidA);crateLid(g,s);g.restore()}
+  /* the prize floats up out of the crate */
+  if(open&&CR.prize){const k=CR.st==="reveal"?Math.min(1,CR.t/.5+.4):.4,py=gy-s-24-k*44+Math.sin(CR.t*2.4)*4;crateIcon(g,cx,py,26*Math.min(1,k+.2));
+    g.font='800 15px Outfit,sans-serif';const nw=Math.min(W-24,g.measureText(CR.prize.n).width+34);g.fillStyle='rgba(5,12,15,.82)';g.beginPath();g.roundRect(cx-nw/2,12,nw,46,14);g.fill();g.strokeStyle=tc;g.lineWidth=1.5;g.stroke();
+    crTx(g,CR_TIER[CR.tier].n.toUpperCase(),cx,25,10,tc,'center',900);crTx(g,CR.prize.n,cx,44,15,'#eaf6f8','center',800,W-44)}
+  for(const d of CR.dust){g.fillStyle=`rgba(200,190,170,${.35*(1-d.t/.9)})`;g.beginPath();g.arc(d.x,d.y,d.r*(1+d.t),0,7);g.fill()}
+  for(const c of CR.chips){g.save();g.translate(c.x,c.y);g.rotate(c.r);g.globalAlpha=Math.max(0,1-c.t/1.4);g.fillStyle=c.c;g.fillRect(-c.w/2,-2,c.w,4);g.restore()}
+  g.save();g.globalCompositeOperation='lighter';for(const p of CR.sparks){g.globalAlpha=Math.max(0,1-p.t/p.l);g.fillStyle=p.t<.15?'#ffffff':tc;g.beginPath();g.arc(p.x,p.y,2.4,0,7);g.fill()}g.restore();
+  /* tap prompt with three hit pips */
+  if(CR.st==='ready'){const pulse=.6+.4*Math.sin(CR.t*6);g.globalAlpha=pulse;crTx(g,CR.hits?'KEEP HITTING!':'TAP THE CRATE!',cx,24,14,'#ffd34d','center',900);g.globalAlpha=1;
+    for(let k=0;k<CR.need;k++){g.fillStyle=k<CR.hits?'#ffd34d':'rgba(255,255,255,.15)';g.beginPath();g.arc(cx+(k-1)*18,44,5,0,7);g.fill()}}
+  else if(CR.st==='drop')crTx(g,'INCOMING!',cx,24,14,'#7ec8ff','center',900)}
+/* parachute: striped canopy and lines down to the crate's top corners */
+function crateChute(g,x,y,s,lines){const w=s*1.15,cy=y-s*.55;g.save();if(lines){g.strokeStyle='rgba(234,246,248,.55)';g.lineWidth=1.2;for(const f of [-.5,-.2,.2,.5]){g.beginPath();g.moveTo(x+w*f,cy+4);g.lineTo(x+s*(f<0?-.42:.42),y+4);g.stroke()}}
+  g.beginPath();g.moveTo(x-w/2,cy+6);g.quadraticCurveTo(x,cy-s*.62,x+w/2,cy+6);g.closePath();g.save();g.clip();for(let k=0;k<6;k++){g.fillStyle=k%2?'#eaf6f8':'#3DBCCA';g.fillRect(x-w/2+k*w/6,cy-s,w/6+1,s*1.2)}g.restore();
+  g.strokeStyle='#0b1519';g.lineWidth=2;g.beginPath();g.moveTo(x-w/2,cy+6);g.quadraticCurveTo(x,cy-s*.62,x+w/2,cy+6);g.closePath();g.stroke();g.restore()}
+/* the wooden crate: planks, a cross brace, steel corners and a stencil, with cracks from your hits */
+function crateBody(g,s,tc,open){const x=-s/2,y=-s,lt=s*.2;
+  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+6,y+8,s,s);
+  const wood=g.createLinearGradient(0,y,0,0);wood.addColorStop(0,'#c48c52');wood.addColorStop(1,'#93602f');g.fillStyle=wood;g.fillRect(x,y+lt,s,s-lt);
+  g.strokeStyle='rgba(60,30,10,.55)';g.lineWidth=2;for(let k=1;k<4;k++){const yy=y+lt+(s-lt)*k/4;g.beginPath();g.moveTo(x,yy);g.lineTo(x+s,yy);g.stroke()}
+  g.strokeStyle='rgba(255,230,190,.12)';g.lineWidth=1;for(let k=0;k<9;k++){const yy=y+lt+6+k*(s-lt)/9;g.beginPath();g.moveTo(x+8,yy);g.bezierCurveTo(x+s*.3,yy-3,x+s*.6,yy+3,x+s-8,yy);g.stroke()}
+  g.fillStyle='#7a4a22';g.save();g.beginPath();g.rect(x,y+lt,s,s-lt);g.clip();g.translate(0,y+lt+(s-lt)/2);g.rotate(Math.atan2(s-lt,s));g.fillRect(-s*.8,-s*.06,s*1.6,s*.12);g.restore();
+  /* stencil band */
+  g.fillStyle='rgba(20,12,4,.55)';g.fillRect(x+s*.12,y+lt+(s-lt)*.36,s*.76,s*.2);crPx(g,'TANKLET',0,y+lt+(s-lt)*.36+s*.1,Math.max(9,s*.1),'#f3e0b8');
+  /* cracks: dark at first, then glowing with what's inside */
+  for(const c of CR.cracks){const glow=CR.hits>=2&&CR.tier;g.save();g.translate(x,y);if(glow){g.shadowColor=tc;g.shadowBlur=10+CR.shake*10;g.strokeStyle=tc}else g.strokeStyle='#2a1607';g.lineWidth=glow?2.6:2;g.lineJoin='round';
+    g.beginPath();c.p.forEach(([a,b],n)=>n?g.lineTo(a*s,b*s):g.moveTo(a*s,b*s));g.stroke();g.restore()}
+  if(CR.st==='burst'&&!CR.lidV){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(.8,CR.t);g.fillStyle=tc;g.fillRect(x,y+lt-2,s,4);g.restore()}
+  /* steel corners and rivets */
+  g.fillStyle='#55666d';g.strokeStyle='#0b1519';g.lineWidth=1.5;for(const [cx2,cy2] of [[x,y+lt],[x+s-14,y+lt],[x,-14],[x+s-14,-14]]){g.fillRect(cx2,cy2,14,14);g.strokeRect(cx2,cy2,14,14);g.fillStyle='#c3cdd2';g.beginPath();g.arc(cx2+7,cy2+7,2,0,7);g.fill();g.fillStyle='#55666d'}
+  g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(x,y+lt,s,s-lt);
+  if(open){g.fillStyle='#2a1607';g.fillRect(x+4,y+lt-4,s-8,8)}else{g.save();g.translate(0,y+lt*.4);crateLid(g,s);g.restore()}}
+function crateLid(g,s){const lt=s*.22;const wood=g.createLinearGradient(0,-lt/2,0,lt/2);wood.addColorStop(0,'#d39a5e');wood.addColorStop(1,'#a06a36');g.fillStyle=wood;g.fillRect(-s/2-5,-lt/2,s+10,lt);
+  g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(-s/2-5,-lt/2,s+10,lt);g.fillStyle='#55666d';g.fillRect(-s/2-5,-lt/2,16,lt);g.fillRect(s/2-11,-lt/2,16,lt);g.fillStyle='#c3cdd2';for(const xx of [-s/2+3,s/2-3]){g.beginPath();g.arc(xx,0,2,0,7);g.fill()}}
+/* what came out */
+function crateIcon(g,x,y,r){if(CR.tier==='rare'){crCoin(g,x,y,r);crPx(g,'×5',x+r+14,y+r*.5,12,'#eaf6f8');return}
+  if(CR.tier==='com'){g.fillStyle='#8fa3ab';g.strokeStyle='#0b1519';g.lineWidth=2.5;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r*.85,y-r*.6);g.lineTo(x+r*.75,y+r*.35);g.lineTo(x,y+r);g.lineTo(x-r*.75,y+r*.35);g.lineTo(x-r*.85,y-r*.6);g.closePath();g.fill();g.stroke();
+    g.strokeStyle='#d9e4e8';g.lineWidth=2;g.beginPath();g.moveTo(x,y-r*.6);g.lineTo(x,y+r*.6);g.moveTo(x-r*.5,y-r*.1);g.lineTo(x+r*.5,y-r*.1);g.stroke();return}
+  const im=CR.prize&&CR.prize.img;if(im&&im.complete&&im.naturalWidth){g.save();g.shadowColor='#ffd34d';g.shadowBlur=24;g.drawImage(im,x-r*1.4,y-r*1.4,r*2.8,r*2.8);g.restore();return}
+  g.save();g.translate(x,y);g.rotate(CR.t*.6);g.fillStyle='#ffd34d';g.strokeStyle='#8a6a10';g.lineWidth=2;g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr2=k%2?r*.45:r;g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath();g.fill();g.stroke();g.restore()}
+function openSlot(){hideScr();subFrom='home';$('slotov').classList.add('show');
+  if(CR.st!=='drop'&&CR.st!=='ready'&&CR.st!=='burst'){if(crateAvail())crateDrop();else{CR.st='empty';$('slMsg').textContent='';$('slMsg').className='note'}}
+  slotPrizes();slotUI();if(!CR.raf){CR.last=0;CR.raf=requestAnimationFrame(crateLoop)}}
+/* old name kept for the buttons and alerts that open it */
+function slotSpin(){if(CR.st==='ready')crateHit();else if(CR.st!=='drop'&&CR.st!=='burst'&&crateAvail())crateDrop()}
+$('crateCv').addEventListener('pointerdown',e=>{e.preventDefault();A();slotSpin()});
+addEventListener('keydown',e=>{if(!$('slotov').classList.contains('show')||typingIn(e))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();slotSpin()}});
 $('hSpin').addEventListener('click',()=>{A();openSlot()});
 $('slGo').addEventListener('click',()=>{A();slotSpin()});
-$('slAd').addEventListener('click',()=>{A();const go=()=>{const v=slotDay();v.ads++;slotSave(v);slotCredit++;openSlot();slotSpin()};
-  if(owns('noads')){go();return}adWatch('Bonus spin',()=>{$('slotov').classList.add('show');go()})});
-$('slDone').addEventListener('click',()=>{A();if(slotBusy)return;$('slotov').classList.remove('show');backTo()});
+$('slAd').addEventListener('click',()=>{A();const go=()=>{const v=slotDay();v.ads++;slotSave(v);slotCredit++;openSlot()};
+  if(owns('noads')){go();return}adWatch('Bonus crate',()=>{$('slotov').classList.add('show');go()})});
+$('slDone').addEventListener('click',()=>{A();/* closing mid-open still gives you what was inside */if(slotBusy){crateGive(true);CR.st='reveal'}$('slotov').classList.remove('show');backTo()});
 AFTER.homeExtras.push(function(_r){homeSpin()});
 SAVE_KEYS.push('slot');
 
@@ -4394,7 +4480,7 @@ function localNotes(){const L=[],w=tkWeek(),now=new Date();
   for(const n of NEWS)if(now>=new Date(n.from)&&now<=new Date(n.to+'T23:59:59'))L.push({id:'n:'+n.id,kind:'news',title:n.title,at:new Date(n.from)});
   const wkStart=new Date(((w*7)-3)*864e5);L.push({id:'cw:'+w,kind:'chal_new',title:'🏆 A new Weekly Challenge map is live. One life, fastest clear wins.',at:wkStart});
   const left=((w+1)*7-3)*864e5-Date.now();if(left<24*36e5&&+LS.get('chal_'+w,'0'))L.push({id:'ce:'+w,kind:'chal_end',title:'⏰ The Weekly Challenge ends in under a day. One more run?',at:new Date(Date.now()-60000)});
-  if(slotFree()){const t9=new Date();t9.setHours(9,0,0,0);if(t9>Date.now())t9.setHours(0,0,0,0);L.push({id:'sp:'+today(),kind:'spin',title:'🎰 Your free Lucky Spin is ready.',at:t9})}
+  if(slotFree()){const t9=new Date();t9.setHours(9,0,0,0);if(t9>Date.now())t9.setHours(0,0,0,0);L.push({id:'sp:'+today(),kind:'spin',title:'📦 Your free Supply Crate is here.',at:t9})}
   let _kid=false;try{_kid=isKid()}catch(e){}if(!ideaSent()&&!_kid){const [iy,im]=ideaMonth().split('-').map(Number);L.push({id:'idea:'+ideaMonth(),kind:'idea',title:`💡 Idea box is open! Send in your idea for next month's LOADOUT drop. If we pick it, it's yours free.`,at:new Date(Date.UTC(iy,im-1,1,14))})}
   // the Garage tank's needs (not ready yet while the game is still starting up)
   try{petTick();const d=today();
@@ -4408,7 +4494,7 @@ function allNotes(){const rd=new Set(LS.json('notes_read',[]));const srv=serverN
 function bellUI(){const b=$('hBellN');if(!b)return;const n=allNotes().filter(x=>!x.read).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('hBell').classList.toggle('bring',n>0)}
 async function pullNotes(){if(!acct.user){serverNotes=[];bellUI();return}try{serverNotes=await rpcSB('tk_my_notes')||[]}catch(e){}bellUI()}
 const ago=d=>{const s=(Date.now()-d)/1000;return s<3600?Math.max(1,Math.round(s/60))+'m ago':s<86400?Math.round(s/3600)+'h ago':Math.round(s/86400)+'d ago'};
-const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'🎰',chal_new:'🏆',chal_end:'⏰',friend:'🤝',chat:'💬',map:'🗺️',ocean:'💌',pet:'🔧',work:'🏭'};
+const NICON={idea:'💡',gift:'🎁',challenge:'😤',invite:'🤝',news:'❄️',spin:'📦',chal_new:'🏆',chal_end:'⏰',friend:'🤝',chat:'💬',map:'🗺️',ocean:'💌',pet:'🔧',work:'🏭'};
 function openNoteKind(k){if(TT.on&&['work','promo','coin','market','trade'].includes(k)){TT.tab=k==='coin'?'wallet':k==='market'||k==='trade'?'exchange':'work';openThinkTank();return}
   if(k==='gift'||k==='invite'||k==='friend')openFriends();else if(k==='challenge'||k==='chal_new'||k==='chal_end')openChallenge();else if(k==='spin')openSlot();else if(k==='idea')openIdeaBox();else if(k==='news')$('hFrost').click();else if(k==='pet')openGarage();else if(k==='map')openMaker('friends');else if(k==='chat')openChats();else if(k==='ocean')openOcean()}
 function openNotes(){hideScr();subFrom='home';const L=$('ntList'),list=allNotes();L.innerHTML='';
@@ -4455,7 +4541,7 @@ async function remindersSchedule(){if(!LNOTE)return;try{
   const quiet=d=>{const h=d.getHours();if(h>=21){d.setDate(d.getDate()+1);d.setHours(9,0,0,0)}else if(h<9)d.setHours(9,0,0,0);return d},L=[];
   if(settings.notif.garage!==false){petTick();const hGas=(PET.gas-25)/2,hRest=PET.sleep?1e9:(PET.rest-25)/4,h=Math.min(hGas,hRest); // gas drops 2 an hour, rest 4
     if(h>0&&h<24*7)L.push({id:REMIND.garage,title:'Tanklet',body:hGas<=hRest?'⛽ Your tank is running low on gas. Fill it up in the Garage!':'💤 Your tank is getting sleepy. Tuck it in in the Garage!',schedule:{at:quiet(new Date(Date.now()+h*36e5))},extra:{kind:'pet'}})}
-  if(settings.notif.spin!==false){const t=new Date();t.setHours(9,0,0,0);if(t<=Date.now())t.setDate(t.getDate()+1);L.push({id:REMIND.spin,title:'Tanklet',body:'🎰 Your free Lucky Spin is ready.',schedule:{at:t},extra:{kind:'spin'}})}
+  if(settings.notif.spin!==false){const t=new Date();t.setHours(9,0,0,0);if(t<=Date.now())t.setDate(t.getDate()+1);L.push({id:REMIND.spin,title:'Tanklet',body:'📦 Your free Supply Crate is here.',schedule:{at:t},extra:{kind:'spin'}})}
   if(L.length)await LNOTE.schedule({notifications:L})}catch(e){}}
 if(IN_APP){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')remindersSchedule()});setTimeout(pushSetup,2500)}
 else{const h=$('stNotifHint');if(h)h.textContent='These show in the 🔔 inbox. Get the Tanklet app for phone alerts too (quiet between 9pm and 9am).'}
@@ -4643,8 +4729,8 @@ function openTrophies(from){troFrom=from||'home';hideScr();checkAch();const L=$(
     r.innerHTML=`<span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="${got?'#ffd34d':'#3a4a52'}">${EMBLEMS.trophy}</svg></span><div><b></b><small></small><div class="pbar"><i style="width:${v/a.goal*100}%"></i></div><em></em></div>`;
     r.querySelector('b').textContent=a.name;r.querySelector('small').textContent=a.d;r.querySelector('em').textContent=(got?'Got it: ':`${v}/${a.goal} · Reward: `)+rwName(a.rw)+' + 25 T Bucks';L.appendChild(r)}
   const G=$('colGrid');G.innerHTML='';
-  const groups=[['Tread trails',TRAILS.map(t=>({ic:fxIcon('trail',t.id),name:t.name,ok:hasTrail(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Lucky Spin':t.champ?'Weekly Challenge top 10':t.pass?'Tanklet Pass':'Shop'}))],
-    ['Explosions',BOOMS.map(t=>({ic:fxIcon('boom',t.id),name:t.name,ok:hasBoom(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Lucky Spin':t.pass?'Tanklet Pass':'Shop'}))],
+  const groups=[['Tread trails',TRAILS.map(t=>({ic:fxIcon('trail',t.id),name:t.name,ok:hasTrail(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Supply Crate':t.champ?'Weekly Challenge top 10':t.pass?'Tanklet Pass':'Shop'}))],
+    ['Explosions',BOOMS.map(t=>({ic:fxIcon('boom',t.id),name:t.name,ok:hasBoom(t.id),how:t.ach?`Trophy: ${achName(t.ach)}`:t.slot?'Supply Crate':t.pass?'Tanklet Pass':'Shop'}))],
     ['Badges',Object.keys(EMBLEMS).filter(e=>e!=='none').map(e=>({ic:`<svg viewBox="0 0 24 24" width="28" height="28" fill="#eaf6f8">${EMBLEMS[e]}</svg>`,name:e[0].toUpperCase()+e.slice(1),ok:embOk(e),how:EMB_LOCK[e]||''}))],
     ['Garage decor',DECOR_ITEMS.map(d=>({ic:decImg(d.id),name:d.name,ok:hasDec(d.id),how:d.ach?`Trophy: ${achName(d.ach)}`:'Shop'}))]];
   for(const[lab,items]of groups){const n=items.filter(i=>i.ok).length,d=document.createElement('div');d.className='bx xbx';d.innerHTML=`<div class="bxh"></div><div class="sgrid"></div>`;d.firstChild.textContent=`${lab} · ${n}/${items.length}`;
@@ -4666,7 +4752,7 @@ function openMini(){LS.set('mgSeenWk',String(tkWeek()));hideScr();subFrom='home'
 $('mgDone').addEventListener('click',()=>{A();$('mgov').classList.remove('show');backTo()});
 AFTER.homeExtras.push(function(_r){const left=starsLeft(),up=UPG.some(u=>(GAR.lv[u.id]||0)<u.cost.length&&starsLeft()>=u.cost[GAR.lv[u.id]||0]);
   const gt=$('hGarT');if(gt)gt.textContent=`★ ${starTotal()}`+(left?` · ${left} to spend`:'');const gd=$('hGarDot');if(gd)gd.hidden=!up;
-  const spin=slotFree(),played=+LS.get('chal_'+tkWeek(),'0');const mt=$('hMiniT');if(mt)mt.textContent=spin?'Free spin ready!':played?'Challenge · Spin':'New challenge map';const md=$('hMiniDot');if(md)md.hidden=!(spin||!played)});
+  const spin=slotFree(),played=+LS.get('chal_'+tkWeek(),'0');const mt=$('hMiniT');if(mt)mt.textContent=spin?'Free crate ready!':played?'Challenge · Crate':'New challenge map';const md=$('hMiniDot');if(md)md.hidden=!(spin||!played)});
 
 /* ================= Settings: screen shake ================= */
 $('stShake').addEventListener('change',e=>{settings.shake=e.target.checked;saveSettings()});
@@ -4686,9 +4772,9 @@ AFTER.applySave.push(function(_r,d){STARS=LS.json('stars',{});STATS=LS.json('sta
 /* ---------- codes can unlock any prize ---------- */
 function isPrizeId(id){return /^test:(spins|missions|play)$/.test(id)||/^off:(spins|missions|play|all)$/.test(id)||/^(trail|boom|emb|dec|pass):[a-z0-9_]+$/.test(id)||/^tb:\d+$/.test(id)||/^(fur|flr|wal):[a-z_]+$/.test(id)||['starter','noads','tip'].includes(id)}
 function prizeName(id){{const [k,v]=id.split(':');if(k==='fur'&&FUR[v])return 'the '+FUR[v].name;if(k==='flr'){const f=FLOORS.find(x=>x.id===v);if(f)return 'the '+f.name+' floor'}if(k==='wal'){const f=WALLS.find(x=>x.id===v);if(f)return 'the '+f.name+' walls'}}
-  const off={'off:spins':'unlimited Lucky Spins','off:missions':'every mission unlocked','off:play':'Garage actions any time','off:all':'every tester perk'}[id];if(off)return off;if(id==='test:spins')return 'unlimited Lucky Spins (tester)';if(id==='test:missions')return 'every mission (tester)';if(id==='test:play')return 'Garage actions any time (tester)';if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
+  const off={'off:spins':'unlimited Supply Crates','off:missions':'every mission unlocked','off:play':'Garage actions any time','off:all':'every tester perk'}[id];if(off)return off;if(id==='test:spins')return 'unlimited Supply Crates (tester)';if(id==='test:missions')return 'every mission (tester)';if(id==='test:play')return 'Garage actions any time (tester)';if(/^tb:\d+/.test(id))return fmtTB(id.split(':')[1])+' T Bucks';if(id==='pass:'+PASS.id)return 'the Premium Tanklet Pass';if(id==='starter')return 'the Founder gold bow';if(id==='noads')return 'No-ads rewards';if(id==='tip')return 'the Supporter heart';return 'the '+rwName(id)}
 
-/* ================= Decor sets (Lucky Spin only) ================= */
+/* ================= Decor sets (Supply Crate only) ================= */
 const DSETS=[['arcade','Arcade'],['cabin','Cozy Cabin'],['space','Space'],['candy','Candy'],['sea','Under the Sea'],['jungle','Jungle']];
 DECOR_ITEMS.push(
  {id:'arc_sign',slot:'wall',name:'PLAY neon',set:'arcade',spin:1},{id:'arc_carpet',slot:'floor',name:'Arcade carpet',set:'arcade',spin:1},{id:'arc_claw',slot:'left',name:'Claw machine',set:'arcade',spin:1},{id:'arc_pin',slot:'right',name:'Pinball',set:'arcade',spin:1},
@@ -4833,7 +4919,6 @@ function openShop(tab){if(tab)shopTab=tab;subFrom='home';hideScr();shopArm='';tb
 $('hFrost').addEventListener('click',()=>{shopTab='featured'},true);
 $('hShop').addEventListener('click',()=>{shopTab='featured'},true);
 
-/* ================= Lucky Spin pays out pairs ================= */
 
 /* ================= Codes can give T Bucks; app vibration ================= */
 
@@ -5033,8 +5118,8 @@ function g2Tray(){const tr=$('g2tray');tr.innerHTML='';const tabs=document.creat
     edBar();return}
   const ids=Object.keys(FUR).filter(id=>catOf(id)===edTab);ids.sort((a,b)=>(furOwned2(b)?1:0)-(furOwned2(a)?1:0));
   for(const id of ids){const f=FUR[id],own=furOwned2(id),n=ROOM.items.filter(i=>i.id===id).length,price=furPrice(id);if(!own&&!price&&!f.dec)continue;
-    const b=document.createElement('button');b.className='g2ti'+(n?' used':'')+(own?'':' lockd');b.innerHTML=furThumb(id,40)+'<span></span>'+(own?'':price?`<em class="pr">${coinSVG(12)} ${price}</em>`:'<em class="pr">🎰 Spin</em>');b.querySelector('span').textContent=f.name+(n?' ✓':'');
-    b.addEventListener('click',async()=>{A();if(!own){if(!price){toast(f.ach?`Earn a trophy to unlock the ${f.name}.`:`The ${f.name} comes from the Lucky Spin or a Trophy.`);return}
+    const b=document.createElement('button');b.className='g2ti'+(n?' used':'')+(own?'':' lockd');b.innerHTML=furThumb(id,40)+'<span></span>'+(own?'':price?`<em class="pr">${coinSVG(12)} ${price}</em>`:'<em class="pr">📦 Crate</em>');b.querySelector('span').textContent=f.name+(n?' ✓':'');
+    b.addEventListener('click',async()=>{A();if(!own){if(!price){toast(f.ach?`Earn a trophy to unlock the ${f.name}.`:`The ${f.name} comes from the Supply Crate or a Trophy.`);return}
         if(!(await buyPop(furThumb(id,96),f.name,price,[f.dec?'dec:'+id:'fur:'+id])))return}
       if(n&&!f.core){g2.sel=ROOM.items.find(i=>i.id===id);g2EditBar();g2Tray();return}
       const it={u:uid(),id,x:0,y:f.kind==='wall'?-1:0,r:0},p=firstFree(it);if(!p){toast('No room for that. Put something away first.');g2Tray();return}it.x=p[0];it.y=p[1];ROOM.items.push(it);saveRoom();g2.sel=it;sfx.tick();g2Tray();g2EditBar()});tr.appendChild(b)}
@@ -5413,7 +5498,7 @@ function edBar(){const b=$('edBuy');if(!b)return;if(!edPrev){b.hidden=true;retur
 /* =====================================================================
    GAS STATION 2: lift nozzle → swipe card → pick grade → pump while an ad plays → hang up
    ===================================================================== */
-const ADS=[{t:'LUCKY SPIN',s:'Spin free every day!',c:'#ff2d95',ic:'🎰'},{t:'FROST SEASON',s:'New Frosty tank in the Pass',c:'#4dd2ff',ic:'❄️'},{t:'MAP MAKER',s:'Build a map, dare your friends',c:'#7ee07e',ic:'🗺️'},{t:'GARAGE DECOR',s:'New furniture in the Garage',c:'#ffd34d',ic:'🛋️'},{t:'WEEKLY CHALLENGE',s:'One life. Fastest time wins.',c:'#ff8a3d',ic:'🏆'},{t:'TANKLET',s:'Thanks for playing! 💙',c:'#22d3ee',ic:'💙'}];
+const ADS=[{t:'SUPPLY CRATE',s:'A free crate every day!',c:'#ffd34d',ic:'📦'},{t:'FROST SEASON',s:'New Frosty tank in the Pass',c:'#4dd2ff',ic:'❄️'},{t:'MAP MAKER',s:'Build a map, dare your friends',c:'#7ee07e',ic:'🗺️'},{t:'GARAGE DECOR',s:'New furniture in the Garage',c:'#ffd34d',ic:'🛋️'},{t:'WEEKLY CHALLENGE',s:'One life. Fastest time wins.',c:'#ff8a3d',ic:'🏆'},{t:'TANKLET',s:'Thanks for playing! 💙',c:'#22d3ee',ic:'💙'}];
 const GS2={step:0,noz:{x:0,y:0},card:{x:0},fill:0,t0:0,dur:8,raf:0,ad:0,from:0,L:null};
 
 function gasMsg2(){if(GS2.step===1&&!GS2.coin)gasCoinReset();$('gasMsg').textContent=['Step 1 of 4: Tap the yellow nozzle to put it in your tank.','Step 2 of 4: Pull the T Buck down into the coin slot.','','Step 3 of 4: Pumping while the ad plays…','Step 4 of 4: Full! Tap the nozzle to hang it back up.','All done! Your tank is full. ⛽'][GS2.step]}
@@ -6997,7 +7082,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.5';
+const BUILD='2026.12.31.6';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
