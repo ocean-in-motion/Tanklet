@@ -280,7 +280,13 @@
      "key": "reel_stop",
      "kind": "file",
      "name": "Supply Crate hit",
-     "where": "Each tap that cracks the crate"
+     "where": "Each tap on the crate (wooden thud)"
+    },
+    {
+     "key": "crate_break",
+     "kind": "file",
+     "name": "Supply Crate break",
+     "where": "The lid flying off and each side breaking away"
     },
     {
      "key": "thud",

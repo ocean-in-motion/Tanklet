@@ -2536,7 +2536,7 @@ function ensureAc(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioC
 
 // ---- Ocean's sound pack: short clips in sfx/, decoded once and played through the master volume ----
 var SND={buf:{},loading:{}},slotTick=null;
-const SND_FILES=['oneup','jingle','star','teleport','trophy','armor','beep','coin','freeze','upgrade','gas','jackpot','missile','missile_hit','radar','reel_stop','reel_tick','shield','smoke'];
+const SND_FILES=['oneup','jingle','star','teleport','trophy','armor','beep','coin','freeze','upgrade','gas','jackpot','missile','missile_hit','radar','reel_stop','crate_break','reel_tick','shield','smoke'];
 function sndLoad(k){if(SND.buf[k]||SND.loading[k])return;const a=ensureAc();if(!a)return;SND.loading[k]=1;const u=sndOvUrl(k);
   fetch(u||'sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{b._ov=u;SND.buf[k]=b;if(k==='jingle')defBuf.start={buf:b,gain:1};if(k==='oneup')defBuf.life={buf:b,gain:1};if(k==='beep')defBuf.beep={buf:b,gain:.9}}).catch(()=>{SND.loading[k]=0})}
 function sndAll(){SND_FILES.forEach(sndLoad)}
@@ -4413,7 +4413,8 @@ function crateHit(){if(CR.st!=='ready')return;
   else{const i=CR.hits===2?1:0,P=i?D.R:D.L;side=i?1:-1;CR.fall[i]={t:0,landed:false};ex=G.cx+(D.B[0]+P[0])/2;ey=G.gy+(D.B[1]+P[1])/2-D.h*.6}
   for(let k=0;k<2;k++)CR.chips.push({x:ex,y:ey,vx:side*(90+Math.random()*120),vy:-240-Math.random()*150,r:0,va:side*16,w:8,h:2.2,c:'#c3cdd2',t:0});
   for(let k=0;k<10;k++)CR.chips.push({x:ex+(Math.random()-.5)*D.aL*.5,y:ey+Math.random()*D.h*.4,vx:side*(60+Math.random()*200),vy:-120-Math.random()*220,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#cd9453':'#8a5628',t:0});
-  sp('reel_stop',.95)||play('thud',.45);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
+  /* every tap knocks a piece off: a wooden thud, then the crack of it breaking away */
+  sp('reel_stop',.95)||play('thud',.45);setTimeout(()=>sp('crate_break',.9),40);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
   if(CR.hits>=CR.need){CR.st='burst';CR.t=0;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.7,1,true)}
   slotUI()}
 /* the lid's off: hand out the prize */
@@ -4435,7 +4436,7 @@ function crateStep(dt){const G=crGeo();CR.shake=Math.max(0,CR.shake-dt*4);
   for(const p of CR.smoke){p.t+=dt;p.x+=p.vx*dt+Math.sin(p.t*2+p.r)*8*dt;p.y+=p.vy*dt;p.r+=dt*9}CR.smoke=CR.smoke.filter(p=>p.t<p.l);
   if(CR.st==='drop'&&CR.t>=CR_DROP){CR.st='ready';CR.t=0;CR.popped=false;CR.chute={x:G.cx,y:G.gy,vx:150,vy:-140,a:0};play('thud',.6);buzz(35);CR.quake=1;CR.ring={t:0};
     for(let k=0;k<18;k++)CR.dust.push({x:G.cx+(Math.random()-.5)*G.s,y:G.gy,vx:(Math.random()-.5)*220,vy:-Math.random()*50,r:6+Math.random()*10,t:0});slotUI()}
-  for(let i=0;i<2;i++){const f=CR.fall[i];if(!f)continue;f.t+=dt;if(!f.landed&&f.t>=.36){f.landed=true;const D=crIso(G.s),sd=i?1:-1,P=i?D.R:D.L,O=i?D.L:D.R,mx=G.cx+D.B[0]+(P[0]-D.B[0])/2+(D.B[0]-O[0])/2,my=G.gy+D.B[1]+(P[1]-D.B[1])/2+(D.B[1]-O[1])/2;play('thud',.5);buzz(25);CR.quake=.5;
+  for(let i=0;i<2;i++){const f=CR.fall[i];if(!f)continue;f.t+=dt;if(!f.landed&&f.t>=.36){f.landed=true;const D=crIso(G.s),sd=i?1:-1,P=i?D.R:D.L,O=i?D.L:D.R,mx=G.cx+D.B[0]+(P[0]-D.B[0])/2+(D.B[0]-O[0])/2,my=G.gy+D.B[1]+(P[1]-D.B[1])/2+(D.B[1]-O[1])/2;sp('reel_stop',.5)||play('thud',.5);buzz(25);CR.quake=.5;
       for(let k=0;k<12;k++)CR.dust.push({x:mx+(Math.random()-.5)*D.aL*.8,y:my+(Math.random()-.5)*10,vx:sd*Math.random()*120+(Math.random()-.5)*60,vy:-Math.random()*40,r:5+Math.random()*8,t:0})}}
   if(CR.st==='burst'){if(CR.t>=.4&&!CR.given){CR.shake=0;
       for(let k=0;k<40;k++){const a=Math.random()*6.28,v=120+Math.random()*320;CR.sparks.push({x:G.cx,y:G.gy-crIso(G.s).top,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,t:0,l:.7+Math.random()*.7})}
@@ -7301,7 +7302,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.18';
+const BUILD='2027.01.01.19';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
