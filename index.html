@@ -2535,7 +2535,9 @@ const SND_FILES=['oneup','jingle','star','teleport','trophy','armor','beep','coi
 function sndLoad(k){if(SND.buf[k]||SND.loading[k])return;const a=ensureAc();if(!a)return;SND.loading[k]=1;const u=sndOvUrl(k);
   fetch(u||'sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>decode(b)).then(b=>{b._ov=u;SND.buf[k]=b;if(k==='jingle')defBuf.start={buf:b,gain:1};if(k==='oneup')defBuf.life={buf:b,gain:1};if(k==='beep')defBuf.beep={buf:b,gain:.9}}).catch(()=>{SND.loading[k]=0})}
 function sndAll(){SND_FILES.forEach(sndLoad)}
-function sp(k,vm=1,rate=1,loop=false){try{if(fwdLive())emit({e:'sp',k,v:Math.round(vm*100)/100})}catch(e){}vm*=sndOvVol(k);if(!sound)return null;const b=SND.buf[k];if(!b){sndLoad(k);return null}const a=A();if(!a)return null;
+/* in co-op the host shares its game sounds with the partner, but not its own rewards (trophies, stars, coins), which the partner never sees */
+const SP_LOCAL=new Set(['trophy','jackpot','coin','star','upgrade','jingle']);
+function sp(k,vm=1,rate=1,loop=false){try{if(fwdLive()&&!SP_LOCAL.has(k))emit({e:'sp',k,v:Math.round(vm*100)/100})}catch(e){}vm*=sndOvVol(k);if(!sound)return null;const b=SND.buf[k];if(!b){sndLoad(k);return null}const a=A();if(!a)return null;
   const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=rate;s.loop=loop;g.gain.value=vm;s.connect(g).connect(master);s.start();
   return {s,g,stop(f=.15){try{const t=a.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+f);s.stop(t+f+.03)}catch(e){}}}}
 function A(){if(!sound)return null;const a=ensureAc();if(a&&a.state!=='running')acWake(a);return a}
@@ -3338,7 +3340,7 @@ function leaveNet(quiet,msg){linkEnd(true);holdEnd();
   showHome();if(!quiet||msg)toast(msg||'You left co-op. Your own progress is right where you left it.')
 }
 function onNet(ev,p){
-  if(ev==='ver'){if(p&&p.k&&typeof p.k==='object'&&/^#[0-9a-f]{3,8}$/i.test(p.k.body||''))NET.pk=p.k;if(NET.pv&&NET.pv===(p&&p.b))return;NET.pv=p&&p.b||'';
+  if(ev==='ver'){if(p&&p.k&&typeof p.k==='object'&&/^#[0-9a-f]{3,8}$/i.test(p.k.body||'')){if(!NET.pk)NET._vs=0;NET.pk=p.k}if(NET.pv&&NET.pv===(p&&p.b))return;NET.pv=p&&p.b||'';
     if(p&&p.b&&verNewer(p.b,BUILD))updShow('Your partner has a newer version.');else if(p&&p.b&&verNewer(BUILD,p.b))toast('Your partner is on an older version. Ask them to refresh the game.');return}
   NET.last=performance.now();
   if(NET.mode==='host'){
@@ -7299,7 +7301,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.20';
+const BUILD='2027.01.01.22';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7328,7 +7330,8 @@ setTimeout(updCheck,4000);setInterval(updCheck,10*60e3);document.addEventListene
 /* ---- co-op: both players say which version they run ---- */
 
 setInterval(()=>{if(!NET.mode||!NET.peer||!NET.tr){NET._vs=0;NET._vt=0;NET.pv=null;NET._ks='';NET.pk=null;return}const myk=(()=>{try{const k=mySkin();return {id:k.id,body:k.body,tur:k.tur,bow:k.bow,pat:k.pat||'',tp:k.tp||'',m:k.m,bu:bulSel,sd:sndSel}}catch(e){return null}})(),mj=JSON.stringify(myk);
-  if(!NET._vs||mj!==NET._ks){NET._vs=1;NET._ks=mj;if(!NET._vt)NET._vt=Date.now();try{NET.tr.send('ver',{b:BUILD,k:myk})}catch(e){}}
+  /* send my build and loadout; keep resending every 3s until the partner's arrives, so a message lost while connecting can't leave them showing the default tank */
+  if(!NET._vs||mj!==NET._ks||(NET.pv==null&&Date.now()-(NET._vsAt||0)>3000)){NET._vs=1;NET._ks=mj;NET._vsAt=Date.now();if(!NET._vt)NET._vt=Date.now();try{NET.tr.send('ver',{b:BUILD,k:myk})}catch(e){}}
   else if(NET.pv==null&&NET._vt&&Date.now()-NET._vt>6000){NET.pv='';toast('Your partner may be on an older version. If anything looks off, ask them to refresh.')}},1000);
 /* ---- Report a bug: opens the chat with Ocean, details added automatically ---- */
 let BUGREP=0;
