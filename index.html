@@ -4487,11 +4487,24 @@ function crateBody(g,s,tc,open){const D=crIso(s),{h,B,L,R,K,f}=D,up=[0,-h],U=p=>
   /* soft shadow */
   let gr=g.createRadialGradient(0,D.cy,4,0,D.cy,s*.9);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.ellipse(0,D.cy+4,s*.8,s*.34,0,0,7);g.fill();
   if(open||CR.fall[0]||CR.fall[1]){/* inside: floor and the two back walls, lit by what's in there, with the back walls' thickness showing along the rim */
-    crPoly(g,[B,L,K,R],'#2a1707');
+    const oL=crAdd([0,0],crSub(L,B),f*1.6),oR=crAdd([0,0],crSub(R,B),f*1.6),iL=crSub(B,L),iR=crSub(B,R),fc=[0,D.cy];
+    const lit=(pts,a,r)=>{if(!CR.tier)return;g.save();crPoly(g,pts);g.clip();g.globalCompositeOperation='lighter';const gr2=g.createRadialGradient(fc[0],fc[1],2,fc[0],fc[1],r);gr2.addColorStop(0,tc);gr2.addColorStop(1,tc+'00');g.globalAlpha=a*(.85+.15*Math.sin(CR.t*5));g.fillStyle=gr2;g.fillRect(-s*2,-s*2,s*4,s*4);g.restore()};
+    /* floor boards lit from the middle by what's inside */
+    crPanel(g,L,B,K,{inner:true,shade:.5});lit([B,L,K,R],.9,s*.5);
+    /* the two back walls seen from inside, lit more near the floor and the middle, darker up top and in the corner */
     crPanel(g,L,K,U(L),{inner:true,shade:.42});crPanel(g,K,R,U(K),{inner:true,shade:.3});
-    const oL=crSub(L,B),oR=crSub(R,B);
-    crPoly(g,[U(L),U(K),crAdd(U(K),oL,f),crAdd(U(L),oL,f)],'#d7a062','#241204',1.2);crPoly(g,[U(K),U(R),crAdd(U(R),oR,f),crAdd(U(K),oR,f)],'#c99357','#241204',1.2);
-    if(CR.tier){g.save();g.globalCompositeOperation='lighter';const gl=.75+.25*Math.sin(CR.t*5),cy=D.cy-h*.3;gr=g.createRadialGradient(0,cy,2,0,cy,s*.8);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,tc);gr.addColorStop(1,tc+'00');g.globalAlpha=gl;g.fillStyle=gr;g.beginPath();g.arc(0,cy,s*.8,0,7);g.fill();g.restore()}}
+    const sh=(pts,a)=>crPoly(g,pts,`rgba(10,4,0,${a})`);
+    for(const [w,a] of [[.1,.34],[.22,.16]]){sh([K,U(K),crAdd(U(K),crSub(L,K),w),crAdd(K,crSub(L,K),w)],a);sh([K,U(K),crAdd(U(K),crSub(R,K),w),crAdd(K,crSub(R,K),w)],a*.8)}
+    for(const [P,Q] of [[L,K],[K,R]]){sh([P,Q,crAdd(Q,[0,-h*.12]),crAdd(P,[0,-h*.12])],.22);sh([crAdd(P,[0,-h]),crAdd(Q,[0,-h]),crAdd(Q,[0,-h*.72]),crAdd(P,[0,-h*.72])],.2)}
+    lit([L,K,U(K),U(L)],.55,s*.62);lit([K,R,U(R),U(K)],.5,s*.62);
+    for(const [w,a] of [[.08,.38],[.18,.16]]){sh([L,K,crAdd(K,iL,w),crAdd(L,iL,w)],a);sh([K,R,crAdd(R,iR,w),crAdd(K,iR,w)],a)}
+    /* the back walls' thickness: their cut ends at the sides, the end grain along the rim, and the corner where they meet */
+    crPoly(g,[L,U(L),crAdd(U(L),oL),crAdd(L,oL)],'#8a5628','#241204',1.2);crPoly(g,[R,U(R),crAdd(U(R),oR),crAdd(R,oR)],'#6e431d','#241204',1.2);
+    crPoly(g,[U(L),U(K),crAdd(U(K),oL),crAdd(U(L),oL)],'#dba468','#241204',1.2);crPoly(g,[U(K),U(R),crAdd(U(R),oR),crAdd(U(K),oR)],'#c48e54','#241204',1.2);
+    crPoly(g,[U(K),crAdd(U(K),oL),crAdd(crAdd(U(K),oL),oR),crAdd(U(K),oR)],'#d29c60','#241204',1.2);
+    g.strokeStyle='rgba(60,30,8,.6)';g.lineWidth=.8;for(const [P,Q,o] of [[U(L),U(K),oL],[U(K),U(R),oR]]){g.beginPath();g.moveTo(...crAdd(P,o,.55));g.lineTo(...crAdd(Q,o,.55));g.stroke()}
+    g.strokeStyle='rgba(255,232,190,.55)';g.lineWidth=1;g.beginPath();g.moveTo(...U(L));g.lineTo(...U(K));g.lineTo(...U(R));g.stroke();
+    if(CR.tier){g.save();g.globalCompositeOperation='lighter';const gl=.35+.1*Math.sin(CR.t*5),cy2=D.cy-h*.15;gr=g.createRadialGradient(0,cy2,2,0,cy2,s*.35);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,tc+'00');g.globalAlpha=gl;g.fillStyle=gr;g.beginPath();g.arc(0,cy2,s*.35,0,7);g.fill();g.restore()}}
   /* the front two walls: right first (it's further from you), then left */
   crWall(g,B,R,crFallAng(CR.fall[1]),crSub(B,L),crAdd([0,0],crSub(L,B),f),D,{shade:.24,flat:.04});
   crWall(g,L,B,crFallAng(CR.fall[0]),crSub(B,R),crAdd([0,0],crSub(R,B),f),D,{shade:-.03,flat:-.04});
@@ -7173,7 +7186,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.4';
+const BUILD='2027.01.01.5';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
