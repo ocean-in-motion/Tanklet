@@ -287,6 +287,7 @@ const SKINS=[
  {id:'apex',name:'APEX',body:'#dcdcdc',tur:'#dcdcdc',bow:['#3a3a3a','#bdbdbd','#ffffff','#e8352a'],pat:'apex',tp:'apex'},
  {id:'trash',name:'Trash Can',body:'#3f8f4a',tur:'#3f8f4a',bow:['#1c3d22','#8fd19a','#c9efcf','#f5d63d'],pat:'trash',tp:'lid'},
  {id:'olivia',name:'Olivia Twist',body:'#f6f3ee',tur:'#f6f3ee',bow:['#141416','#f6f3ee','#ffffff','#ff9ec4'],pat:'tuxcat',tp:'tuxcat'},
+ {id:'disco',name:'Disco Ball',body:'#2b2f45',tur:'#c9d2dc',bow:['#2a1f4a','#ffd1f4','#ffffff','#b38cff'],pat:'disco'},
  {id:'bath',name:'Bubble Bath',body:'#9fd8f5',tur:'#c9ecff',bow:['#2a6f96','#ffffff','#ffffff','#e6f7ff'],pat:'foam',tp:'foam'}
 ];
 
@@ -296,6 +297,12 @@ const hasBow=k=>k.id==='tankie'||k.id==='custom';
 function sparkle(c,x,y,s,ph,col){const T=performance.now()/1000,k=.25+.75*Math.pow(Math.max(0,Math.sin(T*2.4+ph)),2),r=s*k;if(r<.2)return;c.save();c.globalAlpha*=.6+.4*k;c.fillStyle=col;c.shadowColor=col;c.shadowBlur=4;c.beginPath();c.moveTo(x,y-r*1.6);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r*1.6);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r*1.6);c.fill();c.restore()}
 function skinPattern(c,k){ // drawn in hull space: x -14..14, y -10..10
   if(!k.pat)return;c.save();c.beginPath();c.rect(-14,-10,28,20);c.clip();
+  if(k.pat==='disco'){/* mirror tiles: each catches colored light as it sweeps across, with dark grout and twinkling sparkles */const T=(typeof performance!=='undefined'?performance.now():0)/1000,TC=['#ff7ad9','#7ad8ff','#b38cff','#ffe27a','#ffffff'];
+    c.fillStyle='#2b2f45';c.fillRect(-14,-10,28,20);let n=0;
+    for(let y=-10;y<10;y+=3.34)for(let x=-14;x<14;x+=3.5){n++;const v=.5+.5*Math.sin(T*3.2+x*.33+y*.55),hi=v>.82;c.fillStyle=hi?TC[(n+Math.floor(T*1.5))%5]:`rgb(${150+v*80|0},${156+v*80|0},${175+v*70|0})`;c.fillRect(x+.4,y+.4,2.7,2.55);
+      c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+.4,y+.4,2.7,.6)}
+    for(let i=0;i<3;i++){const a=Math.max(0,Math.sin(T*2.6+i*2.1)),sx=-9+i*9,sy=-5+((i*7)%10);if(a<.2)continue;c.fillStyle='#ffffff';c.globalAlpha=a;const r=2.6*a;
+      c.beginPath();c.moveTo(sx,sy-r);c.lineTo(sx+r*.25,sy-r*.25);c.lineTo(sx+r,sy);c.lineTo(sx+r*.25,sy+r*.25);c.lineTo(sx,sy+r);c.lineTo(sx-r*.25,sy+r*.25);c.lineTo(sx-r,sy);c.lineTo(sx-r*.25,sy-r*.25);c.closePath();c.fill()}c.globalAlpha=1}
   if(k.pat==='stars'){c.fillStyle='#fff';for(const[x,y,r]of[[-9,-5,1.1],[-3,4,.8],[5,-6,1],[10,3,1.2],[0,-2,.6],[-11,5,.7],[7,7,.7]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.fillStyle='rgba(255,120,220,.35)';c.beginPath();c.ellipse(2,1,8,3,.4,0,7);c.fill()}
   if(k.pat==='camo'){for(const[x,y,rx,ry,col]of[[-8,-4,6,4,'#3e4626'],[6,3,7,4,'#8a8f5a'],[0,-6,4,3,'#2e3420'],[-6,6,5,3,'#8a8f5a'],[10,-6,4,3,'#3e4626']]){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,.5,0,7);c.fill()}}
   if(k.pat==='shine'){const g=c.createLinearGradient(-14,-10,14,10);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.45,'rgba(255,255,255,.7)');g.addColorStop(.55,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(-14,-10,28,20)}
@@ -418,7 +425,8 @@ const BULLETS=[
  {id:'apexmsl',name:'APEX Missiles',trail:'#c8c8c8',pop:'#ffb347'},
  {id:'banana',name:'Banana Peels',trail:'#ffe27a',pop:'#fff3b0'},
  {id:'toypup',name:'Toy Pups',trail:'#ffdcea',pop:'#ffc4dd',pkg:'olivia'},
- {id:'duckies',name:'Mini Duckies',trail:'#ffe27a',pop:'#ffd23f',pkg:'duck'}
+ {id:'duckies',name:'Mini Duckies',trail:'#ffe27a',pop:'#ffd23f',pkg:'duck'},
+ {id:'beam',name:'Light Beams',trail:'#ff9ef5',pop:'#ffffff'}
 ];
 // A code for a package unlocks everything in it.
 // Bundles: one code unlocks the tank, its bullet and its shot sound. Players can mix and match them.
@@ -435,11 +443,14 @@ const LOADOUTS=[
  {id:'bush',name:'Bush',skin:'bush',bullet:'apple',sound:'crunch'},
  {id:'bath',name:'Bubble Bath',skin:'bath',bullet:'bubble',sound:'pop2'},
  {id:'trash',name:'Trash Can',skin:'trash',bullet:'banana',sound:'trash'},
+ {id:'disco',name:'Disco Ball',skin:'disco',bullet:'beam',sound:'disco'},
  {id:'apex',name:'APEX (code only)',skin:'apex',bullet:'apexmsl',sound:'apex'},
  {id:'olivia',name:'Olivia Twist (code only)',skin:'olivia',bullet:'toypup',sound:'meow'}];
 const GUM=['#ff4d8d','#4dd2ff','#ffd34d','#7ee07e','#b38cff','#ff8a3d'];
 function drawShot(c,st,age,col){c.save();
-  if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
+  if(st==='beam'){/* a short beam of disco light that cycles through colors */const h=(age*540)%360;c.lineCap='round';c.shadowColor=`hsl(${h},100%,60%)`;c.shadowBlur=8;c.strokeStyle=`hsl(${h},100%,62%)`;c.lineWidth=4.4;c.beginPath();c.moveTo(-11,0);c.lineTo(6,0);c.stroke();
+    c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=1.6;c.beginPath();c.moveTo(-9,0);c.lineTo(5,0);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(6,0,1.8,0,7);c.fill()}
+  else if(st==='laser'){c.shadowColor='#ff3df0';c.shadowBlur=10;c.strokeStyle='#ff3df0';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-14,0);c.lineTo(7,0);c.stroke();c.shadowBlur=0;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,0);c.lineTo(6,0);c.stroke()}
   else if(st==='dagger'){c.fillStyle='#e8eef1';c.strokeStyle='#6b7a82';c.lineWidth=.8;c.beginPath();c.moveTo(-1,-2.4);c.lineTo(10,0);c.lineTo(-1,2.4);c.closePath();c.fill();c.stroke();c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(0,-.6);c.lineTo(8,0);c.stroke();
     c.fillStyle='#d4a017';c.fillRect(-2.6,-4.6,1.8,9.2);c.fillStyle='#5a3418';c.fillRect(-8,-1.5,5.6,3);c.fillStyle='#d4a017';c.beginPath();c.arc(-8.6,0,1.6,0,7);c.fill()}
   else if(st==='banana'){c.rotate(Math.sin(age*9)*.5+age*2.2);c.lineJoin='round';c.lineWidth=.6;c.strokeStyle='#a87a00';

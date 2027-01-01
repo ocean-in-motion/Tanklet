@@ -360,6 +360,12 @@
      "where": "Trash Can shot sound"
     },
     {
+     "key": "disco",
+     "kind": "pack",
+     "name": "Disco zap",
+     "where": "Disco Ball shot sound"
+    },
+    {
      "key": "meow",
      "kind": "pack",
      "name": "Meow",
