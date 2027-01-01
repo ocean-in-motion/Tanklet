@@ -2636,7 +2636,8 @@ function buzz(ms){if(!settings.vib)return;const m=Array.isArray(ms)?Math.max(...
   /* stronger than before: small taps are a medium bump, big hits are heavy, and a pattern like [20,40,20] plays each bump in turn */
   try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;
     if(H){const hit=v=>{try{H.impact({style:v>=28?'HEAVY':'MEDIUM'})}catch(e){}};if(Array.isArray(ms)){let at=0;ms.forEach((v,i)=>{if(i%2===0)setTimeout(()=>hit(v),at);at+=v})}else{hit(m);if(m>=60)setTimeout(()=>hit(m),90)}return}
-    navigator.vibrate&&navigator.vibrate(Array.isArray(ms)?ms.map((v,i)=>i%2?v:Math.round(v*1.6)):Math.round(ms*1.6))}catch(e){}}
+    if(navigator.vibrate){navigator.vibrate(Array.isArray(ms)?ms.map((v,i)=>i%2?v:Math.round(v*1.6)):Math.round(ms*1.6));return}
+    hapTick(Array.isArray(ms)?Math.ceil(ms.length/2):m>=60?2:1)}catch(e){}}
 // Funeral music after your tank is destroyed (death.mp3 sits next to this page).
 const dirge={buf:null,src:null,g:null,loading:false};
 function dirgeLoad(){if(dirge.buf||dirge.loading)return;const a=ensureAc();if(!a)return;dirge.loading=true;
@@ -2647,10 +2648,12 @@ function dirgeOk(){const on=id=>{const e=$(id);return !!e&&e.classList.contains(
 setInterval(()=>{if(dirge.src&&!dirgeOk())dirgeStop(.5)},250);
 function dirgeStop(fade=1){if(!dirge.src||!ac)return;const s=dirge.src,g=dirge.g,t=ac.currentTime;dirge.src=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);s.stop(t+fade+.05)}catch(e){}}
 addEventListener('pointerdown',dirgeLoad,{once:true});
-// Light rumble when your tank is destroyed. Android uses vibrate; iPhone Safari has no vibrate,
-// so a hidden switch is toggled, which gives a light haptic tick on newer iOS where allowed.
+// Buzzing never depends on sound (muted game, Music at 0 or a silent phone): only the Vibration setting turns it off.
+// The app uses native haptics and Android uses vibrate; iPhone Safari has neither, so buzz() toggles a hidden switch,
+// which gives a haptic tick on newer iOS where allowed.
 const hapSw=document.createElement('label');hapSw.style.cssText='position:fixed;left:-99px;width:1px;height:1px;overflow:hidden';hapSw.innerHTML='<input type="checkbox" switch tabindex="-1" aria-hidden="true">';document.body.appendChild(hapSw);
-function rumble(){if(navigator.vibrate){buzz([35,40,35,40,50]);return}try{for(let i=0;i<3;i++)setTimeout(()=>hapSw.click(),i*90)}catch(e){}}
+function hapTick(n){for(let i=0;i<n;i++)setTimeout(()=>{try{hapSw.click()}catch(e){}},i*90)}
+function rumble(){buzz([35,40,35,40,50])}
 
 /* ---------- map ---------- */
 function solid(x,y){const c=Math.floor(x/T),r=Math.floor(y/T);if(!(r>=0&&c>=0)||c<0||r<0||c>=COLS||r>=ROWS)return true;const ch=grid[r][c];return ch==='#'||ch==='c'}
@@ -7293,7 +7296,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.17';
+const BUILD='2027.01.01.18';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
