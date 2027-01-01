@@ -4452,7 +4452,9 @@ const crAdd=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k],crSub=(p,q)=>[p[0]-q[0],p[1]-q[
 const crPoly=(g,pts,fill,stroke,lw)=>{g.beginPath();g.moveTo(...pts[0]);for(let k=1;k<pts.length;k++)g.lineTo(...pts[k]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.stroke()}};
 /* one wooden panel drawn into the parallelogram P0 (bottom-left), P1 (bottom-right), P3 (top-left), in a 100×100 box.
    o.brace = diagonal brace, o.brand = TANKLET on it, o.inner = the plain inside of a wall, o.shade = darker (+) or lighter (−), o.ao = shadow along the bottom */
-function crPanel(g,P0,P1,P3,o){g.save();g.transform((P1[0]-P0[0])/100,(P1[1]-P0[1])/100,(P0[0]-P3[0])/100,(P0[1]-P3[1])/100,P3[0],P3[1]);
+const CR_TEX={};
+function crTex(o){const key=(o.brace?'b':'')+(o.brand?'n':'')+(o.inner?'i':'')+(o.ao?'a':'');if(CR_TEX[key])return CR_TEX[key];
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.scale(2.56,2.56);
   g.fillStyle='#3a210b';g.fillRect(0,0,100,100);
   const sl=o.inner?5:4,top=o.inner?3:12,hh=(100-2*top)/sl;
   for(let k=0;k<sl;k++){const y=top+k*hh+1.2,gr=g.createLinearGradient(0,y,0,y+hh-2.4);gr.addColorStop(0,k%2?'#c38a4c':'#cd9453');gr.addColorStop(1,k%2?'#a8743d':'#b27b42');g.fillStyle=gr;g.fillRect(o.inner?3:12,y,o.inner?94:76,hh-2.4);
@@ -4467,7 +4469,12 @@ function crPanel(g,P0,P1,P3,o){g.save();g.transform((P1[0]-P0[0])/100,(P1[1]-P0[
     g.fillStyle='#e8edef';for(const [x,y] of [[6,6],[94,6],[6,94],[94,94],[50,6],[50,94],[6,50],[94,50]]){g.beginPath();g.arc(x,y,1.6,0,7);g.fill();g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(x+.6,y+.8,1.6,0,7);g.fill();g.fillStyle='#e8edef';g.beginPath();g.arc(x,y,1.5,0,7);g.fill()}}
   if(o.brand){g.fillStyle='rgba(40,20,5,.55)';g.fillRect(15,34,70,32);g.strokeStyle='rgba(244,226,187,.5)';g.lineWidth=.8;g.strokeRect(17,36,66,28);g.fillStyle='#f4e2bb';g.font='900 11px Silkscreen,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('TANKLET',50,47);
     g.font='800 6px Outfit,sans-serif';g.fillText('★ SUPPLY DROP ★',50,58)}
-  if(o.ao){const gr=g.createLinearGradient(0,70,0,100);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${o.ao})`);g.fillStyle=gr;g.fillRect(0,70,100,30)}
+  if(o.ao){const gr=g.createLinearGradient(0,70,0,100);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=gr;g.fillRect(0,70,100,30)}
+  let fontOk=true;try{fontOk=!o.brand||document.fonts.check('11px Silkscreen')}catch(e){}
+  if(fontOk)CR_TEX[key]=c;return c}
+try{document.fonts.ready.then(()=>{for(const k in CR_TEX)delete CR_TEX[k]})}catch(e){}
+function crPanel(g,P0,P1,P3,o){g.save();g.transform((P1[0]-P0[0])/100,(P1[1]-P0[1])/100,(P0[0]-P3[0])/100,(P0[1]-P3[1])/100,P3[0],P3[1]);
+  g.drawImage(crTex(o),0,0,100,100);
   if(o.shade){g.fillStyle=o.shade>0?`rgba(18,8,0,${o.shade})`:`rgba(255,240,210,${-o.shade})`;g.fillRect(0,0,100,100)}
   g.strokeStyle='#241204';g.lineWidth=2;g.strokeRect(0,0,100,100);g.restore()}
 /* how far a side has fallen (radians): 0 standing, π/2 flat on the floor, with a little bounce */
@@ -4475,6 +4482,7 @@ function crFallAng(f){if(!f)return 0;const T=.36;if(f.t<T)return Math.pow(f.t/T,
 /* a wall as a solid slab hinged on the floor edge P0–P1: tip = where its top edge goes when it's flat, inward = its thickness direction while standing */
 function crWall(g,P0,P1,th,tip,inward,D,o){const h=D.h,v=[tip[0]*Math.sin(th),-h*Math.cos(th)+tip[1]*Math.sin(th)],n=[inward[0]*Math.cos(th),inward[1]*Math.cos(th)-h*D.f*Math.sin(th)];
   const P3=crAdd(P0,v),P2=crAdd(P1,v),edge='#d7a062',dark='#8a5628';
+  if(th>.3){g.save();g.globalAlpha=Math.min(1,(th-.3)*1.5)*.4;crPoly(g,[crAdd(P0,[2,5]),crAdd(P1,[2,5]),crAdd(P2,[2,5]),crAdd(P3,[2,5])],'#000');g.restore()}
   /* the slab's edges (end grain), then whichever big face is turned toward you */
   crPoly(g,[P0,P1,crAdd(P1,n),crAdd(P0,n)],dark,'#241204',1.2);crPoly(g,[P3,P0,crAdd(P0,n),crAdd(P3,n)],dark,'#241204',1.2);crPoly(g,[P1,P2,crAdd(P2,n),crAdd(P1,n)],dark,'#241204',1.2);
   crPoly(g,[P2,P3,crAdd(P3,n),crAdd(P2,n)],edge,'#241204',1.2);
@@ -4490,13 +4498,13 @@ function crateBody(g,s,tc,open){const D=crIso(s),{h,B,L,R,K,f}=D,up=[0,-h],U=p=>
     crPoly(g,[U(L),U(K),crAdd(U(K),oL,f),crAdd(U(L),oL,f)],'#d7a062','#241204',1.2);crPoly(g,[U(K),U(R),crAdd(U(R),oR,f),crAdd(U(K),oR,f)],'#c99357','#241204',1.2);
     if(CR.tier){g.save();g.globalCompositeOperation='lighter';const gl=.75+.25*Math.sin(CR.t*5),cy=D.cy-h*.3;gr=g.createRadialGradient(0,cy,2,0,cy,s*.8);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,tc);gr.addColorStop(1,tc+'00');g.globalAlpha=gl;g.fillStyle=gr;g.beginPath();g.arc(0,cy,s*.8,0,7);g.fill();g.restore()}}
   /* the front two walls: right first (it's further from you), then left */
-  crWall(g,B,R,crFallAng(CR.fall[1]),crSub(B,L),crAdd([0,0],crSub(L,B),f),D,{shade:.26,flat:.05});
-  crWall(g,L,B,crFallAng(CR.fall[0]),crSub(B,R),crAdd([0,0],crSub(R,B),f),D,{shade:.02,flat:-.04});
+  crWall(g,B,R,crFallAng(CR.fall[1]),crSub(B,L),crAdd([0,0],crSub(L,B),f),D,{shade:.24,flat:.04});
+  crWall(g,L,B,crFallAng(CR.fall[0]),crSub(B,R),crAdd([0,0],crSub(R,B),f),D,{shade:-.03,flat:-.04});
   /* a bright edge down the front corner while both walls stand */
   if(!CR.fall[0]&&!CR.fall[1]){g.strokeStyle='rgba(255,226,180,.55)';g.lineWidth=1.5;g.beginPath();g.moveTo(B[0],B[1]-2);g.lineTo(B[0],B[1]-h+2);g.stroke()}
   if(!open){g.save();g.translate(0,D.cy-h);crateLid(g,s);g.restore()}}
 /* the lid: a plank slab with TANKLET painted on top; origin = the middle of its underside */
-function crateLid(g,s){const D=crIso(s),{L,B,R,K,t,cy}=D,o=p=>[p[0],p[1]-cy],l=p=>[p[0],p[1]-cy-t],TL=o(L),TB=o(B),TR=o(R);
+function crateLid(g,s){const D=crIso(s),{L,B,R,K,t,cy}=D,o=p=>[p[0]*1.05,(p[1]-cy)*1.05],l=p=>[p[0]*1.05,(p[1]-cy)*1.05-t],TL=o(L),TB=o(B),TR=o(R);
   g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(...TL);g.lineTo(...TB);g.lineTo(...TR);g.lineTo(TR[0],TR[1]+3);g.lineTo(TB[0],TB[1]+3);g.lineTo(TL[0],TL[1]+3);g.closePath();g.fill();
   crPoly(g,[TL,TB,l(B),l(L)],'#a9703a','#241204',1.4);crPoly(g,[TB,TR,l(R),l(B)],'#7c4d22','#241204',1.4);
   g.strokeStyle='rgba(255,230,190,.35)';g.lineWidth=1;g.beginPath();g.moveTo(...TL);g.lineTo(...TB);g.stroke();
@@ -7170,7 +7178,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.3';
+const BUILD='2027.01.01.4';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
