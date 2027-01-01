@@ -1575,7 +1575,17 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   const force=/[?&]intro\b/.test(location.search);
   if(!force&&(navigator.webdriver||/[?&]nointro/.test(location.search))){cv.remove();return}
   const c=cv.getContext('2d'),LOGO=new Path2D("M503.58.66c.23.14.37,1,.89,1.33,1.61,1.01,14.35.81,17.45,1.06,54.22,4.42,113.39,22.22,162.02,45.88,143.77,69.95,246.92,213.85,263.53,373.18.55,5.3-.59,13.05,2.49,17.08l.05,73.89c-3.3,4.17-2.02,11.61-2.55,16.97-8.71,88.13-48.31,178.05-103.96,246.38-80.13,98.38-198.04,160.82-324.59,172.68-12.77,1.2-25.66.43-38.41,1.58l-.32,1.42c-2.59-.26-5.77.36-8.27.05-.51-.06-2.17-1.78-4.99-2.03-12.86-1.17-26.62-.26-39.93-1.55-124.06-12.02-239.95-75.46-319.13-171.64C8.71,656.45-24.78,490.97,20.05,340.27,66.43,184.39,192.01,60.78,349.49,18.01c24.88-6.76,53.29-12.8,79-14.96,6.21-.52,15.16.95,19.97-2.55l55.13.16ZM623.8,409.77c-29.31,18.52-40.97,64.46-20.56,99.21,18.41,31.35,48.51,48.15,81.23,61.71,51.28,21.25,106.69,32.71,162.31,35.1,11.39.49,22.8.5,33.98-.04,3.32-.16,15.87.67,17.76-.23,1.81-.86,3.95-11.49,4.63-13.86,17.52-61.23,19.8-131.27,8.72-193.9-17.25-97.47-68.85-188.43-142.46-253.61-97.77-86.58-230.39-126.23-359.86-106.56C227.23,65.29,79.74,203.65,41.65,384.36c-3.9,18.48-7.93,42.49-8.76,61.21-1.81,40.54.42,82.12,8.76,121.72,1.5,7.1,3.22,14.39,5.08,21.41.83,3.12,2.3,9.9,3.65,12.34.72,1.31,1.85,2.64,3.23,3.26,3.82,1.71,11.26,3.39,15.56,4.44,31.23,7.64,66.31,7.84,94.24-9.65,32.96-20.63,64.96-51.18,95.15-76.27,55.49-46.11,109.79-98.39,178.16-124.7,60.65-23.33,131.15-29.01,195.63-31.27,13.17-.46,26.64.1,38.35,1.17,5.28.48,17.66,3.73,9.89,8.6,0,0-42.12,23.86-56.81,33.14ZM594.15,396.37c-.92-.9-12.1-.11-14.18.06-24.81,2.01-51.01,5.12-75.4,10.06-61.41,12.44-103.21,34.73-151.36,73.04-48.29,38.43-93.82,79.64-142.35,118.03-30.2,23.89-53.54,41.39-94.22,42.72-8.88.29-19.74.29-28.51-.53-8.34-.78-16.92-3.41-25.24-4.49-.93.94,2.02,8.13,2.61,9.64,20.57,52.46,57.29,104.45,96.35,144.04,65.1,65.98,153.52,110.86,245.67,125.16,24.29,3.77,52.15,5.79,76.41,4.51,17.9-.95,34.53-1.04,52.43-3.54,141.88-19.85,264.32-106.85,331.26-232.48,8-15.02,14.6-30.62,21.17-46.32l-.51-3.52-1.01-.49c-22.84-.16-45.81.62-68.43-1.54-63.36-6.05-143.26-25.36-195.73-62.15-54.62-38.3-84.98-115.53-31.44-168.44l2.49-3.76Z"),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOLD=6.4,SWEEP=.95,CLUSTER=1.3,TAG='This one\u2019s for the dreamers.';
+  /* New Year's version of the card until midnight at the end of Jan 1, 2027 (the player's own clock), then it's back to normal by itself. ?newyear shows it any time. */
+  const NY=/[?&]newyear\b/.test(location.search)||Date.now()<new Date(2027,0,2,0,0,0).getTime();
+  const HOLD=6.4,SWEEP=.95,CLUSTER=1.3,TAG=NY?'Here\u2019s to the dreamers in 2027.':'This one\u2019s for the dreamers.';
+  if(NY)cv.setAttribute('aria-label','Happy New Year! Built by O.I.M. Here\u2019s to the dreamers in 2027.');
+  /* fireworks for the New Year's card: bursts at set times and places, each a ring of sparks that falls and fades */
+  const FW=NY?[[1.0,.22,.2,'#ffd34d'],[1.7,.78,.16,'#ff5fa8'],[2.4,.5,.1,'#3dbcca'],[3.1,.15,.32,'#ffffff'],[3.8,.85,.3,'#ffd34d'],[4.5,.3,.12,'#ff5fa8'],[5.2,.7,.08,'#3dbcca'],[5.9,.5,.22,'#ffd34d']].map(([at,x,y,col],i)=>({at,x,y,col,sp:[...Array(26)].map((_,k)=>({a:k/26*Math.PI*2+(i*.37),v:.75+((k*37+i*11)%10)/22}))})):[];
+  function fireworks(g,t,m){g.save();g.globalCompositeOperation='lighter';for(const f of FW){const a=t-f.at;if(a<-.5||a>1.8)continue;const bx=f.x*W,by=f.y*H;
+      if(a<0){const k=1+a/.5;g.fillStyle=f.col;g.globalAlpha=.8;g.beginPath();g.arc(bx,H*.95-(H*.95-by)*k,1.8,0,7);g.fill();continue}
+      const R2=m*.24*(1-Math.pow(1-Math.min(1,a/.9),3)),fd=1-Math.min(1,a/1.8);
+      for(const p of f.sp){const x=bx+Math.cos(p.a)*R2*p.v,y=by+Math.sin(p.a)*R2*p.v+a*a*m*.05;g.globalAlpha=fd;g.fillStyle=f.col;g.beginPath();g.arc(x,y,2.4*fd+.6,0,7);g.fill();g.globalAlpha=fd*.4;g.beginPath();g.arc(x,y,6*fd,0,7);g.fill()}
+      if(a<.15){g.globalAlpha=1-a/.15;g.fillStyle='#fff';g.beginPath();g.arc(bx,by,m*.03,0,7);g.fill()}}g.restore();g.globalAlpha=1}
   let W=0,H=0,R=1,t0=performance.now(),loaded=false,done=false,raf=0,last=0,mode='show',mt=0;
   const size=()=>{R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R};size();addEventListener('resize',size);
   addEventListener('load',()=>{loaded=true});if(document.readyState==='complete')loaded=true;
@@ -1606,14 +1616,19 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   function scene(g,t,still){const m=Math.min(W,H),big=m>700,L=Math.min(big?210:150,m*.36),cx=W/2,cy=H*.43;
     g.fillStyle='#000';g.fillRect(0,0,W,H);
     const gl=fade(t,.6,2.4),rg=g.createRadialGradient(cx,cy,L*.2,cx,cy,L*1.6);rg.addColorStop(0,`rgba(61,188,202,${.13*gl})`);rg.addColorStop(1,'rgba(61,188,202,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
-    if(!calm)for(const p of SPECK){const y=((p.y-t*p.s)%1+1)%1;g.fillStyle=`rgba(143,216,224,${p.a*fade(t,0,1.4)})`;g.beginPath();g.arc(p.x*W+Math.sin(t*.6+p.y*9)*6,y*H,p.r,0,7);g.fill()}
+    if(!calm)for(const [i,p] of SPECK.entries()){const y=((p.y-t*p.s)%1+1)%1,al=p.a*fade(t,0,1.4);
+      if(NY){g.fillStyle=['#ffd34d','#ff5fa8','#3dbcca','#ffffff'][i%4];g.globalAlpha=Math.min(1,al*2.4);const x=p.x*W+Math.sin(t*.6+p.y*9)*6,yy=((p.y+t*p.s*1.6)%1)*H;g.save();g.translate(x,yy);g.rotate(t*2+i);g.fillRect(-p.r*1.6,-p.r*.7,p.r*3.2,p.r*1.4);g.restore();g.globalAlpha=1}
+      else{g.fillStyle=`rgba(143,216,224,${al})`;g.beginPath();g.arc(p.x*W+Math.sin(t*.6+p.y*9)*6,y*H,p.r,0,7);g.fill()}}
+    if(NY&&!calm)fireworks(g,t,m);
     const z=calm?1:.97+.045*inout(t/HOLD);g.save();g.translate(cx,cy);g.scale(z,z);g.translate(-cx,-cy);
-    for(const st of[1.6,2.2]){const k=(t-st)/1.9;if(k>0&&k<1){g.strokeStyle=`rgba(61,188,202,${(1-k)*.45})`;g.lineWidth=1.6*(1-k)+.4;g.beginPath();g.arc(cx,cy,L/2+ease(k)*m*.46,0,Math.PI*2);g.stroke()}}
+    for(const st of[1.6,2.2]){const k=(t-st)/1.9;if(k>0&&k<1){g.strokeStyle=NY?`rgba(255,211,77,${(1-k)*.5})`:`rgba(61,188,202,${(1-k)*.45})`;g.lineWidth=1.6*(1-k)+.4;g.beginPath();g.arc(cx,cy,L/2+ease(k)*m*.46,0,Math.PI*2);g.stroke()}}
     const a=fade(t,.6,1.9),sc=L/950.53;g.save();g.globalAlpha=a;g.translate(cx-L/2,cy-L/2+(1-a)*8*(calm?0:1));g.scale(sc,sc);g.fillStyle='#3dbcca';g.fill(LOGO);
     const sw=(t-2.5)/1.1;if(sw>0&&sw<1&&!calm){g.clip(LOGO);const x=-250+sw*1450,lg=g.createLinearGradient(x-90,0,x+90,500);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.45)');lg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=lg;g.fillRect(-50,-50,1050,1050)}
     g.restore();g.textAlign='center';g.textBaseline='middle';
     const b=fade(t,2.7,3.6);g.globalAlpha=b;g.fillStyle='#eef6f7';g.font=`700 ${Math.round(Math.min(big?34:26,m*.062))}px Silkscreen,monospace`;
     g.save();g.translate(cx,cy+L/2+(big?60:48));try{g.letterSpacing=(3+(1-b)*10)+'px'}catch(e){}g.fillText('BUILT BY O.I.M.',0,0);g.restore();
+    if(NY){const h2=fade(t,.9,1.9);g.globalAlpha=h2;g.fillStyle='#ffd34d';g.shadowColor='rgba(255,211,77,.6)';g.shadowBlur=18;let fz=Math.round(Math.min(big?40:30,m*.072));g.font=`700 ${fz}px Silkscreen,monospace`;while(fz>12&&g.measureText('HAPPY NEW YEAR').width+14*3>W*.9){fz--;g.font=`700 ${fz}px Silkscreen,monospace`}
+      g.save();g.translate(cx,cy-L/2-(big?58:44)+(1-h2)*10);try{g.letterSpacing='3px'}catch(e){}g.fillText('HAPPY NEW YEAR',0,0);g.restore();g.shadowBlur=0;g.globalAlpha=b}
     const n=Math.floor(cl((t-3.8)/1.5)*TAG.length);if(n>0){g.globalAlpha=1;g.fillStyle='#8fd8e0';g.font=`italic 500 ${Math.round(Math.min(big?24:18,m*.045))}px Outfit,system-ui,sans-serif`;
       const full=g.measureText(TAG).width,part=TAG.slice(0,n);g.textAlign='left';const ty=cy+L/2+(big?112:90);g.fillText(part,cx-full/2,ty);
       if(n<TAG.length&&Math.floor(t*6)%2===0){const w=g.measureText(part).width;g.fillRect(cx-full/2+w+2,ty-(big?12:9),2,big?24:18)}}
@@ -7212,7 +7227,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.8';
+const BUILD='2027.01.01.9';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
