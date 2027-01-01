@@ -2019,7 +2019,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <h2>Settings</h2>
   <label class="srow"><span>Sound effects</span><input type="range" id="stVol" min="0" max="100" step="5"></label>
   <label class="srow"><span>Music</span><input type="range" id="stMus" min="0" max="100" step="5"></label>
-  <small class="srowhint">Listening to your own music? Set Music to 0 and the game won't pause it.</small>
+  <small class="srowhint mushint">Listening to your own music? Set Music to 0 and the game won't pause it.</small>
   <label class="srow tg"><span>Vibration</span><input type="checkbox" id="stVib"><i></i></label>
   <label class="srow tg"><span>Left-handed controls</span><input type="checkbox" id="stLefty"><i></i></label>
   <div class="verRow"><small id="verTxt">Version Dec 24 build 1</small><button id="bugBtn" type="button">🐞 Report a bug</button></div>
@@ -2546,9 +2546,13 @@ function sp(k,vm=1,rate=1,loop=false){try{if(fwdLive())emit({e:'sp',k,v:Math.rou
 function A(){if(!sound)return null;const a=ensureAc();if(a&&a.state!=='running')acWake(a);return a}
 /* iPhone: with game music on, game sound plays even with the silent switch on (like a music app).
    With Music at 0 the player is listening to their own music, so the game only mixes its sound effects in on top
-   and never pauses Spotify or Apple Music (the silent switch then mutes the effects, as it does for other games). */
+   and never pauses Spotify or Apple Music. In a browser the silent switch then mutes the effects (the web has no way around that);
+   the iPhone app sets its own audio session natively (mixes with other music and ignores the silent switch), so it's left alone there. */
 function ownMusic(){return (settings.mus??85)===0}
-function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=ownMusic()?'ambient':'playback'}catch(e){}}
+const NATIVE_IOS=(()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='ios')}catch(e){return false}})();
+function audioMode(){if(NATIVE_IOS)return;try{if(navigator.audioSession)navigator.audioSession.type=ownMusic()?'ambient':'playback'}catch(e){}}
+const musHintText=()=>ownMusic()&&!NATIVE_IOS?'Music is off so your own music keeps playing. On iPhone, sound effects now follow the silent switch, so turn the ringer on to hear them.':'Listening to your own music? Set Music to 0 and the game won\u2019t pause it.';
+function musHint(){document.querySelectorAll('.mushint').forEach(h=>h.textContent=musHintText())}
 let acPrimed=false;function acUnlock(){if(!sound)return;const a=ensureAc();if(!a)return;if(a.state!=='running')acWake(a);
   if(!acPrimed){acPrimed=true;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}}
 ['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,acUnlock,{capture:true,passive:true}));
@@ -3629,9 +3633,9 @@ const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&
 const zoneOf=m=>ZONES[Math.min(9,Math.floor((Math.max(1,m)-1)/10))];
 let settings={vol:80,mus:85,vib:true,lefty:false,crt:false,season:true,notif:{gifts:true,challenge:true,invites:true,news:true,spin:true}};
 try{const v=JSON.parse(localStorage.getItem('treads.settings')||'null');if(v)settings={...settings,...v}}catch(e){}
-audioMode();
+audioMode();musHint();
 function applySettings(){vol=settings.vol/100;if(master)master.gain.value=vol;document.body.classList.toggle('lefty',!!settings.lefty)}
-function saveSettings(){audioMode();try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
+function saveSettings(){audioMode();musHint();try{localStorage.setItem('treads.settings',JSON.stringify(settings))}catch(e){}applySettings()}
 applySettings();
 let subFrom='pause';
 function backTo(){if(subFrom==='garage')openGarage();else if(subFrom==='home')showHome();else if(subFrom==='map')showMap();else showOv('pause')}
@@ -7294,7 +7298,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.16';
+const BUILD='2027.01.01.17';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -7811,7 +7815,7 @@ function openTTSettings(){let o=$('ttsetov');if(!o){o=document.createElement('di
     <p class="ttlab">Sound</p>
     <label class="srow"><span>Sound effects</span><input type="range" id="ttsVol" min="0" max="100" step="5" value="${settings.vol}"></label>
     <label class="srow"><span>Music</span><input type="range" id="ttsMus" min="0" max="100" step="5" value="${settings.mus??85}"></label>
-     <small class="srowhint">Listening to your own music? Set Music to 0 and the game won't pause it.</small>
+     <small class="srowhint mushint">${musHintText()}</small>
     <p class="ttlab">Shifts</p>
     <label class="srow tg"><span>Beginner tips during shifts</span><input type="checkbox" id="ttsTips" ${tips?'checked':''}><i></i></label>
     <p class="ttlab">Notifications</p>
