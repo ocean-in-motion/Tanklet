@@ -6661,6 +6661,8 @@ const JCAM={x:null,y:null};
 const jetOn=()=>!!(JET||JETG);
 function jetBounds(){const k=JET_WS,ox=W*(1-k)/2,oy=H*(1-k)/2,pad=14;return {x0:(pad-ox)/k,y0:(pad-oy)/k,x1:(W-pad-ox)/k,y1:(H-pad-oy)/k}}
 const heliSafe=(x,y)=>x<0||y<0||x>W||y>H;
+/* the Hawk's weapons are cold in safe airspace: it can hover there to reload, but has to fly over the battlefield to fire (no camping) */
+function heliCold(t){if(!t.heli||!heliSafe(t.x,t.y))return false;if(t===P&&performance.now()-(t._coldT||0)>2500){t._coldT=performance.now();play('empty');toast('Weapons are cold in safe airspace. Fly over the battlefield to fire.')}return true}
 function jetView(){const s=jetSc(),fx=W*(1-JET_WS)/2,fy=H*(1-JET_WS)/2;
   if(s<=JET_WS+1e-6)return {s,ox:W*(1-s)/2,oy:H*(1-s)/2};
   const ax0=-fx/JET_WS,ay0=-fy/JET_WS,ax1=(W-fx)/JET_WS,ay1=(H-fy)/JET_WS,vw=W/s,vh=H/s;
@@ -6698,7 +6700,7 @@ const VEH={
     tipPC:'Click or hold to fire · WASD to fly · 1–4 for Missile, Stealth, Flares, Bomb',tip:'Tap or hold to fire the gun · steer with the stick'},
   heli:{name:'Hawk',sub:'Slow · hovers · Hellfires · rockets · mines',air:true,
     slots:[{el:'jmi',act:'hellfire',label:'Hellfire'},{el:'jst',act:'rockets',label:'Rockets'},{el:'jfl',act:'flares',label:'Flares'},{el:'jbo',act:'volcano',label:'Volcano'}],
-    help:['<b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.','<b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.','<b>Hellfire</b> is laser guided. Keep your finger or mouse on a tank and the red laser dot leads the missile in. It blows up near a tank and hits a wide area. One in the air at a time.','<b>4 Hellfires.</b> Hover in the safe airspace to reload them, one at a time.','<b>Rockets</b> fire a salvo of 4 unguided rockets straight ahead.','<b>Volcano</b> scatters 6 anti-tank mines around you. They arm in a second, only hurt enemy tanks, and self-destruct after 20 seconds.','<b>Flares</b> pop hot decoys behind you.','<b>Takes 2 hits.</b> The first hit damages it: it stalls, bursts away, then flies a little slower. In co-op, don\'t fly into your partner!'],
+    help:['<b>Slow and steady.</b> Steer with the stick. Let go over the dark <b>safe airspace</b> around the battlefield to hover. Over the battlefield it keeps drifting forward.','<b>Tap or hold the battlefield</b> to fire the machine gun straight ahead.','<b>Hellfire</b> is laser guided. Keep your finger or mouse on a tank and the red laser dot leads the missile in. It blows up near a tank and hits a wide area. One in the air at a time.','<b>4 Hellfires.</b> Hover in the safe airspace to reload them, one at a time. Your weapons are cold there, so fly back over the battlefield to fire.','<b>Rockets</b> fire a salvo of 4 unguided rockets straight ahead.','<b>Volcano</b> scatters 6 anti-tank mines around you. They arm in a second, only hurt enemy tanks, and self-destruct after 20 seconds.','<b>Flares</b> pop hot decoys behind you.','<b>Takes 2 hits.</b> The first hit damages it: it stalls, bursts away, then flies a little slower. In co-op, don\'t fly into your partner!'],
     tipPC:'Click or hold to fire · WASD to fly · let go over the dark airspace to hover · 1–4 for weapons',tip:'Tap or hold to fire · let go of the stick over the dark airspace to hover'},
   tank:{name:'Abrams',sub:'Ground · shots · ICRM jammer · bomb · infrared',air:false,
     slots:[{el:'jic',act:'icrm',label:'ICRM'},{el:'jst',act:'stealth',label:'Stealth'},{el:'jir',act:'ir',label:'Infrared'},{el:'jbo',act:'bomb',label:'Bomb'}],
@@ -6723,7 +6725,7 @@ const AXDO={
     if((t.cd||0)<-(JET_PAIR_RL-JET_PAIR_GAP))t.msN=0;t.msN=(t.msN||0)+1;if(t.msN>=2){t.msN=0;t.cd=t.cdMx=JET_PAIR_RL}else t.cd=t.cdMx=JET_PAIR_GAP;
     const a=t.body,x=t.x+Math.cos(a)*14,y=t.y+Math.sin(a)*14;bullets.push({x,y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,b:0,owner:t,age:0,trail:0,missile:1,air:1});
     muzzleFx(x,y,a);emit({e:'f',x:r1(x),y:r1(y),a:r2(a)});ovPlay('jet_missile',()=>OVFB.jet_missile(t===P?1:.6),t===P?1:.6)},
-  hellfire(t){if(t.tow==null)t.tow=TOW_MAX;if(t.tow<=0||bullets.some(b=>b.tow&&b.owner===t&&b.wired)){if(t===P&&t.tow<=0)toast('Out of Hellfires. Hover in the dark safe airspace to reload.');return false}
+  hellfire(t){if(heliCold(t))return false;if(t.tow==null)t.tow=TOW_MAX;if(t.tow<=0||bullets.some(b=>b.tow&&b.owner===t&&b.wired)){if(t===P&&t.tow<=0)toast('Out of Hellfires. Hover in the dark safe airspace to reload.');return false}
     t.tow--;t.tside=-(t.tside||1);const h=t.body,sd=t.tside,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*13,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*13;
     bullets.push({x,y,lx:x,ly:y,vx:Math.cos(h)*TOW_SPD*.6,vy:Math.sin(h)*TOW_SPD*.6,b:0,owner:t,age:0,trail:0,missile:0,air:1,tow:1,wired:1,side:sd});
     puff(x,y,6,'#cfd6da');emit({e:'f',x:r1(x),y:r1(y),a:r2(h)});ovPlay('jet_missile',()=>OVFB.jet_missile(t===P?1:.6),t===P?1:.6)},
@@ -6734,10 +6736,10 @@ const AXDO={
   bomb(t){if(t.gtk){if(!layMine(t))return false;return}if(phase!=='play')return false;if((t.bcd||0)>0)return false;
     t.bcd=JET_BOMB_CD;const b={x:t.x,y:t.y,vx:Math.cos(t.body)*JET_SPD*.45,vy:Math.sin(t.body)*JET_SPD*.45,t:JET_BOMB_FALL,T:JET_BOMB_FALL,owner:t};JB.push(b);
     ovPlay('jet_bomb',()=>OVFB.jet_bomb(t===P?1:.6),t===P?1:.6);if(t===P)buzz(15);emit({e:'gb',x:r1(b.x),y:r1(b.y),vx:r1(b.vx),vy:r1(b.vy)})},
-  rockets(t){if((t.rkCd||0)>0)return false;t.rkCd=RKT_CD;
+  rockets(t){if(heliCold(t)||(t.rkCd||0)>0)return false;t.rkCd=RKT_CD;
     for(let i=0;i<4;i++)setTimeout(()=>{if(!t.alive||!jetOn())return;const sd=i%2?1:-1,h=t.body+(Math.random()-.5)*.04,x=t.x+Math.cos(h)*4-Math.sin(h)*sd*7.5,y=t.y+Math.sin(h)*4+Math.cos(h)*sd*7.5;
       bullets.push({x,y,vx:Math.cos(h)*RKT_SPD,vy:Math.sin(h)*RKT_SPD,b:0,owner:t,age:0,trail:0,air:1,rkt:1});puff(x,y,3,'#cfd6da');ovPlay('heli_rockets',()=>play('shot',t===P?.5:.3),t===P?.9:.5)},i*90);},
-  volcano(t){if((t.vmCd||0)>0)return false;t.vmCd=VM_CD;const h=t.body;
+  volcano(t){if(heliCold(t)||(t.vmCd||0)>0)return false;t.vmCd=VM_CD;const h=t.body;
     for(let i=0;i<6;i++){const sd=i%2?1:-1,along=(i>>1)-1,a=h+sd*Math.PI/2+(Math.random()-.5)*.5,s=VM_THROW[0]+Math.random()*VM_THROW[1];
       VM.push({x:t.x+Math.cos(h)*along*8,y:t.y+Math.sin(h)*along*8,vx:Math.cos(a)*s+Math.cos(h)*(t.spd||0)*.5,vy:Math.sin(a)*s+Math.sin(h)*(t.spd||0)*.5,t:0,arm:VM_ARM,own:t})}
     while(VM.length>24)VM.shift();puff(t.x,t.y,8,'#9aa4a0');ovPlay('heli_volcano',()=>OVFB.heli_volcano(t===P?1:.6),t===P?1:.6);if(t===P)buzz(14)},
@@ -6761,8 +6763,8 @@ function guestPress(act){if(!P||!P.alive||!(phase==='play'||phase==='won'))retur
   if(act==='ir'){tankIR();return}
   const now=performance.now(),cdOf={stealth:c==='tank'?TK_ST_CD:JET_ST_CD,flares:JET_FL_CD,bomb:c==='jet'?JET_BOMB_CD:0,rockets:RKT_CD,volcano:VM_CD,icrm:ICRM_CD};
   if(act==='missile'){if(now<GMS.until){play('empty');return}if(now-GMS.until>(JET_PAIR_RL-JET_PAIR_GAP)*1000)GMS.n=0;GMS.n++;GMS.mx=GMS.n>=2?JET_PAIR_RL:JET_PAIR_GAP;if(GMS.n>=2)GMS.n=0;GMS.until=now+GMS.mx*1000}
-  else if(act==='hellfire'){if((P.tow??TOW_MAX)<=0){play('empty');toast('Out of Hellfires. Hover in the dark safe airspace to reload.');return}}
-  else{if(gcdLeft(act)>0){play('empty');return}if(cdOf[act])GCD[act]=now+cdOf[act]*1000}
+  else if(act==='hellfire'){if(heliCold(P))return;if((P.tow??TOW_MAX)<=0){play('empty');toast('Out of Hellfires. Hover in the dark safe airspace to reload.');return}}
+  else{if((act==='rockets'||act==='volcano')&&heliCold(P))return;if(gcdLeft(act)>0){play('empty');return}if(cdOf[act])GCD[act]=now+cdOf[act]*1000}
   if(act==='bomb'&&c==='tank'){netAct({a:'b'});return}
   netAct({a:'u',id:act});echoShot(act)}
 // your own rockets and gun rounds appear on your screen at once (the host still decides the hits)
@@ -6909,7 +6911,7 @@ const AXEL=['jmi','jst','jfl','jbo','jir','jic'];
     press(b,()=>{const v=VEH[myCraft()],s=v&&v.slots.find(q=>q.el===id);if(s)axPress(s.act)})}})();
 function axPress(act){if(!jetOn())return;if(NET.mode==='guest')return guestPress(act);if(act==='bomb'&&P&&P.gtk)return tryBomb();axDo(P,act)}
 let AXUI={kind:null,on:null};const AXTIP0=$('tipT')?$('tipT').textContent:'';const AXPC=matchMedia('(hover:hover) and (pointer:fine)');
-function axCdFrac(act){const g=NET.mode==='guest',c=myCraft();
+function axCdFrac(act){const g=NET.mode==='guest',c=myCraft();if(c==='heli'&&P&&heliSafe(P.x,P.y)&&(act==='hellfire'||act==='rockets'||act==='volcano'))return 1;
   switch(act){case 'missile':return g?Math.max(0,(GMS.until-performance.now())/1000)/GMS.mx:Math.max(0,P.cd||0)/(P.cdMx||1);
     case 'hellfire':return bullets.some(b=>b.tow&&b.owner===P&&b.wired)||(P.tow??TOW_MAX)<=0?1:0;
     case 'stealth':return (g?gcdLeft('stealth'):(P.stCd||0))/(c==='tank'?TK_ST_CD:JET_ST_CD);
@@ -7302,7 +7304,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.19';
+const BUILD='2027.01.01.20';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
