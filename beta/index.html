@@ -4436,29 +4436,19 @@ function crPlane(g,x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.25)
   g.fillStyle=Math.sin(t*14)>0?'#ff5a5f':'#3a1010';g.beginPath();g.arc(-28,-25,2.4,0,7);g.fill();g.fillStyle=Math.sin(t*14)>0?'#7ee0a8':'#103a20';g.beginPath();g.arc(-28,22,2.4,0,7);g.fill();
   crPx(g,'TANKLET AIR',0,-2,7,'#9fb3ba');g.restore()}
 /* parachute: striped canopy and lines down to the crate's top corners */
-function crateChute(g,x,y,s,lines){const D=crIso(s),tp=y-D.top-D.t,C=[x,tp-s*.34],rx=s*.62,ry=s*.46,ey=s*.12,cy=C[1]-s*.42,n=8;g.save();
-  /* rigging: the canopy's lines meet at a ring above the crate, then four straps run down to the lid's corners */
-  if(lines){const corner=P=>[x+P[0]*1.05,y+(P[1]-D.cy)*1.05+D.cy-D.h-D.t];g.strokeStyle='rgba(20,30,34,.9)';g.lineWidth=2.2;
-    for(const P of [D.K,D.L,D.R,D.B]){const q=corner(P);g.beginPath();g.moveTo(...C);g.lineTo(...q);g.stroke()}
-    g.strokeStyle='#c9a86a';g.lineWidth=1.4;for(const P of [D.K,D.L,D.R,D.B]){const q=corner(P);g.beginPath();g.moveTo(...C);g.lineTo(...q);g.stroke()}
-    g.strokeStyle='rgba(234,246,248,.55)';g.lineWidth=1;for(let k=0;k<=6;k++){const a2=Math.PI*(k/6),px=x-Math.cos(a2)*rx*.96,py=cy+Math.sin(a2)*ey*.9;g.beginPath();g.moveTo(px,py);g.lineTo(...C);g.stroke()}
-    g.fillStyle='#8fa0a6';g.strokeStyle='#0b1519';g.lineWidth=1.2;g.beginPath();g.arc(...C,3.2,0,7);g.fill();g.stroke()}
-  /* canopy: a rounded dome with striped panels that follow its curve, shaded at the sides, and a scalloped hem that curves toward you */
-  const dome=()=>{g.beginPath();g.moveTo(x-rx,cy);g.bezierCurveTo(x-rx,cy-ry*1.1,x+rx,cy-ry*1.1,x+rx,cy);
-    for(let k=n;k>0;k--){const a0=Math.PI*(k/n),a1=Math.PI*((k-1)/n),p0=[x+Math.cos(a0)*rx,cy+Math.sin(a0)*ey],p1=[x+Math.cos(a1)*rx,cy+Math.sin(a1)*ey],am=(a0+a1)/2;
-      g.quadraticCurveTo(x+Math.cos(am)*rx*.99,cy+Math.sin(am)*ey-ey*.55,p1[0],p1[1])}g.closePath()};
-  dome();g.save();g.clip();
-  for(let k=0;k<n;k++){const a0=Math.PI*(1-k/n),a1=Math.PI*(1-(k+1)/n),ax=x+Math.cos(a0)*rx,bx=x+Math.cos(a1)*rx;g.fillStyle=k%2?'#f1f8f9':'#3DBCCA';
-    g.beginPath();g.moveTo(x,cy-ry*.86);g.quadraticCurveTo(x+(ax-x)*1.25,cy-ry*.55,ax,cy+ey*Math.sin(a0)+2);g.lineTo(bx,cy+ey*Math.sin(a1)+2);g.quadraticCurveTo(x+(bx-x)*1.25,cy-ry*.55,x,cy-ry*.86);g.closePath();g.fill()}
-  let gr=g.createLinearGradient(x-rx,0,x+rx,0);gr.addColorStop(0,'rgba(0,20,30,.45)');gr.addColorStop(.35,'rgba(255,255,255,.14)');gr.addColorStop(.6,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,20,30,.5)');g.fillStyle=gr;g.fillRect(x-rx,cy-ry*1.2,rx*2,ry*1.4);
-  gr=g.createLinearGradient(0,cy-ry,0,cy+ey);gr.addColorStop(0,'rgba(255,255,255,.18)');gr.addColorStop(.7,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,20,30,.35)');g.fillStyle=gr;g.fillRect(x-rx,cy-ry*1.2,rx*2,ry*1.4+ey);g.restore();
-  dome();g.strokeStyle='#0b1519';g.lineWidth=2;g.stroke();
-  g.fillStyle='#0b1519';g.beginPath();g.ellipse(x,cy-ry*.83,5,2.4,0,0,7);g.fill();g.restore()}
+function crateChute(g,x,y,s,lines){const D=crIso(s),rx=s*.56,ry=s*.3,cy=y-D.top-D.t-s*.48,n=6;g.save();
+  /* a simple parachute: four lines from the canopy's edge to the lid's corners, and a plain striped dome */
+  if(lines){const corner=P=>[x+P[0]*D.ls,y+(P[1]-D.cy)*D.ls+D.cy-D.h-D.t];g.strokeStyle='rgba(234,246,248,.75)';g.lineWidth=1.2;
+    for(const [P,e] of [[D.L,-.92],[D.K,-.3],[D.B,.3],[D.R,.92]]){g.beginPath();g.moveTo(x+rx*e,cy+2);g.lineTo(...corner(P));g.stroke()}}
+  const dome=()=>{g.beginPath();g.moveTo(x-rx,cy);g.bezierCurveTo(x-rx,cy-ry*1.33,x+rx,cy-ry*1.33,x+rx,cy);g.quadraticCurveTo(x,cy+ry*.22,x-rx,cy);g.closePath()};
+  dome();g.save();g.clip();for(let k=0;k<n;k++){g.fillStyle=k%2?'#eaf6f8':'#3DBCCA';const a0=x-rx+2*rx*k/n,a1=x-rx+2*rx*(k+1)/n;g.beginPath();g.moveTo(x,cy-ry*1.2);g.lineTo(a0+(a0-x)*.15,cy+ry*.3);g.lineTo(a1+(a1-x)*.15,cy+ry*.3);g.closePath();g.fill()}
+  g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x+rx*.35,cy-ry*1.2,rx,ry*1.6);g.restore();
+  dome();g.strokeStyle='#0b1519';g.lineWidth=2;g.stroke();g.restore()}
 /* crate shape, seen from a corner and turned to the right: B = the bottom corner nearest you, L/R = the left and right bottom corners, K = the back one.
    The left side faces you more (wider), the right side turns away. h = wall height, t = lid thickness, f = wall thickness (share of the width).
    Everything is placed so the middle of the crate's footprint is at x = 0; cy = that middle's height, top = how high the middle of the lid is. */
 const crIso=s=>{const aL=s*.6,aR=s*.34,h=s*.62,bx=(aL-aR)/2,B=[bx,0],L=[bx-aL,-aL*.36],R=[bx+aR,-aR*.67],K=[L[0]+R[0]-bx,L[1]+R[1]],cy=(L[1]+R[1])/2;
-  return {aL,aR,h,t:s*.075,f:.075,B,L,R,K,cy,top:h-cy,s}};
+  return {aL,aR,h,t:s*.085,f:.075,ls:1.16,B,L,R,K,cy,top:h-cy,s}};
 const crAdd=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k],crSub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
 const crPoly=(g,pts,fill,stroke,lw)=>{g.beginPath();g.moveTo(...pts[0]);for(let k=1;k<pts.length;k++)g.lineTo(...pts[k]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.stroke()}};
 /* one wooden panel drawn into the parallelogram P0 (bottom-left), P1 (bottom-right), P3 (top-left), in a 100×100 box.
@@ -4530,7 +4520,7 @@ function crateBody(g,s,tc,open){const D=crIso(s),{h,B,L,R,K,f}=D,up=[0,-h],U=p=>
   if(!CR.fall[0]&&!CR.fall[1]){g.strokeStyle='rgba(255,226,180,.55)';g.lineWidth=1.5;g.beginPath();g.moveTo(B[0],B[1]-2);g.lineTo(B[0],B[1]-h+2);g.stroke()}
   if(!open){g.save();g.translate(0,D.cy-h);crateLid(g,s);g.restore()}}
 /* the lid: a plank slab with TANKLET painted on top; origin = the middle of its underside */
-function crateLid(g,s){const D=crIso(s),{L,B,R,K,t,cy}=D,o=p=>[p[0]*1.05,(p[1]-cy)*1.05],l=p=>[p[0]*1.05,(p[1]-cy)*1.05-t],TL=o(L),TB=o(B),TR=o(R);
+function crateLid(g,s){const D=crIso(s),{L,B,R,K,t,cy,ls}=D,o=p=>[p[0]*ls,(p[1]-cy)*ls],l=p=>[p[0]*ls,(p[1]-cy)*ls-t],TL=o(L),TB=o(B),TR=o(R);
   g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(...TL);g.lineTo(...TB);g.lineTo(...TR);g.lineTo(TR[0],TR[1]+3);g.lineTo(TB[0],TB[1]+3);g.lineTo(TL[0],TL[1]+3);g.closePath();g.fill();
   crPoly(g,[TL,TB,l(B),l(L)],'#a9703a','#241204',1.4);crPoly(g,[TB,TR,l(R),l(B)],'#7c4d22','#241204',1.4);
   g.strokeStyle='rgba(255,230,190,.35)';g.lineWidth=1;g.beginPath();g.moveTo(...TL);g.lineTo(...TB);g.stroke();
@@ -7204,7 +7194,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.6';
+const BUILD='2027.01.01.7';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
