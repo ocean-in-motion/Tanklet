@@ -4292,7 +4292,7 @@ const SLOT_PRIZES=[{id:'trail:rainbow',kind:'trail',k:'rainbow',name:'Rainbow tr
   {id:'boom:confetti',kind:'boom',k:'confetti',name:'Confetti explosion'},{id:'boom:hearts',kind:'boom',k:'hearts',name:'Hearts explosion'}];
 /* ---------- Daily Supply Crate ----------
    A cargo plane flies over and drops a crate; its chute pops open and it swings down onto the pad next to a smoke flare.
-   Tap it three times to bust it open: wood chips and nails fly, each hit leaves dents and scuffs and knocks a steel corner loose, the lid pries up,
+   Tap it three times to bust it open: wood chips and nails fly, each hit leaves a light dent and scuff, one steel corner works loose, the lid pries up,
    and from the second hit light leaks out under the lid in the color of what's inside (green Common, blue Rare, gold Legendary). Then the lid blows off.
    One free crate a day, bonus crates from ads. Crates can't be bought. (Saved under the old "slot" names so nobody loses a day.) */
 /* the Legendary prize's own picture (badge, trail, explosion or decor), turned into an image the canvas can draw */
@@ -4333,9 +4333,9 @@ function crateHit(){if(CR.st!=='ready')return;
     if(!owns('test:spins')){const v=slotDay();if(!v.free){v.free=true;slotSave(v)}else if(slotCredit>0)slotCredit--;else return}
     const r=Math.random();CR.tier=r<SLOT_ODDS?'leg':r<SLOT_ODDS+.55?'rare':'com';slotBusy=true}
   CR.hits++;CR.shake=1;const G=crGeo(),cy=G.gy-G.s/2;
-  /* every hit leaves its mark: two dents, a few scuffs, and one steel corner knocked loose */
-  for(let k=0;k<2;k++)CR.wear.push({k:'dent',x:.15+Math.random()*.7,y:.35+Math.random()*.55,r:.05+Math.random()*.05});
-  for(let k=0;k<3;k++)CR.wear.push({k:'scuff',x:.1+Math.random()*.8,y:.3+Math.random()*.6,a:(Math.random()-.5)*1.2,l:.08+Math.random()*.12});
+  /* every hit leaves a light mark: one small dent and one scuff */
+  CR.wear.push({k:'dent',x:.2+Math.random()*.6,y:.4+Math.random()*.45,r:.035+Math.random()*.025});
+  CR.wear.push({k:'scuff',x:.15+Math.random()*.7,y:.35+Math.random()*.5,a:(Math.random()-.5)*1.2,l:.06+Math.random()*.08});
   /* a nail pops out of the lid on each hit */
   for(const sd of [-1,1])CR.chips.push({x:G.cx+sd*G.s*.44,y:G.gy-G.s*.92,vx:sd*(80+Math.random()*120),vy:-260-Math.random()*160,r:0,va:sd*16,w:9,h:2.4,c:'#c3cdd2',t:0});
   for(let k=0;k<14;k++)CR.chips.push({x:G.cx+(Math.random()-.5)*G.s*.7,y:cy+(Math.random()-.5)*G.s*.5,vx:(Math.random()-.5)*340,vy:-120-Math.random()*260,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#b07a44':'#8a5a2e',t:0});
@@ -4437,26 +4437,26 @@ function crateBody(g,s,tc,open){const x=-s/2,y=-s,lt=s*.2;
   g.strokeStyle='rgba(255,230,190,.12)';g.lineWidth=1;for(let k=0;k<9;k++){const yy=y+lt+6+k*(s-lt)/9;g.beginPath();g.moveTo(x+8,yy);g.bezierCurveTo(x+s*.3,yy-3,x+s*.6,yy+3,x+s-8,yy);g.stroke()}
   g.fillStyle='#7a4a22';g.save();g.beginPath();g.rect(x,y+lt,s,s-lt);g.clip();g.translate(0,y+lt+(s-lt)/2);g.rotate(Math.atan2(s-lt,s));g.fillRect(-s*.8,-s*.06,s*1.6,s*.12);g.restore();
   /* stencil band */
-  const worn=Math.min(CR.hits,3);g.globalAlpha=1-worn*.18;g.fillStyle='rgba(20,12,4,.55)';g.fillRect(x+s*.12,y+lt+(s-lt)*.36,s*.76,s*.2);crPx(g,'TANKLET',0,y+lt+(s-lt)*.36+s*.1,Math.max(9,s*.1),'#f3e0b8');g.globalAlpha=1;
+  const worn=Math.min(CR.hits,3);g.globalAlpha=1-worn*.07;g.fillStyle='rgba(20,12,4,.55)';g.fillRect(x+s*.12,y+lt+(s-lt)*.36,s*.76,s*.2);crPx(g,'TANKLET',0,y+lt+(s-lt)*.36+s*.1,Math.max(9,s*.1),'#f3e0b8');g.globalAlpha=1;
   /* wear from your hits: dents (dark hollow with a lit rim) and scuffs (pale scratches) */
   g.save();g.beginPath();g.rect(x,y+lt,s,s-lt);g.clip();
   for(const w of CR.wear){const wx=x+w.x*s,wy=y+w.y*s;
-    if(w.k==='dent'){const r=w.r*s,dg=g.createRadialGradient(wx+r*.2,wy+r*.2,1,wx,wy,r);dg.addColorStop(0,'rgba(40,18,4,.55)');dg.addColorStop(.7,'rgba(40,18,4,.25)');dg.addColorStop(1,'rgba(40,18,4,0)');g.fillStyle=dg;g.beginPath();g.ellipse(wx,wy,r,r*.75,0,0,7);g.fill();
-      g.strokeStyle='rgba(255,226,180,.35)';g.lineWidth=1.5;g.beginPath();g.ellipse(wx,wy,r*.8,r*.6,0,Math.PI*1.1,Math.PI*1.8);g.stroke()}
-    else{const l=w.l*s;g.save();g.translate(wx,wy);g.rotate(w.a);g.strokeStyle='rgba(255,236,205,.45)';g.lineWidth=1.3;for(let n=0;n<3;n++){g.beginPath();g.moveTo(-l/2,n*2.2);g.lineTo(l/2,n*2.2+(n-1)*.6);g.stroke()}g.restore()}}
+    if(w.k==='dent'){const r=w.r*s,dg=g.createRadialGradient(wx+r*.2,wy+r*.2,1,wx,wy,r);dg.addColorStop(0,'rgba(40,18,4,.38)');dg.addColorStop(.7,'rgba(40,18,4,.15)');dg.addColorStop(1,'rgba(40,18,4,0)');g.fillStyle=dg;g.beginPath();g.ellipse(wx,wy,r,r*.75,0,0,7);g.fill();
+      g.strokeStyle='rgba(255,226,180,.25)';g.lineWidth=1.2;g.beginPath();g.ellipse(wx,wy,r*.8,r*.6,0,Math.PI*1.1,Math.PI*1.8);g.stroke()}
+    else{const l=w.l*s;g.save();g.translate(wx,wy);g.rotate(w.a);g.strokeStyle='rgba(255,236,205,.3)';g.lineWidth=1.1;for(let n=0;n<2;n++){g.beginPath();g.moveTo(-l/2,n*2.2);g.lineTo(l/2,n*2.2+(n-1)*.6);g.stroke()}g.restore()}}
   g.restore();
-  /* steel corners: each hit knocks one loose so it hangs from a single rivet */
+  /* steel corners: from the second hit one works loose and tilts on its rivet */
   const corners=[[x,y+lt,1],[x+s-14,y+lt,-1],[x,-14,1],[x+s-14,-14,-1]],order=[2,1,3,0];
-  corners.forEach(([cx2,cy2,sd],i)=>{const loose=order.indexOf(i)<worn,ang=loose?sd*(.5+Math.sin(CR.t*6+i)*.06):0;if(loose){g.fillStyle='rgba(30,14,4,.55)';g.fillRect(cx2+1,cy2+1,12,12)}g.save();g.translate(cx2+7,cy2+7);g.rotate(ang);if(loose)g.translate(0,3);
+  corners.forEach(([cx2,cy2,sd],i)=>{const loose=worn>=2&&order.indexOf(i)===0,ang=loose?sd*(.28+Math.sin(CR.t*6+i)*.04):0;if(loose){g.fillStyle='rgba(30,14,4,.35)';g.fillRect(cx2+1,cy2+1,12,12)}g.save();g.translate(cx2+7,cy2+7);g.rotate(ang);if(loose)g.translate(0,1.5);
     g.fillStyle='#55666d';g.strokeStyle='#0b1519';g.lineWidth=1.5;g.fillRect(-7,-7,14,14);g.strokeRect(-7,-7,14,14);g.fillStyle='#c3cdd2';g.beginPath();g.arc(0,0,2,0,7);g.fill();g.restore()});
   g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(x,y+lt,s,s-lt);
   if(open){g.fillStyle='#2a1607';g.fillRect(x+4,y+lt-4,s-8,8);return}
   /* the lid pries up a little more with every hit; from the second hit light spills out of the gap in the prize's color */
-  const pry=Math.min(CR.hits,CR.need)*3+(CR.st==='burst'?2+Math.sin(CR.t*40)*2:0),glow=CR.hits>=2&&CR.tier;
+  const pry=Math.min(CR.hits,CR.need)*2+(CR.st==='burst'?2+Math.sin(CR.t*40)*2:0),glow=CR.hits>=2&&CR.tier;
   if(glow){g.save();g.globalCompositeOperation='lighter';const gl=Math.min(1,.55+CR.shake*.4+(CR.st==='burst'?CR.t:0));
     const gg=g.createLinearGradient(0,y+lt-pry-14,0,y+lt+6);gg.addColorStop(0,tc+'00');gg.addColorStop(.6,tc);gg.addColorStop(1,tc+'00');g.globalAlpha=gl;g.fillStyle=gg;g.fillRect(x-10,y+lt-pry-14,s+20,pry+20);
     g.shadowColor=tc;g.shadowBlur=18;g.fillStyle='#ffffff';g.fillRect(x+6,y+lt-pry*.5-1,s-12,2);g.restore()}
-  g.save();g.translate(0,y+lt*.4-pry);g.rotate((CR.hits%2?1:-1)*Math.min(CR.hits,2)*.025);crateLid(g,s);g.restore()}
+  g.save();g.translate(0,y+lt*.4-pry);g.rotate((CR.hits%2?1:-1)*Math.min(CR.hits,2)*.012);crateLid(g,s);g.restore()}
 function crateLid(g,s){const lt=s*.22;const wood=g.createLinearGradient(0,-lt/2,0,lt/2);wood.addColorStop(0,'#d39a5e');wood.addColorStop(1,'#a06a36');g.fillStyle=wood;g.fillRect(-s/2-5,-lt/2,s+10,lt);
   g.strokeStyle='#3a1f0a';g.lineWidth=2.5;g.strokeRect(-s/2-5,-lt/2,s+10,lt);g.fillStyle='#55666d';g.fillRect(-s/2-5,-lt/2,16,lt);g.fillRect(s/2-11,-lt/2,16,lt);g.fillStyle='#c3cdd2';for(const xx of [-s/2+3,s/2-3]){g.beginPath();g.arc(xx,0,2,0,7);g.fill()}}
 /* what came out */
@@ -4798,7 +4798,7 @@ function openMini(){LS.set('mgSeenWk',String(tkWeek()));hideScr();subFrom='home'
 $('mgDone').addEventListener('click',()=>{A();$('mgov').classList.remove('show');backTo()});
 AFTER.homeExtras.push(function(_r){const left=starsLeft(),up=UPG.some(u=>(GAR.lv[u.id]||0)<u.cost.length&&starsLeft()>=u.cost[GAR.lv[u.id]||0]);
   const gt=$('hGarT');if(gt)gt.textContent=`★ ${starTotal()}`+(left?` · ${left} to spend`:'');const gd=$('hGarDot');if(gd)gd.hidden=!up;
-  const spin=slotFree(),played=+LS.get('chal_'+tkWeek(),'0');const mt=$('hMiniT');if(mt)mt.textContent=spin?'Free crate ready!':played?'Challenge · Crate':'New challenge map';const md=$('hMiniDot');if(md)md.hidden=!(spin||!played)});
+  const spin=slotFree(),played=+LS.get('chal_'+tkWeek(),'0');const mt=$('hMiniT');if(mt)mt.textContent=spin?'Free crate!':played?'Challenge · Crate':'New challenge map';const md=$('hMiniDot');if(md)md.hidden=!(spin||!played)});
 
 /* ================= Settings: screen shake ================= */
 $('stShake').addEventListener('change',e=>{settings.shake=e.target.checked;saveSettings()});
@@ -7128,7 +7128,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2026.12.31.7';
+const BUILD='2026.12.31.8';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
