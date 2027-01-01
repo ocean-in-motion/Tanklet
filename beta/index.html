@@ -1068,6 +1068,10 @@ input,textarea,select{font-size:max(16px,1em)!important}
 .mapTitle b{font-size:19px}
 .mapTitle small{font-size:13px;color:var(--muted)}
 .mapTop .icon svg{width:22px;height:22px}
+.marm{position:relative}.marm b{position:absolute;right:-3px;bottom:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#2b3b42;color:#eaf6f8;font:800 11px/18px Outfit,sans-serif;border:1.5px solid #0b1d23}
+.marm.none{opacity:.5}.marm.on{box-shadow:0 0 0 2px #9fe6b8,0 0 14px rgba(159,230,184,.55)}.marm.on b{background:#2e8a55}
+.armcv{display:block;margin:6px auto 2px;width:168px;height:128px}.armN{font:800 15px Outfit,sans-serif;color:#eaf6f8;margin:4px 0 2px}
+.hplate{display:inline-block;width:16px;height:18px;margin-left:6px;vertical-align:-3px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L20 5 L20 11 C20 16 16.5 19.5 12 22 C7.5 19.5 4 16 4 11 L4 5 Z' fill='%23d9e1e5' stroke='%234b555b' stroke-width='1.6'/%3E%3C/svg%3E");filter:drop-shadow(0 0 4px rgba(217,225,229,.7))}
 .mapScroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 .mapWorld{position:relative;margin:0 auto;width:min(100%,520px);background-image:radial-gradient(circle,rgba(61,188,202,.35) 1.6px,transparent 2px),linear-gradient(rgba(61,188,202,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(61,188,202,.08) 1px,transparent 1px);background-size:200px 160px,40px 40px,40px 40px;background-position:-1px -1px}
 .zone{position:absolute;left:0;right:0}
@@ -1835,11 +1839,17 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
     <div class="mapTitle"><b id="mapZone">Toy Room</b><small id="mapSub">Mission 1 of 100</small></div>
     <button class="icon mupg" id="mapUpg" aria-label="Upgrades"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" fill="#22d3ee"><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="3" height="2"/><rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="2"/><rect x="1" y="7" width="3" height="1"/><rect x="5" y="7" width="3" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="6" y="8" width="2" height="1"/></svg><b class="mupgn" id="mapUpgN" hidden></b></button>
     <button class="icon" id="mapPow" aria-label="Power-ups"><svg viewBox="0 0 24 24" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
-    <button class="icon" id="mapSkins" aria-label="Loadouts"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8cc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3" fill="#ffd34d" stroke="none"/><circle cx="10" cy="7" r="1.3" fill="#3DBCCA" stroke="none"/><circle cx="15" cy="7.5" r="1.3" fill="#ff2d95" stroke="none"/></svg></button>
+    <button class="icon marm" id="mapArm" aria-label="Armour plating"><svg viewBox="0 0 24 24"><path d="M12 2 L20 5 L20 11 C20 16 16.5 19.5 12 22 C7.5 19.5 4 16 4 11 L4 5 Z" fill="#d9e1e5" stroke="#4b555b" stroke-width="1.6"/><path d="M12 5 L17 7 L17 11 C17 14 15 16.5 12 18" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/></svg><b id="mapArmN">0</b></button>
   </div>
   <div class="mapScroll" id="mapScroll"><div class="mapWorld" id="mapWorld"></div></div>
   <div class="mapBar"><div class="mapInfo"><b id="mapPickT">Mission 1</b><span id="mapFoes"></span></div><button class="big" id="mapGo">Play</button></div>
 </div>
+<div class="ov" id="armov"><div class="card">
+  <button class="xbtn" type="button" aria-label="Close" id="armX"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Armour plating</h2><canvas id="armCv" class="armcv" aria-hidden="true"></canvas>
+  <p class="armN" id="armN"></p><p class="note" id="armNote"></p>
+  <button class="big" id="armUse">Use one</button><button class="cta alt" id="armSave">Save them</button>
+</div></div>
 <div class="ov" id="shopov"><div class="card">
   <button class="xbtn" type="button" aria-label="Close" data-close="shopDone"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Shop</h2><p class="note" id="shopNote"></p>
@@ -1877,7 +1887,7 @@ body.jetmode #jst,body.jetmode #jfl,body.jetmode #jmi,body.jetmode #jbo,body.jet
   <button class="cta adb" id="slAd" hidden>▶ Watch an ad for another crate</button>
   <p class="slLeft" id="slLeft"></p>
   <div class="slPrizes"><b>What's inside</b>
-    <div class="crtiers"><span style="--tc:#9fe6b8"><i></i>Common: armour plating for your next mission</span><span style="--tc:#4fc3f7"><i></i>Rare: 5 T Bucks</span><span style="--tc:#ffd34d"><i></i>Legendary: one of these prizes</span></div>
+    <div class="crtiers"><span style="--tc:#9fe6b8"><i></i>Common: armour plating (use it from the mission map)</span><span style="--tc:#4fc3f7"><i></i>Rare: 5 T Bucks</span><span style="--tc:#ffd34d"><i></i>Legendary: one of these prizes</span></div>
     <div class="sgrid" id="slPrizes"></div><small>About 1 in 14 crates is Legendary. Crates are free and can't be bought.</small></div>
   <button class="cta alt" id="slDone">Done</button>
 </div></div>
@@ -2461,7 +2471,9 @@ function compFor(m){
   if(JET){if(m<101){mission=Math.max(mission,100);m=101}
     const L=m-100,R=rng(m*7919+JET.seed*31+7),pool=Object.keys(FIRST).filter(k=>k!=='w'),n=Math.min(12,6+Math.floor(L/2));let s='';for(let i=0;i<n;i++)s+=pool[R()*pool.length|0];return s}
   const c=missionComp(m);if(!chal&&m>=10&&m<=100&&m%10===0)return String(m/10-1)+c.slice(0,m<=30?1:2);return c}
-function layoutFor(m){if(JET)return genMap(m*11+JET.seed*97);if(m>100)return genMap(m*7+endSeed*131);if(m===100)return MAPS[0];if(m<=MAPS.length)return MAPS[m-1];return genMap(m)}
+/* Mission 67's walls spell out 67 (six seven 🫲🫱); the 6's loop is left open on one side so nothing can spawn sealed in */
+const MAP67=["...............", "...............", "...####.#####..", "...#.......#...", "...#......#....", "...#......#....", ".P.####..#.....", "...#..#..#.....", "...#.....#.....", "...####..#.....", "...............", "...............", "..............."];
+function layoutFor(m){if(JET)return genMap(m*11+JET.seed*97);if(m>100)return genMap(m*7+endSeed*131);if(m===100)return MAPS[0];if(m===67)return MAP67;if(m<=MAPS.length)return MAPS[m-1];return genMap(m)}
 const BLOCK=ch=>ch==='#'||ch==='c'||ch==='o';
 function reach(g,r0,c0){const seen=new Set([r0*COLS+c0]),q=[[r0,c0]];while(q.length){const[r,c]=q.shift();for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc,k=rr*COLS+cc;if(rr<0||cc<0||rr>=ROWS||cc>=COLS||seen.has(k)||BLOCK(g[rr][cc]))continue;seen.add(k);q.push([rr,cc])}}return seen}
 function genMap(m){
@@ -2654,7 +2666,7 @@ function loadMission(keep){if(!keep)downSlots=new Set();
   grid=[];tanks=[];bullets=[];mines=[];parts=[];manual=null;let pr=6,pc=1;
   for(let r=0;r<ROWS;r++){const row=((map[r]||'')+'.'.repeat(COLS)).slice(0,COLS);grid.push([]);
     for(let c=0;c<COLS;c++){const ch=row[c];grid[r].push(BLOCK(ch)?ch:'.');if(ch==='P'){pr=r;pc=c}}}
-  P=mkTank('P',pc*T+T/2,pr*T+T/2);tanks.push(P);P.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P.inv=0;decoy=null;P2=null;if(!chal&&useCrate())P.pw.armor=true;
+  P=mkTank('P',pc*T+T/2,pr*T+T/2);tanks.push(P);P.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P.inv=0;decoy=null;P2=null;if(!keep&&useCrate()){P.pw.crate=true;P.plateIn=0;setTimeout(()=>toast('Armour plating on! Breaking it won\u2019t cost your blue star.'),600)}
   if(coop&&lives<=0)P.alive=0;
   if(coop){let sp=[pr+1,pc];for(const[dr,dc]of[[1,0],[-1,0],[0,1],[1,1],[-1,1],[2,0],[-2,0],[0,2]]){const r=pr+dr,c=pc+dc;if(r>=0&&c>=0&&r<ROWS&&c<COLS&&grid[r][c]==='.'){sp=[r,c];break}}
     P2=mkTank('P',sp[1]*T+T/2,sp[0]*T+T/2);P2.p2=1;P2.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P2.inv=0;if(lives2<=0)P2.alive=0;tanks.push(P2)}
@@ -2760,6 +2772,7 @@ function kill(t){
   /* after a round is won, players can still be knocked out (and shoot each other) for fun; it never costs a life */const afterWin=t.isP&&phase==='won';if(afterWin)t.koWin=1;
   if(t.hp>1){if(t.bossInv>0)return;t.hp--;t.flash=.2;t.bossInv=.12;bossHit(t);hud();return}
   if(t.isP&&t.pw){if(t.inv>0||pon('shield',t))return;
+    if(t.pw.crate){t.pw.crate=false;t.inv=.8;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});hud(true);return}
     if(t===P&&!afterWin)runHit();
     if(t.pw.armor){t.pw.armor=false;t.inv=.8;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});return}}
   t.alive=0;t.hurt=0;t.dmgT=null;if(t===P&&!afterWin)RUN.died=1;if(!t.isP){kills[t.type]=(kills[t.type]||0)+1;if(t.slot!==undefined)downSlots.add(t.slot);onKill(t)}
@@ -3084,7 +3097,8 @@ function drawField(){
   for(const t of tanks)if(t.alive)drawTank(t);drawBossBars();
   for(const t of tanks){if(!t.alive)continue;
     if(t.frozen>0){ctx.save();ctx.globalAlpha=Math.min(1,t.frozen*2)*.75;ctx.fillStyle='rgba(190,240,255,.45)';ctx.strokeStyle='#e6fbff';ctx.lineWidth=2;rr(t.x-19,t.y-17,38,34,6);ctx.fill();ctx.stroke();ctx.restore()}
-    if(t.isP&&t.pw){if(t.pw.armor){ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.body);ctx.strokeStyle='rgba(225,232,236,.9)';ctx.lineWidth=2.2;rr(-16,-12,32,24,5);ctx.stroke();ctx.restore()}
+    if(t.isP&&t.pw){if(t.pw.crate){t.plateIn=Math.min(1,(t.plateIn||0)+1/30);const e=1-Math.pow(1-t.plateIn,3);ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.body);drawPlate(ctx,e,clock);ctx.restore()}
+      if(t.pw.armor){ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.body);ctx.strokeStyle='rgba(225,232,236,.9)';ctx.lineWidth=2.2;rr(-16,-12,32,24,5);ctx.stroke();ctx.restore()}
       if(pon('shield',t)){const k=t.pw.t.shield,bl=k<.8?(Math.sin(clock*30)>0?1:.3):1;ctx.save();ctx.globalAlpha=bl;const g=ctx.createRadialGradient(t.x,t.y,10,t.x,t.y,28);g.addColorStop(0,'rgba(143,233,255,0)');g.addColorStop(1,'rgba(143,233,255,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(t.x,t.y,28,0,7);ctx.fill();ctx.strokeStyle='rgba(200,245,255,.9)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
       if(t.inv>0&&!pon('shield',t)){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,26,0,7);ctx.stroke();ctx.restore()}}}
   for(const rp of players())if(pon('radar',rp)){ctx.save();const k=(clock*1.2)%1;ctx.strokeStyle=`rgba(143,233,242,${.6*(1-k)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(rp.x,rp.y,30+k*420,0,7);ctx.stroke();ctx.restore()}
@@ -3144,7 +3158,7 @@ function draw(){jetUI();try{jetEngine()}catch(e){}if(!jetOn())return drawField()
 
 /* ---------- ui ---------- */
 let lastHud='';
-function hud(force){const n=enemies().length,ap=jetOn(),s=mission+'|'+n+'|'+lives+'|'+lives2+'|'+coop+'|'+ap;if(!force&&s===lastHud)return;lastHud=s;$('hm').textContent=ap?Math.max(1,mission-99):chal?fmtT(chal.t*1000):mission+1;{const L=$('hmL');if(L&&L.firstChild)L.firstChild.textContent=ap?'Apex ':chal?'Time ':'Mission '}$('he').textContent=n;$('hl').innerHTML=lives>5?`<i></i><b>×${lives}</b>`:'<i></i>'.repeat(Math.max(0,lives));const h2=$('hl2');h2.hidden=!coop;if(coop)h2.innerHTML=lives2>5?`<i></i><b>×${lives2}</b>`:lives2>0?'<i></i>'.repeat(lives2):'<b>out</b>'}
+function hud(force){const n=enemies().length,ap=jetOn(),pl=!!(P&&P.pw&&P.pw.crate),s=mission+'|'+n+'|'+lives+'|'+lives2+'|'+coop+'|'+ap+'|'+pl;if(!force&&s===lastHud)return;lastHud=s;$('hm').textContent=ap?Math.max(1,mission-99):chal?fmtT(chal.t*1000):mission+1;{const L=$('hmL');if(L&&L.firstChild)L.firstChild.textContent=ap?'Apex ':chal?'Time ':'Mission '}$('he').textContent=n;$('hl').innerHTML=(lives>5?`<i></i><b>×${lives}</b>`:'<i></i>'.repeat(Math.max(0,lives)))+(pl?'<em class="hplate" title="Armour plating"></em>':'');const h2=$('hl2');h2.hidden=!coop;if(coop)h2.innerHTML=lives2>5?`<i></i><b>×${lives2}</b>`:lives2>0?'<i></i>'.repeat(lives2):'<b>out</b>'}
 function sndIcon(){$('snd').innerHTML=sound?'<svg viewBox="0 0 24 24" fill="none" stroke="#eaf6f8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#86a0a8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function save(){if(JET||coop||NET.mode)return;try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}cloudPush();try{if(medalCoop)localStorage.setItem('treads.medalCoop',medalCoop);localStorage.setItem('treads.kills',JSON.stringify(kills));localStorage.setItem('treads.run',runOk?'1':'0');if(medalDate)localStorage.setItem('treads.medal',medalDate);localStorage.setItem('treads.mission',mission);localStorage.setItem('treads.lives',lives);localStorage.setItem('treads.best',best);localStorage.setItem('treads.unlocked',unlocked?'1':'0');localStorage.setItem('treads.sound',sound?'1':'0')}catch(e){}}
 let ovMode='pause';
@@ -3344,7 +3358,7 @@ function partnerLeft(){if(NET.mode!=='host')return;leaveNet(true,hadMsg('Your pa
 function hostLeft(){if(NET.mode!=='guest')return;leaveNet(true,'The host left the game.')}
 function hadMsg(m){return m}
 let toastT=0;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(8,24,28,.94);border:1px solid #2a5260;color:#fff;padding:10px 16px;border-radius:14px;font:600 15px Outfit,system-ui,sans-serif;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s';document.body.appendChild(el)}el.textContent=t;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,3200)}
-const flags=t=>(pon('shield',t)?1:0)|(t.pw&&t.pw.armor?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0)|(t.hurt?256:0)|(t.gtk?512:0)|(t.icrm>0?1024:0);
+const flags=t=>(pon('shield',t)?1:0)|(t.pw&&(t.pw.armor||t.pw.crate)?2:0)|(t.inv>0?4:0)|(pon('smoke',t)?8:0)|(pon('radar',t)?16:0)|(t.stealth>0?32:0)|(t.over?64:0)|(t.heli?128:0)|(t.hurt?256:0)|(t.gtk?512:0)|(t.icrm>0?1024:0);
 function netSendState(){
   if(!NET.tr||!NET.peer)return;const now=performance.now();
   for(const ev of NET.evq.splice(0)){ev.q=++NET.eq;NET.un.push(ev)}if(NET.un.length>400)NET.un.splice(0,NET.un.length-400);
@@ -3771,7 +3785,7 @@ function mapInfo(){const m=mapSel;if(m===101){const r=mission>=100?{m:mission,l:
   const k=STARS[m]||0,boss=[...comp].find(ch=>SPECS[ch].boss);
   $('mapFoes').insertAdjacentHTML('beforeend',`<em class="mst${GSTARS[m]?' g':''}">${[0,1,2].map(i=>`<i class="${(k>>i)&1?'on':''}"></i>`).join('')} Under ${fmtS(parFor(m,comp))}</em>`+(goldOpen()&&!GSTARS[m]?'<em class="mst g"><i class="on"></i> Gold: all 3 in one run, no bombs or power-ups</em>':'')+(boss?`<em class="mboss">Boss: ${esc(SPECS[boss].name)}</em>`:''));
   $('mapGo').textContent=m===mission+1?(best>=m?'Replay':'Play'):m<=best?'Replay':'Play'}
-function showMap(advance){if(JET)apexEnd();$('gar2').classList.remove('show');if(chal)chalQuit();try{$('mapHome').hidden=!!NET.mode}catch(e){}['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
+function showMap(advance){armChip();if(JET)apexEnd();$('gar2').classList.remove('show');if(chal)chalQuit();try{$('mapHome').hidden=!!NET.mode}catch(e){}['ov','setov','skinov','acctov','pwlistov','shopov','frov','chov','slotov','notov','garov','colov','mgov','supov','gasov','fixov','petov','mmov','mmpk'].forEach(id=>$(id).classList.remove('show'));$('home').classList.remove('show');homeAnim=false;paused=true;$('mapov').classList.add('show');
   buildMap();
   const cur=mission>=100?101:mission+1;mapSel=cur;mapState();mapInfo();
   if(advance&&cur>1&&cur<=101){placeMe(cur-1,true);scrollToNode(cur-1,false);setTimeout(()=>{placeMe(cur);scrollToNode(cur,true);play('bounce',.6)},350)}else{placeMe(cur,true);scrollToNode(cur,false)};const nb=$('mapUpgN'),left=starsLeft();nb.hidden=!left;nb.textContent=left>99?'99+':left}
@@ -3783,7 +3797,6 @@ function startFromMap(){A();const m=mapSel;hideScr();
 $('mapGo').addEventListener('click',startFromMap);
 $('mapHome').addEventListener('click',()=>{A();showHome()});
 $('mapPow').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderPowers();$('pwlistov').classList.add('show')});
-$('mapSkins').addEventListener('click',()=>{A();subFrom='map';$('mapov').classList.remove('show');renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show')});
 addEventListener('resize',()=>{if($('mapov').classList.contains('show')&&Math.abs(($('mapWorld').clientWidth||0)-mapW)>2){buildMap();showMap()}});
 $('hPlay').addEventListener('click',()=>{A();showMap()});
 $('hSkins').addEventListener('click',()=>{A();subFrom='home';LS.put('loSeen',LOADOUTS.map(b=>b.id));loDot();hideScr();renderSkins();ideaState();$('skMsg').textContent='';$('skinov').classList.add('show')});
@@ -4003,8 +4016,31 @@ function onClear(){if(JET)return;if(trial){trial.left--;LS.put('trial',trial);if
 
 /* ---------- supply crates (from ads or friends' gifts): armour on the next mission ---------- */
 let crates=+LS.get('crates','0')||0;
-function addCrate(){crates++;LS.set('crates',String(crates))}
-function useCrate(){if(JET)return false;if(crates<=0)return false;crates--;LS.set('crates',String(crates));setTimeout(()=>toast('Supply crate opened: armour plating this mission!'),900);return true}
+function addCrate(){crates++;LS.set('crates',String(crates));try{armChip()}catch(e){}}
+/* Armour plating from supply crates: players arm one from the mission map, and it goes on at the start of their next story mission.
+   A hit that only breaks the plate doesn't count against the no-hit star. */
+let crateArm=LS.get('crateArm','')==='1';
+const storyPlay=()=>!chal&&!coop&&!JET&&!NET.mode;
+function setCrateArm(v){crateArm=!!v&&crates>0;LS.set('crateArm',crateArm?'1':'');armChip()}
+function useCrate(){if(!crateArm||crates<=0||!storyPlay())return false;crates--;LS.set('crates',String(crates));setCrateArm(false);return true}
+function armChip(){const b=$('mapArm');if(!b)return;$('mapArmN').textContent=crates;b.classList.toggle('none',!crates);b.classList.toggle('on',crateArm&&crates>0);b.setAttribute('aria-label',`Armour plating: ${crates}`+(crateArm?', one ready for your next mission':''))}
+/* the plate itself, drawn in tank space (hull -14..14 × -10..10): steel skirts over both treads and a front plate; k 0→1 slides them on */
+function drawPlate(c,k,T){const o=(1-k)*12,sh=((T||0)*.9)%3-1;c.save();c.globalAlpha=Math.min(1,k*1.5);
+  const plate=(x,y,w,h)=>{const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#eef3f5');g.addColorStop(.5,'#9aa6ac');g.addColorStop(1,'#5f6b71');c.fillStyle=g;c.strokeStyle='#2b353a';c.lineWidth=1;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,1.6):c.rect(x,y,w,h);c.fill();c.stroke();
+    c.fillStyle='#2b353a';for(let i=0;i<3;i++){c.beginPath();c.arc(x+w*(.18+.32*i),y+h/2,.8,0,7);c.fill()}
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='rgba(255,255,255,.5)';c.beginPath();const sx=x+w*(sh+.5);c.moveTo(sx,y);c.lineTo(sx+3,y);c.lineTo(sx+1,y+h);c.lineTo(sx-2,y+h);c.fill();c.restore()};
+  plate(-15,-17-o,30,5);plate(-15,12+o,30,5);plate(13+o,-8,4,16);c.restore()}
+let armT=0,armRaf=0;
+function armDraw(){const cv=$('armCv');skinPreview(cv,mySkin());if(crateArm){const e=Math.min(1,armT/.35);drawPlate(cv.getContext('2d'),1-Math.pow(1-e,3),performance.now()/1000)}}
+function armLoop(){armT+=1/60;armDraw();if($('armov').classList.contains('show'))armRaf=requestAnimationFrame(armLoop)}
+function armUI(){$('armN').textContent=crates?`You have ${crates} plate${crates===1?'':'s'}`+(crateArm?' · 1 ready to go':''):'No plates yet';
+  $('armNote').textContent=!crates?'Open the Daily Supply Crate to get armour plating.':crateArm?'One plate is on for your next story mission. It takes one hit for you, and breaking it won\u2019t cost your no-hit star.':'A plate takes one hit for you in your next story mission. Breaking it won\u2019t affect your blue stars.';
+  const u=$('armUse');u.hidden=!crates;u.textContent=crateArm?'Take it off':'Use one';$('armSave').textContent=crateArm?'Done':'Save them'}
+function openArm(){armUI();armT=crateArm?1:0;$('armov').classList.add('show');cancelAnimationFrame(armRaf);armLoop()}
+function closeArm(){$('armov').classList.remove('show');cancelAnimationFrame(armRaf)}
+$('mapArm').addEventListener('click',()=>{A();openArm()});
+$('armX').addEventListener('click',()=>{A();closeArm()});$('armSave').addEventListener('click',()=>{A();closeArm()});
+$('armUse').addEventListener('click',()=>{A();if(crateArm){setCrateArm(false);armT=0}else{setCrateArm(true);armT=0;setTimeout(()=>{sp('armor',.8)||play('wallhit',.8);buzz(25)},300)}armUI()});
 
 /* ---------- ads ----------
    Phone app: real AdMob ads. Website: ads only in test mode, as a 5-second pretend ad.
@@ -4297,7 +4333,7 @@ $('chGo').addEventListener('click',()=>{A();chalStart()});
 $('chDone').addEventListener('click',()=>{A();$('chov').classList.remove('show');backTo()});
 $('chSignIn').addEventListener('click',()=>{A();$('chov').classList.remove('show');subFrom='home';acctView();$('acctov').classList.add('show')});
 document.querySelectorAll('.chtab').forEach(t=>t.addEventListener('click',()=>{A();chalBoard=t.dataset.s;loadBoard()}));
-$('hDrop').addEventListener('click',()=>{A();adWatch('Daily supply drop',()=>{LS.set('drop',today());addCrate();play('win');toast('Supply crate ready: armour plating on your next mission!');homeExtras()})});
+$('hDrop').addEventListener('click',()=>{A();adWatch('Daily supply drop',()=>{LS.set('drop',today());addCrate();play('win');toast('Armour plating added! Tap the plate on the mission map to use it.');homeExtras()})});
 $('ovAd').addEventListener('click',()=>{A();adWatch('Extra life',()=>{adLifeM=mission;lives=1;hud(true);$('ov').classList.remove('show');paused=false;loadMission(true);last=performance.now();toast('Extra life! Your medal run is still going.')})});
 let adLifeM=-1;
 // show the extra-life ad button on Game over (phone app, or test mode)
@@ -4308,7 +4344,7 @@ AFTER.renderSkins.push(function(_r){renderExtras();const st=$('trialNote');if(st
 // keep the new things in the cloud save
 SAVE_KEYS.push('owned','trail','boom','icon','crates','pass_'+PASS.id,PASS_KEY);
 AFTER.mergeSaves.push(function(o,loc,cl,top){o.owned=unionJSON(loc.owned,cl.owned,'[]');o['pass_'+PASS.id]=String(Math.max(+(loc['pass_'+PASS.id]||0),+(cl['pass_'+PASS.id]||0)));if(loc[PASS_KEY]!=null||cl[PASS_KEY]!=null)o[PASS_KEY]=String(Math.max(+(loc[PASS_KEY]||0),+(cl[PASS_KEY]||0)));});
-AFTER.applySave.push(function(_r,d){owned=new Set(LS.json('owned',[]));passPts=passLoad();trailSel=LS.get('trail','classic');boomSel=LS.get('boom','classic');myIcon=LS.get('icon',myIcon);crates=+LS.get('crates','0')||0;trialApply()});
+AFTER.applySave.push(function(_r,d){owned=new Set(LS.json('owned',[]));passPts=passLoad();trailSel=LS.get('trail','classic');boomSel=LS.get('boom','classic');myIcon=LS.get('icon',myIcon);crates=+LS.get('crates','0')||0;if(!crates)setCrateArm(false);else armChip();trialApply()});
 trialApply();passGrant();
 // pass items explain themselves when tapped
 
@@ -4380,7 +4416,7 @@ function crateGive(quiet){if(CR.given||!CR.tier)return;CR.given=true;slotBusy=fa
     else{addPass(3);CR.prize={n:'+3 Tanklet Pass points'};m.className='note good';m.textContent='LEGENDARY! You already own every prize, so here are 3 Tanklet Pass points.'}
     if(!quiet){sp('jackpot',.8)||play('win');buzz([30,40,30,40,80])}slotPrizes()}
   else if(CR.tier==='rare'){tbAdd(5,'w');CR.prize={n:'+5 T Bucks'};m.className='note good';m.innerHTML='Rare! +5 '+coinSVG(16)+' T Bucks';if(!quiet){ovPlay('spin_pair',()=>play('life',.6),.6);buzz([20,30,40])}}
-  else{addCrate();CR.prize={n:'Armour plating'};m.className='note good';m.textContent='Common: armour plating! Your tank starts your next mission with extra armour.';if(!quiet){sp('upgrade',.6)||play('life',.5);buzz(30)}}
+  else{addCrate();CR.prize={n:'Armour plating'};m.className='note good';m.textContent='Common: armour plating! Tap the plate on the mission map to put it on.';if(!quiet){sp('upgrade',.6)||play('life',.5);buzz(30)}}
   slotUI()}
 function crateLoop(now){const ov=$('slotov');if(!ov.classList.contains('show')){CR.raf=0;return}CR.raf=requestAnimationFrame(crateLoop);
   const dt=Math.min(.05,(now-(CR.last||now))/1000);CR.last=now;CR.t+=dt;crateStep(dt);crateDraw()}
@@ -4769,7 +4805,7 @@ function runHit(){RUN.hit=1;petTick();PET.cond=Math.max(0,PET.cond-1.5);savePet(
 function missionStars(post){if(chal||mission>=100||NET.mode==='guest'){winStars=null;return}
   const m=mission+1,mask=1|(RUN.hit||post?0:2)|(!RUN.died&&!post&&RUN.t<=RUN.par?4:0),old=STARS[m]||0,gOpen=goldOpen();STARS[m]=old|mask;saveStars();
   const gGot=gOpen&&mask===7&&!RUN.boost,gNew=gGot&&!GSTARS[m];if(gNew){GSTARS[m]=1;saveGS()}
-  winStars={m:mask,nw:mask&~old,par:RUN.par,sh:0,gold:gOpen?{got:gGot,nw:gNew,boost:!!RUN.boost}:null};phaseT=3.8;checkAch();cloudPush()}
+  winStars={m:mask,nw:mask&~old,par:RUN.par,sh:0,sixSeven:m===67,gold:gOpen?{got:gGot,nw:gNew,boost:!!RUN.boost}:null};phaseT=3.8;checkAch();cloudPush()}
 function onWin(post){if(JET){winStars=null;return}
   missionStars(post);
   const d=tbEarned()-(RUN.tb0==null?tbEarned():RUN.tb0);RUN.tb0=tbEarned();if(d>0){pop(W/2,H/2-92,'+'+d+' T Bucks','#e9eef0',22,3);tbUI()}
@@ -4788,7 +4824,17 @@ function drawWinStars(){const w=winStars,el=3.8-phaseT,labels=['Cleared','No hit
   if(w.gold&&el>1.2){const g=w.gold;ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle=g.got?'#ffd34d':'#8fa3a9';
     if(g.nw&&!w.gsh){w.gsh=1;sp('jackpot',.6)||osc(880,1760,.25,'square',.06);buzz([20,30,40])}
     ctx.fillText(g.got?(g.nw?'★ NEW GOLD STAR! ★':'★ Gold star ★'):g.boost?'Gold star: no bombs or power-ups next time':'Gold star: all 3 in one run, no bombs or power-ups',W/2,H/2+128)}
+  if(w.sixSeven&&el>.6)sixSeven(el-.6);
   if(w.purple){ctx.font='700 12px Outfit,system-ui,sans-serif';ctx.fillStyle='#d9c8ff';ctx.textAlign='center';ctx.fillText(w.nw?`+${popc(w.nw)} purple ${popc(w.nw)===1?'star':'stars'} · trade them in the Shop`:'Purple stars · trade them in the Shop',W/2,H/2+128)}}
+/* the Mission 67 win banner: SIX SEVEN with two hands bobbing up and down like the meme 🫲🫱 */
+function sixSeven(t){const k=Math.min(1,t/.35),y=H*.2,bob=Math.sin(t*9)*10;ctx.save();ctx.globalAlpha=k;ctx.translate(W/2,y);ctx.scale(.6+.4*k,.6+.4*k);
+  ctx.fillStyle='rgba(11,21,25,.85)';ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(-150,-34,300,68,14):ctx.rect(-150,-34,300,68);ctx.fill();ctx.stroke();
+  ctx.font='700 30px Silkscreen,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffd34d';ctx.fillText('SIX SEVEN',0,2);
+  const hand=(x,dy,flip)=>{ctx.save();ctx.translate(x,dy);ctx.scale(flip,1);ctx.fillStyle='#f2c29b';ctx.strokeStyle='#7a4a2a';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(-11,-4,22,20,6):ctx.rect(-11,-4,22,20);ctx.fill();ctx.stroke();
+    for(let i=0;i<4;i++){ctx.beginPath();ctx.roundRect?ctx.roundRect(-10+i*5.4,-16,4.6,14,2.3):ctx.rect(-10+i*5.4,-16,4.6,14);ctx.fill();ctx.stroke()}
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(8,2,12,5,2.5):ctx.rect(8,2,12,5);ctx.fill();ctx.stroke();ctx.restore()};
+  hand(-180,bob,1);hand(180,-bob,-1);ctx.restore();ctx.textBaseline='alphabetic'}
 // map: stars under every cleared mission
 
 /* ================= Trophies (achievements) with free rewards ================= */
@@ -7248,7 +7294,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.15';
+const BUILD='2027.01.01.16';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
