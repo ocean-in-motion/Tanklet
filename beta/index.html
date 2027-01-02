@@ -722,6 +722,16 @@ input,textarea,select{font-size:max(16px,1em)!important}
 .pips{display:flex;gap:4px;margin-top:5px}
 .pips i{width:16px;height:5px;border-radius:3px;background:#2a3a40}
 .pips i.on{background:#22d3ee}
+.pips i.off{background:#22d3ee;opacity:.3}
+.upctl{display:flex;gap:6px;align-items:center}
+#garUp .uprow{flex-wrap:wrap;row-gap:8px}
+#garUp .uprow>div:first-child{flex:1 1 150px}
+#garUp .uprow>.upctl{flex:0 0 auto;margin-left:auto}
+#garUp .upctl .spb{min-width:72px}
+.upb{min-width:40px;height:40px;padding:0 10px;border-radius:10px;border:2px solid #2a5260;background:#0f2228;color:#bff4fa;font:800 17px Outfit,system-ui,sans-serif;cursor:pointer}
+.upb.tog{font-size:13px;min-width:46px}
+.upb:disabled{opacity:.35;cursor:default}
+.upnote{font-size:12px!important;opacity:.75;margin-top:8px!important}
 .achrow{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);text-align:left}
 .achrow.got{border-color:rgba(255,211,77,.45);background:rgba(255,211,77,.07)}
 .achrow>div{flex:1;min-width:0}
@@ -2676,7 +2686,7 @@ function loadMission(keep){if(!keep)downSlots=new Set();
   grid=[];tanks=[];bullets=[];mines=[];parts=[];manual=null;let pr=6,pc=1;
   for(let r=0;r<ROWS;r++){const row=((map[r]||'')+'.'.repeat(COLS)).slice(0,COLS);grid.push([]);
     for(let c=0;c<COLS;c++){const ch=row[c];grid[r].push(BLOCK(ch)?ch:'.');if(ch==='P'){pr=r;pc=c}}}
-  P=mkTank('P',pc*T+T/2,pr*T+T/2);tanks.push(P);P.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P.inv=0;decoy=null;P2=null;if(!keep&&useCrate()){P.pw.crate=true;P.plateIn=0;setTimeout(()=>toast('Armour plating on! Breaking it won\u2019t cost your blue star.'),600)}
+  P=mkTank('P',pc*T+T/2,pr*T+T/2);tanks.push(P);P.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P.inv=0;decoy=null;P2=null;if(!keep&&useCrate()){P.pw.crate=true;P.plateIn=0;setTimeout(()=>toast('Armour plating on! Breaking it won\u2019t cost your blue star'+(goldOpen()?', but it will cost the gold star.':'.')),600)}
   if(coop&&lives<=0)P.alive=0;
   if(coop){let sp=[pr+1,pc];for(const[dr,dc]of[[1,0],[-1,0],[0,1],[1,1],[-1,1],[2,0],[-2,0],[0,2]]){const r=pr+dr,c=pc+dc;if(r>=0&&c>=0&&r<ROWS&&c<COLS&&grid[r][c]==='.'){sp=[r,c];break}}
     P2=mkTank('P',sp[1]*T+T/2,sp[0]*T+T/2);P2.p2=1;P2.pw={t:{},cd:{},missiles:3,armor:havePowers().some(p=>p.id==='armor')};P2.inv=0;if(lives2<=0)P2.alive=0;tanks.push(P2)}
@@ -2782,7 +2792,7 @@ function kill(t){
   /* after a round is won, players can still be knocked out (and shoot each other) for fun; it never costs a life */const afterWin=t.isP&&phase==='won';if(afterWin)t.koWin=1;
   if(t.hp>1){if(t.bossInv>0)return;t.hp--;t.flash=.2;t.bossInv=.12;bossHit(t);hud();return}
   if(t.isP&&t.pw){if(t.inv>0||pon('shield',t))return;
-    if(t.pw.crate){t.pw.crate=false;t.inv=.8;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});hud(true);return}
+    if(t.pw.crate){t.pw.crate=false;if(t===P)RUN.boost=1;t.inv=.8;/* a crate plate keeps the blue star safe, but a run that needed it can't earn gold */armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});hud(true);return}
     if(t===P&&!afterWin)runHit();
     if(t.pw.armor){t.pw.armor=false;t.inv=.8;armorFx(t.x,t.y,t===P);emit({e:'ar',x:r1(t.x),y:r1(t.y),w:t===P?1:2});return}}
   t.alive=0;t.hurt=0;t.dmgT=null;if(t===P&&!afterWin)RUN.died=1;if(!t.isP){kills[t.type]=(kills[t.type]||0)+1;if(t.slot!==undefined)downSlots.add(t.slot);onKill(t)}
@@ -3782,7 +3792,7 @@ const playable=m=>m===101?(best>=100||owns('test:missions')):m<=maxSel();
 function mapState(){for(let m=1;m<=101;m++){const b=mapNodes[m];if(!b)continue;const cur=m===101?mission>=100:m===mission+1;b.classList.toggle('cur',cur);b.classList.toggle('lock',!playable(m));b.classList.toggle('open',playable(m)&&!cur&&m>best&&m!==101);b.classList.toggle('picked',m===mapSel);b.setAttribute('aria-label',m===101?'Endless mode':`Mission ${m}`+(playable(m)?'':', locked'))}
   document.querySelectorAll('.gate').forEach(g=>{const m=+g.dataset.m,p=POWERS.find(x=>x.m===m),got=best>=m;g.classList.toggle('got',got);g.classList.toggle('lock',!got);g.lastChild.textContent=got?p.name:`${p.name} · mission ${m}`});
   for(let m=1;m<=100;m++){const b=mapNodes[m];if(!b)continue;const s=b.querySelector('.nst');if(!s)continue;const k=STARS[m]||0;s.hidden=!k;s.classList.toggle('g',!!GSTARS[m]);[...s.children].forEach((e,i)=>e.classList.toggle('on',!!((k>>i)&1)))}}
-function placeMe(m,instant){const me=$('mapMe');if(!me)return;const k=Math.min(101,m),_mb=(me.style.marginTop=(k%10===0||k===101)?'-71px':''),x=k===101?mapW/2:nodeX(k,mapW),y=k===101?ENDY:nodeY(k);if(instant){me.style.transition='none';me.style.left=x+'px';me.style.top=y+'px';void me.offsetWidth;me.style.transition=''}else{me.style.left=x+'px';me.style.top=y+'px'}}
+function placeMe(m,instant){const me=$('mapMe');if(!me)return;const k=Math.min(101,m);me.style.marginTop=(k%10===0||k===101)?'-71px':'';const x=k===101?mapW/2:nodeX(k,mapW),y=k===101?ENDY:nodeY(k);if(instant){me.style.transition='none';me.style.left=x+'px';me.style.top=y+'px';void me.offsetWidth;me.style.transition=''}else{me.style.left=x+'px';me.style.top=y+'px'}}
 function scrollToNode(m,smooth){const k=Math.min(101,m),y=k===101?ENDY:nodeY(k),sc=$('mapScroll');sc.scrollTo({top:Math.max(0,y-sc.clientHeight*.55),behavior:smooth?'smooth':'auto'})}
 /* open the map scrolled to the Endless levels at the top (from the Shop's Play Endless and similar buttons) */
 function showEndless(){showMap();mapPick(101);if(playable(101)){placeMe(101,true);requestAnimationFrame(()=>scrollToNode(101,false))}}
@@ -4046,7 +4056,8 @@ let armT=0,armRaf=0;
 function armDraw(){const cv=$('armCv');skinPreview(cv,mySkin());if(crateArm){const e=Math.min(1,armT/.35);drawPlate(cv.getContext('2d'),1-Math.pow(1-e,3),performance.now()/1000)}}
 function armLoop(){armT+=1/60;armDraw();if($('armov').classList.contains('show'))armRaf=requestAnimationFrame(armLoop)}
 function armUI(){$('armN').textContent=crates?`You have ${crates} plate${crates===1?'':'s'}`+(crateArm?' · 1 ready to go':''):'No plates yet';
-  $('armNote').textContent=!crates?'Open the Daily Supply Crate to get armour plating.':crateArm?'One plate is on for your next story mission. It takes one hit for you, and breaking it won\u2019t cost your no-hit star.':'A plate takes one hit for you in your next story mission. Breaking it won\u2019t affect your blue stars.';
+  const noGold=goldOpen()?' A run that breaks one can\u2019t earn a gold star.':'';
+  $('armNote').textContent=!crates?'Open the Daily Supply Crate to get armour plating.':(crateArm?'One plate is on for your next story mission. It takes one hit for you, and breaking it won\u2019t cost your no-hit star.':'A plate takes one hit for you in your next story mission. Breaking it won\u2019t affect your blue stars.')+noGold;
   const u=$('armUse');u.hidden=!crates;u.textContent=crateArm?'Take it off':'Use one';$('armSave').textContent=crateArm?'Done':'Save them'}
 function openArm(){armUI();armT=crateArm?1:0;$('armov').classList.add('show');cancelAnimationFrame(armRaf);armLoop()}
 function closeArm(){$('armov').classList.remove('show');cancelAnimationFrame(armRaf)}
@@ -4528,7 +4539,7 @@ function crPlane(g,x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.25)
   g.fillStyle=Math.sin(t*14)>0?'#ff5a5f':'#3a1010';g.beginPath();g.arc(-28,-25,2.4,0,7);g.fill();g.fillStyle=Math.sin(t*14)>0?'#7ee0a8':'#103a20';g.beginPath();g.arc(-28,22,2.4,0,7);g.fill();
   crPx(g,'TANKLET AIR',0,-2,7,'#9fb3ba');g.restore()}
 /* parachute: striped canopy and lines down to the crate's top corners */
-function crateChute(g,x,y,s,lines,op=1){const D=crIso(s),rx=s*.58,Hd=s*.5,hook=[x+(D.K[0]-D.B[0])*.3*D.ls,y+D.cy-D.h-D.t+(D.K[1]-D.B[1])*.3*D.ls],cy=hook[1]-s*.56,ap=[x,cy-Hd],N=5,sw=.3+.7*op;
+function crateChute(g,x,y,s,lines,op=1){const D=crIso(s),rx=s*.58,Hd=s*.5,hook=[x+(D.K[0]-D.B[0])*.3*D.ls,y+D.cy-D.h-D.t+(D.K[1]-D.B[1])*.3*D.ls],cy=hook[1]-s*.56,N=5,sw=.3+.7*op;
   /* a classic parachute: five panels meeting at the top, scalloped hem, and lines that all gather at one hook on the middle of the lid (op 0→1 pops it open) */
   const B=[...Array(N+1)].map((_,i)=>{const f=-1+2*i/N;return [x+rx*f*sw,cy-s*.12*(1-f*f)*op]}),A=[x,cy-Hd*op],
     seam=(P,dir)=>{const cx2=x+(P[0]-x)*1.18,cy2=A[1]+(P[1]-A[1])*.28;if(dir>0)g.quadraticCurveTo(cx2,cy2,A[0],A[1]);else g.quadraticCurveTo(cx2,cy2,P[0],P[1])};
@@ -4901,11 +4912,15 @@ const SLOTS=[['wall','Wall'],['floor','Floor'],['left','Left'],['right','Right']
 const hasDec=id=>{const d=DECOR_ITEMS.find(x=>x.id===id);return !!d&&(d.free||owns('dec:'+id))};
 var GAR=Object.assign({lv:{},dec:{wall:'clock',floor:'rugteal',left:'plant',right:'lamp'}},LS.json('garage',{}));
 function saveGar(){LS.put('garage',GAR);cloudPush()}
-const UPG=[{id:'treads',name:'Faster treads',d:'+5% speed per level',cost:[10,20,30]},{id:'shells',name:'Hot shells',d:'+8% bullet speed per level',cost:[10,20,30]},
- {id:'ammo',name:'Bigger magazine',d:'One more bullet on screen',cost:[40]},{id:'bounce',name:'Rubber rounds',d:'Your shells bounce one extra time',cost:[60]},{id:'plating',name:'Boss plating',d:'Start every boss fight with armour',cost:[30]}];
+/* every upgrade together costs exactly 300 blue stars, so maxing them all takes every blue star in the game */
+const UPG=[{id:'treads',name:'Faster treads',d:'+5% speed per level',cost:[10,20,40]},{id:'shells',name:'Hot shells',d:'+8% bullet speed per level',cost:[10,20,40]},
+ {id:'ammo',name:'Bigger magazine',d:'One more bullet on screen',cost:[50]},{id:'bounce',name:'Rubber rounds',d:'Your shells bounce one extra time',cost:[60]},{id:'plating',name:'Boss plating',d:'Start every boss fight with armour',cost:[50]}];
+/* GAR.lv is what the player bought (stars stay spent); GAR.use is how much of it they have switched on */
+const upgUse=id=>{const lv=GAR.lv[id]||0,u=GAR.use&&GAR.use[id];return u==null?lv:Math.max(0,Math.min(lv,u))};
+function upgSet(id,n){GAR.use=GAR.use||{};GAR.use[id]=n;saveGar();renderGarage()}
 const starsSpent=()=>UPG.reduce((a,u)=>a+u.cost.slice(0,GAR.lv[u.id]||0).reduce((x,y)=>x+y,0),0);
 const starsLeft=()=>Math.max(0,starTotal()-starsSpent());
-function garageApply(t){if(!t||chal)return;const L=GAR.lv||{},S=SPECS.P;
+function garageApply(t){if(!t||chal)return;const L={};for(const u of UPG)L[u.id]=upgUse(u.id);const S=SPECS.P;
   t.s=Object.assign({},S,{speed:S.speed*(1+.05*(L.treads||0)),bspeed:S.bspeed*(1+.08*(L.shells||0)),shots:S.shots+(L.ammo||0),bounces:S.bounces+(L.bounce||0)});
   if(L.plating&&isBossM()&&t.pw)t.pw.armor=true}
 // decor drawings (origin = where the item sits)
@@ -4937,7 +4952,6 @@ const DRAW={
  goldtank(c){c.fillStyle='#3a464c';c.fillRect(-20,-8,40,8);c.save();c.translate(0,-20);c.fillStyle='#8a5a00';c.fillRect(-16,-11,32,6);c.fillRect(-16,5,32,6);c.fillStyle='#ffd34d';c.fillRect(-13,-8,26,16);c.fillStyle='#ffe58a';c.fillRect(-6,-6,12,12);c.fillRect(4,-2,14,4);c.restore()},
  throne(c){c.fillStyle='#6b3fbf';c.fillRect(-16,-48,32,40);c.fillRect(-20,-14,40,10);c.fillStyle='#ffd34d';c.fillRect(-20,-6,4,6);c.fillRect(16,-6,4,6);c.beginPath();c.moveTo(-16,-48);c.lineTo(-10,-58);c.lineTo(-4,-48);c.lineTo(0,-60);c.lineTo(4,-48);c.lineTo(10,-58);c.lineTo(16,-48);c.fill();c.fillStyle='#ff2d95';c.fillRect(-12,-40,24,24)},
  arcade(c){c.fillStyle='#2b1f4a';c.fillRect(-16,-64,32,64);c.fillStyle='#ff2d95';c.fillRect(-16,-64,32,8);glow(c,'#22d3ee',10);c.fillStyle='#0c3540';c.fillRect(-11,-52,22,18);c.shadowBlur=0;c.fillStyle='#22d3ee';c.fillRect(-7,-46,4,4);c.fillRect(2,-42,6,3);c.fillStyle='#ffd34d';c.beginPath();c.arc(-6,-26,2.5,0,7);c.arc(4,-26,2.5,0,7);c.fill()}};
-const SLOT_AT={wall:[160,60],floor:[160,168],left:[42,168],right:[278,168]};
 function decThumb(id){const d=DECOR_ITEMS.find(x=>x.id===id);if(!d)return '';const cv=document.createElement('canvas');cv.width=cv.height=96;const c=cv.getContext('2d');
   c.translate(48,d.slot==='wall'||d.hang?48:d.slot==='floor'?50:90);const z=d.slot==='floor'?.66:d.slot==='wall'||d.hang?1.9:1.15;c.scale(z,d.slot==='floor'?1.1:z);DRAW[id](c);return cv.toDataURL()}
 const _thumbs={};const decImg=(id,sz=30)=>`<img src="${_thumbs[id]||(_thumbs[id]=decThumb(id))}" width="${sz}" height="${sz}" alt="" style="image-rendering:auto">`;
@@ -4950,8 +4964,17 @@ function renderGarage(){const tabs=$('garTabs');tabs.innerHTML='';for(const[k,la
     b.addEventListener('click',()=>{A();if(!ok){const m=$('garMsg');m.className='note';m.textContent=it.ach?`Earn the ${achName(it.ach)} trophy to unlock the ${it.name}.`:`The ${it.name} is in the Shop.`;sfx.tick();return}GAR.dec[garSlot]=it.id;saveGar();sfx.tick();renderGarage()});g.appendChild(b)}
   $('garBal').innerHTML=`<b>★ ${starsLeft()}</b> to spend · ${starTotal()} of 300 earned`;
   const U=$('garUp');U.innerHTML='';for(const u of UPG){const lv=GAR.lv[u.id]||0,max=u.cost.length,cost=u.cost[lv],r=document.createElement('div');r.className='uprow';
-    r.innerHTML=`<div><b></b><small></small><span class="pips">${u.cost.map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</span></div><button class="spb"></button>`;r.querySelector('b').textContent=u.name;r.querySelector('small').textContent=u.d;
-    const b=r.querySelector('button');if(lv>=max){b.textContent='Maxed';b.disabled=true}else{b.textContent='★ '+cost;b.disabled=starsLeft()<cost;b.addEventListener('click',()=>{A();if(starsLeft()<cost)return;GAR.lv[u.id]=lv+1;saveGar();sp('upgrade',.95)||play('life');renderGarage()})}U.appendChild(r)}}
+    const use=upgUse(u.id);
+    r.innerHTML=`<div><b></b><small></small><span class="pips">${u.cost.map((_,i)=>`<i class="${i<use?'on':i<lv?'off':''}"></i>`).join('')}</span></div><div class="upctl"></div>`;r.querySelector('b').textContent=u.name;
+    r.querySelector('small').textContent=u.d+(lv&&use<lv?(use?` · using ${use} of ${lv}`:' · switched off'):'');
+    const ctl=r.querySelector('.upctl'),btn=(t,cls,fn,dis)=>{const b=document.createElement('button');b.className=cls;b.textContent=t;b.disabled=!!dis;if(fn)b.addEventListener('click',()=>{A();fn()});ctl.appendChild(b);return b};
+    /* owned levels can be turned down or off any time; the stars stay spent */
+    if(lv){if(max>1)btn('−','upb',()=>upgSet(u.id,use-1),use<1);btn(use?'Off':'On','upb tog',()=>upgSet(u.id,use?0:lv))}
+    if(max>1&&use<lv)btn('+','upb',()=>upgSet(u.id,use+1));
+    else if(lv>=max){if(max>1)btn('Maxed','spb',null,true)}
+    else btn('★ '+cost,'spb',()=>{if(starsLeft()<cost)return;GAR.lv[u.id]=lv+1;GAR.use=GAR.use||{};GAR.use[u.id]=lv+1;saveGar();sp('upgrade',.95)||play('life');renderGarage()},starsLeft()<cost);
+    U.appendChild(r)}
+  const note=document.createElement('p');note.className='note upnote';note.textContent='Turning an upgrade down or off keeps it, but the blue stars stay spent.';U.appendChild(note)}
 
 $('garDone').addEventListener('click',()=>{A();$('garov').classList.remove('show');backTo()});
 $('garTro').addEventListener('click',()=>{A();$('garov').classList.remove('show');openTrophies('garage')});
@@ -4998,7 +5021,7 @@ SAVE_KEYS.push('stars','gstars','stats','garage');
 AFTER.mergeSaves.push(function(o,loc,cl,cloudTop){const J=(v,d)=>{try{return JSON.parse(v||'')||d}catch(e){return d}};const a=J(loc.stars,{}),b=J(cl.stars,{}),st={};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))st[k]=(a[k]||0)|(b[k]||0);o.stars=JSON.stringify(st);
   const x=J(loc.stats,{}),y=J(cl.stats,{}),ss={};for(const k of new Set([...Object.keys(x),...Object.keys(y)])){const xa=x[k],yb=y[k];if((xa&&typeof xa==='object')||(yb&&typeof yb==='object')){const A=xa&&typeof xa==='object'?xa:{},B=yb&&typeof yb==='object'?yb:{},m={};for(const q of new Set([...Object.keys(A),...Object.keys(B)]))m[q]=Math.max(+A[q]||0,+B[q]||0);ss[k]=m}else ss[k]=k==='bm'?(xa||0)|(yb||0):Math.max(+xa||0,+yb||0)}o.stats=JSON.stringify(ss);
   const g1=J(loc.garage,{}),g2=J(cl.garage,{}),lv={};for(const k of new Set([...Object.keys(g1.lv||{}),...Object.keys(g2.lv||{})]))lv[k]=Math.max((g1.lv||{})[k]||0,(g2.lv||{})[k]||0);
-  o.garage=JSON.stringify({lv,dec:(cloudTop?g2.dec:g1.dec)||g1.dec||g2.dec||GAR.dec});});
+  o.garage=JSON.stringify({lv,dec:(cloudTop?g2.dec:g1.dec)||g1.dec||g2.dec||GAR.dec,use:(cloudTop?g2.use:g1.use)||g1.use||g2.use||{}});});
 AFTER.applySave.push(function(_r,d){TPK=LS.json('tperks',{})});
 AFTER.mergeSaves.push(function(o,loc,cl){const J=v=>{try{return JSON.parse(v||'{}')||{}}catch(e){return {}}};const a=J(loc.tperks),b=J(cl.tperks),m={};
   for(const k of TPERKS){const x=a[k],y=b[k];const w=!x?y:!y?x:(y.t>x.t?y:x);if(w)m[k]=w}o.tperks=JSON.stringify(m)});
@@ -5161,8 +5184,9 @@ const WEBS={P:null,ready:null,pk:{},user:null};
 const webOn=()=>!IN_APP&&(TEST||WEB_LIVE);
 function webInit(){if(!acct.user)return Promise.reject(new Error('signin'));
   if(WEBS.ready&&WEBS.user===acct.user.id)return WEBS.ready;WEBS.user=acct.user.id;
-  WEBS.ready=(async()=>{const m=await import('https://cdn.jsdelivr.net/npm/@revenuecat/purchases-js@1.85.0/+esm');
-    WEBS.P=m.Purchases.configure({apiKey:WEB_KEY,appUserId:acct.user.id});
+  WEBS.ready=(async()=>{/* one checkout for the page; a different account signing in switches its user instead of starting over */
+    if(WEBS.P)await WEBS.P.changeUser(acct.user.id);
+    else{const m=await import('https://cdn.jsdelivr.net/npm/@revenuecat/purchases-js@1.85.0/+esm');WEBS.P=m.Purchases.configure({apiKey:WEB_KEY,appUserId:acct.user.id})}
     const o=await WEBS.P.getOfferings();const off=o.current||(o.all&&o.all.default);WEBS.pk={};
     for(const k of (off&&off.availablePackages)||[]){const pr=k.webBillingProduct||k.rcBillingProduct;WEBS.pk[pr.identifier]=k;if(pr.currentPrice)IAP.price[pr.identifier]=pr.currentPrice.formattedPrice}
     if($('shopov').classList.contains('show'))renderShop()})();
@@ -5367,7 +5391,7 @@ function g2Draw(){const cv=$('g2cv');if(!cv||!$('gar2').classList.contains('show
     c.fillStyle='#eaf6f8';RR(c,bx,by,w,g2.T*.56,10);c.fill();c.beginPath();c.moveTo(t.x-6,by+g2.T*.56);c.lineTo(t.x+6,by+g2.T*.56);c.lineTo(t.x,by+g2.T*.56+7);c.fill();c.fillStyle='#0b1519';c.textAlign='center';c.fillText(g2.emote.t,bx+w/2,by+g2.T*.38);c.restore()}
   g2.raf=requestAnimationFrame(g2Draw)}
 function g2Update(dt){const t=g2.tank,T=g2.T,sp=T*3.4;let mx=0,my=0;
-  if(g2.edit||PET.sleep&&!g2.joy.on){}else if(g2.joy.on&&(Math.abs(g2.joy.x)>.15||Math.abs(g2.joy.y)>.15)){t.path=[];t.goal=null;wake();mx=g2.joy.x;my=g2.joy.y}
+  if(!(g2.edit||PET.sleep&&!g2.joy.on)&&g2.joy.on&&(Math.abs(g2.joy.x)>.15||Math.abs(g2.joy.y)>.15)){t.path=[];t.goal=null;wake();mx=g2.joy.x;my=g2.joy.y}
   else if(t.path.length){const p=t.path[0],dx=p.x-t.x,dy=p.y-t.y,d=Math.hypot(dx,dy);if(d<3){t.x=p.x;t.y=p.y;t.path.shift();if(!t.path.length&&t.goal){const g=t.goal;t.goal=null;g()}}else{mx=dx/d;my=dy/d}}
   if(mx||my){const m=Math.min(1,Math.hypot(mx,my)),a=Math.atan2(my,mx);let da=((a-t.body+Math.PI*3)%(Math.PI*2))-Math.PI;t.body+=Math.max(-dt*9,Math.min(dt*9,da));
     const nx=t.x+Math.cos(a)*sp*m*dt,ny=t.y+Math.sin(a)*sp*m*dt,B=blockedGrid(),free=(x,y)=>{const r=T*.32;for(const[ox,oy]of[[-r,-r],[r,-r],[-r,r],[r,r]]){const q=toTile(x+ox,y+oy);if(q.gx<0||q.gy<0||q.gx>=G2.COLS||q.gy>=G2.ROWS||B[q.gy][q.gx])return false}return true};
@@ -6064,7 +6088,9 @@ async function buyTB(cost,name,give,after,pic){if(pic){const ok=await buyPop(pic
 AFTER.renderSkins.push(function(_r){const L=$('bxlist');if(!L)return;
   const bal=document.createElement('div');bal.className='skbal';bal.innerHTML=`${coinSVG(18)} <b>${fmtTB(tbBal())}</b> T Bucks`;const getb=document.createElement('button');getb.className='mini';getb.textContent='Get more';getb.addEventListener('click',()=>{A();$('skinov').classList.remove('show');document.querySelectorAll('.scr.show').forEach(o=>o.classList.remove('show'));openShop('tbucks')});bal.appendChild(getb);L.prepend(bal);
   const miss=LOADOUTS.filter(bd=>bundleIds(bd).some(i=>!have(i)));
-  if(miss.length>1){const d=document.createElement('div');d.className='skdeal';d.innerHTML=`<div><b>Every loadout</b><small>${miss.length} loadouts · saves ${fmtTB(miss.length*PRICE.bundle-PRICE.allBundles)}</small></div>`;const b=document.createElement('button');b.className='skbuy';b.innerHTML=coinSVG(16)+' '+fmtTB(PRICE.allBundles);b.addEventListener('click',()=>{A();buyTB(PRICE.allBundles,'Every loadout',miss.flatMap(bundleIds),renderSkins,bundlesPic(miss))});d.appendChild(b);L.insertBefore(d,bal.nextSibling)}
+  /* the deal is 30% off whatever is still missing (never more than the full-set price), so it always really saves */
+  const allP=Math.min(PRICE.allBundles,Math.round(miss.length*PRICE.bundle*.7/10)*10);
+  if(miss.length>2){const d=document.createElement('div');d.className='skdeal';d.innerHTML=`<div><b>Every loadout</b><small>${miss.length} loadouts · saves ${fmtTB(miss.length*PRICE.bundle-allP)}</small></div>`;const b=document.createElement('button');b.className='skbuy';b.innerHTML=coinSVG(16)+' '+fmtTB(allP);b.addEventListener('click',()=>{A();buyTB(allP,'Every loadout',miss.flatMap(bundleIds),renderSkins,bundlesPic(miss))});d.appendChild(b);L.insertBefore(d,bal.nextSibling)}
   for(const bd of LOADOUTS){const box=L.querySelector(`.bx[data-box="${bd.id}"]`);if(!box||bundleIds(bd).every(i=>have(i)))continue;const h=box.querySelector('.bxh');const sm=h.querySelector('small');if(sm)sm.remove();
     const b=document.createElement('button');b.className='skbuy';b.innerHTML=coinSVG(14)+' '+fmtTB(PRICE.bundle);b.setAttribute('aria-label','Buy the '+bd.name+' loadout');b.addEventListener('click',e=>{e.stopPropagation();A();buyTB(PRICE.bundle,'The '+bd.name+' loadout',bundleIds(bd),renderSkins,bundlePic(bd))});h.appendChild(b)}
   L.querySelectorAll('.xbx').forEach((d,i)=>{const kind=i===0?'trail':'boom',list=kind==='trail'?TRAILS:BOOMS;d.querySelectorAll('.schip.locked').forEach(ch=>{const nm=ch.querySelector('span').textContent,it=list.find(x=>x.name===nm);if(!it||it.free||it.pass||it.champ||it.slot||it.ach)return;
@@ -6382,7 +6408,7 @@ const MUS_SRC={menu:'sfx/music_menu.mp3',battle:'sfx/music_battle.mp3',boss:'sfx
 function musInit(){if(MUS.el)return;const a=ensureAc();const el=new Audio();el.crossOrigin='anonymous';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');MUS.el=el;
   try{if(a){const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;src.connect(g).connect(master);MUS.g=g}}catch(e){MUS.g=null}}
 function musVol(v,fade=.5){if(MUS.slowIn&&v>0){fade=Math.max(fade,1.8);MUS.slowIn=false}const a=ac;if(MUS.g&&a){const t=a.currentTime,g=MUS.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+fade)}else if(MUS.el){try{MUS.el.volume=Math.min(1,v)}catch(e){}}}
-function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);const c=MUS.cur;setTimeout(()=>{if(MUS.cur===null)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
+function musSet(k,{play=true,fresh=false}={}){musInit();const el=MUS.el;if(!k){if(MUS.cur){musVol(0,.6);setTimeout(()=>{if(MUS.cur===null)try{el.pause()}catch(e){}},650)}MUS.cur=null;return}
   if(MUS.cur!==k||fresh){if(el.getAttribute('src')!==MUS_SRC[k]){el.src=MUS_SRC[k];try{el.load()}catch(e){}}else if(fresh){try{el.currentTime=0}catch(e){}}MUS.cur=k}
   if(play){const p=el.play();if(p&&p.catch)p.catch(()=>{})}}
 function musLevel(){const base=MUS_LVL[MUS.cur]||0;const ducked=document.querySelector('#ov.show,#setov.show,#gasov.show,#slotov.show,#fixov.show,#pwlistov.show');return base*((settings.mus??85)/85)*(ducked?.45:1)}
@@ -7360,7 +7386,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.02.2';
+const BUILD='2027.01.02.4';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
@@ -8288,7 +8314,7 @@ const smeltStage=R=>{const batches=2,recs=[RECIPES[0]].concat(shuf(R.rnd,RECIPES
     else if(phase==='pour'&&pouring){const rate=22*dt;if(pouring==='cu')cu+=rate;else ni+=rate;if(cu+ni>=100){const ex=cu+ni-100;if(pouring==='cu')cu-=ex;else ni-=ex;pouring=null;scoreBatch()}}
     else if(phase==='done'){doneT-=dt;if(doneT<=0){b++;if(b>=batches){phase='end';R.end()}else{startBatch();pumpBtn()}}}
     if(R.limit&&R.t>R.limit&&phase!=='end'){phase='end';R.bad(batches-b);R.say("Time's up at the furnace.");R.end()}};
-  R.draw=g=>{bg(g,R.W,R.H,...MINT_BG);const W=R.W,H=R.H,r=recs[Math.min(b,batches-1)];px(g,`BATCH ${Math.min(b+1,batches)} OF ${batches} · ${r.name.toUpperCase()}`,W/2,16,10,'#ffd34d');
+  R.draw=g=>{bg(g,R.W,R.H,...MINT_BG);const W=R.W,r=recs[Math.min(b,batches-1)];px(g,`BATCH ${Math.min(b+1,batches)} OF ${batches} · ${r.name.toUpperCase()}`,W/2,16,10,'#ffd34d');
     const {cx,cy,cw,ch,bx,by}=fgeo();
     /* furnace and crucible */
     card(g,cx-cw/2-26,cy-ch/2-10,cw+52,ch+56,'#3a2a20','#0b0705',18);const heat=phase==='heat'?prog:1;
