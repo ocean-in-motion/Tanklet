@@ -3546,13 +3546,15 @@ async function cloudPull(){const sb=await getSB();const {data,error}=await sb.fr
   let mine=null;try{mine=JSON.parse(localStorage.getItem('treads.bak_'+me)||'null')}catch(e){}
   if(mine){try{localStorage.removeItem('treads.bak_'+me)}catch(e){}const cur=localSave();applySave(Object.keys(cur).length?mergeSaves(cur,mine,false):mine)}
   LS.set('owner',me);
-  if(!data){if(other&&!mine)applySave({});await cloudPushNow();if(other&&!NET.mode)loadMission();return 'new'}
-  if(other){applySave(mergeSaves(localSave(),data.data||{},true));try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}await cloudPushNow();if(!NET.mode)loadMission();return 'loaded'}
+  if(!data){if(other&&!mine)applySave({});await cloudPushNow();if(other&&!NET.mode)loadMission();return cloudDone('new')}
+  if(other){applySave(mergeSaves(localSave(),data.data||{},true));try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}await cloudPushNow();if(!NET.mode)loadMission();return cloudDone('loaded')}
   const loc=localSave(),cl=data.data||{},pos=cloudWins(cl,loc,new Date(data.updated_at).getTime());
   const m=mergeSaves(loc,cl,pos),gained=m.skins!==(loc.skins||'["tankie"]')||m.bullets!==(loc.bullets||'["std"]');
   applySave(m);try{localStorage.setItem('treads.savedAt',Date.now())}catch(e){}await cloudPushNow();
   if(pos&&!NET.mode)loadMission();
-  return pos?'loaded':gained?'merged':'same'}
+  return cloudDone(pos?'loaded':gained?'merged':'same')}
+/* the cloud save (with its record of delivered purchases) is merged for this account: now it is safe to finish missed store purchases */
+function cloudDone(r){acct.pulled=acct.user&&acct.user.id;setTimeout(()=>{iapSync();webSync()},0);return r}
 async function cloudPushNow(){if(!acct.user)return;const sb=await getSB();const {error}=await sb.from('player_saves').upsert({user_id:acct.user.id,data:localSave(),updated_at:new Date().toISOString()});if(error)throw error;acct.lastSync=Date.now()}
 function cloudPush(){if(!acct.user)return;clearTimeout(acct.pushT);acct.pushT=setTimeout(()=>cloudPushNow().then(()=>{if(acct.failN){acct.failN=0}}).catch(()=>{acct.failN=(acct.failN||0)+1;if(acct.failN===3)toast("Can't reach your account right now. Your progress is safe on this device and will save when you're back online.");clearTimeout(acct.retryT);acct.retryT=setTimeout(cloudPush,Math.min(120e3,5e3*2**acct.failN))}),1500)}
 function acctBtn(){const b=$('ovAcct');if(b)b.textContent=acct.user?'Account · saving to '+(acct.user.email||'cloud'):'Sign in to save'}
@@ -4427,7 +4429,7 @@ function crateHit(){if(CR.st!=='ready')return;
   for(let k=0;k<2;k++)CR.chips.push({x:ex,y:ey,vx:side*(90+Math.random()*120),vy:-240-Math.random()*150,r:0,va:side*16,w:8,h:2.2,c:'#c3cdd2',t:0});
   for(let k=0;k<10;k++)CR.chips.push({x:ex+(Math.random()-.5)*D.aL*.5,y:ey+Math.random()*D.h*.4,vx:side*(60+Math.random()*200),vy:-120-Math.random()*220,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#cd9453':'#8a5628',t:0});
   /* every tap knocks a piece off: the crack of wood breaking, then a hollow wooden thud */
-  sp('reel_stop',.55)||play('thud',.3);setTimeout(()=>sp('crate_break',.55),40);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
+  sp('reel_stop',.32)||play('thud',.2);setTimeout(()=>sp('crate_break',.36),40);ovPlay('spin_click',()=>{},.5);buzz(CR.hits<CR.need?22:40);
   if(CR.hits>=CR.need){CR.st='burst';CR.t=0;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.7,1,true)}
   slotUI()}
 /* the lid's off: hand out the prize */
@@ -5137,7 +5139,16 @@ async function iapRestore(btn){if(!iapOn())return;btn.disabled=true;btn.textCont
   renderShop();homeExtras()}
 /* quietly finish anything bought once that never got delivered (app closed mid-purchase, other phone) */
 async function iapSync(){if(!iapOn())return;try{await iapInit();if(acct.user)try{await IAP.P.logIn({appUserID:acct.user.id})}catch(e){}
-  const r=await IAP.P.getCustomerInfo();for(const t of (r&&r.customerInfo&&r.customerInfo.nonSubscriptionTransactions)||[])if(IAP_ONCE(t.productIdentifier))iapGrant(t.transactionIdentifier,t.productIdentifier,true)}catch(e){}}
+  const r=await IAP.P.getCustomerInfo();iapRecover(r&&r.customerInfo&&r.customerInfo.nonSubscriptionTransactions,t=>[t.transactionIdentifier])}catch(e){}}
+/* finish store purchases that were paid for but never delivered (app or tab closed mid-purchase).
+   One-time items always. T Bucks and tips only once this account's cloud save is merged, because its record of
+   delivered purchases is what stops a second device paying the same purchase out again; and only from the last 60 days. */
+function iapRecover(list,ids){const ready=!acct.user||acct.pulled===acct.user.id,old=Date.now()-60*864e5;
+  for(const t of list||[]){const p=t.productIdentifier;if(!iapGive(p))continue;
+    if(!IAP_ONCE(p)&&(!ready||+new Date(t.purchaseDate)<old))continue;iapGrantKeys(ids(t),p,true)}}
+/* a purchase can carry more than one id (RevenueCat's and the store's): any one seen means it was delivered, and all get recorded */
+function iapGrantKeys(keys,p,quiet){keys=[...new Set(keys.filter(Boolean))];if(!keys.length)return false;const d=iapDone(),seen=keys.some(k=>d.has(k));
+  const ok=!seen&&iapGrant(keys[0],p,quiet);const d2=iapDone();keys.forEach(k=>d2.add(k));LS.put('iapdone',[...d2].slice(-400));return ok}
 SAVE_KEYS.push('iapdone');
 AFTER.mergeSaves.push(function(o,loc,cl){const J=v=>{try{return JSON.parse(v||'[]')||[]}catch(e){return []}};o.iapdone=JSON.stringify([...new Set([...J(loc.iapdone),...J(cl.iapdone)])].slice(-400))});
 if(IAP.P)setTimeout(()=>{iapInit().then(iapSync).catch(()=>{})},3000);
@@ -5163,15 +5174,15 @@ async function webBuy(id,name,btn){const p=iapProd(id);if(!p||IAP.busy)return;if
   try{await webInit();const k=WEBS.pk[p];if(!k)throw new Error('That item is not in the web store yet.');
     /* checkout opens in its own layer, so it never touches the page's size, scroll or history (the game's back button) */
     const h=webHost(true);h.innerHTML='';const r=await WEBS.P.purchase({rcPackage:k,htmlTarget:h});const tx=r&&r.storeTransaction&&r.storeTransaction.storeTransactionId;
-    iapGrant(tx||r.operationSessionId||('w'+Date.now()),p);play('win');toast(`${name} is yours! Thank you 💖`)}
+    const t=((r&&r.customerInfo&&r.customerInfo.nonSubscriptionTransactions)||[]).find(x=>tx&&(x.storeTransactionId===tx||x.transactionIdentifier===tx));
+    iapGrantKeys(t?[t.transactionIdentifier,t.storeTransactionId,tx]:[tx||(r&&r.operationSessionId)||('w'+Date.now())],p);play('win');toast(`${name} is yours! Thank you 💖`)}
   catch(e){if(!(e&&e.errorCode===1))toast((e&&e.message&&e.message.length<90)?e.message:'The purchase did not go through. You were not charged.')}
   webHost(false);IAP.busy=false;const sc=$('shopov').querySelector('.card'),y=sc?sc.scrollTop:0;renderShop();if(sc)sc.scrollTop=y;homeExtras()}
 function webHost(on){let h=$('webpay');if(!h){h=document.createElement('div');h.id='webpay';h.hidden=true;document.body.appendChild(h)}
   if(!on){h.hidden=true;h.innerHTML=''}else h.hidden=false;return h}
-/* quietly finish anything bought once on the web that never got delivered (tab closed mid-checkout) */
-async function webSync(){if(!webOn()||!acct.user)return;try{await webInit();const ci=await WEBS.P.getCustomerInfo();
-  for(const t of ci.nonSubscriptionTransactions||[])if(IAP_ONCE(t.productIdentifier))iapGrant(t.storeTransactionId||t.transactionIdentifier,t.productIdentifier,true)}catch(e){}}
-setTimeout(()=>{if(webOn()&&acct.user)webSync()},2500);
+/* quietly finish anything paid for on the web that never got delivered (tab closed mid-checkout); runs after the cloud save merges */
+async function webSync(){if(!webOn()||!acct.user||acct.pulled!==acct.user.id)return;try{await webInit();const ci=await WEBS.P.getCustomerInfo();
+  iapRecover(ci.nonSubscriptionTransactions,t=>[t.transactionIdentifier,t.storeTransactionId])}catch(e){}}
 function realBuy(it,btn){if(iapOn()){iapBuy(it.id,it.name,btn);return}
   if(webOn()){webBuy(it.id,it.name,btn);return}
   if(!TEST){toast(IN_APP?'Update Tanklet to buy this.':'Purchases are in the Tanklet app. You can still spend T Bucks!');return}
@@ -7349,7 +7360,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.31';
+const BUILD='2027.01.02.2';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
