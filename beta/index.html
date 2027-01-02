@@ -4161,7 +4161,7 @@ function renderShop()/* the shop sells T Bucks, the Season Pass, coffee and gift
     const w=shpCard('Looking for something else?','','Tanks, bullets, trails and explosions are in Loadouts. Furniture, floors, walls and decor are in the Garage. Buy them right there with T Bucks.');const r=document.createElement('div');r.className='shgo';
     for(const[t,ic,f]of[['Loadouts',BTN_IC.skins,()=>$('hSkins').click()],['Garage',BTN_IC.garage,()=>openGarage()]]){const b=document.createElement('button');b.className='spb alt';b.innerHTML=ic+'<span>'+t+'</span>';b.addEventListener('click',()=>{A();$('shopov').classList.remove('show');f()});r.appendChild(b)}w.appendChild(r);L.appendChild(w);
     if(iapOn()){const b=document.createElement('button');b.className='cta alt';b.type='button';b.id='iapRestore';b.textContent='Restore purchases';b.style.marginTop='6px';b.addEventListener('click',()=>{A();iapRestore(b)});L.appendChild(b)}}
-  if(shopTab==='tbucks'){const d=shpCard('T Bucks',TEST?'Test mode':'With the app','Spend T Bucks on skins and loadouts in Loadouts, furniture and decor in the Garage, and the Premium Pass.');const g=tileGrid();
+  if(shopTab==='tbucks'){const d=shpCard('T Bucks',TEST?'Test mode':(IN_APP||webOn())?'':'With the app','Spend T Bucks on skins and loadouts in Loadouts, furniture and decor in the Garage, and the Premium Pass.');const g=tileGrid();
     for(const pk of TB_PACKS){const t=document.createElement('div');t.className='stile pack';t.innerHTML='<span class="pkc">'+coinSVG(pk.n>=2800?48:pk.n>=1100?42:36)+`</span><b>${fmtTB(pk.n)}</b><small>${pk.tag||'Starter'}</small>`;const b=document.createElement('button');b.className='spb';b.textContent=iapPrice('tb'+pk.n,pk.p);b.addEventListener('click',()=>{A();realBuy({id:'tb'+pk.n,name:fmtTB(pk.n)+' T Bucks',tb:pk.n},b)});t.appendChild(b);g.appendChild(t)}
     d.appendChild(g);L.appendChild(d);
     const e=shpCard('Earn free T Bucks','Just by playing');const ul=document.createElement('ul');ul.className='earn';
@@ -7345,7 +7345,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.26';
+const BUILD='2027.01.01.27';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
