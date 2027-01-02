@@ -809,6 +809,7 @@ input,textarea,select{font-size:max(16px,1em)!important}
 @keyframes shn{0%,55%{left:-40%}85%,100%{left:130%}}
 .shp.coffee{position:relative;padding-left:76px!important}
 .cfi{position:absolute;left:16px;top:18px;image-rendering:pixelated}
+#webpay{position:fixed;inset:0;z-index:100000;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(4,10,13,.82);overscroll-behavior:contain}#webpay[hidden]{display:none}#webpay .wpload{position:absolute;top:50%;left:0;right:0;text-align:center;color:#cfe7ee;font-weight:700;letter-spacing:.02em;margin:0;transform:translateY(-50%)}
 .shp{background:linear-gradient(160deg,#16303a,#0d1b21);border:1px solid #24414c;border-radius:16px;padding:14px;margin:0 0 12px;text-align:left}
 .shp.feat{border-color:#ffd34d;background:linear-gradient(160deg,#3a2f0f,#16140b)}
 .shp.pass{border-color:#6fbfe6;background:linear-gradient(160deg,#123548,#0b1a24)}
@@ -5138,7 +5139,7 @@ if(IAP.P)setTimeout(()=>{iapInit().then(iapSync).catch(()=>{})},3000);
 /* ---------- web store: RevenueCat Web Billing (Stripe checkout) on tanklet.app ----------
    Same products, same grants and the same once-per-transaction record as the app stores.
    Test copies (beta, local) use RevenueCat's sandbox key, so Stripe test cards work there and no money moves. */
-const WEB_LIVE=false;   // live site takes real money only when this is true
+const WEB_LIVE=true;    // live site takes real money only when this is true
 const WEB_KEY=TEST?'rcb_sb_URUpbuWVouLpjlhGdBCPvhgKN':'rcb_swbgyapwobRsVbrIdijcwroywcax';
 const WEBS={P:null,ready:null,pk:{},user:null};
 const webOn=()=>!IN_APP&&(TEST||WEB_LIVE);
@@ -5153,12 +5154,15 @@ function webInit(){if(!acct.user)return Promise.reject(new Error('signin'));
 function webSignIn(){toast('Sign in to buy, so your purchase follows you to every device.');$('shopov').classList.remove('show');subFrom='home';acMsg('');acctView();$('acctov').classList.add('show')}
 async function webBuy(id,name,btn){const p=iapProd(id);if(!p||IAP.busy)return;if(!acct.user){webSignIn();return}
   if(shopArm!==id){shopArm=id;btn.dataset.t=btn.textContent;btn.textContent='Tap again to buy';return}shopArm='';
-  IAP.busy=true;btn.disabled=true;btn.textContent='Opening checkout…';
+  IAP.busy=true;btn.disabled=true;btn.textContent='Opening checkout…';webHost(true).innerHTML='<p class="wpload">Opening secure checkout…</p>';
   try{await webInit();const k=WEBS.pk[p];if(!k)throw new Error('That item is not in the web store yet.');
-    const r=await WEBS.P.purchase({rcPackage:k});const tx=r&&r.storeTransaction&&r.storeTransaction.storeTransactionId;
+    /* checkout opens in its own layer, so it never touches the page's size, scroll or history (the game's back button) */
+    const h=webHost(true);h.innerHTML='';const r=await WEBS.P.purchase({rcPackage:k,htmlTarget:h});const tx=r&&r.storeTransaction&&r.storeTransaction.storeTransactionId;
     iapGrant(tx||r.operationSessionId||('w'+Date.now()),p);play('win');toast(`${name} is yours! Thank you 💖`)}
   catch(e){if(!(e&&e.errorCode===1))toast((e&&e.message&&e.message.length<90)?e.message:'The purchase did not go through. You were not charged.')}
-  IAP.busy=false;renderShop();homeExtras()}
+  webHost(false);IAP.busy=false;const sc=$('shopov').querySelector('.card'),y=sc?sc.scrollTop:0;renderShop();if(sc)sc.scrollTop=y;homeExtras()}
+function webHost(on){let h=$('webpay');if(!h){h=document.createElement('div');h.id='webpay';h.hidden=true;document.body.appendChild(h)}
+  if(!on){h.hidden=true;h.innerHTML=''}else h.hidden=false;return h}
 /* quietly finish anything bought once on the web that never got delivered (tab closed mid-checkout) */
 async function webSync(){if(!webOn()||!acct.user)return;try{await webInit();const ci=await WEBS.P.getCustomerInfo();
   for(const t of ci.nonSubscriptionTransactions||[])if(IAP_ONCE(t.productIdentifier))iapGrant(t.storeTransactionId||t.transactionIdentifier,t.productIdentifier,true)}catch(e){}}
@@ -5171,7 +5175,7 @@ function realBuy(it,btn){if(iapOn()){iapBuy(it.id,it.name,btn);return}
 function shpCard(title,sub,desc){const d=document.createElement('div');d.className='shp';d.innerHTML='<div class="sph"><b></b><small></small></div>'+(desc?'<p class="spd"></p>':'');d.querySelector('b').textContent=title;d.querySelector('small').textContent=sub||'';if(desc)d.querySelector('.spd').textContent=desc;return d}
 function tileGrid(){const g=document.createElement('div');g.className='stiles';return g}
 
-function openShop(tab){if(tab)shopTab=tab;subFrom='home';hideScr();shopArm='';tbArm='';renderShop();$('shopov').classList.add('show')}
+function openShop(tab){if(tab)shopTab=tab;subFrom='home';hideScr();shopArm='';tbArm='';renderShop();$('shopov').classList.add('show');if(webOn()&&acct.user)webInit().catch(()=>{})}
 $('hFrost').addEventListener('click',()=>{shopTab='featured'},true);
 $('hShop').addEventListener('click',()=>{shopTab='featured'},true);
 
@@ -7340,7 +7344,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.27';
+const BUILD='2027.01.01.30';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
