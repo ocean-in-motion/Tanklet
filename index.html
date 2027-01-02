@@ -4394,7 +4394,7 @@ function slotSave(v){LS.put('slot',v)}
 const slotFree=()=>!slotDay().free,slotAdsLeft=()=>Math.max(0,SLOT_ADS-slotDay().ads);
 let slotBusy=false,slotCredit=0;
 const crateAvail=()=>slotFree()||slotCredit>0||owns('test:spins');
-const CR_DROP=2.2,CR_POP=.8;   // seconds: the whole drop, and when the chute opens
+const CR_DROP=1.45,CR_POP=.52,CR_REL=.32,CR_FLY=.9;   // seconds: the whole drop, when the chute opens, when it leaves the plane, how long the plane takes to cross
 const CR_TIER={com:{c:'#9fe6b8',n:'Common'},rare:{c:'#4fc3f7',n:'Rare'},leg:{c:'#ffd34d',n:'Legendary'}};
 const CR={st:'empty',popped:false,hits:0,need:3,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,raf:0,last:0,chute:null,smoke:[],quake:0,ring:null,eng:null,fall:[null,null],lidOff:false};
 function slotUI(){const v=slotDay(),free=!v.free,go=$('slGo'),ad=$('slAd'),left=$('slLeft'),mid=CR.st==='drop'||CR.st==='ready'||CR.st==='burst';
@@ -4410,7 +4410,7 @@ function slotPrizes(){const g=$('slPrizes');g.innerHTML='';for(const p of SLOT_P
 function crGeo(){const cv=$('crateCv'),r=cv.getBoundingClientRect(),W=r.width||300,H=r.height||290,d=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const s=Math.min(W*.42,140);return {cv,W,H,d,s,cx:W/2,gy:H-68}}
 /* a new crate drops in on its parachute */
-function crateDrop(){Object.assign(CR,{st:'drop',popped:false,hits:0,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,chute:null,smoke:[],quake:0,ring:null,fall:[null,null],lidOff:false});try{if(CR.eng)CR.eng.stop(.1)}catch(e){}CR.eng=sp('jet_engine',.22);setTimeout(()=>{try{CR.eng&&CR.eng.stop(.4);CR.eng=null}catch(e){}},1300);$('slMsg').textContent='';$('slMsg').className='note';slotUI()}
+function crateDrop(){Object.assign(CR,{st:'drop',popped:false,hits:0,tier:null,prize:null,given:false,t:0,shake:0,chips:[],dust:[],sparks:[],lidA:0,lidV:null,chute:null,smoke:[],quake:0,ring:null,fall:[null,null],lidOff:false});try{if(CR.eng)CR.eng.stop(.1)}catch(e){}CR.eng=sp('jet_engine',.22);setTimeout(()=>{try{CR.eng&&CR.eng.stop(.35);CR.eng=null}catch(e){}},CR_FLY*1000-100);$('slMsg').textContent='';$('slMsg').className='note';slotUI()}
 function crateHit(){if(CR.st!=='ready')return;
   if(CR.hits===0){/* the crate is used up on the first hit (like the old spin), and what's inside is decided now */
     if(!owns('test:spins')){const v=slotDay();if(!v.free){v.free=true;slotSave(v)}else if(slotCredit>0)slotCredit--;else return}
@@ -4422,7 +4422,7 @@ function crateHit(){if(CR.st!=='ready')return;
   for(let k=0;k<2;k++)CR.chips.push({x:ex,y:ey,vx:side*(90+Math.random()*120),vy:-240-Math.random()*150,r:0,va:side*16,w:8,h:2.2,c:'#c3cdd2',t:0});
   for(let k=0;k<10;k++)CR.chips.push({x:ex+(Math.random()-.5)*D.aL*.5,y:ey+Math.random()*D.h*.4,vx:side*(60+Math.random()*200),vy:-120-Math.random()*220,r:Math.random()*6,va:(Math.random()-.5)*14,w:4+Math.random()*7,c:Math.random()<.5?'#cd9453':'#8a5628',t:0});
   /* every tap knocks a piece off: the crack of wood breaking, then a hollow wooden thud */
-  sp('reel_stop',.95)||play('thud',.45);setTimeout(()=>sp('crate_break',.9),40);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
+  sp('reel_stop',.55)||play('thud',.3);setTimeout(()=>sp('crate_break',.55),40);ovPlay('spin_click',()=>{},.8);buzz(CR.hits<CR.need?22:40);
   if(CR.hits>=CR.need){CR.st='burst';CR.t=0;if(slotTick)slotTick.stop(.05);slotTick=sp('reel_tick',.7,1,true)}
   slotUI()}
 /* the lid's off: hand out the prize */
@@ -4444,7 +4444,7 @@ function crateStep(dt){const G=crGeo();CR.shake=Math.max(0,CR.shake-dt*4);
   for(const p of CR.smoke){p.t+=dt;p.x+=p.vx*dt+Math.sin(p.t*2+p.r)*8*dt;p.y+=p.vy*dt;p.r+=dt*9}CR.smoke=CR.smoke.filter(p=>p.t<p.l);
   if(CR.st==='drop'&&CR.t>=CR_DROP){CR.st='ready';CR.t=0;CR.popped=false;CR.chute={x:G.cx,y:G.gy,vx:150,vy:-140,a:0};play('thud',.6);buzz(35);CR.quake=1;CR.ring={t:0};
     for(let k=0;k<18;k++)CR.dust.push({x:G.cx+(Math.random()-.5)*G.s,y:G.gy,vx:(Math.random()-.5)*220,vy:-Math.random()*50,r:6+Math.random()*10,t:0});slotUI()}
-  for(let i=0;i<2;i++){const f=CR.fall[i];if(!f)continue;f.t+=dt;if(!f.landed&&f.t>=.36){f.landed=true;const D=crIso(G.s),sd=i?1:-1,P=i?D.R:D.L,O=i?D.L:D.R,mx=G.cx+D.B[0]+(P[0]-D.B[0])/2+(D.B[0]-O[0])/2,my=G.gy+D.B[1]+(P[1]-D.B[1])/2+(D.B[1]-O[1])/2;sp('crate_break',.5)||play('thud',.5);buzz(25);CR.quake=.5;
+  for(let i=0;i<2;i++){const f=CR.fall[i];if(!f)continue;f.t+=dt;if(!f.landed&&f.t>=.36){f.landed=true;const D=crIso(G.s),sd=i?1:-1,P=i?D.R:D.L,O=i?D.L:D.R,mx=G.cx+D.B[0]+(P[0]-D.B[0])/2+(D.B[0]-O[0])/2,my=G.gy+D.B[1]+(P[1]-D.B[1])/2+(D.B[1]-O[1])/2;sp('crate_break',.3)||play('thud',.32);buzz(25);CR.quake=.5;
       for(let k=0;k<12;k++)CR.dust.push({x:mx+(Math.random()-.5)*D.aL*.8,y:my+(Math.random()-.5)*10,vx:sd*Math.random()*120+(Math.random()-.5)*60,vy:-Math.random()*40,r:5+Math.random()*8,t:0})}}
   if(CR.st==='burst'){if(CR.t>=.4&&!CR.given){CR.shake=0;
       for(let k=0;k<40;k++){const a=Math.random()*6.28,v=120+Math.random()*320;CR.sparks.push({x:G.cx,y:G.gy-crIso(G.s).top,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,t:0,l:.7+Math.random()*.7})}
@@ -4488,7 +4488,7 @@ function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.s
   else if(CR.st!=='empty'){
     /* where the crate is: falling in on its chute, then shaking as you hit it */
     let y=gy,sx=1,sy=1,ox=0,rot=0,show=true,chute=0;
-    if(CR.st==='drop'){const t=CR.t,rel=.5,top=56;
+    if(CR.st==='drop'){const t=CR.t,rel=CR_REL,top=56;
       /* still in the plane, then a short free fall, then the chute pops and it swings down to the pad */
       if(t<rel)show=false;
       else if(t<CR_POP){const k=(t-rel)/(CR_POP-rel);y=top+s+k*k*70;rot=k*.25}
@@ -4510,7 +4510,7 @@ function crateDraw(){const G=crGeo(),g=G.cv.getContext('2d'),{W,H,s,cx,gy}=G;g.s
   /* tap prompt with three hit pips */
   if(CR.st==='ready'){const pulse=.6+.4*Math.sin(CR.t*6);g.globalAlpha=pulse;crTx(g,CR.hits?'KEEP HITTING!':'TAP THE CRATE!',cx,24,14,'#ffd34d','center',900);g.globalAlpha=1;
     for(let k=0;k<CR.need;k++){g.fillStyle=k<CR.hits?'#ffd34d':'rgba(255,255,255,.15)';g.beginPath();g.arc(cx+(k-1)*18,44,5,0,7);g.fill()}}
-  else if(CR.st==='drop'){crTx(g,'INCOMING!',cx,H-14,13,'#7ec8ff','center',900);if(CR.t<1.4)crPlane(g,crLerp(-90,W+90,CR.t/1.4),30,CR.t)}}
+  else if(CR.st==='drop'){crTx(g,'INCOMING!',cx,H-14,13,'#7ec8ff','center',900);if(CR.t<CR_FLY)crPlane(g,crLerp(-90,W+90,CR.t/CR_FLY),30,CR.t)}}
 /* the cargo plane that drops the crate: dark body, wings, tail, spinning props and blinking lights */
 function crPlane(g,x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(6,10,56,6,0,0,7);g.fill();
   g.fillStyle='#24414c';g.strokeStyle='#0b1519';g.lineWidth=2;g.beginPath();g.moveTo(-58,-4);g.quadraticCurveTo(-60,4,-48,6);g.lineTo(48,6);g.quadraticCurveTo(62,4,60,-2);g.quadraticCurveTo(54,-10,40,-10);g.lineTo(-44,-10);g.closePath();g.fill();g.stroke();
@@ -7344,7 +7344,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.30';
+const BUILD='2027.01.01.31';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
