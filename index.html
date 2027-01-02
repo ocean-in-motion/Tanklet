@@ -5117,7 +5117,9 @@ function tbBuy(it,btn){if(it.give.every(i=>have(i))){toast('You already own that
    Phone app: Apple / Google checkout through RevenueCat, which checks every receipt with the store.
    Website: test mode only (beta / local), otherwise players are pointed to the app.
    Each store product maps to what it gives; every store transaction is granted once (iapdone, synced). */
-const IAP_KEYS={ios:'appl_tbkDZjECeCUibXLPcREVspkabUc',android:'goog_PASTE_KEY'};
+const IAP_KEYS={ios:'appl_tbkDZjECeCUibXLPcREVspkabUc',android:'goog_LIkTPnHcQqvFQiEhRSbgBUKoLPv'};
+/* a store stays off until RevenueCat can check its purchases (Android waits for the Google Play service account) */
+const IAP_LIVE={ios:true,android:false};
 const IAP_PROD={starter:'starter_pack',noads:'no_ads',tip:'coffee',tb500:'tb_500',tb1100:'tb_1100',tb2800:'tb_2800',tb6000:'tb_6000'};
 const iapProd=id=>id&&id.startsWith('pass:')?'pass_'+id.slice(5):IAP_PROD[id];
 const IAP_ONCE=p=>p==='starter_pack'||p==='no_ads'||p.startsWith('pass_');   // bought once, restorable
@@ -5127,7 +5129,7 @@ function iapGive(p){if(p==='starter_pack')return {give:['starter','trail:sparkle
   const ps=/^pass_(\w+)$/.exec(p);if(ps)return {give:['pass:'+ps[1]],pass:ps[1]};return null}
 const IAP={P:null,ready:null,price:{},busy:false};
 (function(){try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||!C.isPluginAvailable||!C.isPluginAvailable('Purchases'))return;
-  const key=IAP_KEYS[C.getPlatform()==='ios'?'ios':'android'];if(!key||key.includes('PASTE'))return;IAP.P=C.Plugins.Purchases;IAP.key=key}catch(e){}})();
+  const os=C.getPlatform()==='ios'?'ios':'android';if(!IAP_LIVE[os])return;IAP.P=C.Plugins.Purchases;IAP.key=IAP_KEYS[os]}catch(e){}})();
 const iapOn=()=>!!IAP.P;
 function iapInit(){if(!IAP.P)return Promise.reject(new Error('no store'));if(IAP.ready)return IAP.ready;
   IAP.ready=(async()=>{await IAP.P.configure({apiKey:IAP.key,appUserID:acct.user?acct.user.id:null});
@@ -5205,7 +5207,7 @@ async function webSync(){if(!webOn()||!acct.user||acct.pulled!==acct.user.id)ret
   iapRecover(ci.nonSubscriptionTransactions,t=>[t.transactionIdentifier,t.storeTransactionId])}catch(e){}}
 function realBuy(it,btn){if(iapOn()){iapBuy(it.id,it.name,btn);return}
   if(webOn()){webBuy(it.id,it.name,btn);return}
-  if(!TEST){toast(IN_APP?'Update Tanklet to buy this.':'Purchases are in the Tanklet app. You can still spend T Bucks!');return}
+  if(!TEST){toast(IN_APP?'Purchases open soon. You can still earn and spend T Bucks!':'Purchases are in the Tanklet app. You can still spend T Bucks!');return}
   if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}shopArm='';if(it.give)grant(it.give);if(it.tb)tbAdd(it.tb,'b');if(it.after)it.after();play('win');toast(`Test purchase: ${it.name} (no money taken)`);renderShop();homeExtras()}
 
 function shpCard(title,sub,desc){const d=document.createElement('div');d.className='shp';d.innerHTML='<div class="sph"><b></b><small></small></div>'+(desc?'<p class="spd"></p>':'');d.querySelector('b').textContent=title;d.querySelector('small').textContent=sub||'';if(desc)d.querySelector('.spd').textContent=desc;return d}
@@ -7382,7 +7384,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.02.5';
+const BUILD='2027.01.02.6';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
