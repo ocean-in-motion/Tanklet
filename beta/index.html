@@ -5113,7 +5113,7 @@ function iapInit(){if(!IAP.P)return Promise.reject(new Error('no store'));if(IAP
       for(const pr of (r&&r.products)||[])IAP.price[pr.identifier]=pr.priceString;if($('shopov').classList.contains('show'))renderShop()}catch(e){}})();
   IAP.ready.catch(()=>{IAP.ready=null});return IAP.ready}
 /* the price on a buy button: the store's own price in the app, otherwise ours */
-function iapPrice(id,fallback){const p=IAP.price[iapProd(id)];return p||fallback+(TEST&&!iapOn()?' · test':'')}
+function iapPrice(id,fallback){const p=IAP.price[iapProd(id)];return p||fallback+(TEST&&!iapOn()&&!webOn()?' · test':'')}
 const iapDone=()=>new Set(LS.json('iapdone',[]));
 function iapGrant(tx,p,quiet){const d=iapDone();if(tx&&d.has(tx))return false;const g=iapGive(p);if(!g)return false;
   if(tx){d.add(tx);LS.put('iapdone',[...d].slice(-400))}
@@ -5140,7 +5140,36 @@ async function iapSync(){if(!iapOn())return;try{await iapInit();if(acct.user)try
 SAVE_KEYS.push('iapdone');
 AFTER.mergeSaves.push(function(o,loc,cl){const J=v=>{try{return JSON.parse(v||'[]')||[]}catch(e){return []}};o.iapdone=JSON.stringify([...new Set([...J(loc.iapdone),...J(cl.iapdone)])].slice(-400))});
 if(IAP.P)setTimeout(()=>{iapInit().then(iapSync).catch(()=>{})},3000);
+/* ---------- web store: RevenueCat Web Billing (Stripe checkout) on tanklet.app ----------
+   Same products, same grants and the same once-per-transaction record as the app stores.
+   Test copies (beta, local) use RevenueCat's sandbox key, so Stripe test cards work there and no money moves. */
+const WEB_LIVE=false;   // live site takes real money only when this is true
+const WEB_KEY=TEST?'rcb_sb_URUpbuWVouLpjlhGdBCPvhgKN':'rcb_swbgyapwobRsVbrIdijcwroywcax';
+const WEBS={P:null,ready:null,pk:{},user:null};
+const webOn=()=>!IN_APP&&(TEST||WEB_LIVE);
+function webInit(){if(!acct.user)return Promise.reject(new Error('signin'));
+  if(WEBS.ready&&WEBS.user===acct.user.id)return WEBS.ready;WEBS.user=acct.user.id;
+  WEBS.ready=(async()=>{const m=await import('https://cdn.jsdelivr.net/npm/@revenuecat/purchases-js@1.85.0/+esm');
+    WEBS.P=m.Purchases.configure({apiKey:WEB_KEY,appUserId:acct.user.id});
+    const o=await WEBS.P.getOfferings();const off=o.current||(o.all&&o.all.default);WEBS.pk={};
+    for(const k of (off&&off.availablePackages)||[]){const pr=k.webBillingProduct||k.rcBillingProduct;WEBS.pk[pr.identifier]=k;if(pr.currentPrice)IAP.price[pr.identifier]=pr.currentPrice.formattedPrice}
+    if($('shopov').classList.contains('show'))renderShop()})();
+  WEBS.ready.catch(()=>{WEBS.ready=null});return WEBS.ready}
+function webSignIn(){toast('Sign in to buy, so your purchase follows you to every device.');$('shopov').classList.remove('show');subFrom='home';acMsg('');acctView();$('acctov').classList.add('show')}
+async function webBuy(id,name,btn){const p=iapProd(id);if(!p||IAP.busy)return;if(!acct.user){webSignIn();return}
+  if(shopArm!==id){shopArm=id;btn.dataset.t=btn.textContent;btn.textContent='Tap again to buy';return}shopArm='';
+  IAP.busy=true;btn.disabled=true;btn.textContent='Opening checkout…';
+  try{await webInit();const k=WEBS.pk[p];if(!k)throw new Error('That item is not in the web store yet.');
+    const r=await WEBS.P.purchase({rcPackage:k});const tx=r&&r.storeTransaction&&r.storeTransaction.storeTransactionId;
+    iapGrant(tx||r.operationSessionId||('w'+Date.now()),p);play('win');toast(`${name} is yours! Thank you 💖`)}
+  catch(e){if(!(e&&e.errorCode===1))toast((e&&e.message&&e.message.length<90)?e.message:'The purchase did not go through. You were not charged.')}
+  IAP.busy=false;renderShop();homeExtras()}
+/* quietly finish anything bought once on the web that never got delivered (tab closed mid-checkout) */
+async function webSync(){if(!webOn()||!acct.user)return;try{await webInit();const ci=await WEBS.P.getCustomerInfo();
+  for(const t of ci.nonSubscriptionTransactions||[])if(IAP_ONCE(t.productIdentifier))iapGrant(t.storeTransactionId||t.transactionIdentifier,t.productIdentifier,true)}catch(e){}}
+setTimeout(()=>{if(webOn()&&acct.user)webSync()},2500);
 function realBuy(it,btn){if(iapOn()){iapBuy(it.id,it.name,btn);return}
+  if(webOn()){webBuy(it.id,it.name,btn);return}
   if(!TEST){toast(IN_APP?'Update Tanklet to buy this.':'Purchases are in the Tanklet app. You can still spend T Bucks!');return}
   if(shopArm!==it.id){shopArm=it.id;btn.textContent='Tap again to test-buy';return}shopArm='';if(it.give)grant(it.give);if(it.tb)tbAdd(it.tb,'b');if(it.after)it.after();play('win');toast(`Test purchase: ${it.name} (no money taken)`);renderShop();homeExtras()}
 
@@ -7316,7 +7345,7 @@ function g2Rescue(){const t=g2.tank;if(!t||!t.x||!g2.T||PET.sleep||(VISIT))retur
   if(!best||best.n<=here)return false;const c=tileC(best.x,best.y);t.x=c.x;t.y=c.y;t.path=[];t.goal=null;return true}
 
 /* ================= Dec 23: audit fixes, version, bug reports, error logging ================= */
-const BUILD='2027.01.01.25';
+const BUILD='2027.01.01.26';
 const PLAT=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Other';
   const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';return os+' '+br})();
 // what the player was doing (for bug reports and errors)
